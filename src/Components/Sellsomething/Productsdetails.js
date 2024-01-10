@@ -26,7 +26,7 @@ const moveForward = (e)=> {
 }
 
     return(
-    <div className='container p-4'>
+    <div className='container p-4 max-lg:p-1'>
         <form onSubmit={moveForward}>
         <div className='flex flex-col gap-3 w-[100%] my-6'>
 <div className="w-[100%] flex gap-2 rounded-sm  items-center pl-2">
@@ -35,10 +35,10 @@ const moveForward = (e)=> {
         </div>
         <div className="w-[100%] flex gap-2 rounded-sm   items-center pl-2">
             <label><strong>Product description</strong></label>
-          <textarea name='description' className="border-2 text-black border-gray-400 w-[90%] inline-block p-4" type="text" placeholder="Your Product Name" />
+          <textarea name='description' className="border-2 text-black border-gray-400 w-[90%] inline-block p-4" type="text" placeholder="Describe your product" />
         </div>
 </div>
-<div className="w-[100%] flex justify-between max-lg:flex-col my-6  ">
+<div className="w-[100%] flex justify-between max-lg:flex-col max-lg:gap-4  my-6  ">
 
 <div className=" flex  gap-1">
     <label><strong>Price</strong></label>
@@ -56,7 +56,7 @@ const moveForward = (e)=> {
 </div>
 </div>
 
-<div className='w-[100%] flex justify-between max-lg:flex-col my-6'>
+<div className='w-[100%] flex justify-between max-lg:flex-col my-6 max-lg:gap-4'>
 <div className=" flex  gap-1">
     <label><strong>Color</strong></label>
   <input name='color' className=" text-black  border-2  rounded-sm  w-[100%]  border-gray-400 inline-block p-2" type="text" placeholder="eg. White" />
@@ -69,7 +69,7 @@ const moveForward = (e)=> {
 
 <div className="w-[100%] my-6 ">
             <label><strong className='text-xl'>Any other product Details</strong></label>
-          <textarea name = 'details' className="rounded-sm border-2   text-black  w-[100%] inline-block p-4" type="text" placeholder="Your Product Name" />
+          <textarea name = 'details' className="rounded-sm border-2   text-black  w-[100%] inline-block p-4" type="text" placeholder="Every other detail about your product" />
         </div>
 
 <div className='product-nav-buttons flex justify-center'>
@@ -148,7 +148,7 @@ export const Productdropdowns= ()=> {
     return(
         <div className='container my-6'>
           <form ref={productFormRef} onSubmit={moveForward}>
-          <div className="w-[100%] flex justify-between my-3 ">
+          <div className="w-[100%] flex justify-between my-3 max-lg:flex-col max-lg:gap-4 ">
 
 <div className='flex m-2 p-1 items-center  border-2 rounded-sm  border-gray-400'>
 <div className="input-group-prepend">
@@ -195,7 +195,7 @@ export const Productdropdowns= ()=> {
 </div>
 </div>
 
-<div className="w-[100%] flex justify-between my-3">
+<div className="w-[100%] flex justify-between my-3 max-lg:flex-col max-lg:gap-4">
 
 <div className='flex m-2 p-1 items-center  border-2 rounded-sm  border-gray-400'>
 <div className="input-group-prepend">
@@ -245,12 +245,12 @@ export const Productdropdowns= ()=> {
 </div>
 
 <div className='flex justify-center max-lg:flex-col gap-4 my-3'>
-<div className=" flex flex-col gap-1 w-[40%]">
+<div className=" flex flex-col gap-1 w-[40%]  max-lg:w-[100%]">
     <label><strong>Your Name</strong></label>
   <input name='seller' className=" text-black rounded-sm border-2  w-[100%]  border-gray-400 inline-block p-2" type="text" placeholder="Add your name" />
 </div>
 
-<div className=" flex flex-col gap-1 w-[60%]">
+<div className=" flex flex-col gap-1 w-[60%]  max-lg:w-[100%]">
     <label><strong>Your Location</strong></label>
   <input name='sellerLocation' className=" text-black rounded-sm border-2  border-gray-400  w-[100%] inline-block p-2" type="text" placeholder="Add your location" />
 </div>
@@ -354,7 +354,7 @@ const moveBackward = ()=> {
 
 
   
-<div className="w-[100%] flex justify-between my-3">
+<div className="w-[100%] flex justify-between my-3  max-lg:flex-col max-lg:gap-4">
             <div className="flex flex-col gap-1">
               <label>
                 <strong>Image_1</strong>
@@ -370,7 +370,7 @@ const moveBackward = ()=> {
             </div>
 </div>
 
-<div className="w-[100%] flex justify-between my-3">
+<div className="w-[100%] flex justify-between my-3  max-lg:flex-col max-lg:gap-4">
             <div className="flex flex-col gap-1">
               <label>
                 <strong>Image_3</strong>
@@ -387,7 +387,7 @@ const moveBackward = ()=> {
         
 </div>
 
-<div className='w-[70%] text-sm mt-4'>
+<div className='w-[70%] text-sm mt-4  max-lg:w-[100%]'>
 <div className='flex flex-col gap-3  my-3'>
 <div className=" flex gap-2 rounded-sm border-2  items-center pl-2">
            <label><h3><strong>Product title</strong></h3></label>

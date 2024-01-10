@@ -4,7 +4,7 @@ import { MdCancel } from "react-icons/md";
 
 export const Pricetips = ({closeTips})=> {
        return(   
-        <div className="container bg-[#004] max-lg:text-[5px] text-white relative p-2 rounded-lg border-2">
+        <div className="container bg-[#004] max-lg:text-[9px] text-white relative p-2 rounded-lg border-2">
         <div onClick={closeTips} className='top-[5%] left-[90%] max-lg:left-[10%] max-lg:top-[1]' style={{ position: 'absolute' }}>
             <MdCancel className='w-12 h-12 max-lg:w-[15px] max-lg:h-[15px] ' />
         </div>
@@ -16,7 +16,7 @@ export const Pricetips = ({closeTips})=> {
     }
 export const Purchasetips = ({closeTips})=> {
        return(   
-           <div className=" container bg-[#004] max-lg:text-[5px]  text-white relative p-2 rounded-lg border-2">
+           <div className=" container bg-[#004] max-lg:text-[9px]  text-white relative p-2 rounded-lg border-2">
     <div onClick={closeTips} className='top-[5%] left-[90%] max-lg:left-[10%] max-lg:top-[1]' style={{ position: 'absolute' }}>
         <MdCancel className='w-12 h-12 max-lg:w-[15px] max-lg:h-[15px] ' />
     </div>
@@ -28,7 +28,7 @@ export const Purchasetips = ({closeTips})=> {
 
 export const Bulkgoodstips = ({closeTips})=> {
        return(   
-           <div className=" container bg-[#004] max-lg:text-[5px]  text-white relative p-2 rounded-lg border-2">
+           <div className=" container bg-[#004] max-lg:text-[9px]  text-white relative p-2 rounded-lg border-2">
     <div onClick={closeTips} className='top-[5%] left-[90%] max-lg:left-[10%] max-lg:top-[1]' style={{ position: 'absolute' }}>
         <MdCancel className='w-12 h-12 max-lg:w-[15px] max-lg:h-[15px] ' />
     </div>

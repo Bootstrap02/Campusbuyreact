@@ -222,7 +222,7 @@ const Loggedin= async() => {
         }`}
       >
         <form className="mobile-search-schools m-2 p-2 flex flex-col gap-3">
-            <div>
+            <div style={{zIndex: "3000"}}>
             <input type="text" placeholder="Search for your product. eg. Laptops" className="border-none rounded-sm w-full my-2 p-2"/>
             <div class="input-group my-2">
             <Select className='w-[100%]  rounded-md border-2 border-black'
