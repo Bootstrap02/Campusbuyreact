@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom'; 
 import Select from 'react-select';
 import axios from 'axios';
@@ -10,26 +10,7 @@ import { MdModeEdit } from "react-icons/md";
 
 const Account = () => {
 const navigate = useNavigate();
-  const [universities, setUniversities] = useState([])
-  const API_KEY = 'https://campusbuy.onrender.com/getuniversities'
 
-  const dispatch = useDispatch()
-  const getSchools = (university)=> dispatch({ type:'GET_UNIVERSITIES', schools : university })
-
-  useEffect(() => {
-    const fetchUniversities = async () => {
-      try {
-        const response = await axios.get(API_KEY);
-        setUniversities(response.data);
-        getSchools(response.data); // Pass the updated data directly
-      } catch (error) {
-        console.error('Error fetching universities:', error);
-        // Handle error as needed
-      }
-    };
-  
-    fetchUniversities();
-  }, []);
   
   const [selectedOption, setSelectedOption] = useState(null);
 

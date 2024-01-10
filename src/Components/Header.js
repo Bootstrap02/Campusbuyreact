@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom'; 
-import axios from 'axios';
 import { NavLink, Link } from 'react-router-dom';
 import {BsSearch} from 'react-icons/bs';
 import { MdLocalShipping } from "react-icons/md";
@@ -26,6 +25,7 @@ const Header = () => {
   const [modals, setModals] = useState(false);
   const [successMessage, setSuccessMessage] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useDispatch()
 
   const openSuccessMessage = () => {
     setSuccessMessage('Product posted !');
@@ -58,12 +58,7 @@ const Header = () => {
   };
 
 
-  const [universities, setUniversities] = useState([]);
-  const API_KEY = 'https://campusbuy.onrender.com/getuniversities'
-
-
-  const dispatch = useDispatch()
-  const getSchools = (university)=> dispatch({ type:'GET_UNIVERSITIES', schools : university });
+  
   const allUniversities= useSelector(state => state.schools.universities)
 
 
@@ -73,20 +68,7 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [prevScrollPos]);
 
-  useEffect(()=>{
-    const fetchUniversities = async () => {
-      try {
-        const response = await axios.get(API_KEY);
-        setUniversities(response.data);
-        getSchools(response.data); // Pass the updated data directly
-      } catch (error) {
-        console.error('Error fetching universities:', error);
-        // Handle error as needed
-      }
-    };
-  
-    fetchUniversities();
-  },[])
+ 
  
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
@@ -140,6 +122,14 @@ const Loggedin= async() => {
   const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
+  const postProduct = ()=> {
+    if(accessedToken){
+      openModals();
+    }else{
+      navigate('/signin')
+    }
+
+  }
   
   return (
     <>
@@ -288,9 +278,9 @@ const Loggedin= async() => {
         </a>
       </div>
       <div className='col-3'>
-        <NavLink>
-          <button className='p-2 sell-product-btn btn-warning text-black' onClick={openModals}>Sell Something</button>
-        </NavLink>
+        <a>
+          <button className='p-2 sell-product-btn btn-warning text-black' onClick={postProduct}>Sell Something</button>
+        </a>
       </div>
             
       
@@ -320,7 +310,7 @@ const Loggedin= async() => {
    <header className='header-mobile w-[100%] hidden max-lg:block'>
     <Navbar/>
     </header>  
-    <div className='sell-product-modal w-[100%]'>
+    <div className=' w-[100%] flex justify-center'>
               {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
 
               {successMessage && (

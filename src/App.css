@@ -28,18 +28,12 @@ position: fixed;
   display: none;
 }
 
-
-.sent-message-done{
-  color:green;
-  width: 30px;
-  height: 30px;
-}
-
 .sell-product-modal{
   position: absolute;
+  padding: 2rem 0 2rem 0;
  z-index: 3000;
   top:0;
-  background-color: rgba(0, 0, 0, 0.884);
+  background-color: rgba(14, 13, 13, 0.938);
   width:100%;
 }
 
@@ -98,20 +92,33 @@ a:hover, .nav-link:hover {
   z-index: 3000;
 }
 
-.create-account-modal{
+.product-message-modal{
   position: fixed;
   z-index: 3000;
-  top:0;
+  border-radius: 20px;
+  top: 0;
+  left: 43%;  
   background-color: rgba(0, 0, 0, 0.884);
-  width:100%;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Optional: If you want to center horizontally */
+  color: #00ff00; /* Bright green color */
+  padding: 20px; /* Adjust the padding value as needed */
 }
-.login-modal{
+.login-modal {
   position: fixed;
   z-index: 3000;
-  top:0;
+  border-radius: 20px;
+  top: 0;
+  left: 43%;  
   background-color: rgba(0, 0, 0, 0.884);
-  width:100%;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Optional: If you want to center horizontally */
+  color: #00ff00; /* Bright green color */
+  padding: 20px; /* Adjust the padding value as needed */
 }
+
 
 .header-upper {
   position: sticky;
@@ -307,6 +314,12 @@ Footer:not(:first-child){
 
 /* Homepage */
 
+.all-round-tips{
+  position: fixed;
+  top: 5%;
+  left: 75%
+}
+
 .home-wrapper-1 .homepage-hot-categories
 {
   background-color:var(--color-Fancyharsh);
@@ -403,6 +416,7 @@ Footer:not(:first-child){
     top: 8%;
   }
 }
+
 
 @media screen and (min-width: 820px) and (max-width: 1024px) {
   .middle-mobile-nav {

@@ -1,15 +1,67 @@
-import React from 'react';
+import React, { useState, useEffect} from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import {Mobile} from "../Constants/Hardjson.js"; 
 import { TbCurrencyNaira } from 'react-icons/tb';
 import {Productcard} from '../Components/Productcards.js';
 import Mobilesearch from '../Components/Mobilesearch.js'
+import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
-const Dummyabout = ({props}) => {
+
+const Search = ({props}) => {
+
+  const [activeTip, setActiveTip] = useState(null);
+
+  const closeTips = () => {
+      setActiveTip(false);
+  };
+  
+  const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+  const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
+  useEffect(() => {
+      const displayRandomTip = () => {
+        const randomTip = getRandomTip();
+        setActiveTip(randomTip);
+      };
+  
+      // Display a random tip 30 seconds after the page mounts
+      const displayTipTimeout = setTimeout(() => {
+        displayRandomTip();
+      }, 30000);
+  
+      // Change the tip every 10 minutes
+      const changeTipInterval = setInterval(() => {
+        displayRandomTip();
+      }, 600000);
+  
+      // Clear the interval when the component unmounts
+      return () => {
+        clearTimeout(displayTipTimeout);
+        clearInterval(changeTipInterval);
+      };
+    }, []); // Empty dependency array ensures that this effect runs only once on mount
+  
+  let tipComponent = null;
+  
+    if (activeTip === 'Pricetips') {
+      tipComponent = <Pricetips closeTips={closeTips} />;
+    } else if (activeTip === 'Purchasetips') {
+      tipComponent = <Purchasetips closeTips={closeTips} />;
+    } else if (activeTip === 'Bulkgoodstips') {
+      tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+    }
+  
+  
+
+
+
   // const {category} = props;
   return (
     <div className='w-[100%]'>
       <div className='w-[100%] flex flex-col gap-2 max-lg:hidden'>
+      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+
       <div className='m-3 p-2 flex justify-start items-center'>
         <div  className='bg-[#f5f5f5] text-black p-2 m-2 rounded-lg '>Campusbuy</div>
         /
@@ -113,6 +165,9 @@ const Dummyabout = ({props}) => {
       </div>
     </div>
     <div className='hidden max-lg:block'>
+    <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
   <Mobilesearch />
 </div>
     </div>
@@ -120,4 +175,4 @@ const Dummyabout = ({props}) => {
   )
 }
 
-export default Dummyabout
+export default Search

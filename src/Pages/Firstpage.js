@@ -5,6 +5,8 @@ import { Firstheader } from '../Components/Subheaders';
 import { Minifooter } from '../Components/Subheaders';
 import axios from 'axios';
 import Select from 'react-select';
+import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
+
 
 const Firstpage = () => {
   
@@ -28,9 +30,11 @@ const Firstpage = () => {
 const [universities, setUniversities] = useState([])
   const [randomModelImage, setRandomModelImage] = useState('');
   const API_KEY = 'https://campusbuy.onrender.com/getuniversities'
+  const CATEGORIES_API_KEY = 'https://campusbuy.onrender.com/getcategories'
 
   const dispatch = useDispatch()
   const getSchools = (university)=> dispatch({ type:'GET_UNIVERSITIES', schools : university })
+  const sendCategories =(categories)=> dispatch({ type:'SEND_CATEGORIES', categories : categories })
 
   useEffect(() => {
     const randomIndex = Math.floor(Math.random() * backgroundImages.length);
@@ -44,11 +48,25 @@ const [universities, setUniversities] = useState([])
         const response = await axios.get(API_KEY);
         setUniversities(response.data);
         getSchools(response.data); // Pass the updated data directly
+        console.log(response.data);
       } catch (error) {
         console.error('Error fetching universities:', error);
         // Handle error as needed
       }
     };
+
+    const fetchCategories = async () => {
+      try {
+        const response = await axios.get(CATEGORIES_API_KEY);
+        sendCategories(response.data); // Pass the updated data directly
+        console.log(response.data);
+      } catch (error) {
+        console.error('Error fetching categories:', error);
+        // Handle error as needed
+      }
+    };
+  
+    fetchCategories();
   
     fetchUniversities();
   }, []);
@@ -92,12 +110,57 @@ const allUniversities= useSelector(state => state.schools.universities)
   }
 }
 
+const [activeTip, setActiveTip] = useState(null);
+
+const closeTips = () => {
+    setActiveTip(false);
+};
+
+const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomTip = () => {
+      const randomTip = getRandomTip();
+      setActiveTip(randomTip);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayTipTimeout = setTimeout(() => {
+      displayRandomTip();
+    }, 30000);
+
+    // Change the tip every 10 minutes
+    const changeTipInterval = setInterval(() => {
+      displayRandomTip();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayTipTimeout);
+      clearInterval(changeTipInterval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let tipComponent = null;
+
+  if (activeTip === 'Pricetips') {
+    tipComponent = <Pricetips closeTips={closeTips} />;
+  } else if (activeTip === 'Purchasetips') {
+    tipComponent = <Purchasetips closeTips={closeTips} />;
+  } else if (activeTip === 'Bulkgoodstips') {
+    tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+  }
+
 
 
 
   return (
     <div className='' style={mainBG}>
       <div className='flex  justify-between  p-4 max-lg:hidden'>
+      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+
       <div className='flex gap-2 items-center'>
           <NavLink><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={70} alt='logo'/></NavLink>
        <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
@@ -138,7 +201,11 @@ const allUniversities= useSelector(state => state.schools.universities)
       
 
       <div className='hidden max-lg:block'>
+        
       <div className='flex  justify-between  p-3'>
+      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
       <div className='flex flex-col gap-1 '>
           <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={50} alt='logo'/></NavLink>
        <p><strong className='text-[#363D94]'>Campusbuy</strong></p>

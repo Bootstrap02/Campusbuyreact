@@ -1,17 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import React, { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import Select from 'react-select';
 import { useNavigate } from 'react-router-dom'; 
-import {Createaccountmodal, Loginmodal, Forgotpasswordmodal} from '../Components/Productmodals';
 import axios from 'axios';
 import { NavLink, Link} from 'react-router-dom';
 import {Firstheader} from '../Components/Subheaders';
 import {Minifooter} from '../Components/Subheaders';
+import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
+import { Signedupmodal, Existingusermodal, Signedinmodal,Unauthorizedpasswordmodal, Unexistingusermodal,
+         Forgotpasswordmodal, Passwordupdated, Resetpasswordexpired } from '../Modals/Forms';
 
 export const Signup = ()=> {
 
 const navigate = useNavigate();
 const [createAccountModals, setCreateAccountModals] = useState(false);
+const [createAccountErrorModals, setCreateAccountErrorModals] = useState(false);
 const CREATE_USER_API_KEY = 'https://campusbuy.onrender.com/createuser';
 
 const openCreateAccountModal = () => {
@@ -20,71 +23,127 @@ const openCreateAccountModal = () => {
 const closeCreateAccountModal = () => {
     setCreateAccountModals(false);
 };
-
-const [universities, setUniversities] = useState([])
-const API_KEY = 'https://campusbuy.onrender.com/getuniversities'
-
-const dispatch = useDispatch()
-const getSchools = (university)=> dispatch({ type:'GET_UNIVERSITIES', schools : university })
-
-useEffect(() => {
-  const fetchUniversities = async () => {
-    try {
-      const response = await axios.get(API_KEY);
-      setUniversities(response.data);
-      getSchools(response.data); // Pass the updated data directly
-    } catch (error) {
-      console.error('Error fetching universities:', error);
-      // Handle error as needed
-    }
-  };
-
-  fetchUniversities();
-}, []);
+const openCreateAccountErrorModal = () => {
+    setCreateAccountErrorModals(true);
+};
+const closeCreateAccountErrorModal = () => {
+    setCreateAccountErrorModals(false);
+};
 
 const [selectedOption, setSelectedOption] = useState(null);
-
-
 
 const handleChange = (selectedOption) => {
   setSelectedOption(selectedOption);
 };
 
-const allUniversities= useSelector(state => state.schools.universities)
+const allUniversities= useSelector(state => state.schools.universities);
+
+
+const [activeTip, setActiveTip] = useState(null);
+
+const closeTips = () => {
+    setActiveTip(false);
+};
+
+const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomTip = () => {
+      const randomTip = getRandomTip();
+      setActiveTip(randomTip);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayTipTimeout = setTimeout(() => {
+      displayRandomTip();
+    }, 30000);
+
+    // Change the tip every 10 minutes
+    const changeTipInterval = setInterval(() => {
+      displayRandomTip();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayTipTimeout);
+      clearInterval(changeTipInterval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let tipComponent = null;
+
+  if (activeTip === 'Pricetips') {
+    tipComponent = <Pricetips closeTips={closeTips} />;
+  } else if (activeTip === 'Purchasetips') {
+    tipComponent = <Purchasetips closeTips={closeTips} />;
+  } else if (activeTip === 'Bulkgoodstips') {
+    tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+  }
+
 
 
 
 const createAccount = async (e) => {
     e.preventDefault();
     try {
-        const formData = new FormData(e.target);
-        const userData = {};
-        formData.forEach((value, key) => {
-            userData[key] = value;
-        });
-
-        const response = await axios.post(CREATE_USER_API_KEY, userData);
+      // Check if any required field is empty
+      const requiredFields = ['firstname', 'lastname', 'email', 'password', 'mobile', 'mobile2', 'university', 'sex', 'address'];
+      const formData = new FormData(e.target);
+      let hasEmptyField = false;
+  
+      requiredFields.forEach((field) => {
+        if (!formData.get(field)) {
+          hasEmptyField = true;
+          return;
+        }
+      });
+  
+      if (hasEmptyField) {
+        // Display an alert for empty required fields
+        alert('Please fill in all required fields.');
+        return;
+      }
+  
+      // If no empty required fields, proceed with API call
+      const userData = {};
+      formData.forEach((value, key) => {
+        userData[key] = value;
+      });
+  
+      const response = await axios.post(CREATE_USER_API_KEY, userData);
+      if (response.data) {
         localStorage.setItem('userData', JSON.stringify(response.data));
         const parsedUserData = JSON.parse(localStorage.getItem('userData'));
-
-    // Log the parsed user data
-    console.log(parsedUserData);
-
-        await openCreateAccountModal();
-        // Clear the form
-      e.target.reset();
-
-      // Close the modal after 3 seconds
-      setTimeout(() => {
-        closeCreateAccountModal();
-        // Navigate to '/home' after the modal is closed
-        navigate('/home');
-      }, 3000);
+  
+        console.log(parsedUserData);
+  
+        openCreateAccountModal();
+        e.target.reset();
+  
+        setTimeout(() => {
+          closeCreateAccountModal();
+          navigate('/home');
+        }, 3000);
+      } 
     } catch (error) {
-        console.error('Error creating Account:', error);
-        // Handle error as needed
+        if(error.response){
+            if (error.response.status === 400) {
+                openCreateAccountErrorModal(true);
+                setTimeout(() => {
+                  closeCreateAccountErrorModal();
+                }, 3000);
+              }else {
+                alert('Connection error. Please check your network');
+              }
+        }else{
+            alert('Connection error. Please check your network');
+              console.error('Error creating Account:', error);
+        }
+        
+    
     }
-};
+  };
+  
 
 
 const sexOptions = [
@@ -115,72 +174,79 @@ return(
 <div className='flex flex-col gap-4 justify-center items-center'>
 <div className='text-center'>
 <h1 className='text-4xl text-bold my-3'>Welcome</h1>
+<div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+
 <p>Create a Campusbuy account <strong>or</strong><NavLink to='/signin' className='underline text-blue-500'>Sign in to your Account</NavLink></p>
 </div>
 <div className='w-[50%] max-lg:w-[100%]'>
-<form onSubmit={createAccount} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
-    <div className='flex justify-between'>
-        <label htmlFor='Firstname'> Firstname</label>
-        <input type='text' name='firstname' className='p-2 border w-[60%] border-gray-400' placeholder='Firstname'/>
-    </div>
-    <div className='flex justify-between'>
-        <label htmlFor='Lastname'> Lastname</label>
-        <input type='text' name='lastname' className='p-2 border w-[60%] border-gray-400' placeholder='Lastname'/>
-    </div>
-    <div className='flex justify-between'>
-        <label htmlFor='Email Address'> Email Address</label>
-        <input type='text' name='email' className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
-    </div>
-    <div className='flex justify-between'>
-        <label htmlFor='Password'> Password</label>
-        <input type='password' name='password' className='p-2 w-[60%] border border-gray-400' placeholder='Password'/>
-    </div>
-    <div className='flex justify-between'>
-        <label htmlFor='Phone Number'> Phone Number</label>
-        <input type='text' name='mobile' className='p-2 w-[60%] border border-gray-400' placeholder='Phone Number'/>
-    </div>
-    <div className='flex justify-between'>
-        <label htmlFor='Phone Number 2'> Phone Number 2</label>
-        <input type='text' name='mobile2' className='p-2 w-[60%] border border-gray-400' placeholder='Phone Number2'/>
-    </div>
-    <div className='flex justify-between'>
-      <div className="w-[100%]">
-      <Select           
-      name='university' 
-      className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+<form onSubmit={createAccount} className='p-2 border border-gray-400 w-full flex flex-col gap-5'>
+  <div className='flex justify-between'>
+    <label htmlFor='Firstname'> Firstname</label>
+    <input type='text' name='firstname' className='p-2 border w-[60%] border-gray-400' required placeholder='Firstname'/>
+  </div>
+  <div className='flex justify-between'>
+    <label htmlFor='Lastname'> Lastname</label>
+    <input type='text' name='lastname' className='p-2 border w-[60%] border-gray-400' required placeholder='Lastname'/>
+  </div>
+  <div className='flex justify-between'>
+    <label htmlFor='Email Address'> Email Address</label>
+    <input type='text' name='email' className='p-2 border w-[60%] border-gray-400' required placeholder='Email Address'/>
+  </div>
+  <div className='flex justify-between'>
+    <label htmlFor='Password'> Password</label>
+    <input type='password' name='password' className='p-2 w-[60%] border border-gray-400' required placeholder='Password'/>
+  </div>
+  <div className='flex justify-between'>
+    <label htmlFor='Phone Number'> Phone Number</label>
+    <input type='text' name='mobile' className='p-2 w-[60%] border border-gray-400' required placeholder='Phone Number'/>
+  </div>
+  <div className='flex justify-between'>
+    <label htmlFor='Phone Number 2'> Phone Number 2</label>
+    <input type='text' name='mobile2' className='p-2 w-[60%] border border-gray-400' required placeholder='Phone Number2'/>
+  </div>
+  <div className='flex justify-between'>
+    <div className="w-[100%]">
+      <Select
+        name='university'
+        className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
         value={selectedOption}
         onChange={handleChange}
         options={allUniversities.map((university) => ({
           value: university.fullname,
           label: university.fullname,
         }))}
+        required
         placeholder="Search for your School..."
         isClearable
       />
-</div>
-<div className="input-group mb-3">
-        <Select
-        name='sex' 
-          className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-          options={sexOptions}
-          placeholder='Select Gender'
-          isClearable
-        />
-      </div>
-</div>
-    <div className='flex justify-between'>
-        <label htmlFor='Address'> Address</label>
-        <input type='text' name='address' className='p-2 w-[60%] border border-gray-400' placeholder='Address'/>
     </div>
-    
-    <button type="submit" className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
+    <div className="input-group mb-3">
+      <Select
+        name='sex'
+        className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+        options={sexOptions}
+        required
+        placeholder='Select Gender'
+        isClearable
+      />
+    </div>
+  </div>
+  <div className='flex justify-between'>
+    <label htmlFor='Address'> Address</label>
+    <input type='text' name='address' className='p-2 w-[60%] border border-gray-400' required placeholder='Address'/>
+  </div>
+
+  <button type="submit" className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
 </form>
+
 <NavLink to='/forgotpassword'  className='underline text-blue-500'>Forgot Password ?</NavLink>
 
 </div>
 </div>
-<div className='ml-auto create-account-modal border p-4'>{createAccountModals && <Createaccountmodal/>}</div>
-</div>
+<div className='  border p-4'>{createAccountModals && <Signedupmodal/>}</div>
+<div className='  border p-4'>{createAccountErrorModals && <Existingusermodal/>}</div></div>
 
 
 <div className='hidden max-lg:block'>
@@ -197,33 +263,37 @@ return(
 <div className='flex flex-col gap-4 justify-center items-center'>
 <div className='text-center'>
 <h1 className='text-4xl text-bold my-3'>Welcome</h1>
+      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+
 <p>Create a Campusbuy account <strong>or</strong><NavLink to='/signin' className='underline text-blue-500'>Sign in to your Account</NavLink></p>
 </div>
 <div className='w-[100%]'>
 <form onSubmit={createAccount} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
     <div className='flex justify-between'>
         <label htmlFor='Firstname'> Firstname</label>
-        <input type='text' name='firstname' className='p-2 border w-[60%] border-gray-400' placeholder='Firstname'/>
+        <input type='text' name='firstname' className='p-2 border w-[60%] border-gray-400' required='true' placeholder='Firstname'/>
     </div>
     <div className='flex justify-between'>
         <label htmlFor='Lastname'> Lastname</label>
-        <input type='text' name='lastname' className='p-2 border w-[60%] border-gray-400' placeholder='Lastname'/>
+        <input type='text' name='lastname' className='p-2 border w-[60%] border-gray-400' required='true' placeholder='Lastname'/>
     </div>
     <div className='flex justify-between'>
         <label htmlFor='Email Address'> Email Address</label>
-        <input type='text' name='email' className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
+        <input type='text' name='email' className='p-2 border w-[60%] border-gray-400' required='true' placeholder='Email Address'/>
     </div>
     <div className='flex justify-between'>
         <label htmlFor='Password'> Password</label>
-        <input type='password' name='password' className='p-2 w-[60%] border border-gray-400' placeholder='Password'/>
+        <input type='password' name='password' className='p-2 w-[60%] border border-gray-400' required='true' placeholder='Password'/>
     </div>
     <div className='flex justify-between'>
         <label htmlFor='Phone Number'> Phone Number</label>
-        <input type='text' name='mobile' className='p-2 w-[60%] border border-gray-400' placeholder='Phone Number'/>
+        <input type='text' name='mobile' className='p-2 w-[60%] border border-gray-400' required='true' placeholder='Phone Number'/>
     </div>
     <div className='flex justify-between'>
         <label htmlFor='Phone Number 2'> Phone Number 2</label>
-        <input type='text' name='mobile2' className='p-2 w-[60%] border border-gray-400' placeholder='Phone Number2'/>
+        <input type='text' name='mobile2' className='p-2 w-[60%] border border-gray-400' required='true' placeholder='Phone Number2'/>
     </div>
     <div>
       <div className="w-[100%]">
@@ -236,7 +306,7 @@ return(
           value: university.fullname,
           label: university.fullname,
         }))}
-        placeholder="Search for your School..."
+        required='true' placeholder="Search for your School..."
         isClearable
       />
 </div>
@@ -245,14 +315,14 @@ return(
         name='sex' 
           className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
           options={sexOptions}
-          placeholder='Select Gender'
+          required='true' placeholder='Select Gender'
           isClearable
         />
       </div>
 </div>
     <div className='flex justify-between'>
         <label htmlFor='Address'> Address</label>
-        <input type='text' name='address' className='p-2 w-[60%] border border-gray-400' placeholder='Address'/>
+        <input type='text' name='address' className='p-2 w-[60%] border border-gray-400' required='true' placeholder='Address'/>
     </div>
     
     <button type="submit" className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
@@ -261,7 +331,8 @@ return(
 </div>
 </div>
 <div><Minifooter/></div>
-<div className='ml-auto create-account-modal border p-4'>{createAccountModals && <Createaccountmodal/>}</div>
+<div className='  border p-4'>{createAccountModals && <Signedupmodal/>}</div>
+<div className='  border p-4'>{createAccountErrorModals && <Existingusermodal/>}</div>
 </div>
 </div>
 )
@@ -270,8 +341,57 @@ return(
 
 export const Signin = ()=> {
 
+ const [activeTip, setActiveTip] = useState(null);
+
+
+
+
+const closeTips = () => {
+    setActiveTip(false);
+};
+
+
+const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomTip = () => {
+      const randomTip = getRandomTip();
+      setActiveTip(randomTip);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayTipTimeout = setTimeout(() => {
+      displayRandomTip();
+    }, 30000);
+
+    // Change the tip every 10 minutes
+    const changeTipInterval = setInterval(() => {
+      displayRandomTip();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayTipTimeout);
+      clearInterval(changeTipInterval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let tipComponent = null;
+
+  if (activeTip === 'Pricetips') {
+    tipComponent = <Pricetips closeTips={closeTips} />;
+  } else if (activeTip === 'Purchasetips') {
+    tipComponent = <Purchasetips closeTips={closeTips} />;
+  } else if (activeTip === 'Bulkgoodstips') {
+    tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+  }
+
+
+
 const navigate = useNavigate();
 const [loginModals, setLoginModals] = useState(false);
+const [unexistingUserModals, setUnexistingUserModals] = useState(false);
+const [unauthorizedModals, setUnauthorizedModals] = useState(false);
 const LOGIN_API_KEY = 'https://campusbuy.onrender.com/login'
 
 const openLoginModal = () => {
@@ -280,46 +400,86 @@ const openLoginModal = () => {
 const closeLoginModal = () => {
     setLoginModals(false);
 };
-
-
-
+const openUnexistingUserModal = () => {
+    setUnexistingUserModals(true);
+};
+const closeUnexistingUserModal = () => {
+    setUnexistingUserModals(false);
+};
+const openUnauthorizedmodal = () => {
+    setUnauthorizedModals(true);
+};
+const closeUnauthorizedmodal = () => {
+    setUnauthorizedModals(false);
+};
 
 const Login = async (e) => {
     e.preventDefault();
     try {
-        const formData = new FormData(e.target);
-        const userData = {};
-        formData.forEach((value, key) => {
-            userData[key] = value;
-        });
-
-        
-        const response = await axios.post(LOGIN_API_KEY, userData);
+      // Check if any required field is empty
+      const requiredFields = ['email', 'password'];
+      const formData = new FormData(e.target);
+      let hasEmptyField = false;
+  console.log('clicked!')
+      requiredFields.forEach((field) => {
+        if (!formData.get(field)) {
+          hasEmptyField = true;
+          return;
+        }
+      });
+  
+      if (hasEmptyField) {
+        // Display an alert for empty required fields
+        alert('Please fill in all required fields.');
+        return;
+      }
+  
+      // If no empty required fields, proceed with API call
+      const userData = {};
+      formData.forEach((value, key) => {
+        userData[key] = value;
+      });
+  
+      const response = await axios.post(LOGIN_API_KEY, userData);
+      console.log(response.status)
+       if (response.data) {
         localStorage.setItem('userData', JSON.stringify(response.data));
         const parsedUserData = JSON.parse(localStorage.getItem('userData'));
-
-    // Log the parsed user data
-    console.log(parsedUserData);
-
+        // Log the parsed user data
+        console.log(parsedUserData);
         await openLoginModal();
-
-
         // Clear the form
-      e.target.reset();
-
-      // Close the modal after 3 seconds
-      setTimeout(() => {
-        closeLoginModal();
-        // Navigate to '/home' after the modal is closed
-        navigate('/home');
-      }, 3000);
-
+        e.target.reset();
+  
+        // Close the modal after 3 seconds
+        setTimeout(() => {
+          closeLoginModal();
+          // Navigate to '/home' after the modal is closed
+          navigate('/home');
+        }, 3000);
+      } 
     } catch (error) {
-        console.error('Error Logging in Account:', error);
-        // Handle error as needed
-    }
-};
-
+        if (error.response) {
+          if (error.response.status === 403) {
+            openUnexistingUserModal(true);
+            setTimeout(() => {
+              closeUnexistingUserModal();
+              navigate('/signup');
+            }, 4000);
+          } else if (error.response.status === 401) {
+            openUnauthorizedmodal(true);
+            setTimeout(() => {
+              closeUnauthorizedmodal();
+            }, 9000);
+          } else {
+            alert('Connection error. Please check your network');
+          }
+        } else {
+          alert('Connection error. Please check your network');
+          console.error('Unexpected error:', error);
+        }
+      }
+    };
 
 
 
@@ -339,17 +499,21 @@ const Login = async (e) => {
         <div className='flex flex-col gap-4 justify-center items-center'>
         <div className='text-center'>
         <h1 className='text-4xl text-bold my-3'>Welcome</h1>
+      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+
         <p>Sign in to your Campusbuy Account <strong>or</strong><NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
         </div>
        <div className='w-[50%] max-lg:w-[100%]'>
        <form onSubmit={Login} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
             <div className='flex justify-between'>
                 <label htmlFor='Email Address'> Email Address</label>
-                <input type='text' name='email'  className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
+                <input type='text' name='email' required className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
             </div>
             <div className='flex justify-between'>
                 <label htmlFor='Password'> Password</label>
-                <input type='password' name='password'  className='p-2 w-[60%] border border-gray-400' placeholder='Password'/>
+                <input type='password' name='password' required className='p-2 w-[60%] border border-gray-400' placeholder='Password'/>
             </div>
             
             <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
@@ -357,7 +521,9 @@ const Login = async (e) => {
         <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
        </div>
         </div>
-        <div className='ml-auto login-modal border p-4'>{loginModals && <Loginmodal/>}</div>
+        <div className=' border p-4'>{loginModals && <Signedinmodal/>}</div>
+        <div className=' border p-4'>{unauthorizedModals && <Unauthorizedpasswordmodal/>}</div>
+        <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
 
         </div>
 
@@ -376,6 +542,10 @@ const Login = async (e) => {
         <div className='flex flex-col gap-4 justify-center items-center'>
         <div className='text-center'>
         <h1 className='text-4xl text-bold my-3'>Welcome</h1>
+      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+
         <p>Sign in to your Campusbuy Account <strong>or</strong> <NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
         </div>
        <div className='w-[100%]'>
@@ -395,7 +565,9 @@ const Login = async (e) => {
        </div>
         </div>
         <div><Minifooter/></div>
-        <div className='ml-auto login-modal border p-4'>{loginModals && <Loginmodal/>}</div>
+        <div className=' border p-4'>{loginModals && <Signedinmodal/>}</div>
+        <div className=' border p-4'>{unauthorizedModals && <Unauthorizedpasswordmodal/>}</div>
+        <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
         </div>
     </div>
    )
@@ -403,7 +575,63 @@ const Login = async (e) => {
 }
 
 export const Forgotpassword = ()=> {
-    const [forgotPasswordModal, setForgotPasswordModal] = useState(false);
+
+ const [activeTip, setActiveTip] = useState(null);
+
+
+
+
+const closeTips = () => {
+    setActiveTip(false);
+};
+
+
+const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomTip = () => {
+      const randomTip = getRandomTip();
+      setActiveTip(randomTip);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayTipTimeout = setTimeout(() => {
+      displayRandomTip();
+    }, 30000);
+
+    // Change the tip every 10 minutes
+    const changeTipInterval = setInterval(() => {
+      displayRandomTip();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayTipTimeout);
+      clearInterval(changeTipInterval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let tipComponent = null;
+
+  if (activeTip === 'Pricetips') {
+    tipComponent = <Pricetips closeTips={closeTips} />;
+  } else if (activeTip === 'Purchasetips') {
+    tipComponent = <Purchasetips closeTips={closeTips} />;
+  } else if (activeTip === 'Bulkgoodstips') {
+    tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+  }
+
+
+  const [forgotPasswordModal, setForgotPasswordModal] = useState(false);
+    const [unexistingUserModals, setUnexistingUserModals] = useState(false);
+    const navigate = useNavigate();
+
+const openUnexistingUserModal = () => {
+    setUnexistingUserModals(true);
+};
+const closeUnexistingUserModal = () => {
+    setUnexistingUserModals(false);
+};
 
     const openForgotPasswordModal=()=>{
         setForgotPasswordModal(true);
@@ -418,33 +646,44 @@ export const Forgotpassword = ()=> {
     const forgotPassword = async (e) => {
         e.preventDefault();
         try {
-            const formData = new FormData(e.target);
-            const userData = {};
-            formData.forEach((value, key) => {
-                userData[key] = value;
-            });
+          const formData = new FormData(e.target);
+          const userData = {};
+          formData.forEach((value, key) => {
+            userData[key] = value;
+          });
     
-            const response = await axios.post(FORGOT_PASSWORD_API_KEY, userData);
-            localStorage.setItem('userData', JSON.stringify(response.data));
-            const parsedUserData = JSON.parse(localStorage.getItem('userData'));
+          const response = await axios.post(FORGOT_PASSWORD_API_KEY, userData);
     
-        // Log the parsed user data
-        console.log(parsedUserData);
+          if (response.data) {
+            console.log(response.data);
             await openForgotPasswordModal();
-            // Clear the form
-          e.target.reset();
+            e.target.reset();
     
-          // Close the modal after 3 seconds
-          setTimeout(() => {
-            closeForgotPasswordModal();
-           
-          }, 3000);
-    
+            setTimeout(() => {
+              closeForgotPasswordModal();
+            }, 3000);
+          } else {
+            alert({
+              message: 'Connection error. Please check your network',
+            });
+          }
         } catch (error) {
-            console.error('Error resetting your password:', error);
-            // Handle error as needed
-        }
-    };
+        if(error.response){
+          if (error.response && error.response.status === 401) {
+            openUnexistingUserModal(true);
+            setTimeout(() => {
+              closeUnexistingUserModal();
+              navigate('/signup');
+            }, 4000);
+          } else {
+             alert('Connection error. Please check your network');
+          }}else{
+           alert('Connection error. Please check your network');
+          
+          console.error('Error resetting your password:', error);
+        }}
+      };
+    
 
 
 
@@ -466,20 +705,25 @@ export const Forgotpassword = ()=> {
         <div className='flex flex-col gap-4 justify-center items-center'>
         <div className='text-center'>
         <h1 className='text-4xl text-bold my-3'>Welcome</h1>
+      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+
         <p>Please input your email address to recover your password <strong>or</strong><NavLink  to= '/signin' className='underline text-blue-500'>Login to your Account</NavLink></p>
         </div>
        <div className='w-[50%] max-lg:w-[100%]'>
        <form onSubmit={forgotPassword} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
             <div className='flex justify-between'>
                 <label htmlFor='Email Address'> Email Address</label>
-                <input type='text' name='email'  className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
+                <input type='text' name='email' required className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
             </div>
            
             <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
         </form>
        </div>
         </div>
-        <div className='ml-auto login-modal border p-4'>{forgotPasswordModal && <Forgotpasswordmodal/>}</div>
+        <div className=' border p-4'>{forgotPasswordModal && <Forgotpasswordmodal/>}</div>
+        <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
 
         </div>
 
@@ -498,6 +742,10 @@ export const Forgotpassword = ()=> {
         <div className='flex flex-col gap-4 justify-center items-center'>
         <div className='text-center'>
         <h1 className='text-4xl text-bold my-3'>Welcome</h1>
+      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+
         <p>Please input your email address to recover your password <strong>or</strong><NavLink  to= '/signin' className='underline text-blue-500'>Login to your Account</NavLink></p>
         </div>
        <div className='w-[100%]'>
@@ -520,15 +768,68 @@ export const Forgotpassword = ()=> {
 
 export const Resetpassword = ()=> {
 
+ const [activeTip, setActiveTip] = useState(null);
+
+
+
+
+const closeTips = () => {
+    setActiveTip(false);
+};
+
+
+const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomTip = () => {
+      const randomTip = getRandomTip();
+      setActiveTip(randomTip);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayTipTimeout = setTimeout(() => {
+      displayRandomTip();
+    }, 30000);
+
+    // Change the tip every 10 minutes
+    const changeTipInterval = setInterval(() => {
+      displayRandomTip();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayTipTimeout);
+      clearInterval(changeTipInterval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let tipComponent = null;
+
+  if (activeTip === 'Pricetips') {
+    tipComponent = <Pricetips closeTips={closeTips} />;
+  } else if (activeTip === 'Purchasetips') {
+    tipComponent = <Purchasetips closeTips={closeTips} />;
+  } else if (activeTip === 'Bulkgoodstips') {
+    tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+  }
+
+
+
     const navigate = useNavigate();
-    const [token, setToken] = useState({})
     const [loginModals, setLoginModals] = useState(false);
+    const [resetPasswordModals, setResetPasswordModals] = useState(false);
     const parsedUserData = JSON.parse(localStorage.getItem('userData'));    
     const openLoginModal = () => {
         setLoginModals(true);
     };
     const closeLoginModal = () => {
         setLoginModals(false);
+    };
+    const openResetPasswordModal = () => {
+        setResetPasswordModals(true);
+    };
+    const closeResetPasswordModal = () => {
+        setResetPasswordModals(false);
     };
     
     console.log(parsedUserData);
@@ -537,31 +838,40 @@ export const Resetpassword = ()=> {
     const Login = async (e) => {
         e.preventDefault();
         try {
-            const formData = new FormData(e.target);
-            const userData = {};
-            formData.forEach((value, key) => {
-                userData[key] = value;
-            });
+          const formData = new FormData(e.target);
+          const userData = {};
+          formData.forEach((value, key) => {
+            userData[key] = value;
+          });
     
-            
-            const response = await axios.put(parsedUserData.Link, userData);
+          const response = await axios.put(parsedUserData.Link, userData);
+    
+          if (response.data) {
             console.log(response.data);
             await openLoginModal();
-            // Clear the form
-          e.target.reset();
+            e.target.reset();
     
-          // Close the modal after 3 seconds
-          setTimeout(() => {
-            closeLoginModal();
-            // Navigate to '/home' after the modal is closed
-            navigate('/home');
-          }, 3000);
+            setTimeout(() => {
+              closeLoginModal();
+              navigate('/signin');
+            }, 3000);
+          }
     
         } catch (error) {
-            console.error('Error Logging in Account:', error);
-            // Handle error as needed
-        }
-    };
+        if(error.response){
+          if (error.response && error.response.status === 401) {
+            openResetPasswordModal(true);
+            setTimeout(() => {
+              closeResetPasswordModal();
+              navigate('/forgotpassword');
+            }, 4000);
+          } else {
+             alert('Connection error. Please check your network');
+          }}else{
+           alert('Connection error. Please check your network');
+          console.error('Error  Resetting your Password:', error);
+        }}
+      };
     
     
     
@@ -582,17 +892,21 @@ export const Resetpassword = ()=> {
             <div className='flex flex-col gap-4 justify-center items-center'>
             <div className='text-center'>
             <h1 className='text-4xl text-bold my-3'>Welcome</h1>
+      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+
             <p>Sign in to your Campusbuy Account <strong>or</strong><NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
             </div>
            <div className='w-[50%] max-lg:w-[100%]'>
            <form onSubmit={Login} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
                 <div className='flex justify-between'>
                     <label htmlFor='Email Address'> Email Address</label>
-                    <input type='text' name='email'  className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
+                    <input type='text' name='email' required className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
                 </div>
                 <div className='flex justify-between'>
                     <label htmlFor='Password'> Password</label>
-                    <input type='password' name='password'  className='p-2 w-[60%] border border-gray-400' placeholder='Password'/>
+                    <input type='password' name='password' required className='p-2 w-[60%] border border-gray-400' placeholder='Password'/>
                 </div>
                 
                 <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
@@ -600,7 +914,8 @@ export const Resetpassword = ()=> {
             <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
            </div>
             </div>
-            <div className='ml-auto login-modal border p-4'>{loginModals && <Loginmodal/>}</div>
+            <div className='ml-auto login-modal border p-4'>{loginModals && <Passwordupdated/>}</div>
+            <div className='ml-auto login-modal border p-4'>{resetPasswordModals && <Resetpasswordexpired/>}</div>
     
             </div>
     
@@ -638,8 +953,8 @@ export const Resetpassword = ()=> {
            </div>
             </div>
             <div><Minifooter/></div>
-            <div className='ml-auto login-modal border p-4'>{loginModals && <Loginmodal/>}</div>
-            </div>
+            <div className='ml-auto login-modal border p-4'>{loginModals && <Passwordupdated/>}</div>
+            <div className='ml-auto login-modal border p-4'>{resetPasswordModals && <Resetpasswordexpired/>}</div>            </div>
         </div>
        )
     

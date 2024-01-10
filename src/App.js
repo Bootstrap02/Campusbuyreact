@@ -4,7 +4,7 @@ import './App.css';
 import Layout from './Components/Layout';
 import Home from './Pages/Home';
 import {About} from './Pages/About';
-import Dummyabout from './Pages/Dummyabout';
+import Search from './Pages/Search';
 import Contact from './Pages/Contact';
 import {Signup, Signin, Forgotpassword, Resetpassword} from './Pages/Signup';
 import Mainpage from './Pages/Accessories/Mainpage';
@@ -27,7 +27,7 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route path="/home" element= {<Home />}/>
           
-          <Route path='/dummyabout' element= {<Dummyabout />}/>
+          <Route path='/search' element= {<Search />}/>
           
           
           {/* <Route path='/help' element= {<Help />}/> */}

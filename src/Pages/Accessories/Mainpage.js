@@ -9,6 +9,8 @@ import Notifications from './Notifications';
 import Messages from './Messages';
 import Callbacks from './Callbacks';
 import Yourproducts from './Yourproducts';
+import { Pricetips, Purchasetips, Bulkgoodstips } from '../../Modals/Tips';
+
 
 const Mainpage = () => {
   const [activeComponent, setActiveComponent] = useState(); // Initial active component
@@ -64,6 +66,48 @@ const Mainpage = () => {
   }, [navigate]);
   
     
+  const [activeTip, setActiveTip] = useState(null);
+
+const closeTips = () => {
+    setActiveTip(false);
+};
+
+const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomTip = () => {
+      const randomTip = getRandomTip();
+      setActiveTip(randomTip);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayTipTimeout = setTimeout(() => {
+      displayRandomTip();
+    }, 30000);
+
+    // Change the tip every 10 minutes
+    const changeTipInterval = setInterval(() => {
+      displayRandomTip();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayTipTimeout);
+      clearInterval(changeTipInterval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let tipComponent = null;
+
+  if (activeTip === 'Pricetips') {
+    tipComponent = <Pricetips closeTips={closeTips} />;
+  } else if (activeTip === 'Purchasetips') {
+    tipComponent = <Purchasetips closeTips={closeTips} />;
+  } else if (activeTip === 'Bulkgoodstips') {
+    tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+  }
+
+
   
 
   
@@ -72,6 +116,10 @@ const Mainpage = () => {
       <div className=''><Miniheader /></div>
       <div className='container'>
         <div className='row max-lg:hidden '>
+        <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+
           <div className='col-2 m-2 flex flex-col gap-2 '>
             <NavLink
               className='m-2 p-2 border border-gray-400   '
@@ -121,6 +169,9 @@ const Mainpage = () => {
       </div>
       <div className='w-[100%] hidden max-lg:block'>
         <div className='row '>
+        <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
           <div className='w-[30%]  flex flex-col gap-2 justify-start items-center text-sm '>
             <NavLink
               className=' border border-gray-400 text-center p-2 '

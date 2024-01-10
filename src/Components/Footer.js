@@ -25,7 +25,7 @@ const Footer = () => {
 
   const dispatch = useDispatch()
  const getCategory = (category)=> dispatch({ type:'GET_CATEGORY', category : category })
- const returnedCategory= useSelector(state => state.categories.categories)
+ const returnedCategory= useSelector(state => state.category.category)
 
 
 

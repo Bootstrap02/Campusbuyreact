@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import images from '../Constants/images';
 import { Callbackmodals, Messagemodals } from '../Components/Productmodals';
@@ -7,6 +7,8 @@ import Promoproducts from '../Components/Promoproducts';
 import {Productcards} from '../Components/Productcards';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import { MdCancel } from 'react-icons/md';
+import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
+
 
 const Productpage = () => {
   const [modals, setModals] = useState(false);
@@ -53,7 +55,7 @@ const Productpage = () => {
 
   const initialSelectedImage = findProduct ? findProduct.photos[0].image_1 : null;
   const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
-
+  
   if (!findProduct) {
     return (
       <div>
@@ -63,11 +65,11 @@ const Productpage = () => {
   }
   
 
-  
-
   return (
     <div className="container my-6">
       <div className="row max-lg:hidden">
+      
+
         <div className="col-1 border border-gray-700 flex flex-col gap-3 ">
           {Object.values(findProduct.photos[0]).map((image, index) => (
             <div

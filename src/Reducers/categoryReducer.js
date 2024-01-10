@@ -1,7 +1,7 @@
 //
 
 const initstate = {
-    categories : []
+    category : []
   }
   
   
@@ -9,7 +9,7 @@ const initstate = {
       if (action.type === 'GET_CATEGORY') {
           return {
               ...state,
-              categories: action.category // Concatenate the new todo to the todos array
+              category: action.category // Concatenate the new todo to the todos array
           }
       }
   

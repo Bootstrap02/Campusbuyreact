@@ -20,6 +20,7 @@ const Navbar = () => {
   const [modals, setModals] = useState(false);
   const [successMessage, setSuccessMessage] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const openSuccessMessage = () => {
     setSuccessMessage('Product posted !');
@@ -55,32 +56,9 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [prevScrollPos]);
 
-
-  const [universities, setUniversities] = useState([]);
-  const API_KEY = 'https://campusbuy.onrender.com/getuniversities'
-
-
-  const dispatch = useDispatch()
-  const getSchools = (university)=> dispatch({ type:'GET_UNIVERSITIES', schools : university });
-  const allUniversities= useSelector(state => state.schools.universities)
-
-
-  useEffect(()=>{
-    const fetchUniversities = async () => {
-      try {
-        const response = await axios.get(API_KEY);
-        setUniversities(response.data);
-        getSchools(response.data); // Pass the updated data directly
-      } catch (error) {
-        console.error('Error fetching universities:', error);
-        // Handle error as needed
-      }
-    };
-  
-    fetchUniversities();
-  },[])
  
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+  const allUniversities= useSelector(state => state.schools.universities)
 
   const Signout= async() => {
     try{
@@ -132,7 +110,14 @@ const Loggedin= async() => {
   const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
-  
+  const postProduct = ()=> {
+    if(accessedToken){
+      openModals();
+    }else{
+      navigate('/signin')
+    }
+
+  }
 
 
 
@@ -254,10 +239,10 @@ const Loggedin= async() => {
             <button className="mobile-submit-button rounded-sm p-2 bg-green-700 border">Search</button>
             </div>
         </form>
-        <NavLink  className='mobile-sell-product-button'><button onClick={openModals} className='p-2 sell-product-btn btn-warning   text-black'>Sell Something</button></NavLink>
+        <NavLink  className='mobile-sell-product-button'><button onClick={postProduct} className='p-2 sell-product-btn btn-warning   text-black'>Sell Something</button></NavLink>
       </header>
       
-      <div className='sell-product-modal w-[100%]'>
+      <div className=' w-[100%]'>
               {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
 
               {successMessage && (

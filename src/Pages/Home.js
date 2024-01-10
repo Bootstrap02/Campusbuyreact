@@ -4,6 +4,8 @@ import axios from 'axios';
 import { NavLink, Link } from 'react-router-dom';
 import { Productcards, Mobileproductcard } from '../Components/Productcards.js';
 import {Mobile} from "../Constants/Hardjson.js"; 
+import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
+
 
 
 const Home = () => { 
@@ -25,10 +27,7 @@ const Home = () => {
 
    const dispatch = useDispatch()
   const getCategory = (category)=> dispatch({ type:'GET_CATEGORY', category : category })
-  const returnedCategory= useSelector(state => state.categories.categories)
-
-
-
+  const returnedCategory= useSelector(state => state.category.category)
 
 
     const fetchCategories = async (categoryApi) => {
@@ -42,7 +41,48 @@ const Home = () => {
       }
     };
   
-    
+    const [activeTip, setActiveTip] = useState(null);
+
+const closeTips = () => {
+    setActiveTip(false);
+};
+
+const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomTip = () => {
+      const randomTip = getRandomTip();
+      setActiveTip(randomTip);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayTipTimeout = setTimeout(() => {
+      displayRandomTip();
+    }, 30000);
+
+    // Change the tip every 10 minutes
+    const changeTipInterval = setInterval(() => {
+      displayRandomTip();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayTipTimeout);
+      clearInterval(changeTipInterval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let tipComponent = null;
+
+  if (activeTip === 'Pricetips') {
+    tipComponent = <Pricetips closeTips={closeTips} />;
+  } else if (activeTip === 'Purchasetips') {
+    tipComponent = <Purchasetips closeTips={closeTips} />;
+  } else if (activeTip === 'Bulkgoodstips') {
+    tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+  }
+
+
   
 
   
@@ -54,6 +94,9 @@ const Home = () => {
           <div className='col-6'>
           <div className='homepage-hot-categories p-3'>
             <div className=' flex flex-col gap-2'>
+            <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]' style={{zIndex:'5000'}}>
+  {tipComponent}
+</div>
             <h2 className='header text-xl'><strong>Our Hot Categories</strong></h2>
             <div className='flex flex-col gap-1'>
              <p><NavLink onClick={()=>{fetchCategories(API_KEY[0].APARTMENTS_API_KEY)  
@@ -133,6 +176,9 @@ const Home = () => {
     <section className=' product-listings mt-[15rem] flex-col justify-start items-center  hidden max-lg:flex'>
 
 <header className='mobile categories-listing mt-4'>
+<div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]' style={{zIndex:'5000'}}>
+  {tipComponent}
+</div>
   <div className='w-[100%] my-4 text-4xl max-lg:m-0 max-lg:text-xl  trending-products'>
     <h2>Our Categories</h2>
   </div>
