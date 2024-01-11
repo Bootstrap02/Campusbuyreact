@@ -46,8 +46,8 @@ const [universities, setUniversities] = useState([])
     const fetchUniversities = async () => {
       try {
         const response = await axios.get(API_KEY);
-        setUniversities(response.data);
         getSchools(response.data); // Pass the updated data directly
+        setUniversities(response.data);
         console.log(response.data);
       } catch (error) {
         console.error('Error fetching universities:', error);
@@ -177,7 +177,7 @@ let tipComponent = null;
       <Select className='w-[100%]  rounded-md border-2 border-black'
         value={selectedOption}
         onChange={handleChange}
-        options={allUniversities.map((university) => ({
+        options={universities.map((university) => ({
           value: university.fullname,
           label: university.fullname,
         }))}
@@ -222,7 +222,7 @@ let tipComponent = null;
       <Select className='w-[100%]  rounded-md border-2 border-black'
         value={selectedOption}
         onChange={handleChange}
-        options={allUniversities.map((university) => ({
+        options={universities.map((university) => ({
           value: university.fullname,
           label: university.fullname,
         }))}
