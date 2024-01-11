@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Link, NavLink} from 'react-router-dom'
+import {Link, NavLink, useNavigate} from 'react-router-dom'
 import { Miniheader, Minifooter } from '../Components/Subheaders';
 import {Postproduct} from '../Components/Postproduct';
 import { MdCancel } from "react-icons/md";
@@ -8,6 +8,7 @@ import { IoMdCloudDone } from "react-icons/io";
 
 export const About= ()=> {
 
+    const navigate = useNavigate();
     const [modals, setModals] = useState(false);
     const [successMessage, setSuccessMessage] = useState(false);
   
@@ -27,7 +28,17 @@ export const About= ()=> {
       setModals(false);
     };
   
+    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+
+
+    const postProduct = ()=> {
+      if(accessedToken){
+        openModals();
+      }else{
+        navigate('/signin')
+      }
   
+    }
 
 
 
@@ -61,7 +72,7 @@ Campusbuy.Inc, launched this month, is a pioneering business-to-business platfor
                 <div><strong>1. </strong>Type in your school and choose it on the homepage</div>
                 <div><strong>2. </strong>Click on  
                  <NavLink to=''>
-          <button className='p-2 sell-product-btn btn-warning text-black' onClick={openModals}>Sell Something</button>
+          <button className='p-2 sell-product-btn btn-warning text-black' onClick={postProduct}>Sell Something</button>
         </NavLink>
                  </div>
                  <div><strong>3. </strong>Fill the form.</div>
@@ -89,7 +100,7 @@ Campusbuy.Inc, launched this month, is a pioneering business-to-business platfor
     </div>
     </div>
    </div>
-   <div className='sell-product-modal w-[100%]'>
+   <div className='w-[100%] flex justify-center'>
               {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
 
               {successMessage && (

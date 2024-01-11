@@ -8,17 +8,16 @@ import Paymentservice from './FAQuestions/Paymentservice';
 import Selloncampusbuy from './FAQuestions/Selloncampusbuy';
 import Subscribenewsletter from './FAQuestions/Subscribenewsletter';
 import Unsubscribenewsletter from './FAQuestions/Unsubscribenewsletter';
-import useActiveComponent from '../Hooks/UseActiveComponent';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 
 const Mainpage = () => {
-  const { activeComponent, setActive } = useActiveComponent();
+  const [active, setActive] = useState('how do i contact customer support');
 
 
 
   const renderComponent = () => {
-    switch (activeComponent) {
+    switch (active) {
       case 'how do i contact customer support':
         return <Customersupport />;
       case 'How can i sell on Campusbuy':
@@ -93,7 +92,7 @@ const Mainpage = () => {
       <div className=''><Miniheader/></div>
      <div className='container'>
      <div className='row max-lg:hidden '>
-     <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+     <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 
@@ -153,10 +152,10 @@ const Mainpage = () => {
      </div>
      <div className='w-[100%] hidden max-lg:block'>
      <div className='row '>
-     <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+     <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-        <div className='w-[30%]  flex flex-col gap-2 justify-start items-center text-sm '>
+        <div className='w-[20%]  flex flex-col gap-2 justify-start items-center text-sm '>
           <NavLink
             className=' border border-gray-400 text-center p-2 '
             onClick={() => handleNavLinkClick('how do i contact customer support')}
@@ -207,7 +206,7 @@ const Mainpage = () => {
             how can i unsubscribe to campusbuy newsletter
           </NavLink>
         </div>
-        <div className='w-[70%] shadow-md border border-gray-400'>{renderComponent()}</div>
+        <div className='w-[80%] shadow-md border border-gray-400'>{renderComponent()}</div>
       </div>
      </div>
      <div  className=''><Minifooter/></div>

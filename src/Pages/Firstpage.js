@@ -157,7 +157,7 @@ let tipComponent = null;
   return (
     <div className='' style={mainBG}>
       <div className='flex  justify-between  p-4 max-lg:hidden'>
-      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 
@@ -203,7 +203,7 @@ let tipComponent = null;
       <div className='hidden max-lg:block'>
         
       <div className='flex  justify-between  p-3'>
-      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
       <div className='flex flex-col gap-1 '>

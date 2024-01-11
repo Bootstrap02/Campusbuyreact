@@ -116,7 +116,7 @@ let tipComponent = null;
       <div className=''><Miniheader /></div>
       <div className='container'>
         <div className='row max-lg:hidden '>
-        <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+        <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 
@@ -169,10 +169,10 @@ let tipComponent = null;
       </div>
       <div className='w-[100%] hidden max-lg:block'>
         <div className='row '>
-        <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+        <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-          <div className='w-[30%]  flex flex-col gap-2 justify-start items-center text-sm '>
+          <div className='w-[20%]  flex flex-col gap-2 justify-start items-center text-sm '>
             <NavLink
               className=' border border-gray-400 text-center p-2 '
               onClick={() => handleNavLinkClick('Account')}
@@ -216,7 +216,7 @@ let tipComponent = null;
               Callbacks
             </NavLink>
           </div>
-          <div className='w-[70%] shadow-md border border-gray-400'>{renderComponent()}</div>
+          <div className='w-[80%] shadow-md border border-gray-400'>{renderComponent()}</div>
         </div>
       </div>
       <div className=''><Minifooter /></div>

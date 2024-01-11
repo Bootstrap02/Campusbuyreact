@@ -174,7 +174,7 @@ return(
 <div className='flex flex-col gap-4 justify-center items-center'>
 <div className='text-center'>
 <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-<div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+<div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 
@@ -263,7 +263,7 @@ return(
 <div className='flex flex-col gap-4 justify-center items-center'>
 <div className='text-center'>
 <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 
@@ -499,7 +499,7 @@ const Login = async (e) => {
         <div className='flex flex-col gap-4 justify-center items-center'>
         <div className='text-center'>
         <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 
@@ -542,7 +542,7 @@ const Login = async (e) => {
         <div className='flex flex-col gap-4 justify-center items-center'>
         <div className='text-center'>
         <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 
@@ -705,7 +705,7 @@ const closeUnexistingUserModal = () => {
         <div className='flex flex-col gap-4 justify-center items-center'>
         <div className='text-center'>
         <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 
@@ -742,7 +742,7 @@ const closeUnexistingUserModal = () => {
         <div className='flex flex-col gap-4 justify-center items-center'>
         <div className='text-center'>
         <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 
@@ -760,7 +760,7 @@ const closeUnexistingUserModal = () => {
        </div>
         </div>
         <div><Minifooter/></div>
-        <div className='ml-auto login-modal border p-4'>{forgotPasswordModal && <Forgotpasswordmodal/>}</div>
+        <div className='border p-4'>{forgotPasswordModal && <Forgotpasswordmodal/>}</div>
         </div>
     </div>
    )
@@ -892,7 +892,7 @@ let tipComponent = null;
             <div className='flex flex-col gap-4 justify-center items-center'>
             <div className='text-center'>
             <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 

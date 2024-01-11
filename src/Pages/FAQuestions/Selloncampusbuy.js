@@ -1,12 +1,14 @@
 import React, {useState} from 'react';
 import { MdCancel } from "react-icons/md";
 import { IoMdCloudDone } from "react-icons/io";
-import {NavLink} from 'react-router-dom';
+import {NavLink, useNavigate} from 'react-router-dom';
 import {Postproduct} from '../../Components/Postproduct';
 
 
 
 const Selloncampusbuy = () => {
+
+    const navigate = useNavigate();
     const [modals, setModals] = useState(false);
     const [successMessage, setSuccessMessage] = useState(false);
   
@@ -18,6 +20,18 @@ const Selloncampusbuy = () => {
       setSuccessMessage(false);
     };
   
+    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+
+    const postProduct = ()=> {
+      if(accessedToken){
+        openModals();
+      }else{
+        navigate('/signin')
+      }
+  
+    }
+    
+
     const openModals = () => {
       setModals(true);
     };
@@ -34,13 +48,13 @@ const Selloncampusbuy = () => {
         <ul>
             <li className='my-3'>Click on 
             <NavLink to=''>
-          <button className='p-2 sell-product-btn btn-warning text-black' onClick={openModals}>Sell Something</button>
+          <button className='p-2 sell-product-btn btn-warning text-black' onClick={postProduct}>Sell Something</button>
         </NavLink></li>
         <li className='my-3'>Fill the form</li>
         <li className='my-3'>Click Submit button</li>
         </ul>
         </div>
-        <div className='sell-product-modal w-[100%]'>
+        <div className='w-[100%] flex justify-center'>
               {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
 
               {successMessage && (

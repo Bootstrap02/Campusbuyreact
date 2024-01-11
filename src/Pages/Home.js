@@ -94,7 +94,7 @@ let tipComponent = null;
           <div className='col-6'>
           <div className='homepage-hot-categories p-3'>
             <div className=' flex flex-col gap-2'>
-            <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]' style={{zIndex:'5000'}}>
+            <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]' style={{zIndex:'5000'}}>
   {tipComponent}
 </div>
             <h2 className='header text-xl'><strong>Our Hot Categories</strong></h2>
@@ -176,7 +176,7 @@ let tipComponent = null;
     <section className=' product-listings mt-[15rem] flex-col justify-start items-center  hidden max-lg:flex'>
 
 <header className='mobile categories-listing mt-4'>
-<div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]' style={{zIndex:'5000'}}>
+<div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]' style={{zIndex:'5000'}}>
   {tipComponent}
 </div>
   <div className='w-[100%] my-4 text-4xl max-lg:m-0 max-lg:text-xl  trending-products'>

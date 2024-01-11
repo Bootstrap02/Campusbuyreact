@@ -58,7 +58,7 @@ const Search = ({props}) => {
   return (
     <div className='w-[100%]'>
       <div className='w-[100%] flex flex-col gap-2 max-lg:hidden'>
-      <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 
@@ -165,7 +165,7 @@ const Search = ({props}) => {
       </div>
     </div>
     <div className='hidden max-lg:block'>
-    <div className='w-[25%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+    <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
   <Mobilesearch />

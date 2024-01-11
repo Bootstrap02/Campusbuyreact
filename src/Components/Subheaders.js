@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import {NavLink, Link} from 'react-router-dom';
+import {NavLink, Link, useNavigate} from 'react-router-dom';
 import { RiAccountPinBoxFill } from "react-icons/ri";
 import { IoMdNotifications } from "react-icons/io";
 import { MdHome } from "react-icons/md";
@@ -41,7 +41,7 @@ export const Firstheader = ()=> {
 
 export const Miniheader = ()=> {
    
-
+  const navigate= useNavigate();
   const [modals, setModals] = useState(false);
   const [successMessage, setSuccessMessage] = useState(false);
 
@@ -53,6 +53,10 @@ export const Miniheader = ()=> {
     setSuccessMessage(false);
   };
 
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+
+
+
   const openModals = () => {
     setModals(true);
   };
@@ -61,10 +65,18 @@ export const Miniheader = ()=> {
     setModals(false);
   };
 
+  const postProduct = ()=> {
+    if(accessedToken){
+      openModals();
+    }else{
+      navigate('/signin')
+    }
+
+  }
 
    
   return(
-    <>
+    <div className='container'>
     <header className=' w-[100%] mini-header-upper py-3 max-lg:hidden '>
 <div className=''>
   <div className='row justify-between'>
@@ -162,7 +174,7 @@ export const Miniheader = ()=> {
   </div>
   <div className='col-3'>
     <NavLink to=''>
-      <button className='p-2 sell-product-btn btn-warning text-black' onClick={openModals}>Sell Something</button>
+      <button className='p-2 sell-product-btn btn-warning text-black' onClick={postProduct}>Sell Something</button>
     </NavLink>
   </div>
         
@@ -191,7 +203,7 @@ export const Miniheader = ()=> {
 </div>
 </header> 
 
-<div className='sell-product-modal container'>
+<div className='w-[100%]  flex justify-center'>
               {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
 
               {successMessage && (
@@ -209,7 +221,7 @@ export const Miniheader = ()=> {
                       )}
 
 </div>
-</>
+</div>
   )
 }
 
