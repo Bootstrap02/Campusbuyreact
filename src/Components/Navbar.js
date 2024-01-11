@@ -125,7 +125,7 @@ const Loggedin= async() => {
     <div className=" w-[100%] ">
         <header className='upper-mobile-nav w-[100%] flex items-center justify-between shadow-md shadow-[#3b4149] bg-[#131921]'>
             <div className="mobile-logo  px-2 ">
-            <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={80} alt='logo'/></NavLink>
+            <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={80} alt='logo'/></NavLink>
             </div>
             <div className="upper-mobile-NavLinks flex gap-2 px-2">
            

@@ -81,7 +81,7 @@ export const Miniheader = ()=> {
 <div className=''>
   <div className='row justify-between'>
     <div className='col-2'>
-      <Link><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={70} alt='logo'/></Link>
+      <Link><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></Link>
     </div>
     <div className='col-4'>
     <div className="input-group mb-3">

@@ -164,7 +164,7 @@ return(
 <div className='text-black mt-3  '><Firstheader/></div>
 <div className='flex justify-between p-2'>
 <div className='flex items-center  max-lg:flex-col'>
-  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={70} alt='logo'/></NavLink>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
 <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
 </div>
 <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
@@ -253,7 +253,7 @@ return(
 <div className='text-black mt-3  '><Firstheader/></div>
 <div className='flex justify-between p-2'>
 <div className='flex items-center  max-lg:flex-col'>
-  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={70} alt='logo'/></NavLink>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
 <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
 </div>
 <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
@@ -489,7 +489,7 @@ const Login = async (e) => {
         <div className='text-black mt-3 '><Firstheader/></div>
         <div className='flex justify-between p-2'>
         <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={70} alt='logo'/></NavLink>
+          <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
        <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
         </div>
         <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
@@ -532,7 +532,7 @@ const Login = async (e) => {
         <div className='text-black mt-3 '><Firstheader/></div>
         <div className='flex justify-between p-2'>
         <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={70} alt='logo'/></NavLink>
+          <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
        <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
         </div>
         <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
@@ -695,7 +695,7 @@ const closeUnexistingUserModal = () => {
         <div className='text-black mt-3 '><Firstheader/></div>
         <div className='flex justify-between p-2'>
         <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={70} alt='logo'/></NavLink>
+          <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
        <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
         </div>
         <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
@@ -732,7 +732,7 @@ const closeUnexistingUserModal = () => {
         <div className='text-black mt-3 '><Firstheader/></div>
         <div className='flex justify-between p-2'>
         <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={70} alt='logo'/></NavLink>
+          <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
        <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
         </div>
         <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
@@ -882,7 +882,7 @@ let tipComponent = null;
             <div className='text-black mt-3 '><Firstheader/></div>
             <div className='flex justify-between p-2'>
             <div className='flex  items-center max-lg:flex-col'>
-              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={70} alt='logo'/></NavLink>
+              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
            <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
             </div>
             <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
@@ -924,7 +924,7 @@ let tipComponent = null;
             <div className='text-black mt-3 '><Firstheader/></div>
             <div className='flex justify-between p-2'>
             <div className='flex  items-center max-lg:flex-col'>
-              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1697441550/Design_Portfolio/logo_uzgltv.png' width={70} alt='logo'/></NavLink>
+              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
            <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
             </div>
             <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
