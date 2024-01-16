@@ -35,7 +35,7 @@ export const Productcards = () => {
             <p className="card-location"><strong>Location:</strong> {Product.location}</p>
             <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
             <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
-            <NavLink to={`/productpage/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
+            <NavLink to={`/productpage/${Product?._id}/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
           </div>
         </div>
       </div>
@@ -64,7 +64,7 @@ export const Productcard = () => {
             <p className="card-location"><strong>Location:</strong> {Product.location}</p>
             <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
             <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
-            <NavLink to={`/productpage/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
+            <NavLink to={`/productpage/${Product?._id}/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
           </div>
         </div>
       </div>
@@ -94,7 +94,7 @@ export const Mobileproductcard = () => {
             <p className="card-location"><strong>Location:</strong> {Product.location}</p>
             <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
             <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
-            <NavLink to={`/productpage/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
+            <NavLink to={`/productpage/${Product?._id}/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
           </div>
         </div>
         </div>

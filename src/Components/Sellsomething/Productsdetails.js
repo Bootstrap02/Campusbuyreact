@@ -336,7 +336,7 @@ export const Checkout=()=>{
   const UPLOAD_IMAGES_API_KEY = 'https://campusbuy.onrender.com/uploadproductimage';
   const allDropdowns = useSelector((state) => state.productDropdown.productDropdown);
   const toggleProductForm = (productToggle)=> dispatch({ type:'TOGGLE_PRODUCT_FORM', productToggle : productToggle })
-  const newProductForm = (productForm)=> dispatch({ type:'NEW_PRODUCT_FORM', productForm : productForm })
+  const newProductForm = (newProduct)=> dispatch({ type:'NEW_PRODUCT_FORM', newProduct : newProduct })
 
 
   const [signin, setSignin] = useState(false);
@@ -449,14 +449,14 @@ export const Checkout=()=>{
               <label>
                 <strong>Image_1</strong>
               </label>
-              <input onChange={handleChange}  name="images" type="file"  />
+              <input onChange={handleChange}  name="images" type="file" accept="image/*"  />
             </div>
 
             <div className="flex flex-col gap-1">
               <label>
                 <strong>Image_2</strong>
               </label>
-              <input onChange={handleChange}  name="images" type="file"  />
+              <input onChange={handleChange}  name="images" type="file" accept="image/*"  />
             </div>
 </div>
 
@@ -465,13 +465,13 @@ export const Checkout=()=>{
               <label>
                 <strong>Image_3</strong>
               </label>
-              <input onChange={handleChange}  name="images" type="file"  />
+              <input onChange={handleChange}  name="images" type="file" accept="image/*"  />
             </div>
            <div className="flex flex-col gap-1">
               <label>
                 <strong>Image_4</strong>
               </label>
-              <input onChange={handleChange}  name="images" type="file"  />
+              <input onChange={handleChange}  name="images" type="file" accept="image/*"  />
             </div>
         
 </div>
@@ -503,6 +503,9 @@ export const Viewproduct = ({ closeModal })=> {
   const navigate = useNavigate(); 
   const dispatch = useDispatch();
   const toggleProductForm = (productToggle)=> dispatch({ type:'TOGGLE_PRODUCT_FORM', productToggle : productToggle })
+  const Newproduct = useSelector(state => state.newProduct.newProduct);
+  console.log(Newproduct)
+  console.log(Newproduct.title)
 
   const closeModals =()=>{
     toggleProductForm(null)
@@ -510,7 +513,11 @@ export const Viewproduct = ({ closeModal })=> {
   }
 
   const newProduct = ()=> {
-    navigate('/newproduct/:title')
+    navigate(`/newproduct/${Newproduct._id}/${Newproduct.title}`)
+    console.log(Newproduct)
+    console.log(Newproduct.title)
+    toggleProductForm(null)
+    closeModal();
   }
 
   return(

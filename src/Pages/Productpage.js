@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import images from '../Constants/images';
 import { Callbackmodals, Messagemodals } from '../Components/Productmodals';
-import Mobileproductpage from '../Components/Mobileproductpage';
+import { Mobileproductpage } from '../Components/Mobileproductpage';
 import Promoproducts from '../Components/Promoproducts';
 import {Productcards} from '../Components/Productcards';
 import { TbCurrencyNaira } from 'react-icons/tb';
@@ -50,7 +50,7 @@ const Productpage = () => {
     setCallbackModals(false);
   };
 
-  const { title } = useParams();
+  const { _id, title } = useParams();
   const findProduct = images.Card.find((product) => product.title === title);
 
   const initialSelectedImage = findProduct ? findProduct.photos[0].image_1 : null;

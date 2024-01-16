@@ -1,66 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import images from '../Constants/images';
-import { Callbackmodals, Messagemodals } from '../Components/Productmodals';
-import Mobileproductpage from '../Components/Mobileproductpage';
-import Promoproducts from '../Components/Promoproducts';
-import {Productcards} from '../Components/Productcards';
+import React, { useState } from 'react';
+import {  useSelector } from 'react-redux';
 import { TbCurrencyNaira } from 'react-icons/tb';
-import { MdCancel } from 'react-icons/md';
-import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
-
+import { Mobilenewproductpage } from '../Components/Mobileproductpage';
 
 const Newproduct = () => {
-  const [modals, setModals] = useState(false);
-  const [callbackModals, setCallbackModals] = useState(false);
-
-  // Separate state variables for success messages
-  const [successMessage, setSuccessMessage] = useState(false);
-  const [callbackSuccessMessage, setCallbackSuccessMessage] = useState(false);
-
-  const openSuccessMessage = () => {
-    setSuccessMessage('message sent!');
-  };
-
-  const closeSuccessMessage = () => {
-    setSuccessMessage(false);
-  };
-
-  const openCallbackSuccessMessage = () => {
-    setCallbackSuccessMessage('Call request sent!');
-  };
-
-  const closeCallbackSuccessMessage = () => {
-    setCallbackSuccessMessage(false);
-  };
-
-  const openModals = () => {
-    setModals(true);
-  };
-
-  const closeModals = () => {
-    setModals(false);
-  };
-
-  const openCallbackModals = () => {
-    setCallbackModals(true);
-  };
-
-  const closeCallbackModals = () => {
-    setCallbackModals(false);
-  };
-
-  const newProduct = useSelector(state => state.newProduct.newProduct);
-
-
-  const { title } = useParams();
-  const findProduct = newProduct.title === title;
-
-  const initialSelectedImage = findProduct ? findProduct.photos[0].image_1 : null;
+    const newProduct = useSelector(state => state.newProduct.newProduct);
+    console.log(newProduct)
+  const initialSelectedImage = newProduct ? newProduct.images[0] : null;
   const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
   
-  if (!findProduct) {
+  if (!newProduct) {
     return (
       <div>
         <h2 className="text-center">Product not found</h2>
@@ -75,7 +24,7 @@ const Newproduct = () => {
       
 
         <div className="col-1 border border-gray-700 flex flex-col gap-3 ">
-          {Object.values(findProduct.photos[0]).map((image, index) => (
+          {Object.values(newProduct.images).map((image, index) => (
             <div
             key={index}
             style={{
@@ -92,6 +41,7 @@ const Newproduct = () => {
           </div>
           ))}
         </div>
+        
 
         <div className="col-8">
           <div className="row flex justify-between">
@@ -100,31 +50,34 @@ const Newproduct = () => {
             </div>
             <div className="col-6">
               <h1 className="text-center text-2xl text-black text-bold shadow-md p-3 m-2">
-                {findProduct.title}
+                <strong>{newProduct.title}</strong>
               </h1>
               <div className="m-2 flex flex-col gap-3 p-2">
-                <div className="m-1">Condition: {findProduct.condition}</div>
-                <div className="m-1">Brand: {findProduct.brand}</div>
-                <div className="m-1">Location: {findProduct.location}</div>
-                <div className="m-1">Remaining Stock: {findProduct.stock}</div>
+                <div className="m-1"><strong>Condition:</strong> {newProduct.condition}</div>
+                <div className="m-1"><strong>Brand:</strong> {newProduct.brand}</div>
+                <div className="m-1"><strong>Location:</strong> {newProduct.location}</div>
+                <div className="m-1"><strong>Remaining Stock:</strong> {newProduct.stock}</div>
                 <div className="product-price d-flex gap-2 m-1 align-items-center">
-                  Price:
+                <strong>Price:</strong>
                   <div className="text-2xl flex gap-2 text-[#5C1818]">
                     <TbCurrencyNaira className="naira" />
-                    <h3 className="card-price-text text-2xl">{findProduct.price}</h3>
+                    <h3 className="card-price-text text-2xl">{newProduct.price}</h3>
                   </div>
                 </div>
-                <div className="m-1">Sold: {findProduct.amountSold}</div>
-                <div className="m-1">{findProduct.description}</div>
+                <div className="m-1"><strong>Sold:</strong> {newProduct.sold}</div>
+                <div className='flex justify-between'>
+                <div className="m-1"><strong>Color:</strong> {newProduct.color}</div>
+                <div className="m-1"><strong>Owner Status:</strong> {newProduct.person}</div>
+                <div className="m-1"><strong>Fault:</strong> {newProduct.fault}</div>
+
+                </div>
               </div>
             </div>
           </div>
-          <div className="container">
-          <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
-        <h2>Popular Products</h2>
-      </div>
-                  <Promoproducts />
-                </div>
+    <div className='my-3'>
+    <div className="m-1"><strong>Description:</strong> {newProduct.description}</div>
+                <div className="m-1"><strong>Other Details:</strong> {newProduct.details}</div>
+    </div>
         </div>
         <div className="col-3 flex flex-col gap-4 border border-red-800">
           <div className="text-center text-bold text-[#5C1818] text-2xl m-2 p-2">
@@ -135,12 +88,12 @@ const Newproduct = () => {
               <div className="flex flex-col gap-3 justify-center ">
                 <div className="flex gap-4 justify-center items-center mb-2">
                   <div className="bg-[#f5f5f5] rounded-full shadow-lg">
-                    <img src={findProduct.ownerImage} width={100} alt="seller_image" />
+                    <img src= {newProduct.ownerImage} width={100} alt="seller_image" />
                   </div>
 
                   <div>
-                    <div className="text-bold text-lg">{findProduct.ownerName}</div>
-                    <div className="text-sm text-gray-600">{findProduct.ownerLocation}</div>
+                    <div className="text-bold text-lg"><strong>{newProduct.seller}</strong></div>
+                    <div className="text-sm text-gray-600"><strong>{newProduct.sellerLocation}</strong></div>
                   </div>
                 </div>
                 <div className="flex flex-col gap-2 justify-center">
@@ -149,66 +102,12 @@ const Newproduct = () => {
                       Seller Phone Number
                     </h1>
                     <p className="text-[#5C1818] text-bold m-1 p-1">
-                      {findProduct.phone_number_1}
+                      <strong>{newProduct.mobile}</strong>
                       <br />
-                      {findProduct.phone_number_2}
+                      <strong>{newProduct.mobile2}</strong>
                     </p>
                   </div>
-                  <div className="text-center">
-                    <button
-                      className="bg-orange-700 p-2 inline-block w-full m-2"
-                      onClick={openModals}
-                    >
-                      <span className="text-white">Send a Message</span>
-                    </button>
-                    <div>
-                      {modals && <Messagemodals closeModals={closeModals} openSuccessMessage={openSuccessMessage} />}
-                      {successMessage && (
-                        <div className="container max-lg:w-[300px]">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] max-lg:p-4">
-                              <button className="bg-white ml-auto" onClick={closeSuccessMessage}>
-                              <MdCancel className="ml-auto w-[30px] h-[30px] bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">{successMessage}</p>
-                              <img src={images.picture.sent} width={20} alt="success_image" />
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="text-center">
-                    <button
-                      className="bg-orange-700 p-2 inline-block m-2 w-full"
-                      onClick={openCallbackModals}
-                    >
-                      <span className="text-white">Request for a Call</span>
-                    </button>
-                    <div>
-                      {callbackModals && (
-                        <Callbackmodals
-                          closeCallbackModals={closeCallbackModals}
-                          openCallbackSuccessMessage={openCallbackSuccessMessage}
-                        />
-                      )}
-                      {callbackSuccessMessage && (
-                        <div className="container max-lg:w-[300px]">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center  max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] p-8 max-lg:p-4">
-                              <button className="bg-white ml-auto" onClick={closeCallbackSuccessMessage}>
-                                <MdCancel className="ml-auto w-[30px] h-[30px]  bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">
-                                {callbackSuccessMessage}
-                              </p>
-                              <img src={images.picture.sent} width={20} alt="success_image" />
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                  
                 </div>
                 <div>
                   <h1 className="text-lg text-orange-700 underline text-bold text-center m-2 p-2">
@@ -229,15 +128,8 @@ const Newproduct = () => {
         </div>
       </div>
       <div className="hidden max-lg:block">
-         <Mobileproductpage/>
+         <Mobilenewproductpage/>
          </div>
-      <div className='container'>
-        <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
-        <h2>Other products you might like</h2>
-      </div>
-      <div className='flex-wrap flex justify-center'> <Productcards/></div>
-     
-      </div>
     </div>
   );
 };

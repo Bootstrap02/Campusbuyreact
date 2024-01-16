@@ -32,8 +32,8 @@ function App() {
           
           
           {/* <Route path='/help' element= {<Help />}/> */}
-<Route path='/productpage/:title' element={<Productpage />}/>
-<Route path='/newproduct/:title' element={<Newproduct />}/>
+<Route path='/productpage/:id/:title' element={<Productpage />}/>
+<Route path='/newproduct/:id/:title' element={<Newproduct />}/>
         </Route>
         <Route path='/mainpage/:id' element= {<Mainpage />}/>
         <Route path='/signup' element= {<Signup />}/>
