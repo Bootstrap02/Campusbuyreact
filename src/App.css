@@ -313,6 +313,15 @@ Footer:not(:first-child){
 /* Footer Part ends here   */
 
 /* Homepage */
+.loading-modal{
+  padding: 2rem 0 2rem 0;
+ z-index: 3000;
+  background-color: rgba(14, 13, 13, 0.938);
+  width:100%;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
 
 .all-round-tips{
   position: fixed;

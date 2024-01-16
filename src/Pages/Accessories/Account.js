@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { useSelector } from 'react-redux';
+import { universities } from '../../Constants/Universities'; 
 import { useNavigate, useParams } from 'react-router-dom'; 
 import Select from 'react-select';
+import { ColorRing  } from 'react-loader-spinner'
 import axios from 'axios';
+import { Tokenerrormodal } from '../../Modals/Forms';
 import { MdAccountCircle } from "react-icons/md";
 import { MdModeEdit } from "react-icons/md";
 
@@ -11,7 +13,8 @@ import { MdModeEdit } from "react-icons/md";
 const Account = () => {
 const navigate = useNavigate();
 
-  
+const [signin, setSignin] = useState(false);
+const [loading, setLoading] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
 
 
@@ -20,7 +23,19 @@ const navigate = useNavigate();
     setSelectedOption(selectedOption);
   };
 
-const allUniversities= useSelector(state => state.schools.universities)
+  const openSignin = ()=>{
+    setSignin(true)
+  }
+  const closeSignin = ()=>{
+    setSignin(false)
+  }
+  const openLoading = ()=>{
+    setLoading(true)
+  }
+  const closeLoading = ()=>{
+    setLoading(false)
+  }
+
 
 
   const UPDATE_ACCOUNT_API_KEY = 'https://campusbuy.onrender.com/updateuser'
@@ -70,6 +85,7 @@ const allUniversities= useSelector(state => state.schools.universities)
   const updateUser = async (e) => {
     e.preventDefault();
     try {
+      openLoading();
       const formData = new FormData(e.target);
       const userData = {};
       formData.forEach((value, key) => {
@@ -81,21 +97,46 @@ const allUniversities= useSelector(state => state.schools.universities)
       // Log the parsed user data
       console.log(response.data);
   
-    } catch (error) {
-      console.error('Error updating your account:', error);
-      // Handle error as needed
+    } catch (error){
+      if(error.response){
+        if (error.response.status === 403) {
+            openSignin(true);
+            setTimeout(() => {
+              closeSignin();
+              navigate('/signin')
+            }, 3000);
+          }else {
+      console.error('Error creating your product:', error);
+    // Handle error as needed
+          }
+     }
+    }finally {
+      closeLoading(); // Set loading to false after the request (whether success or failure)
     }
-  };
+        };
   
   const deleteAccount = async()=> {
     try {
+        openLoading();
         const response = await axiosInstance.delete(`${DELETE_USER_API_KEY}/${storedUserData.id}`)
         console.log(response)
-    } catch (error) {
-        console.error('Error deleting your account:', error);
-        // Handle error as needed
+    } catch (error){
+      if(error.response){
+        if (error.response.status === 403) {
+            openSignin(true);
+            setTimeout(() => {
+              closeSignin();
+              navigate('/signin')
+            }, 3000);
+          }else {
+      console.error('Error creating your product:', error);
+    // Handle error as needed
+          }
+     }
+    }finally {
+      closeLoading(); // Set loading to false after the request (whether success or failure)
     }
-  }
+        };
 
     const sexOptions = [
       { value: 'male', label: 'Male' },
@@ -130,9 +171,9 @@ const allUniversities= useSelector(state => state.schools.universities)
       className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
         value={selectedOption}
         onChange={handleChange}
-        options={allUniversities.map((university) => ({
-          value: university.fullname,
-          label: university.fullname,
+        options={universities.map((university) => ({
+          value: university.title,
+          label: university.title,
         }))}
         placeholder="Search for your School..."
         isClearable
@@ -153,6 +194,20 @@ const allUniversities= useSelector(state => state.schools.universities)
       </form></div>
       <div className='flex justify-between m-2 p-2  max-lg:m-0 max-lg:p-0'><button onClick={Signout} className='p-2 m-2 btn-danger rounded-md'>Logout</button>
       <button onClick={deleteAccount} className='p-2 m-2  max-lg:m-0 max-lg:p-0 btn-danger rounded-md border'>Delete Account</button></div>
+      <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
+      <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
+  visible={true}
+  height="80"
+  width="80"
+  ariaLabel="loading..."
+  wrapperStyle={{}}
+  wrapperClass="color-ring-wrapper"
+  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
+  />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+  </div>}
+</div>
       </div>
 
 
@@ -180,9 +235,9 @@ const allUniversities= useSelector(state => state.schools.universities)
       className="form-control   border  border-gray-400"
         value={selectedOption}
         onChange={handleChange}
-        options={allUniversities.map((university) => ({
-          value: university.fullname,
-          label: university.fullname,
+        options={universities.map((university) => ({
+          value: university.title,
+          label: university.title,
         }))}
         placeholder="Search for your School..."
         isClearable
@@ -204,7 +259,20 @@ const allUniversities= useSelector(state => state.schools.universities)
       <div className='flex justify-between  p-2  '><button  onClick={Signout} className='p-1 text-[10px] btn-danger rounded-md'>Logout</button>
       <button onClick={deleteAccount}  className='p-1   btn-danger rounded-md border text-[10px]'>Delete Account</button></div>
       </div>
-
+      <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
+      <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
+  visible={true}
+  height="80"
+  width="80"
+  ariaLabel="loading..."
+  wrapperStyle={{}}
+  wrapperClass="color-ring-wrapper"
+  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
+  />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+  </div>}
+</div>
     </div>
   )
 }

@@ -87,4 +87,12 @@ export const Passwordupdated = ()=> {
        )
     
     }
-
+    export const Tokenerrormodal = ()=> {
+        return(   
+            <div className="login-modal  flex gap-2">
+       <h1 className="text-center text-xl text-green-700">Timeout!  Please sign in to your account again</h1>
+       <div><img src={images.picture.sent} width={20} alt="success_image" />
+ </div>
+     </div>
+        )
+     }

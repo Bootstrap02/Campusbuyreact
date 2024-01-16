@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom'; 
 import { NavLink, Link } from 'react-router-dom';
 import {BsSearch} from 'react-icons/bs';
@@ -14,6 +14,7 @@ import { IoMdCloudDone } from "react-icons/io";
 import Select from 'react-select';
 import Navbar from './Navbar';
 import {Postproduct} from './Postproduct'
+import { universities } from '../Constants/Universities';
 
 
 
@@ -59,7 +60,7 @@ const Header = () => {
 
 
   
-  const allUniversities= useSelector(state => state.schools.universities)
+ 
 
 
 
@@ -156,9 +157,9 @@ const Loggedin= async() => {
       <Select className='w-[100%]  rounded-md border-2 border-black'
         value={selectedOption}
         onChange={handleChange}
-        options={allUniversities.map((university) => ({
-          value: university.fullname,
-          label: university.fullname,
+        options={universities.map((university) => ({
+          value: university.title,
+          label: university.title,
         }))}
         placeholder="Search for your school"
         isClearable

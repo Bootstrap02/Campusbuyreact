@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { useSelector } from 'react-redux';
 import Select from 'react-select';
 import { useNavigate } from 'react-router-dom'; 
 import axios from 'axios';
 import { NavLink, Link} from 'react-router-dom';
 import {Firstheader} from '../Components/Subheaders';
+import { universities } from '../Constants/Universities'
 import {Minifooter} from '../Components/Subheaders';
+import { ColorRing  } from 'react-loader-spinner'
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 import { Signedupmodal, Existingusermodal, Signedinmodal,Unauthorizedpasswordmodal, Unexistingusermodal,
          Forgotpasswordmodal, Passwordupdated, Resetpasswordexpired } from '../Modals/Forms';
@@ -15,6 +16,7 @@ export const Signup = ()=> {
 const navigate = useNavigate();
 const [createAccountModals, setCreateAccountModals] = useState(false);
 const [createAccountErrorModals, setCreateAccountErrorModals] = useState(false);
+const [loading, setLoading] = useState(false); // Add loading state
 const CREATE_USER_API_KEY = 'https://campusbuy.onrender.com/createuser';
 
 const openCreateAccountModal = () => {
@@ -29,14 +31,18 @@ const openCreateAccountErrorModal = () => {
 const closeCreateAccountErrorModal = () => {
     setCreateAccountErrorModals(false);
 };
+const openLoading = () => {
+    setLoading(true);
+};
+const closeLoading = () => {
+    setLoading(false);
+};
 
 const [selectedOption, setSelectedOption] = useState(null);
 
 const handleChange = (selectedOption) => {
   setSelectedOption(selectedOption);
 };
-
-const allUniversities= useSelector(state => state.schools.universities);
 
 
 const [activeTip, setActiveTip] = useState(null);
@@ -86,6 +92,7 @@ let tipComponent = null;
 const createAccount = async (e) => {
     e.preventDefault();
     try {
+      openLoading(); // Set loading to true when starting the request
       // Check if any required field is empty
       const requiredFields = ['firstname', 'lastname', 'email', 'password', 'mobile', 'mobile2', 'university', 'sex', 'address'];
       const formData = new FormData(e.target);
@@ -141,6 +148,8 @@ const createAccount = async (e) => {
         }
         
     
+    }finally {
+      closeLoading(); // Set loading to false after the request (whether success or failure)
     }
   };
   
@@ -213,9 +222,9 @@ return(
         className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
         value={selectedOption}
         onChange={handleChange}
-        options={allUniversities.map((university) => ({
-          value: university.fullname,
-          label: university.fullname,
+        options={universities.map((university) => ({
+          value: university.title,
+          label: university.title,
         }))}
         required
         placeholder="Search for your School..."
@@ -244,6 +253,19 @@ return(
 <NavLink to='/forgotpassword'  className='underline text-blue-500'>Forgot Password ?</NavLink>
 
 </div>
+</div>
+<div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
+  visible={true}
+  height="80"
+  width="80"
+  ariaLabel="creating Account..."
+  wrapperStyle={{}}
+  wrapperClass="color-ring-wrapper"
+  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
+  />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Creating Account...</p>
+  </div>}
 </div>
 <div className='  border p-4'>{createAccountModals && <Signedupmodal/>}</div>
 <div className='  border p-4'>{createAccountErrorModals && <Existingusermodal/>}</div></div>
@@ -302,9 +324,9 @@ return(
       className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
         value={selectedOption}
         onChange={handleChange}
-        options={allUniversities.map((university) => ({
-          value: university.fullname,
-          label: university.fullname,
+        options={universities.map((university) => ({
+          value: university.title,
+          label: university.title,
         }))}
         required='true' placeholder="Search for your School..."
         isClearable
@@ -331,6 +353,19 @@ return(
 </div>
 </div>
 <div><Minifooter/></div>
+<div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
+  visible={true}
+  height="80"
+  width="80"
+  ariaLabel="creating Account..."
+  wrapperStyle={{}}
+  wrapperClass="color-ring-wrapper"
+  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
+  />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Creating Account...</p>
+  </div>}
+</div>
 <div className='  border p-4'>{createAccountModals && <Signedupmodal/>}</div>
 <div className='  border p-4'>{createAccountErrorModals && <Existingusermodal/>}</div>
 </div>
@@ -340,7 +375,7 @@ return(
 
 
 export const Signin = ()=> {
-
+const [loading, setLoading] = useState(false); // Add loading state
  const [activeTip, setActiveTip] = useState(null);
 
 
@@ -348,6 +383,13 @@ export const Signin = ()=> {
 
 const closeTips = () => {
     setActiveTip(false);
+};
+
+const openLoading = () => {
+    setLoading(true);
+};
+const closeLoading = () => {
+    setLoading(false);
 };
 
 
@@ -416,6 +458,7 @@ const closeUnauthorizedmodal = () => {
 const Login = async (e) => {
     e.preventDefault();
     try {
+      openLoading();
       // Check if any required field is empty
       const requiredFields = ['email', 'password'];
       const formData = new FormData(e.target);
@@ -478,6 +521,8 @@ const Login = async (e) => {
           alert('Connection error. Please check your network');
           console.error('Unexpected error:', error);
         }
+      }finally {
+        closeLoading(); // Set loading to false after the request (whether success or failure)
       }
     };
 
@@ -520,6 +565,19 @@ const Login = async (e) => {
         </form>
         <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
        </div>
+        <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
+  visible={true}
+  height="80"
+  width="80"
+  ariaLabel="logging into your Account..."
+  wrapperStyle={{}}
+  wrapperClass="color-ring-wrapper"
+  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
+  />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
+  </div>}
+</div>
         </div>
         <div className=' border p-4'>{loginModals && <Signedinmodal/>}</div>
         <div className=' border p-4'>{unauthorizedModals && <Unauthorizedpasswordmodal/>}</div>
@@ -564,6 +622,19 @@ const Login = async (e) => {
         <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
        </div>
         </div>
+        <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
+  visible={true}
+  height="80"
+  width="80"
+  ariaLabel="logging into your Account..."
+  wrapperStyle={{}}
+  wrapperClass="color-ring-wrapper"
+  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
+  />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
+  </div>}
+</div>
         <div><Minifooter/></div>
         <div className=' border p-4'>{loginModals && <Signedinmodal/>}</div>
         <div className=' border p-4'>{unauthorizedModals && <Unauthorizedpasswordmodal/>}</div>
@@ -576,6 +647,9 @@ const Login = async (e) => {
 
 export const Forgotpassword = ()=> {
 
+
+const [loading, setLoading] = useState(false); // Add loading state
+
  const [activeTip, setActiveTip] = useState(null);
 
 
@@ -583,6 +657,13 @@ export const Forgotpassword = ()=> {
 
 const closeTips = () => {
     setActiveTip(false);
+};
+
+const openLoading = () => {
+    setLoading(true);
+};
+const closeLoading = () => {
+    setLoading(false);
 };
 
 
@@ -646,6 +727,7 @@ const closeUnexistingUserModal = () => {
     const forgotPassword = async (e) => {
         e.preventDefault();
         try {
+          openLoading();
           const formData = new FormData(e.target);
           const userData = {};
           formData.forEach((value, key) => {
@@ -681,7 +763,9 @@ const closeUnexistingUserModal = () => {
            alert('Connection error. Please check your network');
           
           console.error('Error resetting your password:', error);
-        }}
+        }}finally {
+          closeLoading(); // Set loading to false after the request (whether success or failure)
+        }
       };
     
 
@@ -722,6 +806,20 @@ const closeUnexistingUserModal = () => {
         </form>
        </div>
         </div>
+        <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
+  visible={true}
+  height="80"
+  width="80"
+  ariaLabel="loading..."
+  wrapperStyle={{}}
+  wrapperClass="color-ring-wrapper"
+  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
+  />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+  </div>}
+</div>
+        <div><Minifooter/></div>
         <div className=' border p-4'>{forgotPasswordModal && <Forgotpasswordmodal/>}</div>
         <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
 
@@ -759,14 +857,31 @@ const closeUnexistingUserModal = () => {
         </form>
        </div>
         </div>
+        <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
+  visible={true}
+  height="80"
+  width="80"
+  ariaLabel="loading..."
+  wrapperStyle={{}}
+  wrapperClass="color-ring-wrapper"
+  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
+  />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+  </div>}
+</div>
         <div><Minifooter/></div>
         <div className='border p-4'>{forgotPasswordModal && <Forgotpasswordmodal/>}</div>
+                <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
         </div>
     </div>
    )
 }
 
 export const Resetpassword = ()=> {
+
+
+const [loading, setLoading] = useState(false); // Add loading state
 
  const [activeTip, setActiveTip] = useState(null);
 
@@ -775,6 +890,13 @@ export const Resetpassword = ()=> {
 
 const closeTips = () => {
     setActiveTip(false);
+};
+
+const openLoading = () => {
+    setLoading(true);
+};
+const closeLoading = () => {
+    setLoading(false);
 };
 
 
@@ -838,6 +960,7 @@ let tipComponent = null;
     const Login = async (e) => {
         e.preventDefault();
         try {
+          openLoading();
           const formData = new FormData(e.target);
           const userData = {};
           formData.forEach((value, key) => {
@@ -870,7 +993,9 @@ let tipComponent = null;
           }}else{
            alert('Connection error. Please check your network');
           console.error('Error  Resetting your Password:', error);
-        }}
+        }}finally {
+          closeLoading(); // Set loading to false after the request (whether success or failure)
+        }
       };
     
     
@@ -914,6 +1039,20 @@ let tipComponent = null;
             <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
            </div>
             </div>
+            <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
+  visible={true}
+  height="80"
+  width="80"
+  ariaLabel="loading..."
+  wrapperStyle={{}}
+  wrapperClass="color-ring-wrapper"
+  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
+  />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait. resetting your Password...</p>
+  </div>}
+</div>
+            <div><Minifooter/></div>
             <div className='ml-auto login-modal border p-4'>{loginModals && <Passwordupdated/>}</div>
             <div className='ml-auto login-modal border p-4'>{resetPasswordModals && <Resetpasswordexpired/>}</div>
     
@@ -953,6 +1092,19 @@ let tipComponent = null;
            </div>
             </div>
             <div><Minifooter/></div>
+            <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
+  visible={true}
+  height="80"
+  width="80"
+  ariaLabel="loading..."
+  wrapperStyle={{}}
+  wrapperClass="color-ring-wrapper"
+  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
+  />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait. resetting your Password...</p>
+  </div>}
+</div>
             <div className='ml-auto login-modal border p-4'>{loginModals && <Passwordupdated/>}</div>
             <div className='ml-auto login-modal border p-4'>{resetPasswordModals && <Resetpasswordexpired/>}</div>            </div>
         </div>

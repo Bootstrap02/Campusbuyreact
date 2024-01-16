@@ -10,6 +10,8 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 const Home = () => { 
   const [categories, setCategories]= useState([]);
+  const UNIVERSITIES_API_KEY = 'https://campusbuy.onrender.com/getuniversities'
+  const CATEGORIES_API_KEY = 'https://campusbuy.onrender.com/getcategories'
  
    const API_KEY=[
     {APARTMENTS_API_KEY : 'https://campusbuy.onrender.com/getproducts?category=Apartments'},
@@ -27,6 +29,8 @@ const Home = () => {
 
    const dispatch = useDispatch()
   const getCategory = (category)=> dispatch({ type:'GET_CATEGORY', category : category })
+  const getSchools = (university)=> dispatch({ type:'GET_UNIVERSITIES', schools : university })
+  const sendCategories =(categories)=> dispatch({ type:'SEND_CATEGORIES', categories : categories })
   const returnedCategory= useSelector(state => state.category.category)
 
 
@@ -81,9 +85,6 @@ let tipComponent = null;
   } else if (activeTip === 'Bulkgoodstips') {
     tipComponent = <Bulkgoodstips closeTips={closeTips} />;
   }
-
-
-  
 
   
   return (

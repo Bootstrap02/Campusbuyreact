@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux'; 
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { Firstheader } from '../Components/Subheaders';
 import { Minifooter } from '../Components/Subheaders';
-import axios from 'axios';
+import {universities} from '../Constants/Universities';
 import Select from 'react-select';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 
 const Firstpage = () => {
-  
+
   const navigate=useNavigate();
   const backgroundImages = [
   'https://res.cloudinary.com/dneejvhch/image/upload/v1702923189/Campusbuy/Rectangle282_jjals7.png',
@@ -27,48 +26,15 @@ const Firstpage = () => {
 'https://res.cloudinary.com/dneejvhch/image/upload/v1702923187/Campusbuy/Rectangle278_mhr17c.png'
 ];
 
-const [universities, setUniversities] = useState([])
   const [randomModelImage, setRandomModelImage] = useState('');
-  const API_KEY = 'https://campusbuy.onrender.com/getuniversities'
-  const CATEGORIES_API_KEY = 'https://campusbuy.onrender.com/getcategories'
-
-  const dispatch = useDispatch()
-  const getSchools = (university)=> dispatch({ type:'GET_UNIVERSITIES', schools : university })
-  const sendCategories =(categories)=> dispatch({ type:'SEND_CATEGORIES', categories : categories })
-
+  
+  
   useEffect(() => {
     const randomIndex = Math.floor(Math.random() * backgroundImages.length);
     setRandomImage(backgroundImages[randomIndex]);
   
     const modelIndex = Math.floor(Math.random() * modelImages.length);
     setRandomModelImage(modelImages[modelIndex]);
-  
-    const fetchUniversities = async () => {
-      try {
-        const response = await axios.get(API_KEY);
-        getSchools(response.data); // Pass the updated data directly
-        setUniversities(response.data);
-        console.log(response.data);
-      } catch (error) {
-        console.error('Error fetching universities:', error);
-        // Handle error as needed
-      }
-    };
-
-    const fetchCategories = async () => {
-      try {
-        const response = await axios.get(CATEGORIES_API_KEY);
-        sendCategories(response.data); // Pass the updated data directly
-        console.log(response.data);
-      } catch (error) {
-        console.error('Error fetching categories:', error);
-        // Handle error as needed
-      }
-    };
-  
-    fetchCategories();
-  
-    fetchUniversities();
   }, []);
   
   const [selectedOption, setSelectedOption] = useState(null);
@@ -78,8 +44,6 @@ const [universities, setUniversities] = useState([])
   const handleChange = (selectedOption) => {
     setSelectedOption(selectedOption);
   };
-
-const allUniversities= useSelector(state => state.schools.universities)
 
   const mainBG = {
     backgroundImage: `url('${randomImage}')`,
@@ -151,7 +115,7 @@ let tipComponent = null;
     tipComponent = <Bulkgoodstips closeTips={closeTips} />;
   }
 
-
+  
 
 
   return (
@@ -178,8 +142,8 @@ let tipComponent = null;
         value={selectedOption}
         onChange={handleChange}
         options={universities.map((university) => ({
-          value: university.fullname,
-          label: university.fullname,
+          value: university.title,
+          label: university.title,
         }))}
         placeholder="Search for your School..."
         isClearable
@@ -223,8 +187,8 @@ let tipComponent = null;
         value={selectedOption}
         onChange={handleChange}
         options={universities.map((university) => ({
-          value: university.fullname,
-          label: university.fullname,
+          value: university.title,
+          label: university.title,
         }))}
         placeholder="Search for your school..."
         isClearable

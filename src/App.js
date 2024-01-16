@@ -16,6 +16,7 @@ import FAQs from './Pages/FAQs';
 // import Callbacks from './Pages/Accessories/Callbacks'
 import Help from './Pages/Help';
 import Productpage from './Pages/Productpage';
+import Newproduct from './Pages/Newproduct';
  import Firstpage from './Pages/Firstpage';
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
           
           {/* <Route path='/help' element= {<Help />}/> */}
 <Route path='/productpage/:title' element={<Productpage />}/>
+<Route path='/newproduct/:title' element={<Newproduct />}/>
         </Route>
         <Route path='/mainpage/:id' element= {<Mainpage />}/>
         <Route path='/signup' element= {<Signup />}/>
