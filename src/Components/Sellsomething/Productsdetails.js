@@ -342,6 +342,7 @@ export const Checkout=()=>{
   const [signin, setSignin] = useState(false);
   const [loading, setLoading] = useState(false);
   const [images, setImages] = useState([]);
+  const [selectedImages, setSelectedImages] = useState([]);
 
   const storedUserData = JSON.parse(localStorage.getItem('userData'));
   const productId = allDropdowns._id;
@@ -367,10 +368,8 @@ export const Checkout=()=>{
 
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com',
-    headers: {
-      'Content-Type': 'application/json',
-    },
   });
+  
 
   const setAuthToken = (token) => {
     if (token) {
@@ -382,95 +381,62 @@ export const Checkout=()=>{
 
   setAuthToken(storedUserData.accessToken);
 
-  const handleChange = (e) => {
-    setImages([...e.target.files]);
-  };
-
-//   const moveForward = async (e) => {
-//     e.preventDefault();
-//    const formData = new FormData();
-// // images.length > 0 && images.forEach((image, index) => {
-// //   formData.append('images', image);
-// //   console.log(image)
-// // });
-// formData.append('images', images[0])
-
-
-// for (const [key, value] of formData.entries()) {
-//   console.log(key, value);
-// }
-//     try {
-//       openLoading();
-//       const response = await axiosInstance.put(`${UPLOAD_IMAGES_API_KEY}/${productId}`, formData);
-
-//       console.log(response.data);
-//       newProductForm(response.data);
-//       if (response.data) {
-//         // toggleProductForm('exit');
-//       }
-//     } catch (error) {
-//       if (error.response) {
-//         if (error.response.status === 403) {
-//           openSignin(true);
-//           setTimeout(() => {
-//             closeSignin();
-//             navigate('/signin');
-//           }, 3000);
-//         } else {
-//           console.error('Error creating your product:', error);
-//         }
-//       }
-//     } finally {
-//       closeLoading();
-//     }
-//   };
-const moveForward = async (e) => {
-  e.preventDefault();
-
-  try {
-    openLoading();
-
-    const formData = new FormData();
-    images.forEach((image, index) => {
-      console.log(image)
-      formData.append(`image${index + 1}`, image);
-    });
-
-    // Log the FormData object
-    console.log("FormData:");
-    for (const [key, value] of formData.entries()) {
-      console.log(key, value);
-    }
-
-    const response = await axiosInstance.put(`${UPLOAD_IMAGES_API_KEY}/${productId}`, formData);
-
-    console.log("Response:", response.data);
-    newProductForm(response.data);
-
-    if (response.data) {
-      // toggleProductForm('exit');
-    }
-  } catch (error) {
-    if (error.response) {
-      if (error.response.status === 403) {
-        openSignin(true);
-        setTimeout(() => {
-          closeSignin();
-          navigate('/signin');
-        }, 3000);
-      } else {
-        console.error('Error creating your product:', error);
+  const moveForward = async (e) => {
+    e.preventDefault();
+  
+    try {
+      openLoading();
+  
+      const formData = new FormData();
+  
+      // Loop through each image in selectedImages and append to formData
+      selectedImages.forEach((image) => {
+        formData.append('images', image);
+      });
+  
+      // Log the FormData object
+      console.log("FormData:");
+      for (const [key, value] of formData.entries()) {
+        console.log(key, value);
       }
-    } else {
-      console.error('Unexpected error:', error);
+  
+      const response = await axiosInstance.put(`${UPLOAD_IMAGES_API_KEY}/${productId}`, formData);
+  
+      console.log("Response:", response.data);
+      newProductForm(response.data);
+  
+      if (response.data) {
+       toggleProductForm('exit');
+      }
+    } catch (error) {
+      if (error.response) {
+        if (error.response.status === 403) {
+          openSignin(true);
+          setTimeout(() => {
+            closeSignin();
+            navigate('/signin');
+          }, 3000);
+        } else {
+          console.error('Error creating your product:', error);
+        }
+      } else {
+        console.error('Unexpected error:', error);
+      }
+    } finally {
+      closeLoading();
     }
-  } finally {
-    closeLoading();
-  }
-};
+  };
+  
 
+  const handleChange = (e) => {
+    const newSelectedImages = Array.from(e.target.files);
+    setSelectedImages((prevImages) => [...prevImages, ...newSelectedImages]);
+  
+    // Log the selected files
+    console.log("Selected Files:", selectedImages);
+  };
+  
 
-  console.log(images)
 
   return(
     <div className='container my-6'>
@@ -533,13 +499,14 @@ const moveForward = async (e) => {
 }
 
 
-export const Viewproduct = ()=> {
+export const Viewproduct = ({ closeModal })=> {
   const navigate = useNavigate(); 
   const dispatch = useDispatch();
   const toggleProductForm = (productToggle)=> dispatch({ type:'TOGGLE_PRODUCT_FORM', productToggle : productToggle })
 
   const closeModals =()=>{
-    toggleProductForm(false)
+    toggleProductForm(null)
+    closeModal();
   }
 
   const newProduct = ()=> {
@@ -547,7 +514,7 @@ export const Viewproduct = ()=> {
   }
 
   return(
-    <div className='container'>
+    <div className='container sell-product-modal'>
       <div className='w-[100%] max-lg:hidden'>
         <div className="p-3 flex justify-between  w-[100%] items-center text-white my-3 shadow-lg shadow-gray-700 ">
           <a onClick={newProduct} className='text-xl  text-orange-700'><strong>View Product</strong></a>
