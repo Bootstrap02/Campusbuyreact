@@ -26,6 +26,8 @@ const Firstpage = () => {
 'https://res.cloudinary.com/dneejvhch/image/upload/v1702923187/Campusbuy/Rectangle278_mhr17c.png'
 ];
 
+
+
   const [randomModelImage, setRandomModelImage] = useState('');
   
   
@@ -45,6 +47,11 @@ const Firstpage = () => {
     setSelectedOption(selectedOption);
   };
 
+  const Universities = ()=>{
+    localStorage.setItem('universities', JSON.stringify(selectedOption));
+    console.log(selectedOption.value)
+  }
+
   const mainBG = {
     backgroundImage: `url('${randomImage}')`,
     backgroundSize: 'cover', // or 'contain' based on your preference
@@ -53,6 +60,9 @@ const Firstpage = () => {
     width: '100%',
     height:'100%'
   };
+  
+
+
 
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   const Signout= async() => {
@@ -148,7 +158,7 @@ let tipComponent = null;
         placeholder="Search for your School..."
         isClearable
       />
-<NavLink to='/home'><button className="search-button p-2 bg-[#FFD700] border-2 rounded-md border-black" onClick={() => console.log(selectedOption)}>Search</button>
+<NavLink to='/home'><button className="search-button p-2 bg-[#FFD700] border-2 rounded-md border-black" onClick={Universities}>Search</button>
 </NavLink></div>
         <div className='m-4 mt-[2rem] flex flex-col gap-4 '>
           <span className='text-4xl text-bold text-[#D27681]'>
@@ -193,7 +203,7 @@ let tipComponent = null;
         placeholder="Search for your school..."
         isClearable
       />
-<NavLink to='/home'><button className="search-button p-2 bg-[#FFD700] border-2 rounded-md border-black" onClick={() => console.log(selectedOption)}>Search</button>
+<NavLink to='/home'><button className="search-button p-2 bg-[#FFD700] border-2 rounded-md border-black" onClick={Universities}>Search</button>
 </NavLink></div></div>
 <div className='  mt-[3rem] flex flex-col gap-4 '><span className='text-[2rem] text-bold text-[#D27681]'>do business with your neighbours and colleagues through campusbuy.</span>
 <p className='text-xl text-white'>the most reliable platform for university, polytechnic, monotechnic and all tertiary institutions campus trading</p></div>

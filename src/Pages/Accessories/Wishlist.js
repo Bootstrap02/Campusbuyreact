@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios'
 import { Wishlistcards } from '../../Components/Productcards';
 import { Productcard } from '../../Components/Productcards';
 import { Wishlistmobilecards } from '../../Components/Productcards';
@@ -21,6 +22,38 @@ const Wishlist = () => {
     setIsCheckedList(newIsCheckedList);
     setIsCheckedAll(newIsCheckedList.every((isChecked) => isChecked));
   };
+
+  const storedUserData = JSON.parse(localStorage.getItem('userData')); 
+const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/getwishlist'
+const axiosInstance = axios.create({
+  baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+  headers: {
+    'Content-Type': 'application/json',
+    // Other default headers can be added here
+  },
+});
+
+// Function to set JWT token in the headers
+const setAuthToken = (token) => {
+  if (token) {
+    axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+  } else {
+    delete axiosInstance.defaults.headers.common['Authorization'];
+  }
+};
+
+// Use this function to set the token when the user logs in or the token is available
+if (storedUserData && storedUserData.accessToken){
+  setAuthToken(storedUserData.accessToken);
+}
+// Now, you can use axiosInstance for your requests with the token included in the headers
+
+  useEffect(() => {
+    const getWishlist = async() => {
+    const response = await axiosInstance.get(WISHLIST_API_KEY)
+    console.log(response.data);
+    }
+  },[])
 
   return (
     <div>

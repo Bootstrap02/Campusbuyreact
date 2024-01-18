@@ -60,8 +60,9 @@ export const Productdropdowns= ()=> {
   };
   
   // Use this function to set the token when the user logs in or the token is available
-  setAuthToken(storedUserData.accessToken);
-  
+  if (storedUserData && storedUserData.accessToken){
+    setAuthToken(storedUserData.accessToken);
+  }  
   // Now, you can use axiosInstance for your requests with the token included in the headers
     
     const moveForward = async (e)=> {
@@ -219,7 +220,7 @@ export const Productdropdowns= ()=> {
 
 <div className='flex m-2 p-1 items-center  border-2 rounded-sm  border-gray-400'>
 <div className="input-group-prepend">
-<label className="input-group-text" for="inputGroupSelect01"><strong>Person</strong></label>
+<label className="input-group-text" for="inputGroupSelect01"><strong>Status</strong></label>
 </div>
 <Select
         name='person' 

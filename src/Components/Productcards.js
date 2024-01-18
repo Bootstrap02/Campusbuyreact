@@ -1,10 +1,12 @@
 import React, {useState} from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import images from '../Constants/images.js';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import { MdCancel } from "react-icons/md";
 import { IoMdCloudDone } from "react-icons/io";
 import {Postproduct} from './Postproduct';
+
 
 const truncateDescription = (description, wordLimit) => {
   const words = description.split(' ');
@@ -16,7 +18,55 @@ const truncateDescription = (description, wordLimit) => {
 
 
 
+
 export const Productcards = () => {
+
+  const navigate= useNavigate();
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+  
+  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }
+  
+  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+  
+  
+  const addWishlist = async()=>{
+    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+    const Products = accessedToken?._id;
+  if (!accessedToken) {
+    setTimeout(() => {
+      navigate('/signin');
+    }, 3000);
+  } else {
+  const response = await axiosInstance.put(WISHLIST_API_KEY , Products._id);
+  console.log(response.data);
+  }
+  
+  }
+  
+
+
   const Productcard = images.Card.map((Product) => {
     const truncatedDescription = truncateDescription(Product.description,25);
 
@@ -35,8 +85,10 @@ export const Productcards = () => {
             <p className="card-location"><strong>Location:</strong> {Product.location}</p>
             <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
             <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
-            <NavLink to={`/productpage/${Product?._id}/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
-          </div>
+<div className='flex justify-between'>
+              <NavLink to={`/productpage/${Product?._id}/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
+            <NavLink onClick={addWishlist} className="btn btn-secondary">Add to Wishlist</NavLink>
+</div>          </div>
         </div>
       </div>
     );
@@ -46,6 +98,52 @@ export const Productcards = () => {
 };
 
 export const Productcard = () => {
+
+  const navigate= useNavigate();
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+  
+  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+  
+  
+  const addWishlist = async()=>{
+    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+    const Products = accessedToken?._id;
+  if (!accessedToken) {
+    setTimeout(() => {
+      navigate('/signin');
+    }, 3000);
+  } else {
+  const response = await axiosInstance.put(WISHLIST_API_KEY , Products._id);
+  console.log(response.data);
+  }
+  
+  }
+  
+
+
+
   const Productcard = images.Card.map((Product) => {
     const truncatedDescription = truncateDescription(Product.description,25);
 
@@ -64,8 +162,10 @@ export const Productcard = () => {
             <p className="card-location"><strong>Location:</strong> {Product.location}</p>
             <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
             <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
-            <NavLink to={`/productpage/${Product?._id}/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
-          </div>
+<div className='flex justify-between'>
+              <NavLink to={`/productpage/${Product?._id}/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
+            <NavLink onClick={addWishlist} className="btn btn-secondary">Add to Wishlist</NavLink>
+</div>          </div>
         </div>
       </div>
     );
@@ -75,6 +175,52 @@ export const Productcard = () => {
 };
 
 export const Mobileproductcard = () => {
+
+  const navigate= useNavigate();
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+  
+  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+  
+  
+  const addWishlist = async()=>{
+    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+    const Products = accessedToken?._id;
+  if (!accessedToken) {
+    setTimeout(() => {
+      navigate('/signin');
+    }, 3000);
+  } else {
+  const response = await axiosInstance.put(WISHLIST_API_KEY , Products._id);
+  console.log(response.data);
+  }
+  
+  }
+  
+
+
+
   const Productcard = images.Card.map((Product) => {
     const truncatedDescription = truncateDescription(Product.description,25);
 
@@ -94,8 +240,10 @@ export const Mobileproductcard = () => {
             <p className="card-location"><strong>Location:</strong> {Product.location}</p>
             <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
             <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
+<div className='flex justify-between'>
             <NavLink to={`/productpage/${Product?._id}/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
-          </div>
+            <NavLink onClick={addWishlist} className="btn btn-secondary">Add to Wishlist</NavLink>
+</div>          </div>
         </div>
         </div>
       </div>

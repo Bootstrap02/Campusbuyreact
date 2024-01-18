@@ -9,36 +9,58 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 
 const Home = () => { 
-  const [categories, setCategories]= useState([]);
-  const UNIVERSITIES_API_KEY = 'https://campusbuy.onrender.com/getuniversities'
-  const CATEGORIES_API_KEY = 'https://campusbuy.onrender.com/getcategories'
- 
+  const universities = JSON.parse(localStorage.getItem('universities'));
+  const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
+  
+
    const API_KEY=[
-    {APARTMENTS_API_KEY : 'https://campusbuy.onrender.com/getproducts?category=Apartments'},
-   {PHONES_API_KEY :'https://campusbuy.onrender.com/getproducts?category=Phones'},
-   {BEDS_AND_FURNITURES_API_KEY :'https://campusbuy.onrender.com/getproducts?category=Beds and Furnitures'},
-   {LAPTOPS_API_KEY: 'https://campusbuy.onrender.com/getproducts?category=Laptops'},
-   {GENERATORS_API_KEY: 'https://campusbuy.onrender.com/getproducts?category=Generators'},
-   {TUTORIALS_API_KEY: 'https://campusbuy.onrender.com/getproducts?category=Tutorials'},
-   {HAIRS_AND_WIGS_API_KEY: 'https://campusbuy.onrender.com/getproducts?category=Hairs and Wigs'},
-   {CLOTHES_API_KEY: 'https://campusbuy.onrender.com/getproducts?category=Clothes'},
-   {ELECTRICAL_APPLIANCES_API_KEY : 'https://campusbuy.onrender.com/getproducts?category=Electrical Appliances'},
-   {TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY : 'https://campusbuy.onrender.com/getproducts?category=Textbooks, Handouts and Materials'},
-    {ALL_PRODUCTS_API_KEY : 'https://campusbuy.onrender.com/getproducts'},
+    {APARTMENTS_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Apartments`},
+   {PHONES_API_KEY :`https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Phones`},
+   {BEDS_AND_FURNITURES_API_KEY :`https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Beds and Furnitures`},
+   {LAPTOPS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Laptops`},
+   {GENERATORS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Generators`},
+   {TUTORIALS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Tutorials`},
+   {HAIRS_AND_WIGS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Hairs and Wigs`},
+   {CLOTHES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Clothes`},
+   {ELECTRICAL_APPLIANCES_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Electrical Appliances`},
+   {TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Textbooks, Handouts and Materials`},
+    {ALL_PRODUCTS_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}`},
    ]
 
    const dispatch = useDispatch()
   const getCategory = (category)=> dispatch({ type:'GET_CATEGORY', category : category })
-  const getSchools = (university)=> dispatch({ type:'GET_UNIVERSITIES', schools : university })
-  const sendCategories =(categories)=> dispatch({ type:'SEND_CATEGORIES', categories : categories })
+  const sendTrendingProducts = (trendingProducts)=> dispatch({ type:'SEND_TRENDING_PRODUCTS', trendingProducts : trendingProducts })
   const returnedCategory= useSelector(state => state.category.category)
+
+
+useEffect(()=>{
+  if (!universities){
+    localStorage.setItem(universities, JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+
+  }
+  const  trendingProducts = async()=>{
+    try{
+        const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+        if (response.data) {
+          sendTrendingProducts(response.data)
+          console.log(response.data);
+      
+        }
+  }catch (error){
+                console.error('Error fetching trending products:', error);
+  }
+  }
+  trendingProducts()
+},[])
+  
+
 
 
     const fetchCategories = async (categoryApi) => {
       try {
         const response = await axios.get(categoryApi);
-        setCategories(response.data);
         getCategory(response.data); // Pass the updated data directly
+        console.log(response.data)
       } catch (error) {
         console.error('Error fetching categories:', error);
         // Handle error as needed

@@ -78,8 +78,9 @@ const [loading, setLoading] = useState(false);
   };
   
   // Use this function to set the token when the user logs in or the token is available
-  setAuthToken(storedUserData.accessToken);
-  
+  if (storedUserData && storedUserData.accessToken){
+    setAuthToken(storedUserData.accessToken);
+  }  
   // Now, you can use axiosInstance for your requests with the token included in the headers
   
   const updateUser = async (e) => {

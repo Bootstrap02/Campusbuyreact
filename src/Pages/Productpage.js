@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, NavLink, useNavigate } from 'react-router-dom';
 import images from '../Constants/images';
+import axios from 'axios';
 import { Callbackmodals, Messagemodals } from '../Components/Productmodals';
 import { Mobileproductpage } from '../Components/Mobileproductpage';
 import Promoproducts from '../Components/Promoproducts';
@@ -49,6 +50,49 @@ const Productpage = () => {
   const closeCallbackModals = () => {
     setCallbackModals(false);
   };
+
+  const navigate= useNavigate();
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+  
+  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+  
+  
+  const addWishlist = async()=>{
+    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+    const Products = accessedToken?._id;
+  if (!accessedToken) {
+    setTimeout(() => {
+      navigate('/signin');
+    }, 3000);
+  } else {
+  const response = await axiosInstance.put(WISHLIST_API_KEY , Products._id);
+  console.log(response.data);
+  }
+  
+  }
+
 
   const { _id, title } = useParams();
   const findProduct = images.Card.find((product) => product.title === title);
@@ -103,13 +147,15 @@ const Productpage = () => {
                 <div className="m-1">Brand: {findProduct.brand}</div>
                 <div className="m-1">Location: {findProduct.location}</div>
                 <div className="m-1">Remaining Stock: {findProduct.stock}</div>
-                <div className="product-price d-flex gap-2 m-1 align-items-center">
+                <div className='flex justify-between'><div className="product-price d-flex gap-2 m-1 align-items-center">
                   Price:
                   <div className="text-2xl flex gap-2 text-[#5C1818]">
                     <TbCurrencyNaira className="naira" />
                     <h3 className="card-price-text text-2xl">{findProduct.price}</h3>
                   </div>
                 </div>
+                <NavLink onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</NavLink></div>
+
                 <div className="m-1">Sold: {findProduct.amountSold}</div>
                 <div className="m-1">{findProduct.description}</div>
               </div>
