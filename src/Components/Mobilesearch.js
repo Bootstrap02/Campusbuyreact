@@ -9,10 +9,14 @@ import { RiArrowUpDownLine } from "react-icons/ri";
 
 
 const Mobilesearch = ()=> {
+
+  const university = JSON.parse(localStorage.getItem('universities'));
+
+
     return(
-        <div className='w-[100%] mt-[17rem]'>
-            <div className='bg-[#f5f5f5] shadow-sm my-2'>
-          <div className='bg-black text-white text-xl p-2 m-1 text-center'><h2>Other Products in this Category</h2></div>
+        <div className='w-[100%] mt-[18rem] mb-[2.5rem]'>
+            <div className='bg-[#f5f5f5] shadow-sm my-4'>
+          <div className='bg-black text-white text-xl p-2 m-1 text-center'><h2>Check out Products in other Categories</h2></div>
           <div className="flex gap-2 flex-wrap m-2 justify-center">
     {Mobile.map((mobile) => (
      <div className="w-[30%]">
@@ -26,7 +30,7 @@ const Mobilesearch = ()=> {
   </div>
         </div>
         <div>
-          <div className='text-xl text-bold text-center pb-2 mb-2' style={{borderBottom:'solid gray 1px'}}><h1><strong>Mobile Phones in Unilag</strong></h1></div>
+          <div className='text-xl text-bold text-center pb-2 mb-2' style={{borderBottom:'solid gray 1px'}}><h1><strong>Mobile Phones in {university.value}</strong></h1></div>
          <div className='mb-3'>
          <div className='my-2 text-bold text-center text-xl'><strong>Filter</strong></div>
          <div className='flex  shadow-lg items-start justify-between'>
@@ -56,9 +60,12 @@ const Mobilesearch = ()=> {
   <div className='flex gap-2 justify-center items-center'><span  className='text-white rounded-sm border p-2 m-1 text-sm'>  Brand</span></div>
   </button>
   <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-    <li><Link className="dropdown-item " to="/account">Account</Link></li>
-    <li><Link className="dropdown-item " to="/settings">Settings</Link></li>
-    <li><Link className="dropdown-item " to="#">Sign up/Sign in</Link></li>
+    <li><Link className="dropdown-item " to="/account">Apple</Link></li>
+    <li><Link className="dropdown-item " to="/settings">Samsung</Link></li>
+    <li><Link className="dropdown-item " to="#">Infinix</Link></li>
+    <li><Link className="dropdown-item " to="#">Techno</Link></li>
+    <li><Link className="dropdown-item " to="#">Nokia</Link></li>
+    <li><Link className="dropdown-item " to="#">Xiaomi</Link></li>
   </ul>
 </div>
           <div class="col-3 dropdown">
@@ -66,9 +73,9 @@ const Mobilesearch = ()=> {
   <div className='flex gap-2 justify-center items-center'><span  className='text-white rounded-sm border p-2 m-1 text-sm'>  Condition</span></div>
   </button>
   <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-    <li><Link className="dropdown-item " to="/account">Account</Link></li>
-    <li><Link className="dropdown-item " to="/settings">Settings</Link></li>
-    <li><Link className="dropdown-item " to="#">Sign up/Sign in</Link></li>
+    <li><Link className="dropdown-item " to="/account">New</Link></li>
+    <li><Link className="dropdown-item " to="/settings">Refurbished</Link></li>
+    <li><Link className="dropdown-item " to="#">Used</Link></li>
   </ul>
 </div>
           </div>
@@ -86,7 +93,9 @@ const Mobilesearch = ()=> {
   <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton1">
     <li><Link className="dropdown-item " to="/account">Recommended</Link></li>
     <li><Link className="dropdown-item " to="/settings">Lowest to Highest</Link></li>
-    <li><Link className="dropdown-item " to="#">Sign up/Sign in</Link></li>
+    <li><Link className="dropdown-item " to="/settings">Highest to Lowest</Link></li>
+    <li><Link className="dropdown-item " to="/settings">Oldest to Newest</Link></li>
+    <li><Link className="dropdown-item " to="#">Newest to Oldest</Link></li>
   </ul>
 </div>
           </div>

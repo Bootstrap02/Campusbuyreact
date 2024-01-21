@@ -2,13 +2,14 @@ import React, {useState, useEffect} from 'react';
 import { useSelector, useDispatch } from 'react-redux'; 
 import axios from 'axios';
 import { NavLink, Link } from 'react-router-dom';
-import { Productcards, Mobileproductcard } from '../Components/Productcards.js';
+import { Trendingproductscards, Mobiletrendingproductscards } from '../Components/Productcards.js';
 import {Mobile} from "../Constants/Hardjson.js"; 
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 
 
 const Home = () => { 
+ 
   const universities = JSON.parse(localStorage.getItem('universities'));
   const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
   
@@ -31,23 +32,24 @@ const Home = () => {
   const getCategory = (category)=> dispatch({ type:'GET_CATEGORY', category : category })
   const sendTrendingProducts = (trendingProducts)=> dispatch({ type:'SEND_TRENDING_PRODUCTS', trendingProducts : trendingProducts })
   const returnedCategory= useSelector(state => state.category.category)
+  const trendingProducts= useSelector(state => state.trendingProducts.trendingProducts)
 
 
 useEffect(()=>{
-  if (!universities){
-    localStorage.setItem(universities, JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
-
-  }
   const  trendingProducts = async()=>{
     try{
+        if (!universities){
+         await localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+      console.log(universities)
+        }else{
         const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
         if (response.data) {
-          sendTrendingProducts(response.data)
-          console.log(response.data);
-      
+          sendTrendingProducts(response.data.data)
+          console.log(response.data.data);
+        }
         }
   }catch (error){
-                console.error('Error fetching trending products:', error);
+       console.error('Error fetching trending products:', error);
   }
   }
   trendingProducts()
@@ -108,6 +110,7 @@ let tipComponent = null;
     tipComponent = <Bulkgoodstips closeTips={closeTips} />;
   }
 
+  console.log(typeof trendingProducts)
   
   return (
     <div className='container '>
@@ -226,12 +229,12 @@ let tipComponent = null;
       </div>
     <section className=' product-listings m-2 p-2 max-lg:hidden'>
     <div className=' w-[100%] flex-wrap flex justify-center '>
-    <Productcards/>
+    <Trendingproductscards/>
     </div>
     </section>
     <section className=' product-listings  flex-col justify-start items-center  hidden max-lg:flex'>
     <div className=' w-[100%]   justify-center   max-lg:flex-col'>
-    <Mobileproductcard/>
+    <Mobiletrendingproductscards/>
     </div>
     </section>
     </div>

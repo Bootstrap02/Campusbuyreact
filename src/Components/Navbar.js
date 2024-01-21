@@ -19,6 +19,8 @@ const Navbar = () => {
   const [prevScrollPos, setPrevScrollPos] = useState(0);
   const [modals, setModals] = useState(false);
   const [successMessage, setSuccessMessage] = useState(false);
+  const university = JSON.parse(localStorage.getItem('universities'));
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -50,7 +52,11 @@ const Navbar = () => {
 
     setPrevScrollPos(currentScrollPos);
   };
-
+  const changeSchool = (selectedOption) => {
+    localStorage.setItem("universities", JSON.stringify(selectedOption));
+    console.log(selectedOption?.value);
+  };
+  
   useEffect(() => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -225,16 +231,17 @@ const Loggedin= async() => {
             <div>
             <input type="text" placeholder="Search for your product. eg. Laptops" className="border-none rounded-sm w-full my-2 p-2"/>
             <div class="input-group my-2" style={{zIndex: "3000"}} >
-            <Select className='w-[100%]  rounded-md border-2 border-black' 
-        value={selectedOption}
-        onChange={handleChange}
-        options={universities.map((university) => ({
-          value: university.title,
-          label: university.title,
-        }))}
-        placeholder="Search for your school"
-        isClearable
-      />
+            <Select
+  className='w-[100%] rounded-md border-2 border-black'
+  value={selectedOption}
+  onChange={changeSchool}
+  options={universities.map((university) => ({
+    value: university.title,
+    label: university.title,
+  }))}
+  placeholder="Search for your school"
+  isClearable
+/>
 </div>
             <button className="mobile-submit-button rounded-sm p-2 bg-green-700 border">Search</button>
             </div>

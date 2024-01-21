@@ -27,6 +27,8 @@ const Header = () => {
   const [successMessage, setSuccessMessage] = useState(false);
   const navigate = useNavigate();
   const dispatch = useDispatch()
+  const university = JSON.parse(localStorage.getItem('universities'));
+
 
   const openSuccessMessage = () => {
     setSuccessMessage('Product posted !');
@@ -44,6 +46,11 @@ const Header = () => {
     setModals(false);
   };
 
+  const changeSchool = (selectedOption) => {
+    localStorage.setItem("universities", JSON.stringify(selectedOption));
+    console.log(selectedOption?.value);
+  };
+  
 
 
   const handleScroll = () => {
@@ -138,7 +145,7 @@ const Loggedin= async() => {
       <div className='container-xxl'>
         <div className='row'>
           <div className='col-3 text-center'>
-            <NavLink to='/firstpage' className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'>
+            <NavLink to={`/search/${university.value}`} className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'>
             <MdLocalShipping className='header-react-icons'/><span  className=' text-white'>  Logistics</span></NavLink>
             <p className='text-secondary mb-0'>Let's bring your order to your doorpost</p>
           </div>
@@ -154,18 +161,18 @@ const Loggedin= async() => {
           </div>
           <div className='col-md-3 search-for-schools'>
           <div className="search-container flex w-[100%]">
-      <Select className='w-[100%]  rounded-md border-2 border-black'
-        value={selectedOption}
-        onChange={handleChange}
-        options={universities.map((university) => ({
-          value: university.title,
-          label: university.title,
-        }))}
-        placeholder="Search for your school"
-        isClearable
-      />
-<NavLink to='/home'><button className="search-button p-2 bg-[#FFD700] border-2 rounded-md border-black" onClick={() => console.log(selectedOption)}>Search</button>
-</NavLink></div>
+          <Select
+  className='w-[100%] rounded-md border-2 border-black'
+  value={selectedOption}
+  onChange={changeSchool}
+  options={universities.map((university) => ({
+    value: university.title,
+    label: university.title,
+  }))}
+  placeholder="Search for your school"
+  isClearable
+/>
+</div>
       <p className='text-white text-center mb-0'>Search for new School</p>
           </div>
         </div>

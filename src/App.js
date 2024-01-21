@@ -9,13 +9,8 @@ import Contact from './Pages/Contact';
 import {Signup, Signin, Forgotpassword, Resetpassword} from './Pages/Signup';
 import Mainpage from './Pages/Accessories/Mainpage';
 import FAQs from './Pages/FAQs';
-// import Account from './Pages/Accessories/Account'
-// import Wishlist from './Pages/Accessories/Wishlist'
-// import Messages from './Pages/Accessories/Messages'
-// import Notifications from './Pages/Accessories/Notifications'
-// import Callbacks from './Pages/Accessories/Callbacks'
-import Help from './Pages/Help';
-import Productpage from './Pages/Productpage';
+
+import { Trendingproductpage, Productpage } from './Pages/Productpage';
 import Newproduct from './Pages/Newproduct';
  import Firstpage from './Pages/Firstpage';
 
@@ -26,12 +21,9 @@ function App() {
     <Routes>
       <Route path="/" element={<Firstpage />}/>
         <Route path="/" element={<Layout />}>
-          <Route path="/home" element= {<Home />}/>
-          
-          <Route path='/search' element= {<Search />}/>
-          
-          
-          {/* <Route path='/help' element= {<Help />}/> */}
+          <Route path="/home" element= {<Home />}/> 
+          <Route path='/search/:title' element= {<Search />}/>          
+<Route path='/trendingproductpage/:id/:title' element={<Trendingproductpage />}/>
 <Route path='/productpage/:id/:title' element={<Productpage />}/>
 <Route path='/newproduct/:id/:title' element={<Newproduct />}/>
         </Route>
@@ -43,11 +35,6 @@ function App() {
         <Route path='/about' element= {<About />}/>
         <Route path='/contact' element= {<Contact />}/>
         <Route path='/faqs' element= {<FAQs />}/>
-        {/* <Route path='/mainpage/account' element= {<Account/>}/>
-        <Route path='/mainpage/wishlist' element= {<Wishlist />}/>
-        <Route path='/mainpage/messages' element= {<Messages />}/>
-        <Route path='/mainpage/notifications' element= {<Notifications />}/>
-        <Route path='/mainpage/callbacks' element= {<Callbacks />}/> */}
     </Routes>
     </BrowserRouter>
     </>

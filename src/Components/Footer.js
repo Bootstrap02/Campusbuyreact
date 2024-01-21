@@ -12,7 +12,8 @@ import { MdAddIcCall } from "react-icons/md";
 const Footer = () => {
 
   const [categories, setCategories]= useState([]);
- 
+  const university = JSON.parse(localStorage.getItem('universities'));
+
   const API_KEY=[
    {APARTMENTS_API_KEY : 'https://campusbuy.onrender.com/getproducts?category=Apartments'},
   {PHONES_API_KEY :'https://campusbuy.onrender.com/getproducts?category=Phones'},
@@ -175,7 +176,7 @@ const Footer = () => {
         }`}>
     <div className="upper-mobile-links flex gap-2 m-2 p-2 justify-between items-center">
             <div><NavLink className='flex  flex-col gap-1 justify-center items-center'><MdHome className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Home</span></NavLink></div>           
-            <div><NavLink to= '/firstpage' className='flex  flex-col gap-1 justify-center items-center'><MdLocalShipping className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Logistics</span></NavLink></div>
+            <div><NavLink to={`/search/${university.value}`} className='flex  flex-col gap-1 justify-center items-center'><MdLocalShipping className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Logistics</span></NavLink></div>
             <div><NavLink className='flex  flex-col gap-1 justify-center items-center'><MdPayments className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Excro Payment</span></NavLink></div>
             <div><NavLink className='flex  flex-col gap-1 justify-center items-center'><TbPremiumRights  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Premium Services</span></NavLink></div>
             <div><NavLink to='/contact' className='flex  flex-col gap-1 justify-center items-center'><MdAddIcCall  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Contact</span></NavLink></div>
