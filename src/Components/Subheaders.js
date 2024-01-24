@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {NavLink, Link, useNavigate} from 'react-router-dom';
 import { RiAccountPinBoxFill } from "react-icons/ri";
 import { IoMdNotifications } from "react-icons/io";
@@ -8,6 +8,8 @@ import { BsFillQuestionCircleFill } from "react-icons/bs";
 import { TbWorld } from "react-icons/tb";
 import {Postproduct} from './Postproduct'
 import {BsSearch} from 'react-icons/bs';
+import axios from 'axios';
+import { useDispatch } from 'react-redux';
 import { MdCancel } from "react-icons/md";
 import { IoMdCloudDone } from "react-icons/io";
 
@@ -41,9 +43,13 @@ export const Firstheader = ()=> {
 
 export const Miniheader = ()=> {
    
+  const dispatch =  useDispatch();
   const navigate= useNavigate();
   const [modals, setModals] = useState(false);
   const [successMessage, setSuccessMessage] = useState(false);
+  const [searchValue, setSearchValue] = useState('');
+  const university = JSON.parse(localStorage.getItem('universities'));
+  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
 
   const openSuccessMessage = () => {
     setSuccessMessage('Product posted sent!');
@@ -53,9 +59,32 @@ export const Miniheader = ()=> {
     setSuccessMessage(false);
   };
 
+  useEffect(() => {
+    if (!university){
+    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+   console.log(university)
+    }
+  }, [])
+
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
+  const handleSearchChange = (e) => {
+    setSearchValue(e.target.value);
+  };
 
+  const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+  const moveForward = async () => {
+    try {
+      const response = await axios.get(SEARCH_API_KEY);
+      await sendSearchKeyword(searchValue)
+      console.log(SEARCH_API_KEY)
+      console.log(response.data);
+      await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+      navigate(`/search/${university.value}/${searchValue}`);
+    } catch (error) {
+      console.error('Error moving forward:', error);
+    }
+  };
 
   const openModals = () => {
     setModals(true);
@@ -84,12 +113,22 @@ export const Miniheader = ()=> {
       <Link><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></Link>
     </div>
     <div className='col-4'>
-    <div className="input-group mb-3">
-<input type="text" className="form-control py-2" placeholder="Search for Product here..." aria-label="Search for Product here..." aria-describedby="basic-addon2"/>
-<span className="input-group-text p-3" id="basic-addon2">
-<BsSearch className='fs-6'/></span>
+        <div className='input-group mb-3'>
+          <input
+            type='text'
+            className='form-control py-2'
+            placeholder='Search for Product here...'
+            aria-label='Search for Product here...'
+            aria-describedby='basic-addon2'
+            value={searchValue}
+            onChange={handleSearchChange}
+          />
+          <button  onClick={moveForward} className='input-group-text p-3' id='basic-addon2'>
+            <BsSearch className='fs-6' />
+          </button>
+        </div>
 </div>
-</div>
+
 
     <div className='col-6'>
       <div className='row '>

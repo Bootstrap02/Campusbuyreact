@@ -22,7 +22,7 @@ function App() {
       <Route path="/" element={<Firstpage />}/>
         <Route path="/" element={<Layout />}>
           <Route path="/home" element= {<Home />}/> 
-          <Route path='/search/:title' element= {<Search />}/>          
+          <Route path='/search/:university/:title' element= {<Search />}/>          
 <Route path='/trendingproductpage/:id/:title' element={<Trendingproductpage />}/>
 <Route path='/productpage/:id/:title' element={<Productpage />}/>
 <Route path='/newproduct/:id/:title' element={<Newproduct />}/>

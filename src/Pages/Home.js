@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux'; 
 import axios from 'axios';
 import { NavLink, Link } from 'react-router-dom';
@@ -9,7 +10,8 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 
 const Home = () => { 
- 
+
+
   const universities = JSON.parse(localStorage.getItem('universities'));
   const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
   
@@ -28,12 +30,8 @@ const Home = () => {
     {ALL_PRODUCTS_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}`},
    ]
 
-   const dispatch = useDispatch()
-  const getCategory = (category)=> dispatch({ type:'GET_CATEGORY', category : category })
-  const sendTrendingProducts = (trendingProducts)=> dispatch({ type:'SEND_TRENDING_PRODUCTS', trendingProducts : trendingProducts })
-  const returnedCategory= useSelector(state => state.category.category)
-  const trendingProducts= useSelector(state => state.trendingProducts.trendingProducts)
-
+   const dispatch = useDispatch();
+   const navigate = useNavigate();
 
 useEffect(()=>{
   const  trendingProducts = async()=>{
@@ -44,7 +42,7 @@ useEffect(()=>{
         }else{
         const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
         if (response.data) {
-          sendTrendingProducts(response.data.data)
+          localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
           console.log(response.data.data);
         }
         }
@@ -58,13 +56,19 @@ useEffect(()=>{
 
 
 
-    const fetchCategories = async (categoryApi) => {
+const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+
+
+    const fetchCategories = async (category, categoryApi) => {
       try {
         const response = await axios.get(categoryApi);
-        getCategory(response.data); // Pass the updated data directly
+        await sendSearchKeyword(category);
         console.log(response.data)
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+        navigate(`/search/${universities.value}/${category}`);
       } catch (error) {
         console.error('Error fetching categories:', error);
+        alert("No Products in this category yet")
         // Handle error as needed
       }
     };
@@ -110,7 +114,6 @@ let tipComponent = null;
     tipComponent = <Bulkgoodstips closeTips={closeTips} />;
   }
 
-  console.log(typeof trendingProducts)
   
   return (
     <div className='container '>
@@ -125,26 +128,26 @@ let tipComponent = null;
 </div>
             <h2 className='header text-xl'><strong>Our Hot Categories</strong></h2>
             <div className='flex flex-col gap-1'>
-             <p><NavLink onClick={()=>{fetchCategories(API_KEY[0].APARTMENTS_API_KEY)  
-              console.log(returnedCategory)}} className='text'>Apartments</NavLink></p>
-             <p><NavLink onClick={()=>{fetchCategories(API_KEY[1].PHONES_API_KEY)  
-              console.log(returnedCategory)}} className='text'>Phones</NavLink></p>
-             <p><NavLink onClick={()=>{fetchCategories(API_KEY[2].LAPTOPS_API_KEY)  
-              console.log(returnedCategory)}} className='text'>Laptops</NavLink></p>
-             <p><NavLink onClick={()=>{fetchCategories(API_KEY[3].BEDS_AND_FURNITURES_API_KEY)  
-              console.log(returnedCategory)}} className='text'>Beds and Furnitures</NavLink></p>
-             <p><NavLink onClick={()=>{fetchCategories(API_KEY[4].CLOTHES_API_KEY)  
-              console.log(returnedCategory)}} className='text'>Clothes</NavLink></p>
-             <p><NavLink onClick={()=>{fetchCategories(API_KEY[5].HAIRS_AND_WIGS_API_KEY)  
-              console.log(returnedCategory)}} className='text'>Hairs and Wigs</NavLink></p>
-             <p><NavLink onClick={()=>{fetchCategories(API_KEY[6].TUTORIALS_API_KEY)  
-              console.log(returnedCategory)}} className='text'>Tutorials</NavLink></p>
-             <p><NavLink onClick={()=>{fetchCategories(API_KEY[7].GENERATORS_API_KEY)  
-              console.log(returnedCategory)}} className='text'>Generators</NavLink></p>
-             <p><NavLink onClick={()=>{fetchCategories(API_KEY[8].ELECTRICAL_APPLIANCES_API_KEY)  
-              console.log(returnedCategory)}} className='text'>Eletrical Appliances</NavLink></p>
-             <p><NavLink onClick={()=>{fetchCategories(API_KEY[9].TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY)  
-              console.log(returnedCategory)}} className='text'>Textbooks, Handouts and Materials</NavLink></p>
+             <p><NavLink onClick={()=>
+             {fetchCategories("Apartments",API_KEY[0].APARTMENTS_API_KEY)}} className='text'>Apartments</NavLink></p>
+             <p><NavLink onClick={()=>
+             {fetchCategories("Phones",API_KEY[1].PHONES_API_KEY)}} className='text'>Phones</NavLink></p>
+             <p><NavLink onClick={()=>
+             {fetchCategories("Laptops",API_KEY[2].LAPTOPS_API_KEY)}} className='text'>Laptops</NavLink></p>
+             <p><NavLink onClick={()=>
+             {fetchCategories("Beds",API_KEY[3].BEDS_AND_FURNITURES_API_KEY)}} className='text'>Beds and Furnitures</NavLink></p>
+             <p><NavLink onClick={()=>
+             {fetchCategories("Clothes",API_KEY[4].CLOTHES_API_KEY)}} className='text'>Clothes</NavLink></p>
+             <p><NavLink onClick={()=>
+             {fetchCategories("Hairs",API_KEY[5].HAIRS_AND_WIGS_API_KEY)}} className='text'>Hairs and Wigs</NavLink></p>
+             <p><NavLink onClick={()=>
+             {fetchCategories("Tutorials",API_KEY[6].TUTORIALS_API_KEY)}} className='text'>Tutorials</NavLink></p>
+             <p><NavLink onClick={()=>
+             {fetchCategories("Generators",API_KEY[7].GENERATORS_API_KEY)}} className='text'>Generators</NavLink></p>
+             <p><NavLink onClick={()=>
+             {fetchCategories("Electriacal Applsinces",API_KEY[8].ELECTRICAL_APPLIANCES_API_KEY)}} className='text'>Eletrical Appliances</NavLink></p>
+             <p><NavLink onClick={()=>
+             {fetchCategories("Textbooks",API_KEY[9].TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY)}} className='text'>Textbooks, Handouts and Materials</NavLink></p>
             </div>
             </div>
             <div>

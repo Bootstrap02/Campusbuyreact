@@ -7,6 +7,7 @@ import { MdOutlineHelp } from "react-icons/md";
 import { MdCancel } from "react-icons/md";
 import { IoMdCloudDone } from "react-icons/io";
 import {Postproduct} from './Postproduct';
+import axios from 'axios';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom'; 
 import Select from 'react-select';
@@ -18,8 +19,12 @@ const Navbar = () => {
   const [scrollDirection, setScrollDirection] = useState("up");
   const [prevScrollPos, setPrevScrollPos] = useState(0);
   const [modals, setModals] = useState(false);
-  const [successMessage, setSuccessMessage] = useState(false);
+  const [searchValue, setSearchValue] = useState('');
   const university = JSON.parse(localStorage.getItem('universities'));
+
+  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+
+  const [successMessage, setSuccessMessage] = useState(false);
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -40,6 +45,10 @@ const Navbar = () => {
     setModals(false);
   };
 
+  const handleSearchChange = (e) => {
+    setSearchValue(e.target.value);
+  };
+
 
   const handleScroll = () => {
     const currentScrollPos = document.documentElement.scrollTop;
@@ -52,12 +61,29 @@ const Navbar = () => {
 
     setPrevScrollPos(currentScrollPos);
   };
-  const changeSchool = (selectedOption) => {
-    localStorage.setItem("universities", JSON.stringify(selectedOption));
-    console.log(selectedOption?.value);
-  };
   
+  
+  const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+  const moveForward = async () => {
+    try {
+      const response = await axios.get(SEARCH_API_KEY);
+      await sendSearchKeyword(searchValue);
+      console.log(SEARCH_API_KEY)
+      console.log(response.data);
+      await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+      navigate(`/search/${university.value}/${searchValue}`);
+    } catch (error) {
+      alert("No products found!")
+      console.error('Error moving forward:', error);
+    }
+  };
+
+
   useEffect(() => {
+    if (!university){
+     localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+   console.log(university)
+    }
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [prevScrollPos]);
@@ -104,10 +130,16 @@ const Loggedin= async() => {
 }
 
   const [selectedOption, setSelectedOption] = useState(null);
-  const handleChange = (selectedOption) => {
-    setSelectedOption(selectedOption);
+  const changeSchool = (selectedOption) => {
+    if(selectedOption){
+  setSelectedOption(selectedOption);
+    localStorage.setItem("universities", JSON.stringify(selectedOption));
+    console.log(selectedOption?.value);
+    console.log(university.value)
+    }else{
+      localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+    }
   };
-
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
@@ -205,12 +237,6 @@ const Loggedin= async() => {
         </ul>
       </div>
             
-            
-            
-            
-            
-            
-            
             <div><a  onClick={() => {  
               loggedinOrOut() 
             sendWishlist('Wishlist')}} 
@@ -227,23 +253,27 @@ const Loggedin= async() => {
           scrollDirection === "down" ? "scrolled-down" : "scrolled-up"
         }`}
       >
-        <form className="mobile-search-schools m-2 p-2 flex flex-col gap-3">
-            <div>
-            <input type="text" placeholder="Search for your product. eg. Laptops" className="border-none rounded-sm w-full my-2 p-2"/>
-            <div class="input-group my-2" style={{zIndex: "3000"}} >
-            <Select
+
+<div className="input-group my-2" style={{zIndex: "3000"}}>
+<Select
   className='w-[100%] rounded-md border-2 border-black'
-  value={selectedOption}
+  value={selectedOption? selectedOption : university.value}
   onChange={changeSchool}
   options={universities.map((university) => ({
     value: university.title,
     label: university.title,
   }))}
-  placeholder="Search for your school"
-  isClearable
+  placeholder={selectedOption? selectedOption : university.value}
+    isClearable
 />
+
 </div>
-            <button className="mobile-submit-button rounded-sm p-2 bg-green-700 border">Search</button>
+
+        <form className="mobile-search-schools m-2 p-2 flex flex-col gap-3">
+            <div>
+            <input type="text" placeholder="Search for your product. eg. Laptops" onChange={handleSearchChange} value={searchValue} className="border-none rounded-sm w-full my-2 p-2"/>
+            
+            <button onClick={moveForward} className="mobile-submit-button rounded-sm p-2 bg-green-700 border">Search</button>
             </div>
         </form>
         <NavLink  className='mobile-sell-product-button'><button onClick={postProduct} className='p-2 sell-product-btn btn-warning   text-black'>Sell Something</button></NavLink>

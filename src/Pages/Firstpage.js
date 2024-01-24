@@ -29,7 +29,7 @@ const Firstpage = () => {
 
 
   const [randomModelImage, setRandomModelImage] = useState('');
-  
+  const [formValid, setFormValid] = useState(false);
   
   useEffect(() => {
     const randomIndex = Math.floor(Math.random() * backgroundImages.length);
@@ -45,7 +45,9 @@ const Firstpage = () => {
 
   const handleChange = (selectedOption) => {
     setSelectedOption(selectedOption);
+    setFormValid(!!selectedOption);
   };
+  
 
   const Universities = ()=>{
     localStorage.setItem('universities', JSON.stringify(selectedOption));
@@ -142,7 +144,7 @@ let tipComponent = null;
         <div className='text-white'>
           <Firstheader />
         </div>
-        <div><a onClick={loginOrOut} className='text-white text-bold'>{accessedToken ? 'Sign Out' : 'Sign Up/Sign In'}</a></div>
+        <div><button onClick={loginOrOut} className='text-white text-bold'>{accessedToken ? 'Sign Out' : 'Sign Up/Sign In'}</button></div>
       </div>
       <div className='flex justify-between items-center max-lg:hidden'>
       <div className='w-[60%] mt-[-6rem]'>
@@ -158,7 +160,14 @@ let tipComponent = null;
         placeholder="Search for your School..."
         isClearable
       />
-<NavLink to='/home'><button className="search-button p-2 bg-[#FFD700] border-2 rounded-md border-black" onClick={Universities}>Search</button>
+<NavLink to={formValid ? '/home' : '#'}>
+  <button
+    className="search-button p-2 bg-[#FFD700] border-2 rounded-md border-black"
+    onClick={Universities}
+    disabled={!formValid}
+  >
+    Search
+  </button>
 </NavLink></div>
         <div className='m-4 mt-[2rem] flex flex-col gap-4 '>
           <span className='text-4xl text-bold text-[#D27681]'>
@@ -177,7 +186,7 @@ let tipComponent = null;
       <div className='hidden max-lg:block'>
         
       <div className='flex  justify-between  p-3'>
-      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[30%]   all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
       <div className='flex flex-col gap-1 '>
@@ -203,7 +212,14 @@ let tipComponent = null;
         placeholder="Search for your school..."
         isClearable
       />
-<NavLink to='/home'><button className="search-button p-2 bg-[#FFD700] border-2 rounded-md border-black" onClick={Universities}>Search</button>
+<NavLink to={formValid ? '/home' : '#'}>
+  <button
+    className="search-button p-2 bg-[#FFD700] border-2 rounded-md border-black"
+    onClick={Universities}
+    disabled={!formValid}
+  >
+    Search
+  </button>
 </NavLink></div></div>
 <div className='  mt-[3rem] flex flex-col gap-4 '><span className='text-[2rem] text-bold text-[#D27681]'>do business with your neighbours and colleagues through campusbuy.</span>
 <p className='text-xl text-white'>the most reliable platform for university, polytechnic, monotechnic and all tertiary institutions campus trading</p></div>

@@ -47,8 +47,8 @@ export const Trendingproductscards = () => {
     setAuthToken(accessedToken.accessToken);
   }
   // Now, you can use axiosInstance for your requests with the token included in the headers
-  const trendingProducts = useSelector(state => state.trendingProducts.trendingProducts);
-  console.log(trendingProducts);
+  const trendingProducts = JSON.parse(localStorage.getItem('trendingproducts'));
+
 
 
   
@@ -85,7 +85,7 @@ export const Trendingproductscards = () => {
     }
 
     return (
-      <div className='product-card flex w-[30%] max-lg:w-[95%] max-lg:flex-col justify-center items-center m-3 p-3 max-lg:m-0 max-lg:p-0' key={Product._id}>
+      <div className='product-card flex w-[30%] max-lg:w-[95%] max-lg:flex-col justify-center items-center my-3 py-3 px-1 ' key={Product._id}>
         <div className="card mb-3">
           <div className='card-person'>{Product.person}</div>
           <img src={Product.images[0]} className="card-img-top" alt="..." />
@@ -157,7 +157,7 @@ export const Mobiletrendingproductscards = () => {
   }
   
   }
-  const trendingProducts = useSelector(state => state.trendingProducts.trendingProducts)
+  const trendingProducts = JSON.parse(localStorage.getItem('trendingproducts'));
 
 
   const Productcard = trendingProducts.map((Product) => {
@@ -252,7 +252,7 @@ export const Productcard = () => {
   
   }
   
-  const trendingProducts = useSelector(state => state.trendingProducts.trendingProducts)
+  const trendingProducts = JSON.parse(localStorage.getItem('searchedproducts'));
 
 
 
@@ -346,57 +346,110 @@ export const Mobileproductcard = () => {
   }
   
   }
-  const trendingProducts = useSelector(state => state.trendingProducts.trendingProducts)
+   const searchedProducts = JSON.parse(localStorage.getItem('searchedproducts'));
 
 
-  const Productcard = trendingProducts.map((Product) => {
-    const truncatedDescription = truncateDescription(Product.description,25);
 
-    const moveForward = async()=>{
+//   const Productcard =  searchedProducts.map((Product) => {
+//     const truncatedDescription = truncateDescription(Product.description,25);
+
+//     const moveForward = async()=>{
+//       await localStorage.setItem('product', JSON.stringify(Product._id));
+//       const product = await JSON.parse(localStorage.getItem('product'));
+//       console.log(product);
+//       const GET_PRODUCT_API_KEY= `https://campusbuy.onrender.com/getproduct/${product}`;
+
+//         const response = await axios.get(GET_PRODUCT_API_KEY);
+//       if (response.data){
+//        await  localStorage.setItem('mainproduct', JSON.stringify(response.data));
+//         console.log(response.data)      
+//       }
+//      await navigate(`/productpage/${Product?._id}/${Product?.title}`);
+//     }
+
+
+//     return (
+//       <div className='product-card  m-1 p-1' key={Product._id}>
+//         <div className="card mb-3">
+//           <div className='card-person'>{Product.person}</div>
+//          <div className='flex gap-2'>
+//          <div><img src={Product.images[0]} className="card-img-top" alt="..." /></div>
+//           <div><h5 className="card-title"><strong>{Product.title}</strong></h5>
+//             <p className="card-text">{truncatedDescription}</p>
+//             <div className='product-price d-flex gap-2 align-items-center'>
+//               <TbCurrencyNaira className='naira' />
+//               <h3 className="card-price-text text-2xl">{Product.price}</h3>
+//             </div>
+//             <p className="card-location"><strong>Location:</strong> {Product.location}</p>
+//             <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
+//             <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p></div>
+//          </div>
+//           <div className="card-body">
+            
+// <div className='flex justify-between'>
+//               <button onClick={moveForward} className="btn btn-primary">View Product</button>
+//             <NavLink onClick={addWishlist} className="btn btn-secondary">Add to Wishlist</NavLink>
+// </div>          </div>
+//         </div>
+//       </div>
+//     );
+//   });
+
+//   return Productcard;
+// };
+const Productcard = searchedProducts ? (
+  searchedProducts.map((Product) => {
+    const truncatedDescription = truncateDescription(Product.description, 25);
+
+    const moveForward = async () => {
       await localStorage.setItem('product', JSON.stringify(Product._id));
       const product = await JSON.parse(localStorage.getItem('product'));
       console.log(product);
-      const GET_PRODUCT_API_KEY= `https://campusbuy.onrender.com/getproduct/${product}`;
+      const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
 
-        const response = await axios.get(GET_PRODUCT_API_KEY);
-      if (response.data){
-       await  localStorage.setItem('mainproduct', JSON.stringify(response.data));
-        console.log(response.data)      
+      const response = await axios.get(GET_PRODUCT_API_KEY);
+      if (response.data) {
+        await localStorage.setItem('mainproduct', JSON.stringify(response.data));
+        console.log(response.data);
       }
-     await navigate(`/productpage/${Product?._id}/${Product?.title}`);
-    }
-
+      await navigate(`/productpage/${Product?._id}/${Product?.title}`);
+    };
 
     return (
-      <div className='product-card  m-1 p-1' key={Product._id}>
+      <div className='product-card m-1 p-1' key={Product._id}>
         <div className="card mb-3">
           <div className='card-person'>{Product.person}</div>
-         <div className='flex gap-2'>
-         <div><img src={Product.images[0]} className="card-img-top" alt="..." /></div>
-          <div><h5 className="card-title"><strong>{Product.title}</strong></h5>
-            <p className="card-text">{truncatedDescription}</p>
-            <div className='product-price d-flex gap-2 align-items-center'>
-              <TbCurrencyNaira className='naira' />
-              <h3 className="card-price-text text-2xl">{Product.price}</h3>
+          <div className='flex gap-2'>
+            <div><img src={Product.images[0]} className="card-img-top" alt="..." /></div>
+            <div>
+              <h5 className="card-title"><strong>{Product.title}</strong></h5>
+              <p className="card-text">{truncatedDescription}</p>
+              <div className='product-price d-flex gap-2 align-items-center'>
+                <TbCurrencyNaira className='naira' />
+                <h3 className="card-price-text text-2xl">{Product.price}</h3>
+              </div>
+              <p className="card-location"><strong>Location:</strong> {Product.location}</p>
+              <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
+              <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
             </div>
-            <p className="card-location"><strong>Location:</strong> {Product.location}</p>
-            <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
-            <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p></div>
-         </div>
+          </div>
           <div className="card-body">
-            
-<div className='flex justify-between'>
+            <div className='flex justify-between'>
               <button onClick={moveForward} className="btn btn-primary">View Product</button>
-            <NavLink onClick={addWishlist} className="btn btn-secondary">Add to Wishlist</NavLink>
-</div>          </div>
+              {/* Assuming addWishlist function is defined */}
+              <NavLink onClick={addWishlist} className="btn btn-secondary">Add to Wishlist</NavLink>
+            </div>
+          </div>
         </div>
       </div>
     );
-  });
+  })
+) : (
+  <p>No trending products available.</p>
+);
 
-  return Productcard;
+return Productcard;
 };
-
 
 
 export const Wishlistcards = ({ isCheckedList, onCheckboxToggle }) => {
@@ -470,24 +523,7 @@ export const Wishlistmobilecards = ({ isCheckedList, onCheckboxToggle }) => {
 
 export const Yourproductscards = ({ isCheckedList, onCheckboxToggle }) => {
 
-  const [modals, setModals] = useState(false);
-  const [successMessage, setSuccessMessage] = useState(false);
-
-  const openSuccessMessage = () => {
-    setSuccessMessage('Product saved! !');
-  };
-
-  const closeSuccessMessage = () => {
-    setSuccessMessage(false);
-  };
-
-  const openModals = () => {
-    setModals(true);
-  };
-
-  const closeModals = () => {
-    setModals(false);
-  };
+  
 
 
   const Productcard = images.Card.map((Product, index) => {
@@ -500,8 +536,6 @@ export const Yourproductscards = ({ isCheckedList, onCheckboxToggle }) => {
             onChange={() => onCheckboxToggle(index)}/> </div>
         <div className=" mb-3 flex gap-3 relative">
         <div className='card-person'>{Product.person}</div>
-        <div className='card-person-button'><button onClick={openModals} className='p-2 rounded-md bg-blue-600'>Edit</button></div>
-
           <div className='w-[30%]'>
           <img src={Product.photos[0].image_1} className="card-img-top" alt="..." /></div>
           <div className="card-body">
@@ -517,24 +551,6 @@ export const Yourproductscards = ({ isCheckedList, onCheckboxToggle }) => {
             <NavLink to={`/productpage/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
           </div>
         </div>
-        <div className='sell-product-modal w-[75%]'>
-              {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
-
-              {successMessage && (
-                        <div className=" max-lg:w-[300px] mt-3 sell-product-response">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] max-lg:p-4">
-                              <button className="bg-white ml-auto" onClick={closeSuccessMessage}>
-                              <MdCancel className="ml-auto w-[30px] h-[30px] bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">{successMessage}</p>
-                              <div><IoMdCloudDone className='sent-message-done' /></div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-            </div>
       </div>
     );
   });
@@ -542,27 +558,9 @@ export const Yourproductscards = ({ isCheckedList, onCheckboxToggle }) => {
   return Productcard;
 };
 
+
+
 export const Yourproductsmobilecards = ({ isCheckedList, onCheckboxToggle }) => {
-
-  const [modals, setModals] = useState(false);
-  const [successMessage, setSuccessMessage] = useState(false);
-
-  const openSuccessMessage = () => {
-    setSuccessMessage('Product saved! !');
-  };
-
-  const closeSuccessMessage = () => {
-    setSuccessMessage(false);
-  };
-
-  const openModals = () => {
-    setModals(true);
-  };
-
-  const closeModals = () => {
-    setModals(false);
-  };
-
 
 
   const Productcard = images.Card.map((Product, index) => {
@@ -575,8 +573,6 @@ export const Yourproductsmobilecards = ({ isCheckedList, onCheckboxToggle }) => 
             onChange={() => onCheckboxToggle(index)}/> </div>
         <div className=" mb-3 flex gap-3 relative items-center">
         <div className='card-person'>{Product.person}</div>
-        <div className='card-person-button'><button onClick={openModals} className='p-2 rounded-md bg-blue-600'>Edit</button></div>
-
 
           <div className='w-[20%]'>
           <img src={Product.photos[0].image_1} className="card-img-top" alt="..." /></div>
@@ -593,27 +589,10 @@ export const Yourproductsmobilecards = ({ isCheckedList, onCheckboxToggle }) => 
             <NavLink to={`/productpage/${Product?.title}`} className="btn btn-primary">View Product</NavLink>
           </div>
         </div>
-        <div className='sell-product-modal w-[100%]'>
-              {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
-
-              {successMessage && (
-                        <div className="container max-lg:w-[300px] mt-3 sell-product-response">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] max-lg:p-4">
-                              <button className="bg-white ml-auto" onClick={closeSuccessMessage}>
-                              <MdCancel className="ml-auto w-[30px] h-[30px] bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">{successMessage}</p>
-                              <div><IoMdCloudDone className='sent-message-done' /></div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-            </div>
+        
       </div>
     );
   });
 
   return Productcard;
-};
+}

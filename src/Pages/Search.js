@@ -1,4 +1,5 @@
 import React, { useState, useEffect} from 'react';
+import { useSelector } from 'react-redux';
 import { NavLink, Link } from 'react-router-dom';
 import {Mobile} from "../Constants/Hardjson.js"; 
 import { TbCurrencyNaira } from 'react-icons/tb';
@@ -10,6 +11,7 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 const Search = ({props}) => {
 
   const university = JSON.parse(localStorage.getItem('universities'));
+  const searchKeyword = useSelector(state => state.searchKeyword.searchKeyword);
 
 
   const [activeTip, setActiveTip] = useState(null);
@@ -68,7 +70,7 @@ const Search = ({props}) => {
       <div className='m-3 p-2 flex justify-start items-center'>
         <div  className='bg-[#f5f5f5] text-black p-2 m-2 rounded-lg '>Campusbuy</div>
         /
-        <div className='bg-[#f5f5f5] text-black p-2 m-2 rounded-lg '>Mobile Phones {/* {category} */}</div>
+        <div className='bg-[#f5f5f5] text-black p-2 m-2 rounded-lg '>{searchKeyword} {/* {category} */}</div>
       </div>
       <div className='flex gap-3'>
         <div className='flex flex-col gap-2 w-[40%]'>
@@ -153,7 +155,7 @@ const Search = ({props}) => {
         </div>
         <div className= 'flex flex-col gap-2'>
         <div>
-          <div className='text-2xl text-bold'><h1><strong>Mobile Phones in {university.value}</strong></h1></div>
+          <div className='text-2xl text-bold'><h1><strong>{searchKeyword} in {university.value}</strong></h1></div>
           <div className='flex m-2 px-1 py-3 shadow-lg items-center'>
           <div>Sort by:</div>
           <div><Link className='bg-black text-white rounded-sm border p-2 m-2'>Newest</Link></div>
@@ -169,7 +171,7 @@ const Search = ({props}) => {
       </div>
     </div>
     <div className='hidden max-lg:block'>
-    <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+    <div style={{zIndex:"4000"}} className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
   <Mobilesearch />

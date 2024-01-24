@@ -3,7 +3,6 @@ import { Yourproductscards } from '../../Components/Productcards';
 import axios from'axios';
 import { Productcard } from '../../Components/Productcards';
 import { Yourproductsmobilecards } from '../../Components/Productcards';
-import { Mobileproductcard } from '../../Components/Productcards';
 import {Card} from '../../Constants/images';
 
 const Yourproducts = () => {
@@ -95,13 +94,6 @@ if (storedUserData && storedUserData.accessToken){
       <div className='flex flex-col gap-3   '>
         <Yourproductsmobilecards isCheckedList={isCheckedList} onCheckboxToggle={handleCheckboxToggle} />
       </div>
-
-      <div className=' mt-6'>
-         <div className='w-[100%] my-4 text-2xl text-center trending-products'>
-         <h2>Other products you might like</h2>
-       </div>
-       <div className='flex-wrap flex justify-center'> <Mobileproductcard/></div>
-            </div>
 
       </div>
     </div>

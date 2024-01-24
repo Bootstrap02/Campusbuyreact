@@ -535,8 +535,8 @@ export const Viewproduct = ({ closeModal })=> {
         <div className='hidden max-lg:block'>
         <div className="p-1 flex justify-between  w-[100%] items-center text-white my-3 shadow-lg shadow-gray-700 ">
         <a onClick={newProduct} className='text-xl  text-orange-700'><strong>View Product</strong></a>
-          <h1 className='text-4xl text-bold text-green-700'>Your product has been uploaded!</h1>
-          <MdCancel onClick={closeModals} className=" w-[20px] h-[20px] sell-product-cancel-button" />
+          <h1 className='text-xl text-bold text-green-700'>Your product has been uploaded!</h1>
+          <MdCancel onClick={closeModals} className=" w-[50px] h-[50px] sell-product-cancel-button" />
         </div>
         </div>
     </div>

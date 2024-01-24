@@ -123,7 +123,12 @@ const createAccount = async (e) => {
         const parsedUserData = JSON.parse(localStorage.getItem('userData'));
   
         console.log(parsedUserData);
-  
+
+        setTimeout(() => {
+          localStorage.removeItem('userData');
+          console.log('userData cleared after 24 hours');
+        }, 24 * 60 * 60 * 1000);
+
         openCreateAccountModal();
         e.target.reset();
   
@@ -490,6 +495,11 @@ const Login = async (e) => {
         const parsedUserData = JSON.parse(localStorage.getItem('userData'));
         // Log the parsed user data
         console.log(parsedUserData);
+        setTimeout(() => {
+          localStorage.removeItem('userData');
+          console.log('userData cleared after 24 hours');
+        }, 24 * 60 * 60 * 1000);
+        
         await openLoginModal();
         // Clear the form
         e.target.reset();

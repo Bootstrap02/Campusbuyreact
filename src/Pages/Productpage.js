@@ -288,9 +288,7 @@ export const Trendingproductpage = () => {
       <div className='container'>
         <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
         <h2>Other products you might like</h2>
-      </div>
-      <div className='flex-wrap flex justify-center'> <Trendingproductscards/></div>
-     
+      </div>     
       </div>
     </div>
   );

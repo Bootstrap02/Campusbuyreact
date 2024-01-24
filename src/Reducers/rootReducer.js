@@ -4,7 +4,7 @@ import {activePageReducer} from './activePageReducer';
 import {productsDropdownReducer} from './productsDropdownReducer'
 import {productToggleReducer} from './productToggleReducer';
 import {newProductReducer} from './newProductReducer';
-import {trendingProductsReducer} from './trendingProductsReducer';
+import {searchKeywordReducer} from './searchKeywordReducer';
 
 const rootReducer = combineReducers({
     category: categoryReducer,
@@ -12,7 +12,7 @@ const rootReducer = combineReducers({
     productDropdown: productsDropdownReducer,
     productToggle: productToggleReducer,
     newProduct: newProductReducer,
-    trendingProducts: trendingProductsReducer,
+    searchKeyword: searchKeywordReducer,
 });
 
 export default rootReducer

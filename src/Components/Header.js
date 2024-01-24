@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import axios from "axios";
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom'; 
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
 import {BsSearch} from 'react-icons/bs';
 import { MdLocalShipping } from "react-icons/md";
 import { MdPayments } from "react-icons/md";
@@ -25,9 +25,11 @@ const Header = () => {
   const [prevScrollPos, setPrevScrollPos] = useState(0);
   const [modals, setModals] = useState(false);
   const [successMessage, setSuccessMessage] = useState(false);
+  const [searchValue, setSearchValue] = useState('');
   const navigate = useNavigate();
   const dispatch = useDispatch()
   const university = JSON.parse(localStorage.getItem('universities'));
+  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
 
 
   const openSuccessMessage = () => {
@@ -46,10 +48,12 @@ const Header = () => {
     setModals(false);
   };
 
-  const changeSchool = (selectedOption) => {
-    localStorage.setItem("universities", JSON.stringify(selectedOption));
-    console.log(selectedOption?.value);
+  const handleSearchChange = (e) => {
+    setSearchValue(e.target.value);
   };
+
+
+  
   
 
 
@@ -66,12 +70,27 @@ const Header = () => {
   };
 
 
-  
- 
+  const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
 
-
+  const moveForward = async () => {
+    try {
+      const response = await axios.get(SEARCH_API_KEY);
+      await sendSearchKeyword(searchValue);
+      console.log(SEARCH_API_KEY)
+      console.log(response.data);
+      await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+      navigate(`/search/${university.value}/${searchValue}`);
+    } catch (error) {
+      console.error('Error moving forward:', error);
+      alert("No product found!")
+    }
+  };
 
   useEffect(() => {
+    if (!university){
+      localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+   console.log(university)
+    }
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, [prevScrollPos]);
@@ -119,8 +138,16 @@ const Loggedin= async() => {
 }
 
   const [selectedOption, setSelectedOption] = useState(null);
-  const handleChange = (selectedOption) => {
-    setSelectedOption(selectedOption);
+  
+  const changeSchool = (selectedOption) => {
+    if(selectedOption){
+  setSelectedOption(selectedOption);
+    localStorage.setItem("universities", JSON.stringify(selectedOption));
+    console.log(selectedOption?.value);
+    console.log(university.value)
+    }else{
+      localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+    }
   };
 
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
@@ -163,15 +190,16 @@ const Loggedin= async() => {
           <div className="search-container flex w-[100%]">
           <Select
   className='w-[100%] rounded-md border-2 border-black'
-  value={selectedOption}
+  value={selectedOption? selectedOption : university.value}
   onChange={changeSchool}
   options={universities.map((university) => ({
     value: university.title,
     label: university.title,
   }))}
-  placeholder="Search for your school"
-  isClearable
+  placeholder={selectedOption? selectedOption : university.value}
+    isClearable
 />
+
 </div>
       <p className='text-white text-center mb-0'>Search for new School</p>
           </div>
@@ -185,11 +213,20 @@ const Loggedin= async() => {
           <Link><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></Link>
         </div>
         <div className='col-4'>
-        <div className="input-group mb-3">
-  <input type="text" className="form-control py-2" placeholder="Search for Product here..." aria-label="Search for Product here..." aria-describedby="basic-addon2"/>
-  <span className="input-group-text p-3" id="basic-addon2">
-   <BsSearch className='fs-6'/></span>
-</div>
+        <div className='input-group mb-3'>
+          <input
+            type='text'
+            className='form-control py-2'
+            placeholder='Search for Product here...'
+            aria-label='Search for Product here...'
+            aria-describedby='basic-addon2'
+            value={searchValue}
+            onChange={handleSearchChange}
+          />
+          <button  onClick={moveForward} className='input-group-text p-3' id='basic-addon2'>
+            <BsSearch className='fs-6' />
+          </button>
+        </div>
 </div>
 
         <div className='col-6'>

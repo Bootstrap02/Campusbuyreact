@@ -95,7 +95,7 @@ if (storedUserData && storedUserData.accessToken){
         <Wishlistmobilecards isCheckedList={isCheckedList} onCheckboxToggle={handleCheckboxToggle} />
       </div>
 
-      <div className=' mt-6'>
+      <div className=' my-6'>
          <div className='w-[100%] my-4 text-2xl text-center trending-products'>
          <h2>Other products you might like</h2>
        </div>

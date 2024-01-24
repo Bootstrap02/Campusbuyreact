@@ -213,7 +213,7 @@ const [loading, setLoading] = useState(false);
 
 
 
-      <div className='hidden max-lg:block w-[100%] text-[10px]'>
+      <div className='hidden max-lg:block w-[100%] text-[10px] my-2'>
       <div className='flex justify-center relative'>
     <MdAccountCircle className='w-[20%] h-[15%]' />
     <MdModeEdit

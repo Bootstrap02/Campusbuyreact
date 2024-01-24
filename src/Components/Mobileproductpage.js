@@ -144,7 +144,7 @@ export const Mobileproductpage = () => {
        
        <div className=" border border-gray-700 mb-3 ">
        <Slider {...settings}>
-          {Object.values(productState.images[0]).map((image, index) => (
+          {Object.values(productState.images).map((image, index) => (
             <div
             key={index}>
             <img
@@ -434,7 +434,7 @@ return (
      
      <div className=" border border-gray-700 mb-3 ">
      <Slider {...settings}>
-        {Object.values(productState.images[0]).map((image, index) => (
+        {Object.values(productState.images).map((image, index) => (
           <div
           key={index}>
           <img
@@ -598,8 +598,7 @@ export const Mobilenewproductpage = () => {
 
   const newProduct = useSelector(state => state.newProduct.newProduct);
   console.log(newProduct)
-const initialSelectedImage = newProduct ? newProduct.images[0] : null;
-const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
+
 
 
   const settings = {

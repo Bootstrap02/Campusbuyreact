@@ -129,7 +129,7 @@ const Newproduct = () => {
           </div>
         </div>
       </div>
-      <div className="hidden max-lg:block">
+      <div className="hidden max-lg:block my-5">
          <Mobilenewproductpage/>
          </div>
     </div>

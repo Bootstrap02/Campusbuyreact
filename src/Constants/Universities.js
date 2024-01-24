@@ -5,7 +5,6 @@ export const universities = [
     { title: "Akwa-Ibom State University, Ikot Akpaden"},
     { title: "Bauchi State University, Gadau"},
     { title: "Benue State University, Makurdi"},
-    { title: "Yobe State University, Damaturu"},
     { title: "Delta State University, Abraka"},
     { title: "Ebonyi State University, Abakiliki"},
     { title: "Rivers State University, Rivers"},

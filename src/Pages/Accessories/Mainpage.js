@@ -113,7 +113,7 @@ let tipComponent = null;
   
   return (
     <div className='text-center container'>
-      <div className=''><Miniheader /></div>
+      <div className='max-lg:hidden'><Miniheader /></div>
       <div className='container'>
         <div className='row max-lg:hidden '>
         <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
@@ -167,9 +167,9 @@ let tipComponent = null;
           <div className='col-9 m-2 shadow-md border border-gray-400'>{renderComponent()}</div>
         </div>
       </div>
-      <div className='w-[100%] hidden max-lg:block'>
+      <div className='w-[100%] hidden max-lg:block my-4'>
         <div className='row '>
-        <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+        <div style={{zIndex:"4000"}} className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
           <div className='w-[20%]  flex flex-col gap-2 justify-start items-center text-sm '>

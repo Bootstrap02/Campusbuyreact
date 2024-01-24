@@ -1,9 +1,10 @@
-import react from 'react';
+import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import {Mobile} from "../Constants/Hardjson.js"; 
 import { TbCurrencyNaira } from 'react-icons/tb';
 import {Mobileproductcard} from './Productcards.js';
 import { RiArrowUpDownLine } from "react-icons/ri";
+import { useSelector } from 'react-redux';
 
 
 
@@ -11,6 +12,7 @@ import { RiArrowUpDownLine } from "react-icons/ri";
 const Mobilesearch = ()=> {
 
   const university = JSON.parse(localStorage.getItem('universities'));
+  const searchKeyword = useSelector(state => state.searchKeyword.searchKeyword);
 
 
     return(
@@ -30,10 +32,10 @@ const Mobilesearch = ()=> {
   </div>
         </div>
         <div>
-          <div className='text-xl text-bold text-center pb-2 mb-2' style={{borderBottom:'solid gray 1px'}}><h1><strong>Mobile Phones in {university.value}</strong></h1></div>
+          <div className='text-xl text-bold text-center pb-2 mb-2' style={{borderBottom:'solid gray 1px'}}><h1><strong>{searchKeyword} in {university.value}</strong></h1></div>
          <div className='mb-3'>
          <div className='my-2 text-bold text-center text-xl'><strong>Filter</strong></div>
-         <div className='flex  shadow-lg items-start justify-between'>
+         <div className='flex w-[90%] shadow-lg items-start justify-center gap-2'>
           <div className='col-2'>
           <div className=''>
             <button className='bg-yellow-500 rounded-md p-1 border'>Search</button>   
