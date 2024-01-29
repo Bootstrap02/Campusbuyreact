@@ -29,6 +29,15 @@ const Header = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch()
   const university = JSON.parse(localStorage.getItem('universities'));
+  useEffect(() => {
+    if (!university){
+      localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+   console.log(university)
+    }
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [prevScrollPos]);
+
   const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
@@ -115,15 +124,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
     }
   };
 
-  useEffect(() => {
-    if (!university){
-      localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
-   console.log(university)
-    }
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [prevScrollPos]);
-
+  
  
  
 

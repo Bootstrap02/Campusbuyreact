@@ -48,6 +48,12 @@ export const Miniheader = ()=> {
   const [modals, setModals] = useState(false);
   const [successMessage, setSuccessMessage] = useState(false);
   const [searchValue, setSearchValue] = useState('');
+  useEffect(() => {
+    if (!university){
+    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+   console.log(university)
+    }
+  }, [])
   const university = JSON.parse(localStorage.getItem('universities'));
   const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
@@ -91,12 +97,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproducts"
     setSuccessMessage(false);
   };
 
-  useEffect(() => {
-    if (!university){
-    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
-   console.log(university)
-    }
-  }, [])
+ 
 
   const handleSearchChange = (e) => {
     setSearchValue(e.target.value);

@@ -11,6 +11,12 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 const Home = () => { 
 
+  useEffect(() => {
+    if (!universities){
+    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+   console.log(university)
+    }
+  }, [])
 
   const universities = JSON.parse(localStorage.getItem('universities'));
   const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
