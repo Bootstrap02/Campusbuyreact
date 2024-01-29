@@ -48,16 +48,17 @@ export const Miniheader = ()=> {
   const [modals, setModals] = useState(false);
   const [successMessage, setSuccessMessage] = useState(false);
   const [searchValue, setSearchValue] = useState('');
+  const university = JSON.parse(localStorage.getItem('universities'));
+  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+
   useEffect(() => {
     if (!university){
     localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
    console.log(university)
     }
   }, [])
-  const university = JSON.parse(localStorage.getItem('universities'));
-  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-
+  
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
     headers: {

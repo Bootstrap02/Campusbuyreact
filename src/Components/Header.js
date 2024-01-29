@@ -22,25 +22,25 @@ import { universities } from '../Constants/Universities';
 
 const Header = () => {
   const [scrollDirection, setScrollDirection] = useState('up');
-  const [prevScrollPos, setPrevScrollPos] = useState(0);
-  const [modals, setModals] = useState(false);
-  const [successMessage, setSuccessMessage] = useState(false);
-  const [searchValue, setSearchValue] = useState('');
-  const navigate = useNavigate();
-  const dispatch = useDispatch()
-  const university = JSON.parse(localStorage.getItem('universities'));
-  useEffect(() => {
-    if (!university){
-      localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
-   console.log(university)
-    }
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [prevScrollPos]);
+const [prevScrollPos, setPrevScrollPos] = useState(0);
+const [modals, setModals] = useState(false);
+const [successMessage, setSuccessMessage] = useState(false);
+const [searchValue, setSearchValue] = useState('');
+const navigate = useNavigate();
+const dispatch = useDispatch();
+// Move the declaration of 'university' above its usage
+const university = JSON.parse(localStorage.getItem('universities'));
+const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
-  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-
+useEffect(() => {
+  if (!university) {
+    localStorage.setItem("universities", JSON.stringify({ label: "University of Benin, Benin-city", value: "University of Benin, Benin-city" }));
+    console.log(university);
+  }
+  window.addEventListener('scroll', handleScroll);
+  return () => window.removeEventListener('scroll', handleScroll);
+}, [prevScrollPos]);
 
   const openSuccessMessage = () => {
     setSuccessMessage('Product posted !');

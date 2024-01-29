@@ -20,6 +20,11 @@ const Navbar = () => {
   const [prevScrollPos, setPrevScrollPos] = useState(0);
   const [modals, setModals] = useState(false);
   const [searchValue, setSearchValue] = useState('');
+  const university = JSON.parse(localStorage.getItem('universities'));
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+
+  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+
   useEffect(() => {
     if (!university){
      localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
@@ -29,11 +34,7 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [prevScrollPos]);
 
-  const university = JSON.parse(localStorage.getItem('universities'));
-  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-
-  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-
+  
   const [successMessage, setSuccessMessage] = useState(false);
 
   const navigate = useNavigate();
