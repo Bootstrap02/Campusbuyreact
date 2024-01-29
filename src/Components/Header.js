@@ -30,7 +30,6 @@ const navigate = useNavigate();
 const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
 const university = JSON.parse(localStorage.getItem('universities'));
-const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
 const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
 useEffect(() => {
@@ -109,7 +108,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
 
 
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
-
+const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
   const moveForward = async () => {
     try {
       const response = await axios.get(SEARCH_API_KEY);
