@@ -10,10 +10,24 @@ import Messages from './Messages';
 import Callbacks from './Callbacks';
 import Yourproducts from './Yourproducts';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../../Modals/Tips';
+import { Editproduct } from '../../Components/Editproduct';
 
 
 const Mainpage = () => {
   const [activeComponent, setActiveComponent] = useState(); // Initial active component
+  const [modal, setModal] = useState(false);
+
+  const updateProduct = useSelector(state => state.editProduct.editProduct);
+
+  const openModal = () => {
+    if (updateProduct === 'Editproduct') {
+      setModal(true);
+    }
+  };
+
+  openModal();
+
+  
   
 
 
@@ -166,6 +180,9 @@ let tipComponent = null;
           </div>
           <div className='col-9 m-2 shadow-md border border-gray-400'>{renderComponent()}</div>
         </div>
+        <div>
+          {modal && <Editproduct  />}
+        </div>
       </div>
       <div className='w-[100%] hidden max-lg:block my-4'>
         <div className='row '>
@@ -219,6 +236,9 @@ let tipComponent = null;
           <div className='w-[80%] shadow-md border border-gray-400'>{renderComponent()}</div>
         </div>
       </div>
+      <div>
+          {modal && <Editproduct  />}
+        </div>
       <div className=''><Minifooter /></div>
     </div>
   );

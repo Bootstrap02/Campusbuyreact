@@ -3,24 +3,24 @@ import { Yourproductscards } from '../../Components/Productcards';
 import axios from'axios';
 import { Productcard } from '../../Components/Productcards';
 import { Yourproductsmobilecards } from '../../Components/Productcards';
-import {Card} from '../../Constants/images';
 
 const Yourproducts = () => {
-  const [isCheckedAll, setIsCheckedAll] = useState(false);
-  const [isCheckedList, setIsCheckedList] = useState(Array(Card.length).fill(false));
+  
+  // const [isCheckedAll, setIsCheckedAll] = useState(false);
+  // const [isCheckedList, setIsCheckedList] = useState(Array(Card.length).fill(false));
 
-  const handleMarkAllToggle = () => {
-    const newIsCheckedAll = !isCheckedAll;
-    setIsCheckedAll(newIsCheckedAll);
-    setIsCheckedList(Array(Card.length).fill(newIsCheckedAll));
-  };
+  // const handleMarkAllToggle = () => {
+  //   const newIsCheckedAll = !isCheckedAll;
+  //   setIsCheckedAll(newIsCheckedAll);
+  //   setIsCheckedList(Array(Card.length).fill(newIsCheckedAll));
+  // };
 
-  const handleCheckboxToggle = (index) => {
-    const newIsCheckedList = [...isCheckedList];
-    newIsCheckedList[index] = !newIsCheckedList[index];
-    setIsCheckedList(newIsCheckedList);
-    setIsCheckedAll(newIsCheckedList.every((isChecked) => isChecked));
-  };
+  // const handleCheckboxToggle = (index) => {
+  //   const newIsCheckedList = [...isCheckedList];
+  //   newIsCheckedList[index] = !newIsCheckedList[index];
+  //   setIsCheckedList(newIsCheckedList);
+  //   setIsCheckedAll(newIsCheckedList.every((isChecked) => isChecked));
+  // };
 
 const storedUserData = JSON.parse(localStorage.getItem('userData')); 
 const YOUR_PRODUCT_API_KEY = 'https://campusbuy.onrender.com/getyourproduct'
@@ -57,19 +57,19 @@ if (storedUserData && storedUserData.accessToken){
 
   return (
     <div>
-      <div className='max-lg:hidden'>
+      <div className='max-lg:hidden  container'>
       <div className='text-2xl text-bold my-4  '>
         <h1>Yourproducts</h1>
       </div>
-      <div className='flex justify-between m-2 px-2 py-4  max-lg:m-0 max-lg:p-0' style={{ borderBottom: '1px solid #C0C9BB' }}>
+      {/* <div className='flex justify-between m-2 px-2 py-4  max-lg:m-0 max-lg:p-0' style={{ borderBottom: '1px solid #C0C9BB' }}>
         <div className='flex gap-3'>
           <input type="checkbox" checked={isCheckedAll} onChange={handleMarkAllToggle} />
           <button>Mark all</button>
         </div>
         <button className='p-2 m-2 btn-danger rounded-md border'>Delete</button>
-      </div>
-      <div className='flex flex-col gap-3 m-2 px-2 py-4  max-lg:m-0 max-lg:p-0'>
-        <Yourproductscards isCheckedList={isCheckedList} onCheckboxToggle={handleCheckboxToggle} />
+      </div> */}
+      <div className='flex flex-col gap-3 m-2 px-2 py-4 w-[100%]'>
+        <Yourproductscards  />
       </div>
 
       <div className='container mt-6'>
@@ -84,15 +84,15 @@ if (storedUserData && storedUserData.accessToken){
       <div className='text-2xl text-bold my-4  '>
         <h1>Yourproducts</h1>
       </div>
-      <div className='flex justify-between m-2  py-4  ' style={{ borderBottom: '1px solid #C0C9BB' }}>
+      {/* <div className='flex justify-between m-2  py-4  ' style={{ borderBottom: '1px solid #C0C9BB' }}>
         <div className='flex gap-3'>
           <input type="checkbox" checked={isCheckedAll} onChange={handleMarkAllToggle} />
           <button>Mark all</button>
         </div>
         <button className='p-2 m-2 btn-danger rounded-md border'>Delete</button>
-      </div>
+      </div> */}
       <div className='flex flex-col gap-3   '>
-        <Yourproductsmobilecards isCheckedList={isCheckedList} onCheckboxToggle={handleCheckboxToggle} />
+        <Yourproductsmobilecards  />
       </div>
 
       </div>

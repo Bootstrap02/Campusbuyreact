@@ -33,25 +33,28 @@ const Home = () => {
    const dispatch = useDispatch();
    const navigate = useNavigate();
 
-useEffect(()=>{
-  const  trendingProducts = async()=>{
-    try{
-        if (!universities){
-         await localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
-      console.log(universities)
-        }else{
+   useEffect(() => {
+    const trendingProducts = async () => {
+      try {
         const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+        
         if (response.data) {
           localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
           console.log(response.data.data);
         }
+      } catch (error) {
+        if (error.response && error.response.status === 404) {
+          // Handle 404 error - clear local storage
+          localStorage.removeItem('trendingproducts');
+          console.log('Trending products not found. Local storage cleared.');
+        } else {
+          console.error('Error fetching trending products:', error);
         }
-  }catch (error){
-       console.error('Error fetching trending products:', error);
-  }
-  }
-  trendingProducts()
-},[])
+      }
+    };
+  
+    trendingProducts();
+  }, []);
   
 
 

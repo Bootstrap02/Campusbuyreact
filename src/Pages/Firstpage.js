@@ -67,12 +67,17 @@ const Firstpage = () => {
 
 
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-  const Signout= async() => {
+   const Signout= async() => {
     try{
      await localStorage.removeItem('userData');
+     await localStorage.removeItem('wishlistcard');
+     await localStorage.removeItem('notificationscard');
+     await localStorage.removeItem('yourproductscard');
+     await localStorage.removeItem('callbackcard');
+     await localStorage.removeItem('usercard');
+     
       navigate('/');
-
-    }catch (error){
+}catch (error){
       console.error('Error signing out Account:', error);
     }
     

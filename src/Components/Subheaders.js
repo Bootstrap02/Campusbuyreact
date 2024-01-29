@@ -50,6 +50,38 @@ export const Miniheader = ()=> {
   const [searchValue, setSearchValue] = useState('');
   const university = JSON.parse(localStorage.getItem('universities'));
   const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+  
+const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
+const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotifications";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getmessages";
+const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
+const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproducts";
+
+
 
   const openSuccessMessage = () => {
     setSuccessMessage('Product posted sent!');
@@ -65,8 +97,6 @@ export const Miniheader = ()=> {
    console.log(university)
     }
   }, [])
-
-  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
   const handleSearchChange = (e) => {
     setSearchValue(e.target.value);
@@ -103,6 +133,74 @@ export const Miniheader = ()=> {
 
   }
 
+
+   const Signout= async() => {
+    try{
+     await localStorage.removeItem('userData');
+     await localStorage.removeItem('wishlistcard');
+     await localStorage.removeItem('notificationscard');
+     await localStorage.removeItem('yourproductscard');
+     await localStorage.removeItem('callbackcard');
+     await localStorage.removeItem('usercard');
+     
+      navigate('/');
+}catch (error){
+      console.error('Error signing out Account:', error);
+    }
+    
+  }
+   
+
+
+  const loginOrOut = () =>{
+    if(accessedToken){
+      Signout();
+  }else{
+    navigate('/signin')
+  }
+}
+
+
+const accountNavigate = async () => {
+  try {
+    if (accessedToken) {
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      navigate('/signin');
+    }
+  } catch (error) {
+    console.error('Error navigating to Your Account:', error);
+  }
+};
+
+
+  const loggedinOrOut = async (API, store) => {
+    try {
+      if (accessedToken) {
+        const response = await axiosInstance.get(API);
+        console.log(response.data);
+        await localStorage.setItem(store, JSON.stringify(response.data));
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        navigate('/signin');
+      }
+    } catch (error) {
+      console.error('Error navigating to Your Account:', error);
+    }
+  };
+
+  const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendMessages = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+
    
   return(
     <div className='container'>
@@ -130,96 +228,108 @@ export const Miniheader = ()=> {
 </div>
 
 
-    <div className='col-6'>
-      <div className='row '>
+<div className='col-6'>
+          <div className='row '>
 
-      <div className='col-3 dropdown'>
-    <button
-      className='btn btn-secondary dropdown-toggle p-1'
-      type='button'
-      id='dropdownMenuButton1'
-      data-bs-toggle='dropdown'
-      aria-expanded='false'
-    >
-      <div className='flex gap-2 justify-center items-center'>
-        <RiAccountPinBoxFill className='header-react-icons' />{' '}
-        <span className='text-white'> Account</span>
-      </div>
-    </button>
-    <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
-      <li>
-        <NavLink
-          className='dropdown-item'
-          to='/mainpage'
-          
-          >
-          Account
-        </NavLink>
-      </li>
-      <li>
-        <NavLink
-          className='dropdown-item'
-          to='/mainpage/messages'
-          
-        >
-          Messages
-        </NavLink>
-      </li>
-      <li>
-            <NavLink
-              className='dropdown-item'
-              to='/mainpage'
-
->
-              Your Products
-            </NavLink>
-          </li>
-      <li>
-        <NavLink
-          className='dropdown-item'
-          to='/mainpage/callbacks'
-          
-        >
-          Callbacks
-        </NavLink>
-      </li>
-      <li>
-        <NavLink className='dropdown-item' to='signin'>
-          Sign up/Sign in
-        </NavLink>
-      </li>
-    </ul>
-  </div>
-  <div className='col-3'>
-    <NavLink
-      to='/mainpage'
-      className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'
-      
-    >
-      <FaHeart className='header-react-icons' />
-      <span className=' text-white'> Wishlist</span>
-    </NavLink>
-  </div>
-  <div className='col-3'>
-    <NavLink
-      to='/mainpage'
-      className='bg-secondary p-1 flex gap-2 justify-center items-center'
-     
-     
-    >
-      <IoMdNotifications className='header-react-icons' />
-      <span className=' text-white'> Notification</span>
-    </NavLink>
-  </div>
-  <div className='col-3'>
-    <NavLink to=''>
-      <button className='p-2 sell-product-btn btn-warning text-black' onClick={postProduct}>Sell Something</button>
-    </NavLink>
-  </div>
-        
-       
-      </div>
+          <div className='col-3 dropdown'>
+          <button
+    className='btn btn-secondary dropdown-toggle p-1'
+    type='button'
+    id='dropdownMenuButton1'
+    data-bs-toggle='dropdown'
+    aria-expanded='false'
+  >
+    <div className='flex gap-2 justify-center items-center'>
+      <RiAccountPinBoxFill className='header-react-icons' />
+      <span className='text-white'> Account</span>
     </div>
+  </button>
+  <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
+          <li>
+            <a
+              className='dropdown-item'
+              
+              onClick={() => {
+                accountNavigate();
+                sendAccount('Account');
+                console.log('Clicked Account');
+              }}
+              >
+              Account
+            </a>
+          </li>
+          <li>
+            <a
+              className='dropdown-item'
+              
+              onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, "wishlistcard") 
+                sendMessages('Messages')}}
+            >
+              Messages
+            </a>
+          </li>
+          <li>
+            <a
+              className='dropdown-item'
+              
+              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+                sendYourproducts('Yourproducts')}}
+            >
+              Your Products
+            </a>
+          </li>
+          <li>
+            <a
+              className='dropdown-item'
+              
+              onClick={() => {  loggedinOrOut(GET_CALLBACK_API_KEY, "callbackcard") 
+                sendCallbacks('Callbacks')}}
+            >
+              Callbacks
+            </a>
+          </li>
+          <li>
+            <a onClick={loginOrOut} className='dropdown-item'>
+             {accessedToken ? 'Sign Out' : 'Sign Up/Sign In'}
+            </a>
+          </li>
+          
+
+        </ul>
+      </div>
+      <div className='col-3'>
+        <a
+          
+          className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'
+          onClick={() => {  loggedinOrOut(GET_WISHLIST_API_KEY, "wishlistcard") 
+            sendWishlist('Wishlist')}}
+        >
+          <FaHeart className='header-react-icons' />
+          <span className=' text-white'> Wishlist</span>
+        </a>
+      </div>
+      <div className='col-3'>
+        <a
+          
+          className='bg-secondary p-1 flex gap-2 justify-center items-center'
+           onClick={() =>{ loggedinOrOut(GET_NOTIFICATIONS_API_KEY, "notificationscard")
+            sendNotifications('Notifications')
+           }}
+         
+        >
+          <IoMdNotifications className='header-react-icons' />
+          <span className=' text-white'> Notification</span>
+        </a>
+      </div>
+      <div className='col-3'>
+        <a>
+          <button className='p-2 sell-product-btn btn-warning text-black' onClick={postProduct}>Sell Something</button>
+        </a>
+      </div>
+            
+      
+          </div>
+        </div>
   </div>
 </div>
 </header>

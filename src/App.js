@@ -10,7 +10,8 @@ import {Signup, Signin, Forgotpassword, Resetpassword} from './Pages/Signup';
 import Mainpage from './Pages/Accessories/Mainpage';
 import FAQs from './Pages/FAQs';
 
-import { Trendingproductpage, Productpage } from './Pages/Productpage';
+import { Trendingproductpage, Productpage, } from './Pages/Productpage';
+import {  Editproductpage } from './Pages/Editproductpage';
 import Newproduct from './Pages/Newproduct';
  import Firstpage from './Pages/Firstpage';
 
@@ -25,6 +26,7 @@ function App() {
           <Route path='/search/:university/:title' element= {<Search />}/>          
 <Route path='/trendingproductpage/:id/:title' element={<Trendingproductpage />}/>
 <Route path='/productpage/:id/:title' element={<Productpage />}/>
+<Route path='/editproductpage/:id/:title' element={<Editproductpage />}/>
 <Route path='/newproduct/:id/:title' element={<Newproduct />}/>
         </Route>
         <Route path='/mainpage/:id' element= {<Mainpage />}/>

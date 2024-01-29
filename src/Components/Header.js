@@ -30,6 +30,7 @@ const Header = () => {
   const dispatch = useDispatch()
   const university = JSON.parse(localStorage.getItem('universities'));
   const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
 
   const openSuccessMessage = () => {
@@ -53,6 +54,34 @@ const Header = () => {
   };
 
 
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+  
+const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
+const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getmessages";
+const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
+const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
   
   
 
@@ -97,14 +126,18 @@ const Header = () => {
 
  
  
-  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
-  const Signout= async() => {
+   const Signout= async() => {
     try{
      await localStorage.removeItem('userData');
+     await localStorage.removeItem('wishlistcard');
+     await localStorage.removeItem('notificationscard');
+     await localStorage.removeItem('yourproductscard');
+     await localStorage.removeItem('callbackcard');
+     await localStorage.removeItem('usercard');
+     
       navigate('/');
-
-    }catch (error){
+}catch (error){
       console.error('Error signing out Account:', error);
     }
     
@@ -119,23 +152,43 @@ const Header = () => {
 }
 
 
-const Loggedin= async() => {
-  try{
-    navigate(`/mainpage/${accessedToken.id}`);
-
-  }catch (error){
+const loggedinOrOut = async (API, store) => {
+  try {
+    if (accessedToken) {
+      const response = await axiosInstance.get(API);
+      console.log(response.data);
+      await localStorage.setItem(store, JSON.stringify(response.data));
+      
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      navigate('/signin');
+    }
+  } catch (error) {
     console.error('Error navigating to Your Account:', error);
   }
-  
-}
+};
 
-  const loggedinOrOut = () =>{
-    if(accessedToken){
-      Loggedin();
-  }else{
-    navigate('/signin')
+const accountNavigate = async () => {
+  try {
+    if (accessedToken) {
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      navigate('/signin');
+    }
+  } catch (error) {
+    console.error('Error navigating to Your Account:', error);
   }
-}
+};
 
   const [selectedOption, setSelectedOption] = useState(null);
   
@@ -251,7 +304,7 @@ const Loggedin= async() => {
               className='dropdown-item'
               
               onClick={() => {
-                loggedinOrOut()
+                accountNavigate();
                 sendAccount('Account');
                 console.log('Clicked Account');
               }}
@@ -263,7 +316,7 @@ const Loggedin= async() => {
             <a
               className='dropdown-item'
               
-              onClick={() => { loggedinOrOut() 
+              onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, "wishlistcard") 
                 sendMessages('Messages')}}
             >
               Messages
@@ -273,7 +326,7 @@ const Loggedin= async() => {
             <a
               className='dropdown-item'
               
-              onClick={() => { loggedinOrOut() 
+              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
                 sendYourproducts('Yourproducts')}}
             >
               Your Products
@@ -283,7 +336,7 @@ const Loggedin= async() => {
             <a
               className='dropdown-item'
               
-              onClick={() => {  loggedinOrOut() 
+              onClick={() => {  loggedinOrOut(GET_CALLBACK_API_KEY, "callbackcard") 
                 sendCallbacks('Callbacks')}}
             >
               Callbacks
@@ -302,7 +355,7 @@ const Loggedin= async() => {
         <a
           
           className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'
-          onClick={() => {  loggedinOrOut() 
+          onClick={() => {  loggedinOrOut(GET_WISHLIST_API_KEY, "wishlistcard") 
             sendWishlist('Wishlist')}}
         >
           <FaHeart className='header-react-icons' />
@@ -313,7 +366,7 @@ const Loggedin= async() => {
         <a
           
           className='bg-secondary p-1 flex gap-2 justify-center items-center'
-           onClick={() =>{ loggedinOrOut()
+           onClick={() =>{ loggedinOrOut(GET_NOTIFICATIONS_API_KEY, "notificationscard")
             sendNotifications('Notifications')
            }}
          

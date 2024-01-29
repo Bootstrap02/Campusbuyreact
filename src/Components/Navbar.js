@@ -21,6 +21,7 @@ const Navbar = () => {
   const [modals, setModals] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const university = JSON.parse(localStorage.getItem('universities'));
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
   const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
 
@@ -28,6 +29,36 @@ const Navbar = () => {
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+
+const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
+const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotifications";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getmessages";
+const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
+const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproducts";
+
 
   const openSuccessMessage = () => {
     setSuccessMessage('Product posted !');
@@ -89,14 +120,17 @@ const Navbar = () => {
   }, [prevScrollPos]);
 
  
-  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-
-  const Signout= async() => {
+   const Signout= async() => {
     try{
      await localStorage.removeItem('userData');
+     await localStorage.removeItem('wishlistcard');
+     await localStorage.removeItem('notificationscard');
+     await localStorage.removeItem('yourproductscard');
+     await localStorage.removeItem('callbackcard');
+     await localStorage.removeItem('usercard');
+     
       navigate('/');
-
-    }catch (error){
+}catch (error){
       console.error('Error signing out Account:', error);
     }
     
@@ -110,24 +144,38 @@ const Navbar = () => {
   }
 }
 
-
-const Loggedin= async() => {
-  try{
-    navigate(`/mainpage/${accessedToken.id}`);
-
-  }catch (error){
+const accountNavigate = async () => {
+  try {
+    if (accessedToken) {
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      navigate('/signin');
+    }
+  } catch (error) {
     console.error('Error navigating to Your Account:', error);
   }
-  
-}
+};
 
-  const loggedinOrOut = () =>{
-    if(accessedToken){
-      Loggedin();
-  }else{
-    navigate('/signin')
+
+const loggedinOrOut = async (API, store) => {
+  try {
+    if (accessedToken) {
+      const response = await axiosInstance.get(API);
+      console.log(response.data);
+      await localStorage.setItem(store, JSON.stringify(response.data));
+      navigate(`/mainpage/${accessedToken.id}`);
+    } else {
+      navigate('/signin');
+    }
+  } catch (error) {
+    console.error('Error navigating to Your Account:', error);
   }
-}
+};
 
   const [selectedOption, setSelectedOption] = useState(null);
   const changeSchool = (selectedOption) => {
@@ -189,7 +237,7 @@ const Loggedin= async() => {
               className='dropdown-item'
               
               onClick={() => {
-                loggedinOrOut()
+                accountNavigate();
                 sendAccount('Account');
                 console.log('Clicked Account');
               }}
@@ -201,8 +249,8 @@ const Loggedin= async() => {
             <a
               className='dropdown-item'
               
-              onClick={() => { loggedinOrOut() 
-                sendMessages('Messages')}}
+              onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, "wishlistcard") 
+              sendMessages('Messages')}}
             >
               Messages
             </a>
@@ -211,8 +259,8 @@ const Loggedin= async() => {
             <a
               className='dropdown-item'
               
-              onClick={() => { loggedinOrOut() 
-                sendYourproducts('Yourproducts')}}
+              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+              sendYourproducts('Yourproducts')}}
             >
               Your Products
             </a>
@@ -221,8 +269,8 @@ const Loggedin= async() => {
             <a
               className='dropdown-item'
               
-              onClick={() => {  loggedinOrOut() 
-                sendCallbacks('Callbacks')}}
+              onClick={() => {  loggedinOrOut(GET_CALLBACK_API_KEY, "callbackcard") 
+              sendCallbacks('Callbacks')}}
             >
               Callbacks
             </a>
@@ -237,12 +285,10 @@ const Loggedin= async() => {
         </ul>
       </div>
             
-            <div><a  onClick={() => {  
-              loggedinOrOut() 
-            sendWishlist('Wishlist')}} 
+            <div><a  onClick={() => {  loggedinOrOut(GET_WISHLIST_API_KEY, "wishlistcard") 
+            sendWishlist('Wishlist')}}
             className='flex  flex-col gap-1 justify-center items-center' ><FaHeart className='mobile-header-react-icons'/>  <span  className='text-white text-[8px]'>  Wishlist</span></a></div>
-            <div><a onClick={() =>{ 
-              loggedinOrOut()
+            <div><a  onClick={() =>{ loggedinOrOut(GET_NOTIFICATIONS_API_KEY, "wishlistcard")
             sendNotifications('Notifications')
            }} className='flex  flex-col gap-1 justify-center items-center' ><IoMdNotifications className='mobile-header-react-icons'/>  <span  className='text-white text-[8px]'>  Notification</span></a></div>
             <div><NavLink className='flex  flex-col gap-1 justify-center items-center'  to='/faqs'><MdOutlineHelp  className='mobile-header-react-icons'/>  <span  className='text-white text-[8px]'>  FAQs</span></NavLink></div>

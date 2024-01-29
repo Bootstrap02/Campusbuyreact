@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { MdCancel } from 'react-icons/md';
-import { Productdropdowns, Checkout, Viewproduct, Productentry } from './Sellsomething/Productsdetails';
+import { Productdropdowns, Checkout, Viewproduct } from './Sellsomething/Productsdetails';
 
 export const Postproduct = ({ closeModals }) => {
   const [entryExit, setEntryExit] = useState('');

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { universities } from '../../Constants/Universities'; 
 import { useNavigate, useParams } from 'react-router-dom'; 
 import Select from 'react-select';
@@ -15,14 +15,17 @@ const navigate = useNavigate();
 
 const [signin, setSignin] = useState(false);
 const [loading, setLoading] = useState(false);
-  const [selectedOption, setSelectedOption] = useState(null);
+const [selectedOption, setSelectedOption] = useState(null);
+const storedUserData = JSON.parse(localStorage.getItem('userData'));  
+const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));  
+
 
 
 
   const handleChange = (selectedOption) => {
     setSelectedOption(selectedOption);
   };
-
+  
   const openSignin = ()=>{
     setSignin(true)
   }
@@ -37,35 +40,52 @@ const [loading, setLoading] = useState(false);
   }
 
 
+  const GET_ACCOUNT_API_KEY= `https://campusbuy.onrender.com/getuser/${storedUserData.id}`;  
+  const UPDATE_ACCOUNT_API_KEY = `https://campusbuy.onrender.com/updateuser/${storedUserData.id}`
+  const UPDATE_AVATAR_API_KEY = `https://campusbuy.onrender.com/uploaduserimage/${storedUserData.id}`
+  const DELETE_USER_API_KEY = `https://campusbuy.onrender.com/deleteuser/${storedUserData.id}`
 
-  const UPDATE_ACCOUNT_API_KEY = 'https://campusbuy.onrender.com/updateuser'
-  const DELETE_USER_API_KEY = 'https://campusbuy.onrender.com/deleteuser'
-
+  useEffect(() => {
+    const getAccount = async () => {
+      try {
+        const response = await axiosInstance.get(GET_ACCOUNT_API_KEY);
+        console.log(response.data);
+        await localStorage.setItem("usercard", JSON.stringify(response.data));
+      } catch (error) {
+        console.error('Error getting your account:', error);
+        // Handle error as needed
+      }
+    };
+  
+    getAccount(); // Invoking the getAccount function when the component mounts
+  }, []);
+  
   
 
-  const Signout= async() => {
+   const Signout= async() => {
     try{
      await localStorage.removeItem('userData');
+     await localStorage.removeItem('wishlistcard');
+     await localStorage.removeItem('notificationscard');
+     await localStorage.removeItem('yourproductscard');
+     await localStorage.removeItem('callbackcard');
+     await localStorage.removeItem('usercard');
+     
       navigate('/');
-
-    }catch (error){
+}catch (error){
       console.error('Error signing out Account:', error);
     }
     
   }
 
   const { id } = useParams();
-  const storedUserData = JSON.parse(localStorage.getItem('userData'));  
 
 
 
   // Create an Axios instance with default headers
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
-    headers: {
-      'Content-Type': 'application/json',
-      // Other default headers can be added here
-    },
+    
   });
   
   // Function to set JWT token in the headers
@@ -83,6 +103,32 @@ const [loading, setLoading] = useState(false);
   }  
   // Now, you can use axiosInstance for your requests with the token included in the headers
   
+ const handleAvatarChange = async (e) => {
+    e.preventDefault();
+    const file = e.target.files[0];
+      try {
+       
+        const formData = new FormData();
+        formData.append('images', file);
+    
+        const response = await axiosInstance.put(UPDATE_AVATAR_API_KEY,  formData)
+    
+        // Log the parsed user data
+        console.log(response.data);
+        await localStorage.setItem("updateUserData", JSON.stringify(response.data));
+
+  
+      } catch (error) {
+        // Handle error
+        console.error('Error updating avatar:', error);
+      } 
+    
+    
+  };
+
+
+
+
   const updateUser = async (e) => {
     e.preventDefault();
     try {
@@ -93,7 +139,7 @@ const [loading, setLoading] = useState(false);
         userData[key] = value;
       });
   
-      const response = await axiosInstance.put(`${UPDATE_ACCOUNT_API_KEY}/${storedUserData.id}`, userData);
+      const response = await axiosInstance.put(UPDATE_ACCOUNT_API_KEY, userData);
   
       // Log the parsed user data
       console.log(response.data);
@@ -119,8 +165,11 @@ const [loading, setLoading] = useState(false);
   const deleteAccount = async()=> {
     try {
         openLoading();
-        const response = await axiosInstance.delete(`${DELETE_USER_API_KEY}/${storedUserData.id}`)
+        const response = await axiosInstance.delete(DELETE_USER_API_KEY)
         console.log(response)
+        navigate("/");
+        localStorage.removeItem('userData');
+        
     } catch (error){
       if(error.response){
         if (error.response.status === 403) {
@@ -150,13 +199,38 @@ const [loading, setLoading] = useState(false);
   return (
     <div className=' w-full '>
       <div className='max-lg:hidden '>
-      <div className='flex justify-center relative'>
-    <MdAccountCircle className='w-[20%] h-[15%]' />
-    <MdModeEdit
-      className='mb-2 mr-2 w-[20%] h-[20%]'
-      style={{ color: 'orange', zIndex: 500, position: 'absolute', bottom: '3%', right: '35%' }}
-    />
-  </div>
+     <div>
+    <div className="flex justify-center relative">
+  {updateUserData && updateUserData.image && updateUserData.image[0] ? (
+    <>
+      <img src={updateUserData.image[0]} alt="Avatar" className="w-[20%] h-[15%]" />
+      
+    </>
+  ) :storedUserData && storedUserData.image && storedUserData.image[0] ? (
+    <>
+      <img src={storedUserData.image[0]} alt="Avatar" className="w-[20%] h-[15%]" />
+      
+    </>
+  ) : (
+    <>
+      <MdAccountCircle className="w-[20%] h-[15%]" />
+      <MdModeEdit
+        className="mb-2 mr-2 w-[20%] h-[20%]"
+        style={{ color: 'orange', zIndex: 500, position: 'absolute', bottom: '3%', right: '35%' }}
+      />
+    </>
+  )}
+</div>
+
+     
+      <input
+  type="file"
+  name="image"
+  accept="image/*"
+  onChange={handleAvatarChange}
+/>
+
+</div>
 
     <div><form onSubmit={updateUser} className='flex flex-col gap-4 m-2 p-2 border border-gray-400 rounded-[10px]  max-lg:m-0 max-lg:p-0'>
       <input type='text' placeholder='Firstname' name='firstname' className='p-2 m-2  border border-gray-400'/>
@@ -214,13 +288,36 @@ const [loading, setLoading] = useState(false);
 
 
       <div className='hidden max-lg:block w-[100%] text-[10px] my-2'>
-      <div className='flex justify-center relative'>
-    <MdAccountCircle className='w-[20%] h-[15%]' />
-    <MdModeEdit
-      className='mb-2 mr-2 w-[20%] h-[20%]'
-      style={{ color: 'orange', zIndex: 500, position: 'absolute', bottom: '3%', right: '35%' }}
-    />
-  </div>
+      <div>
+      <div className="flex justify-center relative">
+  {updateUserData && updateUserData.image && updateUserData.image[0] ? (
+    <>
+      <img src={updateUserData.image[0]} alt="Avatar" className="w-[20%] h-[15%]" />
+      
+    </>
+  ) :storedUserData && storedUserData.image && storedUserData.image[0] ? (
+    <>
+      <img src={storedUserData.image[0]} alt="Avatar" className="w-[20%] h-[15%]" />
+      
+    </>
+  ) : (
+    <>
+      <MdAccountCircle className="w-[20%] h-[15%]" />
+      <MdModeEdit
+        className="mb-2 mr-2 w-[20%] h-[20%]"
+        style={{ color: 'orange', zIndex: 500, position: 'absolute', bottom: '3%', right: '35%' }}
+      />
+    </>
+  )}
+</div>
+      <input
+  type="file"
+  name="image"
+  accept="image/*"
+  onChange={handleAvatarChange}
+/>
+
+</div>
 
     <div className='w-full'><form onSubmit={updateUser} className='flex flex-col gap-4 m-2 p-2 border border-gray-400 rounded-[10px]  max-lg:m-0 max-lg:p-0'>
       <input type='text' placeholder='Firstname' name='firstname' className='p-2   border border-gray-400'/>
