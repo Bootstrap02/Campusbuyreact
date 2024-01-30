@@ -48,7 +48,6 @@ export const Miniheader = ()=> {
   const [modals, setModals] = useState(false);
   const [successMessage, setSuccessMessage] = useState(false);
   const [searchValue, setSearchValue] = useState('');
-  const university = JSON.parse(localStorage.getItem('universities'));
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
   if (!university && !university.value) {
@@ -63,7 +62,8 @@ export const Miniheader = ()=> {
 
     }
   }, [])
-  
+  const university = JSON.parse(localStorage.getItem('universities'));
+
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
     headers: {

@@ -20,7 +20,6 @@ const Navbar = () => {
   const [prevScrollPos, setPrevScrollPos] = useState(0);
   const [modals, setModals] = useState(false);
   const [searchValue, setSearchValue] = useState('');
-  const university = JSON.parse(localStorage.getItem('universities'));
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
   if (!university && !university.value) {
@@ -38,6 +37,7 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [prevScrollPos]);
+  const university = JSON.parse(localStorage.getItem('universities'));
 
   
   const [successMessage, setSuccessMessage] = useState(false);

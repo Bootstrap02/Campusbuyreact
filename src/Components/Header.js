@@ -29,7 +29,6 @@ const [searchValue, setSearchValue] = useState('');
 const navigate = useNavigate();
 const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
-const university = JSON.parse(localStorage.getItem('universities'));
 const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
 if (!university && !university.value) {
@@ -48,6 +47,8 @@ useEffect(() => {
   window.addEventListener('scroll', handleScroll);
   return () => window.removeEventListener('scroll', handleScroll);
 }, [prevScrollPos]);
+const university = JSON.parse(localStorage.getItem('universities'));
+
 
   const openSuccessMessage = () => {
     setSuccessMessage('Product posted !');

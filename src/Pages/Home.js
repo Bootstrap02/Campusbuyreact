@@ -13,7 +13,6 @@ const Home = () => {
 
   
 
-  const universities = JSON.parse(localStorage.getItem('universities'));
   
   if (!universities && !universities.value){
     localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
@@ -28,7 +27,8 @@ const Home = () => {
 
     }
   }, [])
-  
+  const universities = JSON.parse(localStorage.getItem('universities'));
+
 
    const API_KEY=[
     {APARTMENTS_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Apartments`},
