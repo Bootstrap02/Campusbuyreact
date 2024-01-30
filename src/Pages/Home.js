@@ -14,7 +14,6 @@ const Home = () => {
   
 
   const universities = JSON.parse(localStorage.getItem('universities'));
-  const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
 
   useEffect(() => {
     if (!universities && !universities.value){
@@ -23,7 +22,7 @@ const Home = () => {
    const university = JSON.parse(localStorage.getItem('universities'));
 
     }
-  }, [TRENDING_PRODUCTS_API_KEY])
+  }, [])
   
 
    const API_KEY=[
@@ -47,6 +46,8 @@ const Home = () => {
    useEffect(() => {
     const trendingProducts = async () => {
       try {
+        const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
+
         const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
         
         if (response.data) {
