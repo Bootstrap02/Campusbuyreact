@@ -52,7 +52,7 @@ export const Miniheader = ()=> {
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
   useEffect(() => {
-    if (!university){
+    if (!university && !university.value){
     localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
    console.log(university)
     }

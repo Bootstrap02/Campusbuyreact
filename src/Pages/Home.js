@@ -31,12 +31,12 @@ const Home = () => {
     {ALL_PRODUCTS_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}`},
    ]
 useEffect(() => {
-    if (!universities){
+    if (!universities && !universities.value){
     localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
    console.log(universities)
     }
   }, [TRENDING_PRODUCTS_API_KEY])
-  
+
    const dispatch = useDispatch();
    const navigate = useNavigate();
 
