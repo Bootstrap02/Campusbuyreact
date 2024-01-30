@@ -11,13 +11,7 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 const Home = () => { 
 
-  
 
-  
-  if (!universities && !universities.value){
-    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
-   console.log(universities)
-  }
 
   useEffect(() => {
     if (!universities && !universities.value){

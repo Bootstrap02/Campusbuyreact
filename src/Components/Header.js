@@ -31,11 +31,7 @@ const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
 const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
-if (!university && !university.value) {
-  localStorage.setItem("universities", JSON.stringify({ label: "University of Benin, Benin-city", value: "University of Benin, Benin-city" }));
-  console.log(university);
 
-}
 
 useEffect(() => {
   if (!university && !university.value) {
