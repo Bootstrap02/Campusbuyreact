@@ -106,7 +106,6 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproducts"
   };
 
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
-  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
 
   const moveForward = async () => {
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
