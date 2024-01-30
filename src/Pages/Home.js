@@ -14,6 +14,14 @@ const Home = () => {
   
 
   const universities = JSON.parse(localStorage.getItem('universities'));
+  useEffect(() => {
+    if (!universities && !universities.value){
+    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+   console.log(universities)
+   const university = JSON.parse(localStorage.getItem('universities'));
+
+    }
+  }, [TRENDING_PRODUCTS_API_KEY])
   const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
   
 
@@ -30,12 +38,7 @@ const Home = () => {
    {TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Textbooks, Handouts and Materials`},
     {ALL_PRODUCTS_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}`},
    ]
-useEffect(() => {
-    if (!universities && !universities.value){
-    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
-   console.log(universities)
-    }
-  }, [TRENDING_PRODUCTS_API_KEY])
+
 
    const dispatch = useDispatch();
    const navigate = useNavigate();
