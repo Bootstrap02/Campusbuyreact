@@ -14,6 +14,8 @@ const Home = () => {
   
 
   const universities = JSON.parse(localStorage.getItem('universities'));
+  const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
+
   useEffect(() => {
     if (!universities && !universities.value){
     localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
@@ -22,7 +24,6 @@ const Home = () => {
 
     }
   }, [TRENDING_PRODUCTS_API_KEY])
-  const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
   
 
    const API_KEY=[
