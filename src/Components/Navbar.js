@@ -221,7 +221,7 @@ const loggedinOrOut = async (API, store) => {
 
 
   return (
-    <div className=" container ">
+    <div className=" w-[100%] ">
         <header className='upper-mobile-nav w-[100%] flex items-center justify-between shadow-md shadow-[#3b4149] bg-[#131921]'>
             <div className="mobile-logo  px-2 ">
             <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
@@ -328,7 +328,7 @@ const loggedinOrOut = async (API, store) => {
 
 </div>
 
-        <form onSubmit={(e) => moveForward(e)} className="mobile-search-schools   flex items-center gap-1 w-[70%]">
+        <form onSubmit={(e) => moveForward(e)} className="mobile-search-schools   flex items-center  w-[70%]">
             <div className="w-[70%]">
             <input type="text" placeholder="Search for your product. eg. Laptops" onChange={handleSearchChange} value={searchValue} className="border-none rounded-sm w-full my-2 p-2"/>       
             </div>
@@ -338,7 +338,7 @@ const loggedinOrOut = async (API, store) => {
         <NavLink  className='mobile-sell-product-button'><button onClick={postProduct} className='p-1 sell-product-btn btn-warning text-[11px] border border-black rounded-md  text-black'><strong>Sell Something</strong></button></NavLink>
       </header>
       
-      <div className=' w-[100%]'>
+      <div className='w-[90%]'>
               {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
 
               {successMessage && (

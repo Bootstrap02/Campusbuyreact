@@ -203,9 +203,9 @@ export const Trendingproductpage = () => {
                       Seller Phone Number
                     </h1>
                     <p className="text-[#5C1818] text-bold m-1 p-1">
-                      {productState.phone_number_1}
+                      {productState.mobile}
                       <br />
-                      {productState.phone_number_2}
+                      {productState.mobile2}
                     </p>
                   </div>
                   <div className="text-center">
@@ -486,9 +486,9 @@ export const Productpage = () => {
                       Seller Phone Number
                     </h1>
                     <p className="text-[#5C1818] text-bold m-1 p-1">
-                      {productState.phone_number_1}
+                      {productState.mobile}
                       <br />
-                      {productState.phone_number_2}
+                      {productState.mobile2}
                     </p>
                   </div>
                   <div className="text-center">
