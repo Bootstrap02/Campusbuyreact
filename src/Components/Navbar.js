@@ -66,10 +66,10 @@ const Navbar = () => {
   // Now, you can use axiosInstance for your requests with the token included in the headers
 
 const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
-const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotifications";
-const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getmessages";
+const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getmessage";
 const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
-const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproducts";
+const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
 
 
   const openSuccessMessage = () => {
@@ -221,7 +221,7 @@ const loggedinOrOut = async (API, store) => {
 
 
   return (
-    <div className=" w-[100%] ">
+    <div className=" container ">
         <header className='upper-mobile-nav w-[100%] flex items-center justify-between shadow-md shadow-[#3b4149] bg-[#131921]'>
             <div className="mobile-logo  px-2 ">
             <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
@@ -328,14 +328,14 @@ const loggedinOrOut = async (API, store) => {
 
 </div>
 
-        <form onSubmit={(e) => moveForward(e)} className="mobile-search-schools  p-1 flex items-center gap-1">
-            <div>
+        <form onSubmit={(e) => moveForward(e)} className="mobile-search-schools   flex items-center gap-1 w-[70%]">
+            <div className="w-[70%]">
             <input type="text" placeholder="Search for your product. eg. Laptops" onChange={handleSearchChange} value={searchValue} className="border-none rounded-sm w-full my-2 p-2"/>       
             </div>
            <div> <button  disabled={!searchValue} type="submit"
            className="mobile-submit-button p-2 bg-[#98FB98] border border-[#0B6623] rounded-md shadow-lg"><strong>Search</strong></button></div>
         </form>
-        <NavLink  className='mobile-sell-product-button'><button onClick={postProduct} className='p-1 sell-product-btn btn-warning text-sm border border-black rounded-md  text-black'><strong>Sell Something</strong></button></NavLink>
+        <NavLink  className='mobile-sell-product-button'><button onClick={postProduct} className='p-1 sell-product-btn btn-warning text-[11px] border border-black rounded-md  text-black'><strong>Sell Something</strong></button></NavLink>
       </header>
       
       <div className=' w-[100%]'>

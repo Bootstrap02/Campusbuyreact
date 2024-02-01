@@ -15,29 +15,33 @@ export const Mobilecategories = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
-  const settings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 4, // Adjust this value as needed
-    slidesToScroll: 1,
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 4,
-          slidesToScroll: 1,
-        },
-      },
-      {
-        breakpoint: 576,
-        settings: {
-          slidesToShow: 4,
-          slidesToScroll: 1,
-        },
-      },
-    ],
-  };
+    const settings = {
+        dots: true,
+        infinite: true,
+        speed: 500,
+        slidesToScroll: 10,
+        speed: 1000, // 1 second movement speed
+        autoplay: true, // Enable autoplay
+        autoplaySpeed: 3000, // Autoplay speed in milliseconds (e.g., 3000 milliseconds = 3 seconds)
+        slidesToShow: 4, // Adjust this value as needed
+        responsive: [
+          {
+            breakpoint: 768,
+            settings: {
+              slidesToShow: 4,
+              slidesToScroll: 10,
+            },
+          },
+          {
+            breakpoint: 576,
+            settings: {
+              slidesToShow: 4,
+              slidesToScroll: 10,
+            },
+          },
+        ],
+      };
+      
 
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
 
@@ -58,11 +62,11 @@ export const Mobilecategories = () => {
   };
 
   return (
-    <div className="w-[100%] p-2 text-sm text-white bg-[#25181D] rounded-lg border-2 border-[#FFD770]">
+    <div className="w-[100%] p-2 text-sm text-white bg-[#25181D] rounded-lg ">
       <Slider {...settings}>
         {Mobile.map((mobile) => (
           <NavLink onClick={()=>{fetchCategories(mobile.title, `${mobile.API}university=${universities.value}&category=${mobile.title}`)}} className="" key={mobile.title}>
-            <div className="flex flex-col gap-1  m-1 " key={mobile.title}>
+            <div className="flex flex-col gap-1 justify-center items-center  m-1 " key={mobile.title}>
               <img src={mobile.image} alt={mobile.title} width={50} />
               <p><strong>{mobile.title}</strong></p>
             </div>

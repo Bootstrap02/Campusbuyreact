@@ -92,7 +92,7 @@ const university = JSON.parse(localStorage.getItem('universities'));
   
 const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
 const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
-const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getmessages";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getmessage";
 const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
   
