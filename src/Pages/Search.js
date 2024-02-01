@@ -78,7 +78,7 @@ const Search = ({props}) => {
           <div className='bg-black text-white text-2xl p-3 m-2 text-center'><h2>Check out other categories</h2></div>
           <div className="flex gap-2 flex-wrap m-2 justify-center">
     {Mobile.map((mobile) => (
-     <div className="w-[30%]">
+     <div className="w-[30%]" key={mobile.title}>
        <div className="flex flex-col gap-2  m-2 p-1 " key={mobile.title}>
         <img src={mobile.image} alt={mobile.title} width={80} />
         <p>{mobile.title}</p>

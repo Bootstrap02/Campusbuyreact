@@ -176,7 +176,7 @@ export const Mobileproductpage = () => {
                     <h3 className="card-price-text text-2xl">{productState.price}</h3>
                   </div>
                 </div>
-                <NavLink onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</NavLink>
+                <button onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</button>
                 </div>
                 <div className="m-1"><strong>Sold:</strong> {productState.amountSold}</div>
                 <div className='flex justify-between text-sm'>
@@ -199,7 +199,7 @@ export const Mobileproductpage = () => {
                 <div className="flex gap-4 justify-between items-center mb-2">
                   <div className="bg-[#f5f5f5] rounded-full shadow-lg">
                     {productState.sellerImage && productState.sellerImage.length > 0 && (
-  <img src={productState.sellerImage[0]} width={100} alt="seller_image" />
+  <img src={productState.sellerImage} width={100} alt="seller_image" />
 )}
 
                   </div>
@@ -425,7 +425,7 @@ return (
               <div className="flex gap-4 justify-between items-center mb-2">
                 <div className="bg-[#f5f5f5] rounded-full shadow-lg">
                   {productState.sellerImage && productState.sellerImage.length > 0 && (
-<img src={productState.sellerImage[0]} width={100} alt="seller_image" />
+<img src={productState.sellerImage} width={100} alt="seller_image" />
 )}
 
                 </div>
@@ -638,7 +638,7 @@ return (
                   <h3 className="card-price-text text-2xl">{productState.price}</h3>
                 </div>
               </div>
-              <NavLink onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</NavLink>
+              <button onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</button>
               </div>
               <div className="m-1"><strong>Sold:</strong> {productState.amountSold}</div>
               <div className='flex justify-between text-sm'>
@@ -662,7 +662,7 @@ return (
               <div className="flex gap-4 justify-between items-center mb-2">
                 <div className="bg-[#f5f5f5] rounded-full shadow-lg">
                   {productState.sellerImage && productState.sellerImage.length > 0 && (
-  <img src={productState.sellerImage[0]} width={100} alt="seller_image" />
+  <img src={productState.sellerImage} width={100} alt="seller_image" />
 )}
 
                 </div>
@@ -871,7 +871,7 @@ export const Mobilenewproductpage = () => {
                 <div className="flex gap-4 justify-between items-center mb-2">
                   <div className="bg-[#f5f5f5] rounded-full shadow-lg">
                   {newProduct.sellerImage && newProduct.sellerImage.length > 0 && (
-  <img src={newProduct.sellerImage[0]} width={100} alt="seller_image" />
+  <img src={newProduct.sellerImage} width={100} alt="seller_image" />
 )}
                   </div>
 

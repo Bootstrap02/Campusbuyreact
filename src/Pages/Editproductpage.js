@@ -113,7 +113,7 @@ export const Editproductpage = () => {
                   <div className="flex gap-4 justify-center items-center mb-2">
                     <div className="bg-[#f5f5f5] rounded-full shadow-lg">
                       {productState.sellerImage && productState.sellerImage.length > 0 && (
-    <img src={productState.sellerImage[0]} width={100} alt="seller_image" />
+    <img src={productState.sellerImage} width={100} alt="seller_image" />
   )}
   
                     </div>

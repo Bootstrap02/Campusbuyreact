@@ -156,7 +156,7 @@ export const Trendingproductpage = () => {
                     <h3 className="card-price-text text-2xl">{productState.price}</h3>
                   </div>
                 </div>
-                <NavLink onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</NavLink></div>
+                <button onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</button></div>
               </div>
               <div className='flex justify-between'>
                 <div className="m-1"><strong>Color: </strong>{productState.color}</div>
@@ -187,7 +187,7 @@ export const Trendingproductpage = () => {
                 <div className="flex gap-4 justify-center items-center mb-2">
                   <div className="bg-[#f5f5f5] rounded-full shadow-lg">
                     {productState.sellerImage && productState.sellerImage.length > 0 && (
-  <img src={productState.sellerImage[0]} width={100} alt="seller_image" />
+  <img src={productState.sellerImage} width={100} alt="seller_image" />
 )}
 
                   </div>
@@ -440,7 +440,7 @@ export const Productpage = () => {
                     <h3 className="card-price-text text-2xl">{productState.price}</h3>
                   </div>
                 </div>
-                <NavLink onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</NavLink></div>
+                <button onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</button></div>
               </div>
               <div className='flex justify-between'>
                 <div className="m-1"><strong>Color: </strong>{productState.color}</div>
@@ -470,7 +470,7 @@ export const Productpage = () => {
                 <div className="flex gap-4 justify-center items-center mb-2">
                   <div className="bg-[#f5f5f5] rounded-full shadow-lg">
                     {productState.sellerImage && productState.sellerImage.length > 0 && (
-  <img src={productState.sellerImage[0]} width={100} alt="seller_image" />
+  <img src={productState.sellerImage} width={100} alt="seller_image" />
 )}
 
                   </div>

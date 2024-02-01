@@ -165,7 +165,7 @@ a:hover, .nav-link:hover {
 
 .middle-mobile-nav {
   position: fixed;
-  top: 10%;
+  top: 8%;
   z-index: 1000;
 }
 .mobile-footer {
@@ -201,8 +201,8 @@ a:hover, .nav-link:hover {
 .mobile-sell-product-button{
   position: fixed;
   z-index: 2000;
-  top: 70%;
-  right: 4%;
+  top: 60%;
+  right: 1%;
 }
 
 

@@ -21,6 +21,7 @@ const Navbar = () => {
   const [modals, setModals] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+  const university = JSON.parse(localStorage.getItem('universities'));
 
   
   useEffect(() => {
@@ -33,7 +34,7 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [prevScrollPos]);
-  const university = JSON.parse(localStorage.getItem('universities'));
+  
 
   
   const [successMessage, setSuccessMessage] = useState(false);
@@ -107,22 +108,28 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproducts"
   
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
 
-  const moveForward = async () => {
+  const moveForward = async (e) => {
+    e.preventDefault();
+  
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-
+    
     try {
-      const response = await axios.get(SEARCH_API_KEY);
-      await sendSearchKeyword(searchValue);
-      console.log(SEARCH_API_KEY)
-      console.log(response.data);
-      await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-      navigate(`/search/${university.value}/${searchValue}`);
+      if (!searchValue) {
+        navigate("#");
+      } else {
+        const response = await axios.get(SEARCH_API_KEY);
+        await sendSearchKeyword(searchValue);
+        console.log(SEARCH_API_KEY);
+        console.log(response.data);
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+        navigate(`/search/${university.value}/${searchValue}`);
+      }
     } catch (error) {
-      alert("No products found!")
       console.error('Error moving forward:', error);
+      alert("No product found!");
     }
   };
-
+  
 
   
  
@@ -217,7 +224,7 @@ const loggedinOrOut = async (API, store) => {
     <div className=" w-[100%] ">
         <header className='upper-mobile-nav w-[100%] flex items-center justify-between shadow-md shadow-[#3b4149] bg-[#131921]'>
             <div className="mobile-logo  px-2 ">
-            <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={80} alt='logo'/></NavLink>
+            <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
             </div>
             <div className="upper-mobile-NavLinks flex gap-2 px-2">
            
@@ -321,14 +328,14 @@ const loggedinOrOut = async (API, store) => {
 
 </div>
 
-        <form className="mobile-search-schools m-2 p-2 flex flex-col gap-3">
+        <form onSubmit={(e) => moveForward(e)} className="mobile-search-schools  p-1 flex items-center gap-1">
             <div>
-            <input type="text" placeholder="Search for your product. eg. Laptops" onChange={handleSearchChange} value={searchValue} className="border-none rounded-sm w-full my-2 p-2"/>
-            
-            <button onClick={moveForward} className="mobile-submit-button rounded-sm p-2 bg-green-700 border">Search</button>
+            <input type="text" placeholder="Search for your product. eg. Laptops" onChange={handleSearchChange} value={searchValue} className="border-none rounded-sm w-full my-2 p-2"/>       
             </div>
+           <div> <button  disabled={!searchValue} type="submit"
+           className="mobile-submit-button p-2 bg-[#98FB98] border border-[#0B6623] rounded-md shadow-lg"><strong>Search</strong></button></div>
         </form>
-        <NavLink  className='mobile-sell-product-button'><button onClick={postProduct} className='p-2 sell-product-btn btn-warning   text-black'>Sell Something</button></NavLink>
+        <NavLink  className='mobile-sell-product-button'><button onClick={postProduct} className='p-1 sell-product-btn btn-warning text-sm border border-black rounded-md  text-black'><strong>Sell Something</strong></button></NavLink>
       </header>
       
       <div className=' w-[100%]'>

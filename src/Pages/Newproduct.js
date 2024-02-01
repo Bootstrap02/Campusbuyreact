@@ -89,7 +89,7 @@ const Newproduct = () => {
                 <div className="flex gap-4 justify-center items-center mb-2">
                   <div className="bg-[#f5f5f5] rounded-full shadow-lg">
                   {newProduct.sellerImage && newProduct.sellerImage.length > 0 && (
-  <img src={newProduct.sellerImage[0]} width={100} alt="seller_image" />
+  <img src={newProduct.sellerImage} width={100} alt="seller_image" />
 )}
                   </div>
 

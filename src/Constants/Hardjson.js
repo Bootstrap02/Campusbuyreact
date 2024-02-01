@@ -1,3 +1,7 @@
+const universities = localStorage.getItem('university');
+const universityValue = universities ? universities.value : 'University of Benin, Benin-city';
+
+
 export const Products = [
 {
     _id: 'ghbhg66t88',
@@ -107,36 +111,34 @@ export const Products = [
 
 export const Mobile = [
     {
-        title: 'Empty Hostels',
+        title: 'Apartment',
         image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1697455063/Isioma_project/work/houseBA_vlm1yz.jpg',
-
+        API:    'https://campusbuy.onrender.com/getproducts?',
     },
     
     {
-        title: 'Furnished Hostels',
+        title: 'Cars',
         image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1697455235/Isioma_project/work/houseX_cfyuwm.jpg',
-
+        API:    'https://campusbuy.onrender.com/getproducts?',
     },
     {
         title: 'Roommates',
         image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1701853272/Campusbuy/how-to-find-a-roommate_cvmgz7.png',
-
+        API:    'https://campusbuy.onrender.com/getproducts?',
     },
     {
         title: 'Furnitures',
         image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1701887451/Campusbuy/modern-bedframe-6x6ft-36680873148659_govqml.webp',
-
+        API:    'https://campusbuy.onrender.com/getproducts?',
     },
     {
         title: 'Tutorials',
         image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1701853271/Campusbuy/seminar_IMG_1950-scaled_4x3-1024x768_uy8emd.jpg',
-
+        API:    'https://campusbuy.onrender.com/getproducts?',
     },
     {
         title: 'Services',
         image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1701939750/Campusbuy/managed_services_pgouga.jpg',
-
+        API:    'https://campusbuy.onrender.com/getproducts?',
     },
-
-]
-
+];

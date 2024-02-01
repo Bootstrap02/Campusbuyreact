@@ -116,12 +116,17 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
   const moveForward = async () => {
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
     try {
-      const response = await axios.get(SEARCH_API_KEY);
-      await sendSearchKeyword(searchValue);
-      console.log(SEARCH_API_KEY)
-      console.log(response.data);
-      await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-      navigate(`/search/${university.value}/${searchValue}`);
+      if(!searchValue){
+        navigate("#")
+      }else{
+        const response = await axios.get(SEARCH_API_KEY);
+        await sendSearchKeyword(searchValue);
+        console.log(SEARCH_API_KEY)
+        console.log(response.data);
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+        navigate(`/search/${university.value}/${searchValue}`)
+      };
+      
     } catch (error) {
       console.error('Error moving forward:', error);
       alert("No product found!")
@@ -281,7 +286,7 @@ const accountNavigate = async () => {
             value={searchValue}
             onChange={handleSearchChange}
           />
-          <button  onClick={moveForward} className='input-group-text p-3' id='basic-addon2'>
+          <button  onClick={moveForward} className='input-group-text p-3' id='basic-addon2' disabled={!searchValue}>
             <BsSearch className='fs-6' />
           </button>
         </div>
