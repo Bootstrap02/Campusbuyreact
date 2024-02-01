@@ -126,7 +126,7 @@ let tipComponent = null;
 
   
   return (
-    <div className='text-center container'>
+    <div className='text-center container mb-[4rem]'>
       <div className='max-lg:hidden'><Miniheader /></div>
       <div className='container'>
         <div className='row max-lg:hidden '>
