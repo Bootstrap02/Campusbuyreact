@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect} from 'react';
 import { BrowserRouter, Routes, Route,  } from 'react-router-dom';
 import './App.css';
 import Layout from './Components/Layout';
@@ -16,6 +16,19 @@ import Newproduct from './Pages/Newproduct';
  import Firstpage from './Pages/Firstpage';
 
 function App() {
+
+  const university = JSON.parse(localStorage.getItem('universities'));
+
+  useEffect(() => {
+    if (!university && !university.value){
+    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+   console.log(university)
+   const university = JSON.parse(localStorage.getItem('universities'));
+
+    }
+  }, [])
+  
+
   return (
     <>
     <BrowserRouter>

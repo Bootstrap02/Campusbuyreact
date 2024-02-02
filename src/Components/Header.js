@@ -33,17 +33,17 @@ const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
 
 
-useEffect(() => {
-  if (!university && !university.value) {
-    localStorage.setItem("universities", JSON.stringify({ label: "University of Benin, Benin-city", value: "University of Benin, Benin-city" }));
-    console.log(university);
-    const university = JSON.parse(localStorage.getItem('universities'));
+let university = JSON.parse(localStorage.getItem("universities"));
 
+  if (!university) {
+      university = {
+          label: "University of Benin, Benin-city",
+          value: "University of Benin, Benin-city"
+      };
+      localStorage.setItem("universities", JSON.stringify(university));
   }
-  window.addEventListener('scroll', handleScroll);
-  return () => window.removeEventListener('scroll', handleScroll);
-}, [prevScrollPos]);
-const university = JSON.parse(localStorage.getItem('universities'));
+  
+  console.log(university);
 
 
   const openSuccessMessage = () => {
@@ -235,7 +235,7 @@ const accountNavigate = async () => {
       <div className='container-xxl'>
         <div className='row'>
           <div className='col-3 text-center'>
-            <NavLink to={`/search/${university.value}`} className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'>
+            <NavLink to= "" className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'>
             <MdLocalShipping className='header-react-icons'/><span  className=' text-white'>  Logistics</span></NavLink>
             <p className='text-secondary mb-0'>Let's bring your order to your doorpost</p>
           </div>

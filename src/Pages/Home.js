@@ -13,31 +13,33 @@ const Home = () => {
 
 
 
-  useEffect(() => {
-    if (!universities && !universities.value){
-    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
-   console.log(universities)
-   const universities = JSON.parse(localStorage.getItem('universities'));
+  
+  let universities = JSON.parse(localStorage.getItem("universities"));
 
-    }
-  }, [])
-  const universities = JSON.parse(localStorage.getItem('universities'));
-
-
-   const API_KEY=[
-    {APARTMENTS_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Apartments`},
-   {PHONES_API_KEY :`https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Phones`},
-   {BEDS_AND_FURNITURES_API_KEY :`https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Beds and Furnitures`},
-   {LAPTOPS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Laptops`},
-   {GENERATORS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Generators`},
-   {TUTORIALS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Tutorials`},
-   {HAIRS_AND_WIGS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Hairs and Wigs`},
-   {CLOTHES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Clothes`},
-   {ELECTRICAL_APPLIANCES_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Electrical Appliances`},
-   {TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Textbooks, Handouts and Materials`},
-    {ALL_PRODUCTS_API_KEY : `https://campusbuy.onrender.com/getproducts?university=${universities.value}`},
-   ]
-
+  if (!universities) {
+      universities = {
+          label: "University of Benin, Benin-city",
+          value: "University of Benin, Benin-city"
+      };
+      localStorage.setItem("universities", JSON.stringify(universities));
+  }
+  
+  console.log(universities);
+  
+  const API_KEY = {
+      APARTMENTS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Apartments`,
+      PHONES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Phones`,
+      BEDS_AND_FURNITURES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Beds and Furnitures`,
+      LAPTOPS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Laptops`,
+      GENERATORS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Generators`,
+      TUTORIALS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Tutorials`,
+      HAIRS_AND_WIGS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Hairs and Wigs`,
+      CLOTHES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Clothes`,
+      ELECTRICAL_APPLIANCES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Electrical Appliances`,
+      TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Textbooks, Handouts and Materials`,
+      ALL_PRODUCTS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}`,
+  };
+  
 
    const dispatch = useDispatch();
    const navigate = useNavigate();
