@@ -17,16 +17,17 @@ import Newproduct from './Pages/Newproduct';
 
 function App() {
 
-  const university = JSON.parse(localStorage.getItem('universities'));
+  let university = JSON.parse(localStorage.getItem("universities"));
 
-  useEffect(() => {
-    if (!university && !university.value){
-    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
-   console.log(university)
-   const university = JSON.parse(localStorage.getItem('universities'));
-
-    }
-  }, [])
+  if (!university) {
+      university = {
+          label: "University of Benin, Benin-city",
+          value: "University of Benin, Benin-city"
+      };
+      localStorage.setItem("universities", JSON.stringify(university));
+  }
+  
+  console.log(university);
   
 
   return (
