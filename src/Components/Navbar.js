@@ -328,7 +328,7 @@ const loggedinOrOut = async (API, store) => {
 
 </div>
 
-        <form onSubmit={(e) => moveForward(e)} className="mobile-search-schools   flex items-center  w-[70%]">
+        <form onSubmit={(e) => moveForward(e)} className="mobile-search-schools   flex items-center justify-between w-[70%]">
             <div className="w-[70%]">
             <input type="text" placeholder="Search for your product. eg. Laptops" onChange={handleSearchChange} value={searchValue} className="border-none rounded-sm w-full my-2 p-2"/>       
             </div>
