@@ -218,13 +218,11 @@ const loggedinOrOut = async (API, store) => {
 
   }
 
-
-
   return (
     <div className=" w-[100%] ">
         <header className='upper-mobile-nav w-[100%] flex items-center justify-between shadow-md shadow-[#3b4149] bg-[#131921]'>
             <div className="mobile-logo  px-2 ">
-            <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
+            <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
             </div>
             <div className="upper-mobile-NavLinks flex gap-2 px-2">
            

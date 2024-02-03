@@ -143,7 +143,7 @@ let tipComponent = null;
 </div>
 
       <div className='flex gap-2 items-center'>
-          <NavLink><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={70} alt='logo'/></NavLink>
+          <NavLink><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
        <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
         </div>
         <div className='text-white'>
@@ -195,7 +195,7 @@ let tipComponent = null;
   {tipComponent}
 </div>
       <div className='flex flex-col gap-1 '>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1704969298/Campusbuy/logo_2_da3hm7.png' width={50} alt='logo'/></NavLink>
+          <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={50} alt='logo'/></NavLink>
        <p><strong className='text-[#363D94]'>Campusbuy</strong></p>
         </div>
         <div>
