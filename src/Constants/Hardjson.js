@@ -162,7 +162,7 @@ export const Mobile = [
     {
     
     title: "Watches",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051076/Default/images_33_inzwem.jpg',
+    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707071938/Default/image_file__37283_zga26k.jpg',
     API:    'https://campusbuy.onrender.com/getproducts?',
     },
     {
