@@ -30,6 +30,7 @@ export const Mobilecategories = () => {
             settings: {
               slidesToShow: 3,
               slidesToScroll: 2,
+              speed: 100,
             },
           },
           {
@@ -37,6 +38,7 @@ export const Mobilecategories = () => {
             settings: {
               slidesToShow: 3,
               slidesToScroll: 2,
+              speed: 100,
             },
           },
         ],
