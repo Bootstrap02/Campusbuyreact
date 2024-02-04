@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { NavLink } from 'react-router-dom';
+import axios from 'axios';
 import { useDispatch, useSelector } from 'react-redux';
 import { Miniheader, Minifooter } from '../../Components/Subheaders';
 import Account from './Account';
@@ -27,30 +28,37 @@ const Mainpage = () => {
 
   openModal();
 
-  
-  
+  const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
 
-  const renderComponent = () => {
-    switch (activeComponent) {
-      case 'Account':
-        return <Account />;
-      case 'Wishlist':
-        return <Wishlist />;
-      case 'Notifications':
-        return <Notifications />;
-      case 'Messages':
-        return <Messages />;
-      case 'Yourproducts':
-        return <Yourproducts />;
-      case 'Callbacks':
-        return <Callbacks />;
-      default:
-        return null;
-    }
-  };
+  const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
+const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getmessage";
+const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
+const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
   
+const axiosInstance = axios.create({
+  baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+  headers: {
+    'Content-Type': 'application/json',
+    // Other default headers can be added here
+  },
+});
 
+// Function to set JWT token in the headers
+const setAuthToken = (token) => {
+  if (token) {
+    axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+  } else {
+    delete axiosInstance.defaults.headers.common['Authorization'];
+  }
+};
+
+// Use this function to set the token when the user logs in or the token is available
+if (accessedToken && accessedToken.accessToken){
+  setAuthToken(accessedToken.accessToken);
+}  
+// Now, you can use axiosInstance for your requests with the token included in the headers
 
   const handleNavLinkClick = (componentName) => {
     setActiveComponent(componentName);
@@ -61,12 +69,51 @@ const Mainpage = () => {
     // Use the result in a meaningful way
     const navigate = useNavigate();
    
+    useEffect(() => {
+      // Set the active component when the returnedPage changes
+      setActiveComponent(returnedPage);
+    }, [returnedPage]);
 
-  useEffect(() => {
-    // Set the active component when the returnedPage changes
-    setActiveComponent(returnedPage);
-  }, [returnedPage]);
+const loadPage = async (API, store) => {
+        try {
 
+          if (accessedToken) {
+            const response = await axiosInstance.get(API);
+            console.log(response.data);
+            await localStorage.setItem(store, JSON.stringify(response.data));
+          }
+        } catch (error) {
+          console.error('Error navigating to Your Account:', error);
+        }
+      };
+
+    
+  const renderComponent = () => {
+    switch (activeComponent) {
+      case 'Account':
+        return <Account />;
+      case 'Wishlist':
+        loadPage(GET_WISHLIST_API_KEY, "wishlistcard")
+        return <Wishlist />;
+      case 'Notifications':
+        loadPage(GET_NOTIFICATIONS_API_KEY, "wishlistcard")
+        return <Notifications />;
+      case 'Messages':
+        loadPage(GET_MESSAGES_API_KEY, "wishlistcard")
+        return <Messages />;
+      case 'Yourproducts':
+        loadPage(GET_YOURPRODUCTS_API_KEY, "yourproductscard")
+        return <Yourproducts />;
+      case 'Callbacks':
+        loadPage(GET_CALLBACK_API_KEY, "callbackcard")
+        return <Callbacks />;
+      default:
+        return null;
+    }
+  };
+  
+  
+  
   const { id } = useParams();
 
   useEffect(() => {

@@ -11,19 +11,23 @@ const Firstpage = () => {
 
   const navigate=useNavigate();
   const backgroundImages = [
-  'https://res.cloudinary.com/dneejvhch/image/upload/v1702923189/Campusbuy/Rectangle282_jjals7.png',
-'https://res.cloudinary.com/dneejvhch/image/upload/v1702923184/Campusbuy/Rectangle281_e14kee.webp',
-'https://res.cloudinary.com/dneejvhch/image/upload/v1702923224/Campusbuy/Rectangle284_nwr2av.jpg',
-'https://res.cloudinary.com/dneejvhch/image/upload/v1702923226/Campusbuy/Rectangle283_cg0ya0.jpg'
+  'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023585/Rectangle284_nwr2av_ixulph.jpg',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023585/Rectangle283_cg0ya0_xxvbhl.jpg',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023583/Rectangle282_jjals7_ql1n2f.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023581/Rectangle281_e14kee_rvsk8y.webp',
+
 ];
   const [randomImage, setRandomImage] = useState('');
   const modelImages = [
-'https://res.cloudinary.com/dneejvhch/image/upload/v1702967639/Campusbuy/Rectangle_290_nlqol3.png',
-'https://res.cloudinary.com/dneejvhch/image/upload/v1702967639/Campusbuy/Rectangle_291_yilcyz.png',
-'https://res.cloudinary.com/dneejvhch/image/upload/v1702967639/Campusbuy/Rectangle_288_mvlnvq.png',
-'https://res.cloudinary.com/dneejvhch/image/upload/v1702967639/Campusbuy/Rectangle_292_jimjt4.png',
-'https://res.cloudinary.com/dneejvhch/image/upload/v1702967638/Campusbuy/Rectangle_289_hvqdza.png',
-'https://res.cloudinary.com/dneejvhch/image/upload/v1702923187/Campusbuy/Rectangle278_mhr17c.png'
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023549/Rectangle_292_jimjt4_ymqzbl.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023548/Rectangle_291_yilcyz_eb6faa.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023542/Rectangle_288_mvlnvq_qqsv4y.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023472/Rectangle_306_ornwhl.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023400/Rectangle_305_twprw2.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023399/Rectangle_304_pmcvj8.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023398/Rectangle_303_kcgy5d.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023367/Rectangle_300_yjz5be.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023367/Rectangle_290_mp2slt.png',
 ];
 
 

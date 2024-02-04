@@ -176,7 +176,7 @@ return(
 <div className='w-[100%] mb-[4rem]'>
 <div className='max-lg:hidden'>
 <div className='text-black mt-3  '><Firstheader/></div>
-<div className='flex justify-between p-2'>
+<div className='flex justify-between items-center p-2'>
 <div className='flex items-center  max-lg:flex-col'>
   <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
 <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
@@ -278,7 +278,7 @@ return(
 
 <div className='hidden max-lg:block'>
 <div className='text-black mt-3  '><Firstheader/></div>
-<div className='flex justify-between p-2'>
+<div className='flex justify-between items-center p-2'>
 <div className='flex items-center  max-lg:flex-col'>
   <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
 <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
@@ -542,7 +542,7 @@ const Login = async (e) => {
     <div className='w-[100%]'>
         <div className='max-lg:hidden'>
         <div className='text-black mt-3 '><Firstheader/></div>
-        <div className='flex justify-between p-2'>
+        <div className='flex justify-between items-center p-2'>
         <div className='flex  items-center max-lg:flex-col'>
           <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
        <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
@@ -598,7 +598,7 @@ const Login = async (e) => {
          
         <div className='hidden max-lg:block'>
         <div className='text-black mt-3 '><Firstheader/></div>
-        <div className='flex justify-between p-2'>
+        <div className='flex justify-between items-center p-2'>
         <div className='flex  items-center max-lg:flex-col'>
           <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
        <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
@@ -787,7 +787,7 @@ const closeUnexistingUserModal = () => {
     <div className='w-[100%]'>
         <div className='max-lg:hidden'>
         <div className='text-black mt-3 '><Firstheader/></div>
-        <div className='flex justify-between p-2'>
+        <div className='flex justify-between items-center p-2'>
         <div className='flex  items-center max-lg:flex-col'>
           <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
        <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
@@ -838,7 +838,7 @@ const closeUnexistingUserModal = () => {
          
         <div className='hidden max-lg:block'>
         <div className='text-black mt-3 '><Firstheader/></div>
-        <div className='flex justify-between p-2'>
+        <div className='flex justify-between items-center p-2'>
         <div className='flex  items-center max-lg:flex-col'>
           <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
        <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
@@ -1015,7 +1015,7 @@ let tipComponent = null;
         <div className='w-[100%]'>
             <div className='max-lg:hidden'>
             <div className='text-black mt-3 '><Firstheader/></div>
-            <div className='flex justify-between p-2'>
+            <div className='flex justify-between items-center p-2'>
             <div className='flex  items-center max-lg:flex-col'>
               <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
            <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
@@ -1071,7 +1071,7 @@ let tipComponent = null;
              
             <div className='hidden max-lg:block'>
             <div className='text-black mt-3 '><Firstheader/></div>
-            <div className='flex justify-between p-2'>
+            <div className='flex justify-between items-center p-2'>
             <div className='flex  items-center max-lg:flex-col'>
               <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
            <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>

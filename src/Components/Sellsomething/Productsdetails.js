@@ -116,7 +116,7 @@ export const Productdropdowns= ()=> {
     const conditionOptions = [
       { value: 'new', label: 'New' },
       { value: 'refurbished', label: 'Refurbished' },
-      { value: 'used', label: 'New' },
+      { value: 'used', label: 'Used' },
     ];
     const personOptions = [
       { value: 'individual', label: 'Individual' },
