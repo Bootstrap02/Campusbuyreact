@@ -23,7 +23,7 @@ export const Firstheader = ()=> {
    
     <div className='flex justify-center gap-3  '>
       <div className='mx-2 '>
-        <NavLink to='/'><span>Home</span></NavLink>
+        <NavLink to='/home'><span>Home</span></NavLink>
       </div>
       <div className='mx-2 '>
         <NavLink to='/about'><span>About us</span></NavLink>
@@ -222,7 +222,7 @@ const accountNavigate = async () => {
 <div className=''>
   <div className='row justify-between'>
     <div className='col-2'>
-      <Link><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></Link>
+      <Link to="/home"><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></Link>
     </div>
     <div className='col-4'>
         <div className='input-group mb-3'>
@@ -351,7 +351,7 @@ const accountNavigate = async () => {
 <div className=''>
 <div className='row justify-content-center'>
   <div className='col-2'>
-    <NavLink to='/'><span  className=' text-white'>Home</span></NavLink>
+    <NavLink to='/home'><span  className=' text-white'>Home</span></NavLink>
   </div>
   <div className='col-2'>
     <NavLink to='/about'><span  className=' text-white'>About us</span></NavLink>
@@ -404,7 +404,7 @@ export const Minifooter= ()=> {
     </footer>
     <footer className='mobile-footer w-[100%] hidden max-lg:block bg-[#232f3e] shadow-md shadow-[#3b4149]'>
     <div className="upper-mobile-links flex gap-2 m-2 p-2 justify-between items-center">
-            <div><NavLink to='/' className='flex  flex-col gap-1 justify-center items-center'><MdHome className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Home</span></NavLink></div>           
+            <div><NavLink to='/home' className='flex  flex-col gap-1 justify-center items-center'><MdHome className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Home</span></NavLink></div>           
             <div><NavLink to='/faqs' className='flex  flex-col gap-1 justify-center items-center'><BsFillQuestionCircleFill  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  FAQs</span></NavLink></div>
             <div><NavLink to='/about' className='flex  flex-col gap-1 justify-center items-center'><TbWorld className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  About</span></NavLink></div>
             <div><NavLink to='/contact' className='flex  flex-col gap-1 justify-center items-center'><MdAddIcCall  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Contact</span></NavLink></div>

@@ -401,7 +401,7 @@ const accountNavigate = async () => {
    <div className='container-xxl'>
     <div className='row justify-content-center'>
       <div className='col-2'>
-        <NavLink to='/'><span  className=' text-white'>Home</span></NavLink>
+        <NavLink to='/home'><span  className=' text-white'>Home</span></NavLink>
       </div>
       <div className='col-2'>
         <NavLink to='/about'><span  className=' text-white'>About us</span></NavLink>

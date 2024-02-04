@@ -365,8 +365,7 @@ return (
      <div style={{position: "fixed", bottom:"20%", left: "80%"}}>
                     <button  onClick={openModals} className="btn btn-warning">Edit Product</button>
                     </div>
-                    <div className="container">{modals && <Editproduct closeModals= {closeModals}/>} </div>
-
+          <div><div className="container">{modals && <Editproduct closeModals= {closeModals}/>} </div></div>
       <div>
      <div>
      
