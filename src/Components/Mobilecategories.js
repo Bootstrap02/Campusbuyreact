@@ -18,8 +18,8 @@ export const Mobilecategories = () => {
     const settings = {
         dots: true,
         infinite: true,
-        speed: 500,
-        slidesToScroll: 10,
+        speed: 200,
+        slidesToScroll: 2,
         speed: 1000, // 1 second movement speed
         autoplay: true, // Enable autoplay
         autoplaySpeed: 3000, // Autoplay speed in milliseconds (e.g., 3000 milliseconds = 3 seconds)
@@ -29,14 +29,14 @@ export const Mobilecategories = () => {
             breakpoint: 768,
             settings: {
               slidesToShow: 3,
-              slidesToScroll: 10,
+              slidesToScroll: 2,
             },
           },
           {
             breakpoint: 576,
             settings: {
               slidesToShow: 3,
-              slidesToScroll: 10,
+              slidesToScroll: 2,
             },
           },
         ],
