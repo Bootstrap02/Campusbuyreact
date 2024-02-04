@@ -156,7 +156,7 @@ export const Editproductpage = () => {
             </div>
           </div>
         </div>
-        <div className="hidden max-lg:block">
+        <div className="container hidden max-lg:block">
               <Editmobileproductpage/>
            </div>
         
