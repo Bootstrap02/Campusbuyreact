@@ -18,7 +18,7 @@ export const Mobilecategories = () => {
     const settings = {
         dots: true,
         infinite: true,
-        speed: 200,
+        speed: 100,
         slidesToScroll: 2,
         speed: 1000, // 1 second movement speed
         autoplay: true, // Enable autoplay
