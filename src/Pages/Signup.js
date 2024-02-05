@@ -979,7 +979,7 @@ let tipComponent = null;
             userData[key] = value;
           });
           
-          const user= await axios.get(FINDUSER_API_KEY, userData);
+          const user= await axios.get(FINDUSER_API_KEY, userData.email);
           const response = await axios.put(`${RESETPASSWORD_API_KEY}/${user.passwordResetToken}`, userData);
     
           if (response.data) {
