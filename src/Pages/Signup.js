@@ -1003,6 +1003,7 @@ let tipComponent = null;
             }, 4000);
           } else {
              alert('Connection error. Please check your network');
+             console.error(error)
           }}else{
            alert('Connection error. Please check your network');
           console.error('Error  Resetting your Password:', error);
@@ -1066,8 +1067,8 @@ let tipComponent = null;
   </div>}
 </div>
             <div><Minifooter/></div>
-            <div className='ml-auto login-modal border p-4'>{loginModals && <Passwordupdated/>}</div>
-            <div className='ml-auto login-modal border p-4'>{resetPasswordModals && <Resetpasswordexpired/>}</div>
+            <div className='ml-auto  border p-4'>{loginModals && <Passwordupdated/>}</div>
+            <div className='ml-auto  border p-4'>{resetPasswordModals && <Resetpasswordexpired/>}</div>
     
             </div>
     
