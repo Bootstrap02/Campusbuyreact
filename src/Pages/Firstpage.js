@@ -11,23 +11,23 @@ const Firstpage = () => {
 
   const navigate=useNavigate();
   const backgroundImages = [
-  'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023585/Rectangle284_nwr2av_ixulph.jpg',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023585/Rectangle283_cg0ya0_xxvbhl.jpg',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023583/Rectangle282_jjals7_ql1n2f.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023581/Rectangle281_e14kee_rvsk8y.webp',
+  'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023585/Default/Rectangle284_nwr2av_ixulph.jpg',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023585/Default/Rectangle283_cg0ya0_xxvbhl.jpg',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023583/Default/Rectangle282_jjals7_ql1n2f.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023581/Default/Rectangle281_e14kee_rvsk8y.webp',
 
 ];
   const [randomImage, setRandomImage] = useState('');
   const modelImages = [
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023549/Rectangle_292_jimjt4_ymqzbl.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023548/Rectangle_291_yilcyz_eb6faa.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023542/Rectangle_288_mvlnvq_qqsv4y.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023472/Rectangle_306_ornwhl.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023400/Rectangle_305_twprw2.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023399/Rectangle_304_pmcvj8.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023398/Rectangle_303_kcgy5d.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023367/Rectangle_300_yjz5be.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023367/Rectangle_290_mp2slt.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023549/Default/Rectangle_292_jimjt4_ymqzbl.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023548/Default/Rectangle_291_yilcyz_eb6faa.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023542/Default/Rectangle_288_mvlnvq_qqsv4y.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023472/Default/Rectangle_306_ornwhl.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023400/Default/Rectangle_305_twprw2.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023399/Default/Rectangle_304_pmcvj8.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023398/Default/Rectangle_303_kcgy5d.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023367/Default/Rectangle_300_yjz5be.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023367/Default/Rectangle_290_mp2slt.png',
 ];
 
 
@@ -147,7 +147,7 @@ let tipComponent = null;
 </div>
 
       <div className='flex gap-2 items-center'>
-          <NavLink><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
+          <NavLink><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
        <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
         </div>
         <div className='text-white'>
@@ -199,7 +199,7 @@ let tipComponent = null;
   {tipComponent}
 </div>
       <div className='flex flex-col gap-1 '>
-          <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/logo_3_nxj0wu.png' width={50} alt='logo'/></NavLink>
+          <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={50} alt='logo'/></NavLink>
        <p><strong className='text-[#363D94]'>Campusbuy</strong></p>
         </div>
         <div>
