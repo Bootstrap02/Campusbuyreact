@@ -950,7 +950,9 @@ let tipComponent = null;
     const navigate = useNavigate();
     const [loginModals, setLoginModals] = useState(false);
     const [resetPasswordModals, setResetPasswordModals] = useState(false);
-    const parsedUserData = JSON.parse(localStorage.getItem('userData'));    
+    const parsedUserData = JSON.parse(localStorage.getItem('userData'));  
+    const FINDUSER_API_KEY= 'https://campusbuy.onrender.com/finduser';  
+    const RESETPASSWORD_API_KEY= 'https://campusbuy.onrender.com/resetpassword';  
     const openLoginModal = () => {
         setLoginModals(true);
     };
@@ -976,8 +978,9 @@ let tipComponent = null;
           formData.forEach((value, key) => {
             userData[key] = value;
           });
-    
-          const response = await axios.put(parsedUserData.Link, userData);
+          
+          const user= await axios.get(FINDUSER_API_KEY, userData);
+          const response = await axios.put(`${RESETPASSWORD_API_KEY}/${user.passwordResetToken}`, userData);
     
           if (response.data) {
             console.log(response.data);
