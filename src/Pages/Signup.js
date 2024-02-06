@@ -968,49 +968,65 @@ let tipComponent = null;
     
     console.log(parsedUserData);
     
-    
+
     const Login = async (e) => {
-        e.preventDefault();
-        try {
+      e.preventDefault();
+      try {
           openLoading();
           const formData = new FormData(e.target);
           const userData = {};
           formData.forEach((value, key) => {
-            userData[key] = value;
+              userData[key] = value;
           });
           
-          const user= await axios.post(FINDUSER_API_KEY, userData.email);
-          const response = await axios.put(`${RESETPASSWORD_API_KEY}/${user.passwordResetToken}`, userData);
-    
-          if (response.data) {
-            console.log(response.data);
-            await openLoginModal();
-            e.target.reset();
-    
-            setTimeout(() => {
-              closeLoginModal();
-              navigate('/signin');
-            }, 3000);
+          // Making a POST request to find the user
+          const userResponse = await axios.post(FINDUSER_API_KEY, userData);
+          
+          // Extracting the passwordResetToken from the user response
+          const user = userResponse.data;
+          console.log(user);
+          const { resetToken } = user;
+          
+          // Checking if passwordResetToken exists
+          if (!resetToken) {
+              throw new Error('Password reset token not found');
           }
-    
-        } catch (error) {
-        if(error.response){
-          if (error.response && error.response.status === 401) {
-            openResetPasswordModal(true);
-            setTimeout(() => {
-              closeResetPasswordModal();
-              navigate('/forgotpassword');
-            }, 4000);
+  
+          // Making a PUT request to reset the password
+          const response = await axios.put(`${RESETPASSWORD_API_KEY}/${resetToken}`, userData);
+  
+          if (response) {
+              console.log(response.data);
+              await openLoginModal();
+              e.target.reset();
+  
+              setTimeout(() => {
+                  closeLoginModal();
+                  navigate('/signin');
+              }, 3000);
+          }
+  
+      } catch (error) {
+          if (error.response) {
+              if (error.response && error.response.status === 401) {
+                  openResetPasswordModal(true);
+                  setTimeout(() => {
+                      closeResetPasswordModal();
+                      navigate('/forgotpassword');
+                  }, 4000);
+              } else {
+                  alert('Connection error. Please check your network');
+                  console.error(error);
+              }
           } else {
-             alert('Connection error. Please check your network');
-             console.error(error)
-          }}else{
-           alert('Connection error. Please check your network');
-          console.error('Error  Resetting your Password:', error);
-        }}finally {
+              alert('Connection error. Please check your network');
+              console.error('Error Resetting your Password:', error);
+          }
+      } finally {
           closeLoading(); // Set loading to false after the request (whether success or failure)
-        }
-      };
+      }
+  };
+  
     
     
     

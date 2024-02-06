@@ -82,7 +82,7 @@ export const Resetpasswordexpired = ()=> {
 export const Passwordupdated = ()=> {
        return(   
            <div className="login-modal flex gap-2">
-      <h1 className="text-center text-xl text-green-700">The Reset Password link has expired. please try again at ForgotPassword.</h1>
+      <h1 className="text-center text-xl text-green-700">Your Password has been updated. please login with your new password.</h1>
     </div>
        )
     
