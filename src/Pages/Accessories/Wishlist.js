@@ -2,10 +2,9 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios'
 import { useDispatch } from 'react-redux';
 import { Wishlistcards } from '../../Components/Productcards';
-import { Productcard } from '../../Components/Productcards';
+import { Trendingproductscards } from '../../Components/Productcards';
 import { Wishlistmobilecards } from '../../Components/Productcards';
-import { Mobileproductcard } from '../../Components/Productcards';
-import {Card} from '../../Constants/images';
+import { Mobiletrendingproductscards } from '../../Components/Productcards';
 
 const Wishlist = () => {
   // const [isCheckedAll, setIsCheckedAll] = useState(false);
@@ -82,7 +81,7 @@ const Wishlist = () => {
          <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
          <h2>Other products you might like</h2>
        </div>
-       <div className='flex-wrap flex justify-center'> <Productcard/></div>
+       <div className='flex-wrap flex justify-center'> <Trendingproductscards/></div>
             </div>
       </div>
 
@@ -105,7 +104,7 @@ const Wishlist = () => {
          <div className='w-[100%] my-4 text-2xl text-center trending-products'>
          <h2>Other products you might like</h2>
        </div>
-       <div className='flex-wrap flex justify-center'> <Mobileproductcard/></div>
+       <div className='flex-wrap flex justify-center'> <Mobiletrendingproductscards/></div>
             </div>
 
       </div>

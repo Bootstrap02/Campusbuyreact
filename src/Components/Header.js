@@ -111,6 +111,11 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
     setPrevScrollPos(currentScrollPos);
   };
 
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [prevScrollPos]);
+
 
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
   const moveForward = async () => {
@@ -269,7 +274,7 @@ const accountNavigate = async () => {
         </div>
       </div>
     </header>
-    <header className={`header-upper w-[100%] py-3 max-lg:hidden ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
+    <header className={`header-upper w-[100%] pt-6 pb-3 max-lg:hidden ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
     <div className='container-xxl'>
       <div className='row justify-between'>
         <div className='col-2'>

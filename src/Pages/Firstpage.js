@@ -19,14 +19,20 @@ const Firstpage = () => {
 ];
   const [randomImage, setRandomImage] = useState('');
   const modelImages = [
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023549/Default/Rectangle_292_jimjt4_ymqzbl.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023548/Default/Rectangle_291_yilcyz_eb6faa.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_313-removebg-preview_jyfmjg.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_310-removebg-preview_gd5maj.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425272/Default/Rectangle_305-removebg-preview_mhiebu.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425272/Default/Rectangle_306-removebg-preview_mblkxy.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425272/Default/Rectangle_314-removebg-preview_wzdgpj.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425273/Default/Rectangle_303-removebg-preview_rph0lk.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425272/Default/Rectangle_312-removebg-preview_ww8ikn.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425290/Default/Rectangle_300-removebg-preview_u1ilgl.png',
+'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425291/Default/Rectangle_304-removebg-preview_uigdgb.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023542/Default/Rectangle_288_mvlnvq_qqsv4y.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023472/Default/Rectangle_306_ornwhl.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023400/Default/Rectangle_305_twprw2.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023399/Default/Rectangle_304_pmcvj8.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023398/Default/Rectangle_303_kcgy5d.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023367/Default/Rectangle_300_yjz5be.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023367/Default/Rectangle_290_mp2slt.png',
 ];
 

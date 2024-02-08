@@ -128,7 +128,7 @@ a:hover, .nav-link:hover {
 
 .header-bottom {
   position: sticky;
-  top: 28%;
+  top: 29%;
   z-index: 1000;
 }
 
@@ -478,5 +478,10 @@ Footer:not(:first-child){
 @media screen and (min-width: 401px) and (max-width: 500px) {
   .middle-mobile-nav {
     top: 8%;
+  }
+}
+@media screen and (min-width: 540px) and (max-width: 600px) {
+  .middle-mobile-nav {
+    top: 10%;
   }
 }
