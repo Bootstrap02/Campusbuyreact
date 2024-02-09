@@ -1,7 +1,7 @@
 import React, { useState, useEffect} from 'react';
 import { useSelector } from 'react-redux';
 import { NavLink, Link } from 'react-router-dom';
-import {Mobile} from "../Constants/Hardjson.js"; 
+import {Searchcategories} from '../Components/Mobilecategories.js';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import { Productcard } from '../Components/Productcards.js';
 import Mobilesearch from '../Components/Mobilesearch.js'
@@ -76,17 +76,7 @@ const Search = ({props}) => {
         <div className='flex flex-col gap-2 w-[40%]'>
         <div className='bg-[#f5f5f5] shadow-sm my-2'>
           <div className='bg-black text-white text-2xl p-3 m-2 text-center'><h2>Check out other categories</h2></div>
-          <div className="flex gap-2 flex-wrap m-2 justify-center">
-    {Mobile.map((mobile) => (
-     <div className="w-[30%]" key={mobile.title}>
-       <div className="flex flex-col gap-2  m-2 p-1 " key={mobile.title}>
-        <img src={mobile.image} alt={mobile.title} width={80} />
-        <p>{mobile.title}</p>
-      </div>
-
-     </div>
-    ))}
-  </div>
+          <div className='container'><Searchcategories/></div>
         </div>
         <div className='bg-[#f5f5f5] shadow-sm my-2'> 
           <div className='bg-black text-white text-2xl p-1 m-2 text-center gap-2 flex'><h2>Price </h2> <TbCurrencyNaira className='naira' /></div>

@@ -12,6 +12,7 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom'; 
 import Select from 'react-select';
 import { universities } from "../Constants/Universities";
+import { Tokenerrormodal } from '../Modals/Forms';
 
 
 
@@ -22,8 +23,16 @@ const Navbar = () => {
   const [searchValue, setSearchValue] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   const university = JSON.parse(localStorage.getItem('universities'));
+  const [signin, setSignin] = useState(false);
 
-  
+ 
+  const openSignin = ()=>{
+    setSignin(true)
+  }
+  const closeSignin = ()=>{
+    setSignin(false)
+  }
+
   useEffect(() => {
     if (!university && !university.value){
      localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
@@ -175,18 +184,49 @@ const accountNavigate = async () => {
 };
 
 
+// const loggedinOrOut = async (API, store) => {
+//   try {
+//     if (accessedToken) {
+//       const response = await axiosInstance.get(API);
+//       console.log(response.data);
+//       await localStorage.setItem(store, JSON.stringify(response.data));
+//       navigate(`/mainpage/${accessedToken.id}`);
+//     } else {
+//       navigate('/signin');
+//     }
+//   } catch (error) {
+//     console.error('Error navigating to Your Account:', error);
+//   }
+// };
 const loggedinOrOut = async (API, store) => {
   try {
     if (accessedToken) {
       const response = await axiosInstance.get(API);
       console.log(response.data);
       await localStorage.setItem(store, JSON.stringify(response.data));
-      navigate(`/mainpage/${accessedToken.id}`);
+      
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
     } else {
-      navigate('/signin');
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
     }
   } catch (error) {
     console.error('Error navigating to Your Account:', error);
+    if (error.response && error.response.status === 403) {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }
   }
 };
 
@@ -306,7 +346,7 @@ const loggedinOrOut = async (API, store) => {
             </div>
         </header>
        <header
-        className={`middle-mobile-nav w-[100%] bg-[#232f3e] shadow-md shadow-[#3b4149] ${
+        className={`middle-mobile-nav w-[100%] pt-4 pb-2 bg-[#232f3e] shadow-md shadow-[#3b4149] ${
           scrollDirection === "down" ? "scrolled-down" : "scrolled-up"
         }`}
       >
@@ -335,7 +375,7 @@ const loggedinOrOut = async (API, store) => {
         </form>
         <NavLink  className='mobile-sell-product-button'><button onClick={postProduct} className='p-1 sell-product-btn btn-warning text-[11px] border border-black rounded-md  text-black'><strong>Sell Something</strong></button></NavLink>
       </header>
-      
+      <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
       <div className='w-[90%]'>
               {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
 

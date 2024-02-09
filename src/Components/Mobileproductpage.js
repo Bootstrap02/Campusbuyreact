@@ -163,7 +163,7 @@ export const Mobileproductpage = () => {
               <h1 className="text-center text-2xl text-black text-bold shadow-md p-2">
                 {productState.title}
               </h1>
-              <div className="m-2 flex flex-wrap gap-3 p-2 justify-center">
+              <div className="flex flex-wrap gap-3 p-2 justify-center">
                 <div className="m-1"><strong>Condition:</strong> {productState.condition}</div>
                 <div className="m-1"><strong>Brand:</strong> {productState.brand}</div>
                 <div className="m-1"><strong>Location:</strong> {productState.location}</div>
@@ -180,9 +180,9 @@ export const Mobileproductpage = () => {
                 </div>
                 <div className="m-1"><strong>Sold:</strong> {productState.amountSold}</div>
                 <div className='flex justify-between text-sm'>
-                <div >Color: <strong>{productState.color}</strong></div>
-                <div >Owner Status: <strong>{productState.person}</strong></div>
-                <div >Fault: <strong>{productState.fault}</strong></div>
+                <div className='flex flex-col' ><p>Color:</p> <strong>{productState.color}</strong></div>
+                <div className='flex flex-col' ><p>Owner Status:</p> <strong>{productState.person}</strong></div>
+                <div className='flex flex-col' ><p>Fault:</p> <strong>{productState.fault}</strong></div>
                 </div>
                 
               </div>
@@ -405,9 +405,9 @@ return (
               </div>
               <div className="m-1"><strong>Sold:</strong> {productState.amountSold}</div>
               <div className='flex justify-between text-sm'>
-              <div >Color: <strong>{productState.color}</strong></div>
-              <div >Owner Status: <strong>{productState.person}</strong></div>
-              <div >Fault: <strong>{productState.fault}</strong></div>
+              <div className='flex flex-col' ><p>Color:</p> <strong>{productState.color}</strong></div>
+              <div className='flex flex-col' ><p>Owner Status:</p> <strong>{productState.person}</strong></div>
+              <div className='flex flex-col' ><p>Fault:</p> <strong>{productState.fault}</strong></div>
               </div>
               
             </div>

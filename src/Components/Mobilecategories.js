@@ -68,8 +68,8 @@ export const Mobilecategories = () => {
       <Slider {...settings}>
         {Mobile.map((mobile) => (
           <NavLink onClick={()=>{fetchCategories(mobile.title, `${mobile.API}university=${universities.value}&category=${mobile.title}`)}} className="" key={mobile.title}>
-            <div className="flex flex-col gap-1 justify-center items-center  m-1 " key={mobile.title}>
-                <div className="w-[50px] h-[40px]"> <img src={mobile.image} alt={mobile.title} /></div>     
+            <div className="flex flex-col gap-3 justify-center items-center  m-1 " key={mobile.title}>
+                <div className="w-[50px] h-[40px]"> <img src={mobile.image} alt={mobile.title} width={40} height={40}/></div>     
                  <p><strong>{mobile.title}</strong></p>
             </div>
           </NavLink>
@@ -77,4 +77,90 @@ export const Mobilecategories = () => {
       </Slider>
     </div>
   );
+};
+
+export const Searchmobilecategories = () => {
+    
+  const universities = JSON.parse(localStorage.getItem('universities'));
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+    
+
+const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+
+const fetchCategories = async (category, categoryApi) => {
+  try {
+      console.log(categoryApi)
+      console.log(universities.value)
+    const response = await axios.get(categoryApi);
+    await sendSearchKeyword(category);
+    console.log(response.data)
+    await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+    navigate(`/search/${universities.value}/${category}`);
+  } catch (error) {
+    console.error('Error fetching categories:', error);
+    alert("No Products in this category yet")
+    // Handle error as needed
+  }
+};
+
+return (
+  <div className="w-[100%] p-2 text-sm my-2 text-black flex gap-2 flex-wrap  justify-center bg-[#f5f5f5] rounded-lg ">
+      {Mobile.slice(0, 6).map((mobile) => (
+        <NavLink onClick={()=>{fetchCategories(mobile.title, `${mobile.API}university=${universities.value}&category=${mobile.title}`)}} className=" w-[30%] " key={mobile.title}>
+            <div className="" key={mobile.title}>
+              <div className="flex flex-col gap-2 m-2 p-1 ">
+                <img src={mobile.image} alt={mobile.title}  />
+                <strong>{mobile.title}</strong>
+              </div>
+            </div>
+        
+        </NavLink>
+      ))}
+  </div>
+);
+};
+
+export const Searchcategories = () => {
+    
+  const universities = JSON.parse(localStorage.getItem('universities'));
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+    
+
+const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+
+const fetchCategories = async (category, categoryApi) => {
+  try {
+      console.log(categoryApi)
+      console.log(universities.value)
+    const response = await axios.get(categoryApi);
+    await sendSearchKeyword(category);
+    console.log(response.data)
+    await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+    navigate(`/search/${universities.value}/${category}`);
+  } catch (error) {
+    console.error('Error fetching categories:', error);
+    alert("No Products in this category yet")
+    // Handle error as needed
+  }
+};
+
+return (
+  <div className="w-[100%] p-2 text-sm text-black flex gap-2 flex-wrap m-2 justify-center bg-[#f5f5f5] rounded-lg ">
+      {Mobile.slice(0, 15).map((mobile) => (
+        <NavLink onClick={()=>{fetchCategories(mobile.title, `${mobile.API}university=${universities.value}&category=${mobile.title}`)}} className="w-[30%]" key={mobile.title}>
+            <div className="" key={mobile.title}>
+              <div className="flex flex-col gap-2 m-2 p-1 ">
+                <img src={mobile.image} alt={mobile.title} width={40} />
+                <strong>{mobile.title}</strong>
+              </div>
+            </div>
+        
+        </NavLink>
+      ))}
+  </div>
+);
 };

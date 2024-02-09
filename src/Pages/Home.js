@@ -227,7 +227,7 @@ let tipComponent = null;
   <div className='w-[100%] my-2 text-4xl max-lg:m-0 max-lg:text-xl  trending-products'>
     <h2>Our Categories</h2>
   </div>
-<div className="container bg-[#FFD770] ">
+<div className="container bg-[#001E2E] rounded-md ">
 <div><Mobilecategories/></div>
 </div>
 </header>

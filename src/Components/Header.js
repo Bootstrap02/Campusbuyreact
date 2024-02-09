@@ -15,6 +15,7 @@ import Select from 'react-select';
 import Navbar from './Navbar';
 import {Postproduct} from './Postproduct'
 import { universities } from '../Constants/Universities';
+import { Tokenerrormodal } from '../Modals/Forms';
 
 
 
@@ -24,6 +25,7 @@ const Header = () => {
   const [scrollDirection, setScrollDirection] = useState('up');
 const [prevScrollPos, setPrevScrollPos] = useState(0);
 const [modals, setModals] = useState(false);
+const [signin, setSignin] = useState(false);
 const [successMessage, setSuccessMessage] = useState(false);
 const [searchValue, setSearchValue] = useState('');
 const navigate = useNavigate();
@@ -31,7 +33,13 @@ const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
 const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
-
+ 
+  const openSignin = ()=>{
+    setSignin(true)
+  }
+  const closeSignin = ()=>{
+    setSignin(false)
+  }
 
 let university = JSON.parse(localStorage.getItem("universities"));
 
@@ -167,6 +175,28 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
 }
 
 
+// const loggedinOrOut = async (API, store) => {
+//   try {
+//     if (accessedToken) {
+//       const response = await axiosInstance.get(API);
+//       console.log(response.data);
+//       await localStorage.setItem(store, JSON.stringify(response.data));
+      
+//       // Check if 'id' property exists in accessedToken before navigating
+//       if (accessedToken.id) {
+//         navigate(`/mainpage/${accessedToken.id}`);
+//       } else {
+//         console.error('Error navigating to Your Account: Invalid accessedToken');
+//       }
+//     } else {
+//       await openSignin();
+//       navigate('/signin');
+//       closeSignin();
+//     }
+//   } catch (error) {
+//     console.error('Error navigating to Your Account:', error);
+//   }
+// };
 const loggedinOrOut = async (API, store) => {
   try {
     if (accessedToken) {
@@ -181,12 +211,24 @@ const loggedinOrOut = async (API, store) => {
         console.error('Error navigating to Your Account: Invalid accessedToken');
       }
     } else {
-      navigate('/signin');
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
     }
   } catch (error) {
     console.error('Error navigating to Your Account:', error);
+    if (error.response && error.response.status === 403) {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }
   }
 };
+
 
 const accountNavigate = async () => {
   try {
@@ -423,6 +465,7 @@ const accountNavigate = async () => {
    <header className='header-mobile w-[100%] hidden max-lg:block'>
     <Navbar/>
     </header>  
+    <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
     <div className=' w-[100%] flex justify-center'>
               {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
 

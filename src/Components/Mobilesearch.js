@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import {Mobile} from "../Constants/Hardjson.js"; 
+import {Searchmobilecategories} from './Mobilecategories.js';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import {Mobileproductcard} from './Productcards.js';
 import { RiArrowUpDownLine } from "react-icons/ri";
@@ -16,20 +16,10 @@ const Mobilesearch = ()=> {
 
 
     return(
-        <div className='w-[100%] mt-[18rem] mb-[2.5rem]'>
+        <div className='w-[100%] mt-[11rem] mb-[2.5rem]'>
             <div className='bg-[#f5f5f5] shadow-sm my-4'>
           <div className='bg-black text-white text-xl p-2 m-1 text-center'><h2>Check out Products in other Categories</h2></div>
-          <div className="flex gap-2 flex-wrap m-2 justify-center">
-    {Mobile.map((mobile) => (
-     <div className="w-[30%]">
-       <div className="flex flex-col gap-2  m-2 p-1 " key={mobile.title}>
-        <img src={mobile.image} alt={mobile.title} width={40} />
-        <p>{mobile.title}</p>
-      </div>
-
-     </div>
-    ))}
-  </div>
+          <div className='container'><Searchmobilecategories/></div>
         </div>
         <div>
           <div className='text-xl text-bold text-center pb-2 mb-2' style={{borderBottom:'solid gray 1px'}}><h1><strong>{searchKeyword} in {university.value}</strong></h1></div>
