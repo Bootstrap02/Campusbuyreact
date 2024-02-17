@@ -161,7 +161,7 @@ let tipComponent = null;
              <p><NavLink onClick={()=>
              {fetchCategories("Generators",API_KEY[7].GENERATORS_API_KEY)}} className='text'>Generators</NavLink></p>
              <p><NavLink onClick={()=>
-             {fetchCategories("Electriacal Applsinces",API_KEY[8].ELECTRICAL_APPLIANCES_API_KEY)}} className='text'>Eletrical Appliances</NavLink></p>
+             {fetchCategories("Electriacal Applsinces",API_KEY[8].ELECTRICAL_APPLIANCES_API_KEY)}} className='text'>Electrical Appliances</NavLink></p>
              <p><NavLink onClick={()=>
              {fetchCategories("Textbooks",API_KEY[9].TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY)}} className='text'>Textbooks, Handouts and Materials</NavLink></p>
             </div>

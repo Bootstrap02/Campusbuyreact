@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { NavLink, Link} from 'react-router-dom';
 import {Firstheader} from '../Components/Subheaders';
-import { universities } from '../Constants/Universities'
+import { universities, states } from '../Constants/Universities'
 import {Minifooter} from '../Components/Subheaders';
 import { ColorRing  } from 'react-loader-spinner'
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
@@ -233,6 +233,19 @@ return(
         }))}
         required
         placeholder="Search for your School..."
+        isClearable
+      />
+    </div>
+    <div className="w-[100%]">
+      <Select
+        name='state'
+        className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+        options={states.map((state) => ({
+          value: state.title,
+          label: state.title,
+        }))}
+        required
+        placeholder="What state is your School"
         isClearable
       />
     </div>

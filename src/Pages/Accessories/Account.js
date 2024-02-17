@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { universities } from '../../Constants/Universities'; 
+import { universities, states } from '../../Constants/Universities'; 
 import { useNavigate, useParams } from 'react-router-dom'; 
 import Select from 'react-select';
 import { ColorRing  } from 'react-loader-spinner'
@@ -254,6 +254,19 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
         isClearable
       />
 </div>
+<div className="w-[100%]">
+      <Select
+        name='state'
+        className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+        options={states.map((state) => ({
+          value: state.title,
+          label: state.title,
+        }))}
+        required
+        placeholder="What state is your School"
+        isClearable
+      />
+    </div>
 <div className="input-group mb-3">
         <Select
         name='sex' 

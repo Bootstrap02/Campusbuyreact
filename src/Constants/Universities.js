@@ -660,6 +660,46 @@ export const universities = [
 ]
 
 
+export const states = [
+    {title: "Abia"},
+    {title: "Adamawa"},
+    {title: "Akwa-Ibom"},
+    {title: "Anambra"},
+    {title: "Bauchi"},
+    {title: "Bayelsa"},
+    {title: "Benue"},
+    {title: "Borno"},
+    {title: "Cross-River"},
+    {title: "Delta"},
+    {title: "Ebonyi"},
+    {title: "Edo"},
+    {title: "Ekiti"},
+    {title: "Enugu"},
+    {title: "Gombe"},
+    {title: "Imo"},
+    {title: "Jigawa"},
+    {title: "Kaduna"},
+    {title: "Kano"},
+    {title: "Katsina"},
+    {title: "Kebbi"},
+    {title: "Kogi"},
+    {title: "Kwara"},
+    {title: "Lagos"},
+    {title: "Nassarawa"},
+    {title: "Niger"},
+    {title: "Ogun"},
+    {title: "Ondo"},
+    {title: "Osun"},
+    {title: "Oyo"},
+    {title: "Plateau"},
+    {title: "Rivers"},
+    {title: "Sokoto"},
+    {title: "Taraba"},
+    {title: "Yobe"},
+    {title: "Zamfara"},
+    {title: "Abuja(FCT)"}
+]
+
 
 export const categories = [
     {title: "Apartment"},
