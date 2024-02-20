@@ -7,6 +7,7 @@ import {About} from './Pages/About';
 import Search from './Pages/Search';
 import Contact from './Pages/Contact';
 import {Signup, Signin, Forgotpassword, Resetpassword} from './Pages/Signup';
+import {Useguide} from './Pages/Useguide';
 import Mainpage from './Pages/Accessories/Mainpage';
 import FAQs from './Pages/FAQs';
 
@@ -51,6 +52,7 @@ function App() {
         <Route path='/about' element= {<About />}/>
         <Route path='/contact' element= {<Contact />}/>
         <Route path='/faqs' element= {<FAQs />}/>
+        <Route path='/useguide' element= {<Useguide />}/>
     </Routes>
     </BrowserRouter>
     </>

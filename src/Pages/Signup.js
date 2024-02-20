@@ -178,8 +178,8 @@ return(
 <div className='text-black mt-3  '><Firstheader/></div>
 <div className='flex justify-between items-center p-2'>
 <div className='flex items-center  max-lg:flex-col'>
-  <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
-<h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
+<h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
 </div>
 <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
 
@@ -293,8 +293,8 @@ return(
 <div className='text-black mt-3  '><Firstheader/></div>
 <div className='flex justify-between items-center p-2'>
 <div className='flex items-center  max-lg:flex-col'>
-  <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
-<h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
+<h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
 </div>
 <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
 
@@ -557,8 +557,8 @@ const Login = async (e) => {
         <div className='text-black mt-3 '><Firstheader/></div>
         <div className='flex justify-between items-center p-2'>
         <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
+          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
+       <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
         </div>
         <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
     
@@ -613,8 +613,8 @@ const Login = async (e) => {
         <div className='text-black mt-3 '><Firstheader/></div>
         <div className='flex justify-between items-center p-2'>
         <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
+          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
+       <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
         </div>
         <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
     
@@ -802,8 +802,8 @@ const closeUnexistingUserModal = () => {
         <div className='text-black mt-3 '><Firstheader/></div>
         <div className='flex justify-between items-center p-2'>
         <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
+          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
+       <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
         </div>
         <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
     
@@ -853,8 +853,8 @@ const closeUnexistingUserModal = () => {
         <div className='text-black mt-3 '><Firstheader/></div>
         <div className='flex justify-between items-center p-2'>
         <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
+          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
+       <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
         </div>
         <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
     
@@ -1050,8 +1050,8 @@ let tipComponent = null;
             <div className='text-black mt-3 '><Firstheader/></div>
             <div className='flex justify-between items-center p-2'>
             <div className='flex  items-center max-lg:flex-col'>
-              <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
-           <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
+              <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
+           <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
             </div>
             <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
         
@@ -1106,8 +1106,8 @@ let tipComponent = null;
             <div className='text-black mt-3 '><Firstheader/></div>
             <div className='flex justify-between items-center p-2'>
             <div className='flex  items-center max-lg:flex-col'>
-              <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
-           <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
+              <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
+           <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
             </div>
             <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
         

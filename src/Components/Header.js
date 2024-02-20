@@ -267,11 +267,15 @@ const accountNavigate = async () => {
   const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
-  const postProduct = ()=> {
+  const postProduct =async ()=> {
     if(accessedToken){
       openModals();
     }else{
+      await openSignin();
+      setTimeout(() => {
       navigate('/signin')
+      closeSignin();
+      }, 3000);
     }
 
   }
@@ -320,7 +324,7 @@ const accountNavigate = async () => {
     <div className='container-xxl'>
       <div className='row justify-between'>
         <div className='col-2'>
-          <Link><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></Link>
+          <Link><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></Link>
         </div>
         <div className='col-4'>
         <div className='input-group mb-3'>

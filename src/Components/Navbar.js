@@ -248,13 +248,16 @@ const loggedinOrOut = async (API, store) => {
   const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
-  const postProduct = ()=> {
+  const postProduct = async()=> {
     if(accessedToken){
       openModals();
       console.log("Clicked")
     }else{
+      await openSignin();
+      setTimeout(() => {
       navigate('/signin')
-    }
+      closeSignin();
+      }, 3000);    }
 
   }
 
@@ -262,7 +265,7 @@ const loggedinOrOut = async (API, store) => {
     <div className=" w-[100%] ">
         <header className='upper-mobile-nav w-[100%] flex items-center justify-between shadow-md shadow-[#3b4149] bg-[#131921]'>
             <div className="mobile-logo  px-2 ">
-            <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
+            <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
             </div>
             <div className="upper-mobile-NavLinks flex gap-2 px-2">
            

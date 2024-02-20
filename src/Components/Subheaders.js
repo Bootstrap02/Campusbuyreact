@@ -34,6 +34,9 @@ export const Firstheader = ()=> {
       <div className='mx-2 '>
         <NavLink to='/faqs'><span>FAQs</span></NavLink>
       </div>
+      <div className='mx-2 '>
+        <NavLink to='/useguide'><span>Users guide</span></NavLink>
+      </div>
     </div>
   
    </header> 
@@ -222,7 +225,7 @@ const accountNavigate = async () => {
 <div className=''>
   <div className='row justify-between'>
     <div className='col-2'>
-      <Link to="/home"><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></Link>
+      <Link to="/home"><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></Link>
     </div>
     <div className='col-4'>
         <div className='input-group mb-3'>
@@ -408,6 +411,7 @@ export const Minifooter= ()=> {
             <div><NavLink to='/faqs' className='flex  flex-col gap-1 justify-center items-center'><BsFillQuestionCircleFill  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  FAQs</span></NavLink></div>
             <div><NavLink to='/about' className='flex  flex-col gap-1 justify-center items-center'><TbWorld className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  About</span></NavLink></div>
             <div><NavLink to='/contact' className='flex  flex-col gap-1 justify-center items-center'><MdAddIcCall  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Contact</span></NavLink></div>
+            <div><NavLink to='/useguide' className='flex  flex-col gap-1 justify-center items-center'><MdAddIcCall  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>Users guide</span></NavLink></div>
             </div>
     </footer>
   </>

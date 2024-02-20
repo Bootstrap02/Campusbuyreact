@@ -153,8 +153,8 @@ let tipComponent = null;
 </div>
 
       <div className='flex gap-2 items-center'>
-          <NavLink><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={70} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-xl'>Campusbuy</strong></h2>
+          <NavLink><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
+       <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
         </div>
         <div className='text-white'>
           <Firstheader />
@@ -186,7 +186,7 @@ let tipComponent = null;
 </NavLink></div>
         <div className='m-4 mt-[2rem] flex flex-col gap-4 '>
           <span className='text-4xl text-bold text-[#D27681]'>
-            do business with your neighbours and colleagues through campusbuy.
+            do business with your neighbours and colleagues through campusify.
           </span>
           <p className='text-xl text-white'>
             the most reliable platform for university, polytechnic, monotechnic, and all tertiary institutions campus trading
@@ -205,8 +205,8 @@ let tipComponent = null;
   {tipComponent}
 </div>
       <div className='flex flex-col gap-1 '>
-          <NavLink to='/'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1706949897/Default/logo_3_nxj0wu.png' width={50} alt='logo'/></NavLink>
-       <p><strong className='text-[#363D94]'>Campusbuy</strong></p>
+          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={50} alt='logo'/></NavLink>
+       <p><strong className='text-[#363D94]'>Campusify</strong></p>
         </div>
         <div>
           <Firstheader />
@@ -236,7 +236,7 @@ let tipComponent = null;
     Search
   </button>
 </NavLink></div></div>
-<div className='  mt-[3rem] flex flex-col gap-4 '><span className='text-[2rem] text-bold text-[#D27681]'>do business with your neighbours and colleagues through campusbuy.</span>
+<div className='  mt-[3rem] flex flex-col gap-4 '><span className='text-[2rem] text-bold text-[#D27681]'>do business with your neighbours and colleagues through campusify.</span>
 <p className='text-xl text-white'>the most reliable platform for university, polytechnic, monotechnic and all tertiary institutions campus trading</p></div>
 
       </div>

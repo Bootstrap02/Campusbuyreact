@@ -369,6 +369,12 @@ Footer:not(:first-child){
   color:var(--color-Fancytextheaders)
 }
 
+.guidesvideos{
+  position: fixed;
+  z-index: 1000;
+}
+
+
 .product-card{
   background-color: whitesmoke;
   border-radius: 10px;

@@ -364,20 +364,20 @@ export const Productpage = () => {
   // Now, you can use axiosInstance for your requests with the token included in the headers
   
   
-  const addWishlist = async()=>{
-    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-    const Products = accessedToken?._id;
-  if (!accessedToken) {
-    setTimeout(() => {
-      navigate('/signin');
-    }, 3000);
-  } else {
-  const response = await axiosInstance.put(WISHLIST_API_KEY , Products._id);
-  console.log(response.data);
-  }
+  // const addWishlist = async()=>{
+  //   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+  //   const Products = accessedToken?._id;
+  // if (!accessedToken) {
+  //   setTimeout(() => {
+  //     navigate('/signin');
+  //   }, 3000);
+  // } else {
+  // const response = await axiosInstance.put(WISHLIST_API_KEY , Products);
+  // console.log(response.data);
+  // }
   
-  }
-
+  // }
+  
   
   
   const productState = JSON.parse(localStorage.getItem('mainproduct'));
@@ -385,6 +385,30 @@ export const Productpage = () => {
   const initialSelectedImage = productState ? productState.images[0] : null;
   console.log(productState.images[0])
   const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
+
+  const addWishlist = async () => {
+    const accessedToken = JSON.parse(localStorage.getItem('userData'));
+
+    if (!accessedToken) {
+      setTimeout(() => {
+        navigate('/signin');
+      }, 3000);
+    } else {
+      try {
+        const formData = new FormData();
+        formData.append('productId', productState._id);
+
+        const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
+
+        alert("Added to wishlist!");
+        console.log(response.data);
+      } catch (error) {
+        console.error('Error adding to wishlist:', error);
+      }
+    }
+  };
+  
+
   
   if (!productState) {
     return (
