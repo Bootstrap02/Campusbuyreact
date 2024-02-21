@@ -11,7 +11,7 @@ export const Createaccount = ({closeGuide})=> {
         </div>
         <video className='max-lg:hidden' src= 'https://res.cloudinary.com/dvxey3ycn/video/upload/v1708467467/Default/Screen_Recording_-_Feb_20_2024_1_qtgydl.mp4'
          width="100%" height="auto" controls autoPlay/>
-        <video className='hidden max-lg=block' src= 'https://res.cloudinary.com/dvxey3ycn/video/upload/v1708467467/Default/Screen_Recording_-_Feb_20_2024_1_qtgydl.mp4'
+        <video className='hidden max-lg:block' src= 'https://res.cloudinary.com/dvxey3ycn/video/upload/v1708467467/Default/Screen_Recording_-_Feb_20_2024_1_qtgydl.mp4'
          width="100%" height="auto" controls autoPlay/>
     </div>
     
@@ -30,7 +30,7 @@ export const Login = ({closeGuide})=> {
         </div>
         <video className='max-lg:hidden' src= 'https://res.cloudinary.com/dvxey3ycn/video/upload/v1708467464/Default/Screen_Recording_-_Feb_20_2024_mclm06.mp4'
          width="100%" height="auto" controls autoPlay/>
-        <video className='hidden max-lg=block' src= 'https://res.cloudinary.com/dvxey3ycn/video/upload/v1708467464/Default/Screen_Recording_-_Feb_20_2024_mclm06.mp4'
+        <video className='hidden max-lg:block' src= 'https://res.cloudinary.com/dvxey3ycn/video/upload/v1708467464/Default/Screen_Recording_-_Feb_20_2024_mclm06.mp4'
          width="100%" height="auto" controls autoPlay/>
     </div>
     
@@ -67,7 +67,7 @@ export const Changeschool = ({closeGuide})=> {
         </div>
         <video className='max-lg:hidden' src= 'https://res.cloudinary.com/dvxey3ycn/video/upload/v1708467471/Default/Screen_Recording_-_Feb_20_2024_3_vldflj.mp4'
          width="100%" height="auto" controls autoPlay/>
-        <video className='hidden max-lg=block' src= 'https://res.cloudinary.com/dvxey3ycn/video/upload/v1708467471/Default/Screen_Recording_-_Feb_20_2024_3_vldflj.mp4'
+        <video className='hidden max-lg:block' src= 'https://res.cloudinary.com/dvxey3ycn/video/upload/v1708467471/Default/Screen_Recording_-_Feb_20_2024_3_vldflj.mp4'
          width="100%" height="auto" controls autoPlay/>
     </div>
     

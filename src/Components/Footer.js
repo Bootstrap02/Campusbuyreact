@@ -179,7 +179,10 @@ const Footer = () => {
             <div><NavLink to= "" className='flex  flex-col gap-1 justify-center items-center'><MdLocalShipping className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Logistics</span></NavLink></div>
             <div><NavLink className='flex  flex-col gap-1 justify-center items-center'><MdPayments className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Excro Payment</span></NavLink></div>
             <div><NavLink className='flex  flex-col gap-1 justify-center items-center'><TbPremiumRights  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Premium Services</span></NavLink></div>
-            <div><NavLink to='/contact' className='flex  flex-col gap-1 justify-center items-center'><MdAddIcCall  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Contact</span></NavLink></div>
+            {/* <div><NavLink to='/contact' className='flex  flex-col gap-1 justify-center items-center'><MdAddIcCall  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Contact</span></NavLink></div> */}
+            <div><NavLink to='/useguide' className='flex  flex-col gap-1 justify-center items-center'><MdAddIcCall  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>Users guide</span></NavLink></div>
+
+
             </div>
     </footer>
     </>

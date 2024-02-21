@@ -14,9 +14,25 @@ const Mobilesearch = ()=> {
   const university = JSON.parse(localStorage.getItem('universities'));
   const searchKeyword = useSelector(state => state.searchKeyword.searchKeyword);
 
+  const backgroundImageStyle = {
+    backgroundImage: `url('https://res.cloudinary.com/dvxey3ycn/image/upload/v1708504420/Default/Frame_203_qjfygi.png')`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+    minHeight: "8rem",
+    color: "white",
+  };
 
     return(
-        <div className='w-[100%] mt-[11rem] mb-[2.5rem]'>
+        <div className='w-[100%] mt-[8.5rem] mb-[2.5rem]'>
+
+<div
+          className="flex justify-center items-center m-8  max-lg:m-2 max-lg:text-2xl rounded-sm text-4xl font-bold"
+          style={backgroundImageStyle}
+        >
+          <h1>Assets/Properties</h1>
+        </div>
+
             <div className='bg-[#f5f5f5] shadow-sm my-4'>
           <div className='bg-black text-white text-xl p-2 m-1 text-center'><h2>Check out Products in other Categories</h2></div>
           <div className='container'><Searchmobilecategories/></div>

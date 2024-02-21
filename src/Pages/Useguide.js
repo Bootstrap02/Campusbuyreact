@@ -31,7 +31,7 @@ export const Useguide = () => {
 
     return (
         <div>
-            <div className="text-center flex flex-col gap-4 m-4 p-4 max-lg:m-2 max-lg:p-2">
+            <div className="text-center flex flex-col gap-4 m-4  max-lg:m-2 max-lg:p-2">
                 <h1 className='text-2xl'><strong>User Testing Guide</strong></h1>
                 <div className="flex gap-4 justify-center items-center">
                     <p>Click the link to start </p> <a className="text-blue-500 underline" href="https://campusify.net" target="_blank">https://campusify.net</a>
@@ -44,16 +44,15 @@ export const Useguide = () => {
                         <NavLink onClick={() => { openGuide('createaccount') }}>Create account</NavLink>
                         <NavLink onClick={() => { openGuide('login') }}>Login</NavLink>
                         <NavLink onClick={() => { openGuide('postproduct') }}>Post a product</NavLink>
-                        <NavLink onClick={() => { openGuide('postproduct') }}>Post a product</NavLink>
                         <NavLink onClick={() => { openGuide('changeschool') }}>Change your school</NavLink>
                     </div>
                 </div>
 
                 {/* Render the selected guide */}
-                <div className='guidesvideos w-[40%] max-lg:hidden p-3 top-[35%] left-[60%]'>
+                <div className='guidesvideos w-[40%] max-lg:hidden p-3 top-[35%] left-[50%]'>
                     {renderSelectedGuide()}
                 </div>
-                <div className='guidesvideos hidden max-lg:block w-[100%] p-3'>
+                <div className='guidesvideos hidden max-lg:block w-[100%] p-3 max-lg:top-[15%] left-[0]'>
                     {renderSelectedGuide()}
                 </div>
             </div>

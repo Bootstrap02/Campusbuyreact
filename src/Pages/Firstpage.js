@@ -19,7 +19,7 @@ const Firstpage = () => {
 ];
   const [randomImage, setRandomImage] = useState('');
   const modelImages = [
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_313-removebg-preview_jyfmjg.png',
+'https://res.cloudinary.com/dvxey3ycn/image/upload/v1708498866/785549dd-e0a0-436f-8d67-c15433942af1_sqq1xl.jpg',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_310-removebg-preview_gd5maj.png',

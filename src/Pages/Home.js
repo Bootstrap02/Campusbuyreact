@@ -11,9 +11,15 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 const Home = () => { 
 
-
-
-  
+  const backgroundImageStyle = {
+    backgroundImage: `url('https://res.cloudinary.com/dvxey3ycn/image/upload/v1708504420/Default/Frame_203_qjfygi.png')`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+    minHeight: "8rem",
+    color: "white",
+  };
+  //https://res.cloudinary.com/dvxey3ycn/image/upload/v1708504417/Default/Frame_203_1_vdjjtn.png
   let universities = JSON.parse(localStorage.getItem("universities"));
 
   if (!universities) {
@@ -218,12 +224,19 @@ let tipComponent = null;
       </div>
     </section>
 
-    <section className=' product-listings mt-[13rem] flex-col justify-start items-center  hidden max-lg:block'>
+    <section className=' product-listings mt-[9.5rem] flex-col justify-start items-center  hidden max-lg:block'>
 
 <header className='mobile categories-listing mt-2'>
 <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]' style={{zIndex:'5000'}}>
   {tipComponent}
 </div>
+
+<div
+          className="flex justify-center items-center m-8  max-lg:m-2 max-lg:text-2xl rounded-sm text-4xl font-bold"
+          style={backgroundImageStyle}
+        >
+          <h1>Assets/Properties</h1>
+        </div>
   <div className='w-[100%] my-2 text-4xl max-lg:m-0 max-lg:text-xl  trending-products'>
     <h2>Our Categories</h2>
   </div>
