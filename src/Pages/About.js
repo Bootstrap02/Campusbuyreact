@@ -64,9 +64,9 @@ Campusbuy.Inc, launched this month, is a pioneering business-to-business platfor
 
     </div>
     <div className='flex flex-col gap-5 mt-4'>
-        <div className='bg-black p-2 text-2xl inline-block w-full my-4 text-white'>How to use Campusbuy</div>
+        <div className='bg-black p-2 text-2xl inline-block w-full my-4 text-white'>How to use Campusify</div>
         <div className='my-2'>
-            <div className='text-xl text-bold '><strong>Sell on Campusbuy</strong></div>
+            <div className='text-xl text-bold '><strong>Sell on Campusify</strong></div>
             <div className='flex justify-between p-4'>
             <div className='flex flex-col gap-3 '>
                 <div><strong>1. </strong>Type in your school and choose it on the homepage</div>
@@ -84,7 +84,7 @@ Campusbuy.Inc, launched this month, is a pioneering business-to-business platfor
         </div>
 
         <div  className='my-2 '>
-            <div className='text-xl text-bold '><strong>Buy on Campusbuy</strong></div>
+            <div className='text-xl text-bold '><strong>Buy on Campusify</strong></div>
             <div className='flex justify-between p-4'>
             <div className='flex flex-col gap-3 '>
             <div><strong>1. </strong>Type in your school and choose it on the homepage</div>
