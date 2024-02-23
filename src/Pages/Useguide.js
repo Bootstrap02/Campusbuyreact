@@ -1,448 +1,418 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import Logo from "../assets/Logo.png";
-import "../styles.css";
-import { useState, useEffect} from "react";
-import axios from "axios";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import React, { useState, useRef } from 'react';
+import { universities, states } from '../Constants/Universities'; 
+import { useNavigate, useParams } from 'react-router-dom'; 
+import Select from 'react-select';
+import { ColorRing  } from 'react-loader-spinner'
+import axios from 'axios';
+import { Tokenerrormodal } from '../Modals/Forms';
+import { MdAccountCircle } from "react-icons/md";
+import { MdModeEdit } from "react-icons/md";
 
 const EmploymentForm = () => {
-  const getInitialState = () => {
-    const value = "Please select";
-    return value;
+  const [signin, setSignin] = useState(false);
+  const [selectedImages, setSelectedImages] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [selectedOption, setSelectedOption] = useState(null);
+  const productFormRef = useRef(null); // Added productFormRef
+
+  const handleChange = (selectedOption) => {
+    setSelectedOption(selectedOption);
   };
+
   
-  // const maritalStatusInitialState = () => {
-  //   const value = "Please select";
-  //   return value;
-  // };
-  
-  // const employmentStatusInitialState = () => {
-  //   const value = "Please select";
-  //   return value;
-  // };
 
-  // const employmentTypeInitialState = () => {
-  //   const value = "Please select";
-  //   return value;
-  // };
-
-  const [profileImage, setProfileImage] = useState(null);
-  const [signatureImage, setSignatureImage] = useState(null);
-  const [ error, setError] = useState({});
-
-  // const [ sex, setSex] = useState(sexInitialState);
-  // const [ maritalStatus, setMaritalStatus] = useState(maritalStatusInitialState);
-  // const [ employmentStatus, setEmploymentStatus] = useState(employmentStatusInitialState);
-  // const [ employmentType, setEmploymentType] = useState(employmentTypeInitialState);
-
-
-  const [data, setData] = useState({
-    firstname: "",
-    lastname: "",
-    email: "",
-    mobile: "",
-    mobile2: "",
-    sex: getInitialState,
-    university: "",
-    position: "",
-    employmentStatus: getInitialState,
-    maritalStatus: getInitialState,
-    employmentType: getInitialState,
-    address: "",
-    details: "",
-  });
-
-  // const handleSex = (e) => {
-  //   setSex(e.target.value);
-  // };
-
-  // const handleMaritalStatus = (e) => {
-  //   setMaritalStatus(e.target.value);
-  // };
-
-  // const handleEmploymentStatus = (e) => {
-  //   setEmploymentStatus(e.target.value);
-  // };
-
-  // const handleEmploymentType = (e) => {
-  //   setEmploymentType(e.target.value);
-  // };
-
-  const handleChange = (e) => {
-    console.log(e.target.value);
-    const { id, value } = e.target;
-    setData((prevData) => ({ ...prevData, [id]: value }));
+  const openLoading = () => {
+    setLoading(true);
   };
 
-  const uploadProfileImage = (e) => {
-    setProfileImage(URL.createObjectURL(e.target.files[0]));
+  const closeLoading = () => {
+    setLoading(false);
   };
 
-  const uploadSignatureImage = (e) => {
-    setSignatureImage(URL.createObjectURL(e.target.files[0]));
-  };
+  const CREATE_EMPLOYEE_API_KEY = 'https://campusbuy.onrender.com/createemployee';  
+  const CREATE_AVATAR_API_KEY = 'https://campusbuy.onrender.com/uploadprofileimage';
 
-  // Form validation
-  const validate = () => {
-    let proceed = true;
-    let validationErrors = {}
-
-    if (!profileImage) {
-      proceed = false;
-      validationErrors.profileImage = "Please upload your picture"
-    }
-
-    if (!data.firstname.trim()) {
-      proceed = false;
-      validationErrors.firstname = "First name is required"
-    }
-
-    if (!data.lastname.trim()) {
-      proceed = false;
-      validationErrors.lastname = "Last name is required"
-    }
-
-    if (!data.email.trim()) {
-      proceed = false;
-      validationErrors.email = "Email is required"
-    } else if (!/^[a-zA-Z0-9]+@[a-zA-Z0]+\.[A-Za-z]+$/.test(data.email)) {
-      proceed = false;
-      validationErrors.email("Please enter a valid email address!");
-    }
-
-    if (!data.mobile.trim()) {
-      proceed = false;
-      validationErrors.mobile = "Phone number is required"
-    }
-
-    if (!data.sex || data.sex === "Please select") {
-      proceed = false;
-      validationErrors.sex = "Please select your gender"
-    }
-
-    if (!data.maritalStatus || data.maritalStatus === "Please select") {
-      proceed = false;
-      validationErrors.maritalStatus = "Please select your marital status"
-    }
-
-    if (!data.university.trim()) {
-      proceed = false;
-      validationErrors.university = "University is required"
-    }
-
-    if (!data.position.trim()) {
-      proceed = false;
-      validationErrors.position = "Please enter the position you are applying for"
-    }
-
-    if (!data.employmentStatus || data.employmentStatus === "Please select") {
-      proceed = false;
-      validationErrors.employmentStatus = "Please select your employment status"
-    }
-
-    if (!data.employmentType || data.employmentType === "Please select") {
-      proceed = false;
-      validationErrors.employmentType = "Please select your employment type"
-    }
-
-    if (!data.address.trim()) {
-      proceed = false;
-      validationErrors.address = "Please enter your address"
-    }
-
-    if (!data.details.trim()) {
-      proceed = false;
-      validationErrors.details = "Please enter a brief description"
-    }
-
-    if (!signatureImage) {
-      proceed = false;
-      validationErrors.signatureImage = "Please upload your signature"
-    }
-
-    setError(validationErrors);
-
-    if (Object.keys(validationErrors).length === 0) {
-      toast.success('Form Submitted Successfully');
-    }
-
-
-    return proceed;
-
-  }
-
-
-
-  const handleSubmit = async (e) => {
+  const moveForward = async (e) => {
     e.preventDefault();
-    validate();
+  
+    try {
+      openLoading();
+  
+      const formData = new FormData(productFormRef.current);            
+      const userData = {};
+      formData.forEach((value, key) => {
+        userData[key] = value;
+      });
+     
+      const createEmployee = await axios.post(CREATE_EMPLOYEE_API_KEY, formData);
+      if (createEmployee.status === 200) {
+        console.log('Employee created successfully');
+        console.log('Employee:', createEmployee.data);
+        const employeeId = createEmployee.data._id;
 
-    // if (validate()) {
-    //  const response = await axios.post('https://www.campusbuy.on.render.com/createemployees', data)
-    //   console.log(response.data);
-    // }
-
+        // Loop through each image in selectedImages and append to formData
+        selectedImages.forEach((image) => {
+          formData.append('images', image);
+        });
+  
+        // Log the FormData object
+        console.log("FormData:");
+        for (const [key, value] of formData.entries()) {
+          console.log(key, value);
+        }
+        const response = await axios.put(`${CREATE_AVATAR_API_KEY}/${employeeId}`, formData);
+  
+        console.log("Response:", response.data);
+      } else {
+        console.log('Employee not created');
+      }
+    } catch (error) {
+      if (error) {
+        console.error('Error creating your product:', error);
+      } 
+    } finally {
+      closeLoading();
+    }
   };
 
-  // useEffect((e) => {
-  //   e.preventDefault();
-  //   handleSubmit();
-
-  // }, []);
+  const handleAvatarChange = (e) => {
+    const newSelectedImages = Array.from(e.target.files);
+    setSelectedImages((prevImages) => [...(prevImages || []), ...newSelectedImages]);
+  };
+  
+  
+  const sexOptions = [
+    { value: 'male', label: 'Male' },
+    { value: 'female', label: 'Female' },
+  ];
+  const employmentOptions = [
+    { value: 'student', label: 'Student' },
+    { value: 'employed', label: 'Employed' },
+    { value: 'unemployed', label: 'Unemployed' },
+    { value: 'others', label: 'Others' },
+  ];
+  const maritalOptions = [
+    { value: 'single', label: 'Single' },
+    { value: 'married', label: 'Married' },
+    { value: 'divorced', label: 'Divorced' },
+    { value: 'widowed', label: 'Widowed' },
+    { value: 'other', label: 'Other' },
+  ];
+  const employmentTypeOptions = [
+    { value: 'full-time', label: 'Full-time' },
+    { value: 'part-time', label: 'Part-time' },
+    { value: 'voluntary', label: 'Voluntary' },
+    { value: 'contract', label: 'Contract' },
+    { value: 'others', label: 'Others' },
+  ];
 
   return (
-    <>
-      <div>
-        <ToastContainer />
-        <div className="mb-8">
-          <Link to="/">
-            <img src={Logo} alt="Logo" className="image-fluid w-60" />
-          </Link>
-        </div>
-
-        <div className="m-auto shadow-lg w-auto lg:w-50 border py-8 px-6  rounded-md">
-          <div className="text-center mb-4 p-4">
-            <p className="font-bold text-3xl">Welcome!</p>
-            <p className="font-bold text-xl">Please, Submit Your Details</p>
+    <div className='w-full'>
+      <div className='max-lg:hidden p-4'>
+        <form onSubmit={moveForward} ref={productFormRef}> {/* Added ref */}
+          <div className='flex justify-between'>
+            <div className=''>
+              <div className="flex justify-center relative">
+                <>
+                  {selectedImages && selectedImages[0] ? (
+                    <>
+                      <img src={selectedImages[0]} alt="Avatar" width={20} height={15} className="w-[20%] h-[15%]" />
+                    </>
+                  ) : (
+                    <>
+                      <MdAccountCircle className="w-[20%] h-[15%]" />
+                      <MdModeEdit
+                        className="mb-2 mr-2 w-[20%] h-[20%]"
+                        style={{ color: 'orange', zIndex: 500, position: 'absolute', bottom: '3%', right: '35%' }}
+                      />
+                    </>
+                  )}
+                </>
+              </div>
+              <input
+                type="file"
+                name="images"
+                accept="image/*"
+                onChange={handleAvatarChange}
+              />
+            </div>
+            <div className=''>
+              <div className="flex justify-center relative">
+                <>
+                  {selectedImages && selectedImages[0] ? (
+                    <>
+                      <img src={selectedImages[0]} alt="Avatar" width={20} height={15} className="w-[20%] h-[15%]" />
+                    </>
+                  ) : (
+                    <div className='p-4 border-2'></div>
+                  )}
+                </>
+              </div>
+              <input
+                type="file"
+                name="images"
+                accept="image/*"
+                onChange={handleAvatarChange}
+              />
+            </div>
           </div>
 
-          <form className="m-auto mt-6" onSubmit={handleSubmit}>
-            <label
-              for="file-upload"
-              className="mb-3 text-center block w-40 mx-auto"
-            >
-              <img
-                src={profileImage}
-                alt=""
-                className="w-28 h-28 border rounded-full m-auto avatar"
-              />
-              <input
-                type="file"
-                id="file-upload"
-                className="text-sm mx-auto mt-2 mb-3"
-                onChange={uploadProfileImage}
-              />
-            </label>
-
-            <div className="">
-              <label for="name" className="text-start text-gray-900">
-                Name *
-              </label>
-              <div className="md:flex items-center gap-3 mb-3">
-                <input
+          <div className='flex flex-col gap-4 m-2 p-2 border border-gray-400 rounded-[10px]  max-lg:m-0 max-lg:p-0'>
+            <input type='text' placeholder='Firstname' required name='firstname' className='p-2 m-2  border border-gray-400'/>
+            <input type='text' placeholder='Lastname' required name='lastname' className='p-2 m-2  border border-gray-400'/>
+            <input type='text' placeholder='Email address' required name='email' className='p-2 m-2  border border-gray-400'/>
+            <input type='text' placeholder='Main Phone Number' required name='mobile' className='p-2 m-2  border border-gray-400'/>
+            <input type='text' placeholder='Second Phone Number' required name='mobile2' className='p-2 m-2  border border-gray-400'/>
+            <input type='text' placeholder='position' required name='position' className='p-2 m-2  border border-gray-400'/>
+            <div>
+              <strong className='text-[10px] text-red-700'>No space in between:your role(promoter,manager,developer...) in small letters,year of birth and 2024</strong>
+              <input type='text' required name='uniqueId' placeholder='ID' className='p-2 mx-2  mb-2  w-full inline-block border border-gray-400'/>
+            </div>
+            <input type='text' required name='accountName' placeholder='Account Name' className='p-2 m-2  w-full inline-block border border-gray-400'/>
+            <input type='text' required name='accountNumber' placeholder='Account Number' className='p-2 m-2  w-full inline-block border border-gray-400'/>
+            <input type='text' required name='bank' placeholder='Bank' className='p-2 m-2  w-full inline-block border border-gray-400'/>
+            <input type='text' required name='address' placeholder='Address' className='p-2 m-2  w-full inline-block border border-gray-400'/>
+            <div className='flex justify-between'>
+              <div className="w-[100%]">
+                <Select           
+                  name='university' 
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  value={selectedOption}
                   onChange={handleChange}
-                  type="text"
-                  className="mb-3 py-1 px-2 w-full rounded border border-gray-400 focus:outline-none focus:shadow-outline"
-                  id="name"
-                  placeholder="Firstname"
-                />
-              {error.lastname && <span className="text-red-900 text-sm">{error.lastname}</span>}
-
-                <input
-                  onChange={handleChange}
-                  type="text"
-                  className="mb-3 py-1 px-2 w-full rounded border border-gray-400 focus:outline-none focus:shadow-outline"
-                  id="name"
-                  placeholder="Lastname"
+                  options={universities.map((university) => ({
+                    value: university.title,
+                    label: university.title,
+                  }))}
+                  placeholder="Search for your School..."
+                  isClearable
                 />
               </div>
-              {error.firstname && <span className="text-red-900 text-sm">{error.firstname}</span>}
-
-
-              <div className="">
-                <label for="email" className="text-gray-900">
-                  Email *
-                </label>
-                <input
-                  onChange={handleChange}
-                  type="email"
-                  className="py-1 px-2 w-full rounded border border-gray-400 focus:outline-none focus:shadow-outline"
-                  placeholder="johndoe@yahoo.com"
+              <div className="w-[100%]">
+                <Select
+                  name='state'
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  options={states.map((state) => ({
+                    value: state.title,
+                    label: state.title,
+                  }))}
+                  required
+                  placeholder="What state is your School"
+                  isClearable
                 />
               </div>
-              {error.firstname && <span className="text-red-900 text-sm mb-3">{error.firstname}</span>} <br />
-
-
-              <label for="mobile1" className="text-start mb-4 text-gray-900">
-                Mobile *
-              </label>
-              <div className="md:flex items-center gap-3 mb-3">
-                <input
-                  onChange={handleChange}
-                  type="tel"
-                  className="mb-3 py-1 px-2 w-full rounded border border-gray-400 focus:outline-none focus:shadow-outline"
-                  id="mobile1"
-                  placeholder="Mobile1"
-                />
-                <input
-                  onChange={handleChange}
-                  type="tel"
-                  className="mb-3 py-1 px-2 w-full rounded border border-gray-400 focus:outline-none focus:shadow-outline"
-                  id="mobile2"
-                  placeholder="Mobile2"
+              <div className="input-group mb-3">
+                <Select
+                  name='sex' 
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  options={sexOptions}
+                  placeholder='Select Gender'
+                  isClearable
                 />
               </div>
-
-              <div className="mb-3 flex items-center justify-between gap-3">
-                <div className="mb-3">
-                  <label for="phone" className="text-start mb-2 text-gray-900">
-                    Sex *
-                  </label>{" "}
-                  <br />
-                  <select
-                    value={data.sex}
-                    onChange={handleChange}
-                    className=" p-1 rounded border border-gray-400 md:w-52 focus:outline-none focus:shadow-outline"
-                  >
-                    <option value="">Please select</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Prefer not say">Prefer not say</option>
-                  </select>
-                </div>
-
-                <div className="mb-3">
-                  <label for="phone" className="text-start mb-2 text-gray-900">
-                    Marital status *
-                  </label>{" "}
-                  <br />
-                  <select
-                    value={data.maritalStatus}
-                    onChange={handleChange}
-                    className=" p-1 rounded border border-gray-400 md:w-96 focus:outline-none focus:shadow-outline"
-                  >
-                    <option value=''>Please select</option>
-                    <option value="Single">Single</option>
-                    <option value="Married">Married</option>
-                    <option value="Divorced">Divorced</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="mb-3 md:flex items-center gap-3">
-                <div className="w-full mb-3">
-                  <label for="phone" className="text-start mb-2 text-gray-900">
-                    University *
-                  </label>{" "}
-                  <br />
-                    <input
-                    onChange={handleChange}
-                    type="tel"
-                    className="mb-3 py-1 px-2 w-full rounded border border-gray-400 focus:outline-none focus:shadow-outline"
-                    id="name"
-                    placeholder="University"
-                  />
-                </div>
-
-                <div className="w-full mb-3">
-                  <label for="phone" className="text-start mb-2 text-gray-900">
-                    Position *
-                  </label>{" "}
-                  <br />
-                  <input
-                    onChange={handleChange}
-                    type="text"
-                    name="position"
-                    id="position"
-                    placeholder="Position"
-                    className="mb-3 py-1 px-2 w-full rounded border border-gray-400 focus:outline-none focus:shadow-outline"
-                  />
-                </div>
-              </div>
-
-              <div className="mb-3 md:flex items-center gap-3">
-                <div className="w-full mb-3">
-                  <label for="phone" className="text-start mb-2 text-gray-900">
-                    Employment Status *
-                  </label>{" "}
-                  <br />
-                  <select
-                    value={data.employmentStatus}
-                    onChange={handleChange}
-                    className="p-1 rounded border border-gray-400 w-full focus:outline-none focus:shadow-outline"
-                  >
-                    <option value="">Please select</option>
-                    <option value="Student">Student</option>
-                    <option value="Employed">Employed</option>
-                    <option value="Unemployed">Unemployed</option>
-                    <option value="Others">Others</option>
-                  </select>
-                </div>
-
-                <div className="w-full mb-3">
-                  <label for="phone" className="text-start mb-2 text-gray-900">
-                    Employment Type *
-                  </label>{" "}
-                  <br />
-                  <select
-                    value={data.employmentType}
-                    onChange={handleChange}
-                    className="p-1 rounded border border-gray-400 w-full focus:outline-none focus:shadow-outline"
-                  >
-                    <option value="">Please select</option>
-                    <option value="Student">Student</option>
-                    <option value="Employed">Employed</option>
-                    <option value="Unemployed">Unemployed</option>
-                    <option value="Others">Others</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="mb-3">
-                <label for="address" className="text-gray-900">
-                  Address *
-                </label>
-                <input
-                  onChange={handleChange}
-                  type="email"
-                  id="address"
-                  className="py-1 px-2 w-full rounded border border-gray-400 focus:outline-none focus:shadow-outline "
-                  placeholder=""
+              <div className="input-group mb-3">
+                <Select
+                  name='employmentStatus' 
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  options={employmentOptions}
+                  placeholder='Are you employed?'
+                  isClearable
                 />
               </div>
-
-              <div className="mb-3">
-                <label for="details" className="text-gray-900">
-                  Details *
-                </label>
-                <textarea
-                  onChange={handleChange}
-                  id="details"
-                  rows={5}
-                  className="py-1 px-2 w-full rounded border border-gray-400 focus:outline-none focus:shadow-outline"
-                ></textarea>
+              <div className="input-group mb-3">
+                <Select
+                  name='maritalStatus' 
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  options={maritalOptions}
+                  placeholder='Marital Status'
+                  isClearable
+                />
               </div>
-
-              <div>
-              <label
-              for="file-upload"
-              className="block w-40"
-            > signature *
-            </label>
-              <input
-                type="file"
-                id="file-upload"
-                className="text-sm mx-auto mt-2 mb-3"
-                onChange={uploadSignatureImage}
-              />
-              </div>
-
-             
-
-              <div className="mx-auto text-center w-48 bg-blue-900 p-2  rounded-3xl text-white font-bold mt-8">
-                <input type="submit" value="Submit" />
+              <div className="input-group mb-3">
+                <Select
+                  name='employmentType' 
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  options={employmentTypeOptions}
+                  placeholder='Type of Employment'
+                  isClearable
+                />
               </div>
             </div>
-          </form>
-        </div>
+            <div>
+              <button className='p-2 m-2 btn-success border rounded-md  max-lg:m-0 max-lg:p-0'>Create</button>
+            </div>
+          </div>
+        </form>
       </div>
-    </>
-  );
-};
+
+
+
+
+      <div className='hidden max-lg:block w-[100%] py-4 px-1 m-2'>
+        <form onSubmit={moveForward} ref={productFormRef}> {/* Added ref */}
+          <div className=''>
+            <div className=''>
+              <div className="flex justify-center relative">
+                <>
+                  {selectedImages && selectedImages[0] ? (
+                    <>
+                      <img src={selectedImages[0]} alt="Avatar" width={20} height={15} className="w-[20%] h-[15%]" />
+                    </>
+                  ) : (
+                    <>
+                      <MdAccountCircle className="w-[20%] h-[15%]" />
+                      <MdModeEdit
+                        className="mb-2 mr-2 w-[20%] h-[20%]"
+                        style={{ color: 'orange', zIndex: 500, position: 'absolute', bottom: '3%', right: '35%' }}
+                      />
+                    </>
+                  )}
+                </>
+              </div>
+              <input
+                type="file"
+                name="images"
+                accept="image/*"
+                onChange={handleAvatarChange}
+              />
+              <strong className='text-red-700'>Please add your passport photograph</strong>
+            </div>
+           
+          </div>
+
+          <div className='flex flex-col gap-4 m-2 p-2 border border-gray-400 rounded-[10px]  max-lg:m-0 max-lg:p-0'>
+            <input type='text' placeholder='Firstname' required name='firstname' className='p-2 m-2  border border-gray-400'/>
+            <input type='text' placeholder='Lastname' required name='lastname' className='p-2 m-2  border border-gray-400'/>
+            <input type='text' placeholder='Email address' required name='email' className='p-2 m-2  border border-gray-400'/>
+            <input type='text' placeholder='Main Phone Number' required name='mobile' className='p-2 m-2  border border-gray-400'/>
+            <input type='text' placeholder='Second Phone Number' required name='mobile2' className='p-2 m-2  border border-gray-400'/>
+            <input type='text' placeholder='position' required name='position' className='p-2 m-2  border border-gray-400'/>
+            <div>
+              <strong className='text-[10px] text-red-700'>No space in between:your role(promoter,manager,developer...) in small letters,year of birth and 2024</strong>
+              <input type='text' required name='uniqueId' placeholder='ID' className='p-2 mx-2  mb-2  w-full inline-block border border-gray-400'/>
+            </div>
+            <input type='text' required name='accountName' placeholder='Account Name' className='p-2 m-2  w-full inline-block border border-gray-400'/>
+            <input type='text' required name='accountNumber' placeholder='Account Number' className='p-2 m-2  w-full inline-block border border-gray-400'/>
+            <input type='text' required name='bank' placeholder='Bank' className='p-2 m-2  w-full inline-block border border-gray-400'/>
+            <input type='text' required name='address' placeholder='Address' className='p-2 m-2  w-full inline-block border border-gray-400'/>
+            <div className='flex flex-col gap-4 '>
+              <div className="w-[100%]">
+                <Select           
+                  name='university' 
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  value={selectedOption}
+                  onChange={handleChange}
+                  options={universities.map((university) => ({
+                    value: university.title,
+                    label: university.title,
+                  }))}
+                  placeholder="Search for your School..."
+                  isClearable
+                />
+              </div>
+              <div className="w-[100%]">
+                <Select
+                  name='state'
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  options={states.map((state) => ({
+                    value: state.title,
+                    label: state.title,
+                  }))}
+                  required
+                  placeholder="What state is your School"
+                  isClearable
+                />
+              </div>
+              <div className="input-group mb-3">
+                <Select
+                  name='sex' 
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  options={sexOptions}
+                  placeholder='Select Gender'
+                  isClearable
+                />
+              </div>
+              <div className="input-group mb-3">
+                <Select
+                  name='employmentStatus' 
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  options={employmentOptions}
+                  placeholder='Are you employed?'
+                  isClearable
+                />
+              </div>
+              <div className="input-group mb-3">
+                <Select
+                  name='maritalStatus' 
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  options={maritalOptions}
+                  placeholder='Marital Status'
+                  isClearable
+                />
+              </div>
+              <div className="input-group mb-3">
+                <Select
+                  name='employmentType' 
+                  className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+                  options={employmentTypeOptions}
+                  placeholder='Type of Employment'
+                  isClearable
+                />
+              </div>
+            </div>
+            <div>
+             <div className=''>
+              <div className="flex justify-center relative">
+                <>
+                  {selectedImages && selectedImages[0] ? (
+                    <>
+                      <img src={selectedImages[0]} alt="Avatar" width={20} height={15} className="w-[20%] h-[15%]" />
+                    </>
+                  ) : (
+                    <div className=''></div>
+                  )}
+                </>
+              </div>
+              <input
+                type="file"
+                name="images"
+                accept="image/*"
+                onChange={handleAvatarChange}
+              />
+            </div>
+             <strong className='text-red-700'>Please add your passport photograph</strong>
+            </div>
+            <div>
+              <button className='p-2 m-2 btn-success border rounded-md  max-lg:m-0 max-lg:p-0'>Create</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+
+
+
+
+
+      <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
+      <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+        {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
+          visible={true}
+          height="80"
+          width="80"
+          ariaLabel="loading..."
+          wrapperStyle={{}}
+          wrapperClass="color-ring-wrapper"
+          colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
+        />
+        <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+      </div>}
+    </div>
+  </div>  
+  )
+}
 
 export default EmploymentForm;
+
 
 
 
