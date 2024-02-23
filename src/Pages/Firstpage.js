@@ -19,7 +19,7 @@ const Firstpage = () => {
 ];
   const [randomImage, setRandomImage] = useState('');
   const modelImages = [
-'https://res.cloudinary.com/dvxey3ycn/image/upload/v1708498866/785549dd-e0a0-436f-8d67-c15433942af1_sqq1xl.jpg',
+'https://res.cloudinary.com/dneejvhch/image/upload/v1708535029/Campusbuy/785549dd-e0a0-436f-8d67-c15433942af1-removebg-preview_otr46n.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_310-removebg-preview_gd5maj.png',
@@ -186,7 +186,7 @@ let tipComponent = null;
 </NavLink></div>
         <div className='m-4 mt-[2rem] flex flex-col gap-4 '>
           <span className='text-4xl text-bold text-[#D27681]'>
-            do business with your neighbours and colleagues through campusify.
+            please select your university, polytechnic, or college of education and enter campusify.
           </span>
           <p className='text-xl text-white'>
             the most reliable platform for university, polytechnic, monotechnic, and all tertiary institutions campus trading
@@ -236,11 +236,11 @@ let tipComponent = null;
     Search
   </button>
 </NavLink></div></div>
-<div className='  mt-[3rem] flex flex-col gap-4 '><span className='text-[2rem] text-bold text-[#D27681]'>do business with your neighbours and colleagues through campusify.</span>
+<div className='  mt-[3rem] flex flex-col gap-4 '><span className='text-[2rem] text-bold text-[#D27681]'> please select your university, polytechnic, or college of education and enter campusify..</span>
 <p className='text-xl text-white'>the most reliable platform for university, polytechnic, monotechnic and all tertiary institutions campus trading</p></div>
 
       </div>
-<div className='w-[50%]  my-[4rem]'><img src={randomModelImage}/></div>
+<div style={{position:"fixed", top: "50%", left: "60%", zIndex:"-1000"}} className='w-[50%]  my-[4rem]'><img src={randomModelImage}/></div>
 
       </div>
       </div>
