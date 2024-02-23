@@ -4,9 +4,9 @@ import { useNavigate, useParams } from 'react-router-dom';
 import Select from 'react-select';
 import { ColorRing  } from 'react-loader-spinner'
 import axios from 'axios';
-import { Tokenerrormodal } from '../Modals/Forms';
 import { MdAccountCircle } from "react-icons/md";
 import { MdModeEdit } from "react-icons/md";
+import {Signedupmodal, signedUpModal} from "../Modals/Forms"
 
 const EmploymentForm = () => {
   const [signin, setSignin] = useState(false);
@@ -27,6 +27,14 @@ const EmploymentForm = () => {
 
   const closeLoading = () => {
     setLoading(false);
+  };
+  
+  const openSignin = () => {
+    setSignin(true);
+  };
+
+  const closeSignin = () => {
+    setSignin(false);
   };
 
   const CREATE_EMPLOYEE_API_KEY = 'https://campusbuy.onrender.com/createemployee';  
@@ -63,6 +71,10 @@ const EmploymentForm = () => {
         const response = await axios.put(`${CREATE_AVATAR_API_KEY}/${employeeId}`, formData);
   
         console.log("Response:", response.data);
+        openSignin()
+        setTimeout(()=>{
+          closeSignin()
+        }, 3000)
       } else {
         console.log('Employee not created');
       }
@@ -274,9 +286,8 @@ const EmploymentForm = () => {
                 accept="image/*"
                 onChange={handleAvatarChange}
               />
-              <strong className='text-red-700'>Please add your passport photograph</strong>
             </div>
-           
+            <strong className='text-red-700'>Please add your passport photograph</strong>
           </div>
 
           <div className='flex flex-col gap-4 m-2 p-2 border border-gray-400 rounded-[10px]  max-lg:m-0 max-lg:p-0'>
@@ -379,7 +390,7 @@ const EmploymentForm = () => {
                 onChange={handleAvatarChange}
               />
             </div>
-             <strong className='text-red-700'>Please add your passport photograph</strong>
+             <strong className='text-red-700'>Please add your signature image</strong>
             </div>
             <div>
               <button className='p-2 m-2 btn-success border rounded-md  max-lg:m-0 max-lg:p-0'>Create</button>
@@ -393,7 +404,7 @@ const EmploymentForm = () => {
 
 
 
-      <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
+      <div className='  border p-4'>{signin && <Signedupmodal/>}</div>
       <div  style={{position: "fixed", top: "50%", left:"50%"}}>
         {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
           visible={true}
