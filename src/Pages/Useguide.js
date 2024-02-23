@@ -52,7 +52,7 @@ const EmploymentForm = () => {
         userData[key] = value;
       });
      
-      const createEmployee = await axios.post(CREATE_EMPLOYEE_API_KEY, formData);
+      const createEmployee = await axios.post(CREATE_EMPLOYEE_API_KEY, userData);
       if (createEmployee.status === 200) {
         console.log('Employee created successfully');
         console.log('Employee:', createEmployee.data);
