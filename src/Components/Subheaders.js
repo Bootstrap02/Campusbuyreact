@@ -34,9 +34,6 @@ export const Firstheader = ()=> {
       <div className='mx-2 '>
         <NavLink to='/faqs'><span>FAQs</span></NavLink>
       </div>
-      <div className='mx-2 '>
-        <NavLink to='/useguide'><span>Users guide</span></NavLink>
-      </div>
     </div>
   
    </header> 
@@ -411,7 +408,6 @@ export const Minifooter= ()=> {
             <div><NavLink to='/faqs' className='flex  flex-col gap-1 justify-center items-center'><BsFillQuestionCircleFill  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  FAQs</span></NavLink></div>
             <div><NavLink to='/about' className='flex  flex-col gap-1 justify-center items-center'><TbWorld className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  About</span></NavLink></div>
             <div><NavLink to='/contact' className='flex  flex-col gap-1 justify-center items-center'><MdAddIcCall  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Contact</span></NavLink></div>
-            <div><NavLink to='/useguide' className='flex  flex-col gap-1 justify-center items-center'><MdAddIcCall  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>Users guide</span></NavLink></div>
             </div>
     </footer>
   </>
