@@ -11,29 +11,20 @@ const Firstpage = () => {
 
   const navigate=useNavigate();
   const backgroundImages = [
-  'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023585/Default/Rectangle284_nwr2av_ixulph.jpg',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023585/Default/Rectangle283_cg0ya0_xxvbhl.jpg',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023583/Default/Rectangle282_jjals7_ql1n2f.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023581/Default/Rectangle281_e14kee_rvsk8y.webp',
+  'https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png',
+'https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png',
+'https://res.cloudinary.com/dneejvhch/image/upload/v1708947285/Campusbuy/Rectangle_283_ivm0gu.png',
+'https://res.cloudinary.com/dneejvhch/image/upload/v1708968076/Campusbuy/Group_220_zh2plc.png',
 
 ];
   const [randomImage, setRandomImage] = useState('');
   const modelImages = [
-'https://res.cloudinary.com/dneejvhch/image/upload/v1708535029/Campusbuy/785549dd-e0a0-436f-8d67-c15433942af1-removebg-preview_otr46n.png',
+'https://res.cloudinary.com/dneejvhch/image/upload/v1708947799/Campusbuy/Rectangle_309-removebg-preview_k64ihn.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_310-removebg-preview_gd5maj.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425272/Default/Rectangle_305-removebg-preview_mhiebu.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425272/Default/Rectangle_306-removebg-preview_mblkxy.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425272/Default/Rectangle_314-removebg-preview_wzdgpj.png',
+'https://res.cloudinary.com/dneejvhch/image/upload/v1708947630/Campusbuy/Rectangle_311-removebg-preview_cvsott.png',
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425273/Default/Rectangle_303-removebg-preview_rph0lk.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425272/Default/Rectangle_312-removebg-preview_ww8ikn.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425290/Default/Rectangle_300-removebg-preview_u1ilgl.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425291/Default/Rectangle_304-removebg-preview_uigdgb.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023542/Default/Rectangle_288_mvlnvq_qqsv4y.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023400/Default/Rectangle_305_twprw2.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023399/Default/Rectangle_304_pmcvj8.png',
-'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707023367/Default/Rectangle_290_mp2slt.png',
 ];
 
 
@@ -147,7 +138,7 @@ let tipComponent = null;
 
   return (
     <div className='' style={mainBG}>
-      <div className='flex  justify-between  p-4 max-lg:hidden'>
+      <div className='flex  justify-between items-center  p-4 max-lg:hidden'>
       <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
@@ -185,7 +176,7 @@ let tipComponent = null;
   </button>
 </NavLink></div>
         <div className='m-4 mt-[2rem] flex flex-col gap-4 '>
-          <span className='text-4xl text-bold text-[#D27681]'>
+          <span className='text-4xl text-bold text-white'>
             please select your university, polytechnic, or college of education and enter campusify.
           </span>
           <p className='text-xl text-white'>
@@ -200,7 +191,7 @@ let tipComponent = null;
 
       <div className='hidden max-lg:block'>
         
-      <div className='flex  justify-between  p-3'>
+      <div className='flex  justify-between items-center  p-3'>
       <div className='w-[30%]   all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
@@ -215,7 +206,7 @@ let tipComponent = null;
       </div>
       
       <div className='flex flex-col justify-center gap-4 items-center  p-2'>
-      <div className='mt-[4rem]'>
+      <div className='mt-[4rem]'  style={{zIndex:"2000"}}>
       <div className='w-[100%] '><div className="search-container flex w-[100%]">
       <Select className='w-[100%]  rounded-md border-2 border-black'
         value={selectedOption}
@@ -236,11 +227,11 @@ let tipComponent = null;
     Search
   </button>
 </NavLink></div></div>
-<div className='  mt-[3rem] flex flex-col gap-4 '><span className='text-[2rem] text-bold text-[#D27681]'> please select your university, polytechnic, or college of education and enter campusify..</span>
+<div className='  mt-[3rem] flex flex-col gap-4 '><span className='text-[2rem] text-bold text-white'> please select your university, polytechnic, or college of education and enter campusify..</span>
 <p className='text-xl text-white'>the most reliable platform for university, polytechnic, monotechnic and all tertiary institutions campus trading</p></div>
 
       </div>
-<div style={{position:"fixed", top: "50%", left: "60%", zIndex:"-1000"}} className='w-[50%]  my-[4rem]'><img src={randomModelImage}/></div>
+<div style={{position:"fixed", top: "40%", left: "60%", zIndex:"1000"}} className='w-[50%]  my-[4rem]'><img src={randomModelImage}/></div>
 
       </div>
       </div>
