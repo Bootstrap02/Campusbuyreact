@@ -145,14 +145,14 @@ let tipComponent = null;
 
       <div className='flex gap-2 items-center'>
           <NavLink><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
+       <h2><strong className='text-[#4d56d1] text-xl'>Campusify</strong></h2>
         </div>
         <div className='text-white'>
           <Firstheader />
         </div>
         <div><button onClick={loginOrOut} className='text-white text-bold'>{accessedToken ? 'Sign Out' : 'Sign Up/Sign In'}</button></div>
       </div>
-      <div className='flex justify-between items-center max-lg:hidden'>
+      <div className='flex justify-between items-center max-lg:hidden mb-6'>
       <div className='w-[60%] mt-[-6rem]'>
         
         <div className="search-container flex w-[100%]">
@@ -197,7 +197,7 @@ let tipComponent = null;
 </div>
       <div className='flex flex-col gap-1 '>
           <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={50} alt='logo'/></NavLink>
-       <p><strong className='text-[#363D94]'>Campusify</strong></p>
+       <p><strong className='text-[#4d56d1]'>Campusify</strong></p>
         </div>
         <div>
           <Firstheader />
@@ -205,7 +205,7 @@ let tipComponent = null;
         <div><a onClick={loginOrOut} className='text-white text-bold'>{accessedToken ? 'Sign Out' : 'Sign Up/Sign In'}</a></div>
       </div>
       
-      <div className='flex flex-col justify-center gap-4 items-center  p-2'>
+      <div className='flex flex-col justify-center gap-4 items-center  p-2 mb-6'>
       <div className='mt-[4rem]'  style={{zIndex:"2000"}}>
       <div className='w-[100%] '><div className="search-container flex w-[100%]">
       <Select className='w-[100%]  rounded-md border-2 border-black'
