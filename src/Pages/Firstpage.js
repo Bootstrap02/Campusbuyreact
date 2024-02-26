@@ -152,7 +152,7 @@ let tipComponent = null;
         </div>
         <div><button onClick={loginOrOut} className='text-white text-bold'>{accessedToken ? 'Sign Out' : 'Sign Up/Sign In'}</button></div>
       </div>
-      <div className='flex justify-between items-center max-lg:hidden my-6'>
+      <div className='flex justify-between items-center max-lg:hidden my-[6rem]'>
       <div className='w-[60%] mt-[-6rem]'>
         
         <div className="search-container flex w-[100%]">
@@ -205,7 +205,7 @@ let tipComponent = null;
         <div><a onClick={loginOrOut} className='text-white text-bold'>{accessedToken ? 'Sign Out' : 'Sign Up/Sign In'}</a></div>
       </div>
       
-      <div className='flex flex-col justify-center gap-4 items-center  p-2 my-6'>
+      <div className='flex flex-col justify-center gap-4 items-center  p-2 my-[6rem]'>
       <div className='mt-[4rem]'  style={{zIndex:"2000"}}>
       <div className='w-[100%] '><div className="search-container flex w-[100%]">
       <Select className='w-[100%]  rounded-md border-2 border-black'
