@@ -30,7 +30,7 @@ const Mobilesearch = ()=> {
           className="flex justify-center items-center m-8  max-lg:m-2 max-lg:text-2xl rounded-sm text-4xl font-bold"
           style={backgroundImageStyle}
         >
-          <h1>Assets/Properties</h1>
+          <h1>Search for Products</h1>
         </div>
 
             <div className='bg-[#f5f5f5] shadow-sm my-4'>
@@ -47,7 +47,7 @@ const Mobilesearch = ()=> {
             <button className='bg-yellow-500 rounded-md p-1 border'>Search</button>   
           </div>
           </div>
-          <div className='col-4'>
+          {/* <div className='col-4'>
           
           <div className='bg-green-900 text-white text-2xl rounded-md p-1 m-1text-center gap-2 flex justify-center items-center'><h2>Price </h2> <TbCurrencyNaira className='naira' /></div>
           <div className='flex justify-between   items-center '>
@@ -61,7 +61,7 @@ const Mobilesearch = ()=> {
           <input type='text' className=' border border-none w-[100%] '/>
           </div>
         </div>
-          </div>
+          </div> */}
 
           <div class="col-2 dropdown">
   <button className="btn btn-secondary bg-green-900 dropdown-toggle p-1" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">

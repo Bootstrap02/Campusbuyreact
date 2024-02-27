@@ -5,7 +5,7 @@ import images from '../Constants/images';
 import axios from 'axios';
 import { Callbackmodals, Messagemodals } from '../Components/Productmodals';
 import { Mobileproductpage, Mobiletrendingproductpage } from '../Components/Mobileproductpage';
-import Promoproducts from '../Components/Promoproducts';
+// import Promoproducts from '../Components/Promoproducts';
 import { Trendingproductscards } from '../Components/Productcards';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import { MdCancel } from 'react-icons/md';
@@ -171,10 +171,10 @@ export const Trendingproductpage = () => {
                 <div className="m-1"><strong>Details:</strong> {productState.details}</div>
           </div>
           <div className="container">
-          <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
+          {/* <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
         <h2>Popular Products</h2>
-      </div>
-                  <Promoproducts />
+      </div> */}
+                  {/* <Promoproducts /> */}
                 </div>
         </div>
         <div className="col-3 flex flex-col gap-4 border border-red-800">
@@ -478,10 +478,10 @@ export const Productpage = () => {
                 <div className="m-1"><strong>Details:</strong> {productState.details}</div>
           </div>
           <div className="container">
-          <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
+          {/* <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
         <h2>Popular Products</h2>
-      </div>
-                  <Promoproducts />
+      </div> */}
+                  {/* <Promoproducts /> */}
                 </div>
         </div>
         <div className="col-3 flex flex-col gap-4 border border-red-800">

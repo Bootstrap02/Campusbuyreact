@@ -78,7 +78,7 @@ const Search = ({props}) => {
           <div className='bg-black text-white text-2xl p-3 m-2 text-center'><h2>Check out other categories</h2></div>
           <div className='container'><Searchcategories/></div>
         </div>
-        <div className='bg-[#f5f5f5] shadow-sm my-2'> 
+        {/* <div className='bg-[#f5f5f5] shadow-sm my-2'> 
           <div className='bg-black text-white text-2xl p-1 m-2 text-center gap-2 flex'><h2>Price </h2> <TbCurrencyNaira className='naira' /></div>
           <div className='flex gap-2 justify-between m-2  items-center'>
            <div className='border flex flex-col gap-1 p-2'>
@@ -92,7 +92,7 @@ const Search = ({props}) => {
            </div>
           </div>
 <div className='bg-[#4CBB17] py-2 px-3 rounded-md text-white flex justify-center'><button ><strong>Go</strong></button></div>  
-      </div>
+      </div> */}
 
         <div className='bg-[#f5f5f5] shadow-sm my-2'>
           <div className='bg-black text-white text-2xl p-1 m-2 text-center '><h2>Brand </h2></div>

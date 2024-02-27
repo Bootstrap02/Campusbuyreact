@@ -235,7 +235,7 @@ let tipComponent = null;
           className="flex justify-center items-center m-8  max-lg:m-2 max-lg:text-2xl rounded-sm text-4xl font-bold"
           style={backgroundImageStyle}
         >
-          <h1>Assets/Properties</h1>
+          <h1>Welcome to Campusify</h1>
         </div>
   <div className='w-[100%] my-2 text-4xl max-lg:m-0 max-lg:text-xl  trending-products'>
     <h2>Our Categories</h2>
