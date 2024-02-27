@@ -189,7 +189,7 @@ let tipComponent = null;
 
       
 
-      <div className='hidden max-lg:block pb-[8rem]'>
+      <div className='hidden max-lg:block pb-[17rem]'>
         
       <div className='flex  justify-between items-center  p-3'>
       <div className='w-[30%]   all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
@@ -205,7 +205,7 @@ let tipComponent = null;
         <div><a onClick={loginOrOut} className='text-white text-bold'>{accessedToken ? 'Sign Out' : 'Sign Up/Sign In'}</a></div>
       </div>
       
-      <div className='flex flex-col justify-center gap-4 items-center  p-2 my-[6rem]'>
+      <div className='flex flex-col justify-center gap-4 items-center  p-2 my-[2rem]'>
       <div className='mt-[4rem]'  style={{zIndex:"2000"}}>
       <div className='w-[100%] '><div className="search-container flex w-[100%]">
       <Select className='w-[100%]  rounded-md border-2 border-black'
@@ -227,8 +227,8 @@ let tipComponent = null;
     Search
   </button>
 </NavLink></div></div>
-<div className='  mt-[3rem] flex flex-col gap-4 '><span className='text-[2rem] text-bold text-white'> please select your university, polytechnic, or college of education and enter campusify..</span>
-<p className='text-xl text-white'>the most reliable platform for university, polytechnic, monotechnic and all tertiary institutions campus trading</p></div>
+<div className='  mt-[3rem] flex flex-col gap-4 '><span className='text-[28px] text-bold text-white'> please select your university, polytechnic, or college of education and enter campusify..</span>
+<p className='text-lg text-white'>the most reliable platform for university, polytechnic, monotechnic and all tertiary institutions campus trading</p></div>
 
       </div>
 <div style={{position:"fixed", top: "40%", left: "60%", zIndex:"1000"}} className='w-[50%]  my-[4rem]'><img src={randomModelImage}/></div>
