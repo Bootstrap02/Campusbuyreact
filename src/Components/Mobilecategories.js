@@ -64,7 +64,7 @@ export const Mobilecategories = () => {
   };
 
   return (
-    <div className="w-[100%] p-2 text-sm text-white bg-[#25181D] rounded-lg ">
+    <div className="w-[100%] p-2 text-sm text-black bg-[#FFD700] rounded-lg ">
       <Slider {...settings}>
         {Mobile.map((mobile) => (
           <NavLink onClick={()=>{fetchCategories(mobile.title, `${mobile.API}university=${universities.value}&category=${mobile.title}`)}} className="" key={mobile.title}>

@@ -12,7 +12,7 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 const Home = () => { 
 
   const backgroundImageStyle = {
-    backgroundImage: `url('https://res.cloudinary.com/dvxey3ycn/image/upload/v1708504420/Default/Frame_203_qjfygi.png')`,
+    backgroundImage: `url('https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png')`,
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
@@ -240,7 +240,7 @@ let tipComponent = null;
   <div className='w-[100%] my-2 text-4xl max-lg:m-0 max-lg:text-xl  trending-products'>
     <h2>Our Categories</h2>
   </div>
-<div className="container bg-[#001E2E] rounded-md ">
+<div className="container bg-[#001E2E] rounded-md p-3 ">
 <div><Mobilecategories/></div>
 </div>
 </header>

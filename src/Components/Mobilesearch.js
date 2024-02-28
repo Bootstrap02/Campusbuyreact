@@ -15,7 +15,7 @@ const Mobilesearch = ()=> {
   const searchKeyword = useSelector(state => state.searchKeyword.searchKeyword);
 
   const backgroundImageStyle = {
-    backgroundImage: `url('https://res.cloudinary.com/dvxey3ycn/image/upload/v1708504420/Default/Frame_203_qjfygi.png')`,
+    backgroundImage: `url('https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png')`,
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
