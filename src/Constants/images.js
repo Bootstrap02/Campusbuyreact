@@ -511,3 +511,8 @@ const Feeds = [
 ];
 
 export default {picture, Houses, Lands, Card, testimonials, Feeds};
+
+
+
+
+

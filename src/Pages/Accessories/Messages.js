@@ -65,7 +65,7 @@ const Messages = () => {
         </div> */}
         <div className='flex gap-3 m-2 p-2 w-[100%] max-lg:m-0 max-lg:p-0'>
           <div className='w-[100%]'>
-            {Message.length > 0 ? 
+            {Message && Message.length ? 
               Message.map((notice, index) => (
                 <div key={index} className='flex gap-4 my-3 items-center bg-#C0C9BB' style={{ borderBottom: '1px solid #C0C9BB' }}>
                   {/* <div><input type="checkbox" checked={isCheckedList[index]} onChange={() => handleCheckboxToggle(index)} /></div> */}
@@ -96,7 +96,7 @@ const Messages = () => {
         </div> */}
         <div className='flex gap-3 w-[100%]'>
           <div className='w-[100%]'>
-            {Message.length > 0 ?
+            {Message && Message.length ?
               Message.map((notice, index) => (
                 <div key={index} className='flex my-3 gap-3 items-center justify-start bg-#C0C9BB' style={{ borderBottom: '1px solid #C0C9BB' }}>
                   {/* <div><input type="checkbox" checked={isCheckedList[index]} onChange={() => handleCheckboxToggle(index)} /></div> */}

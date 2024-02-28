@@ -27,7 +27,6 @@ function App() {
       };
       localStorage.setItem("universities", JSON.stringify(university));
   }
-  
   console.log(university);
   
 

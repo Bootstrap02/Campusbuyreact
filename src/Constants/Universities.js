@@ -701,6 +701,8 @@ export const states = [
 ]
 
 
+
+
 export const categories = [
     {title: "Apartment"},
     {title: "Phone"},

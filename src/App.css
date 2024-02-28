@@ -439,26 +439,36 @@ Footer:not(:first-child){
   }
 }
 
-@media screen and (min-width: 1024px) and (max-width: 1200px) {
+@media screen and (width: 1024px) and (height: 1366px) {
   .header-upper {
-    top: 12%;
+    top: 7%;
   }
 
   .header-bottom {
-    top: 14%;
+    top: 17%;
+  }
+
+}
+@media screen and (min-width: 1200px) and (max-width: 1500px) {
+  .header-upper {
+    top: 8%;
+  }
+
+  .header-bottom {
+    top: 24%;
   }
 
 }
 
 
 
-@media screen and (min-width: 1064px) and (max-width: 1280px) {
+@media screen and (width: 1024px) and (height: 600px) {
   .header-upper {
-    top: 6%;
+    top: 13%;
   }
 
   .header-bottom {
-    top: 14%;
+    top: 34%;
   }
 
 }
