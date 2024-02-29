@@ -449,7 +449,7 @@ Footer:not(:first-child){
   }
 
 }
-@media screen and (min-width: 1200px) and (max-width: 1500px) {
+@media screen and (width: 1280px) and (height: 800px) {
   .header-upper {
     top: 8%;
   }
