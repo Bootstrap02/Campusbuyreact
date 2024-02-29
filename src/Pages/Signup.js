@@ -4,9 +4,11 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { NavLink, Link} from 'react-router-dom';
 import {Firstheader} from '../Components/Subheaders';
-import { universities, states } from '../Constants/Universities'
+import { universities, states } from '../Constants/Universities';
 import {Minifooter} from '../Components/Subheaders';
-import { ColorRing  } from 'react-loader-spinner'
+import { ColorRing  } from 'react-loader-spinner';
+import { MdOutlineVisibility } from "react-icons/md";
+import { MdOutlineVisibilityOff } from "react-icons/md";
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 import { Signedupmodal, Existingusermodal, Signedinmodal,Unauthorizedpasswordmodal, Unexistingusermodal,
          Forgotpasswordmodal, Passwordupdated, Resetpasswordexpired } from '../Modals/Forms';
@@ -43,6 +45,37 @@ const [selectedOption, setSelectedOption] = useState(null);
 const handleChange = (selectedOption) => {
   setSelectedOption(selectedOption);
 };
+
+
+const [passwordVisibility, setPasswordVisibility] = useState(false);
+
+const showPassword =()=> {
+   setPasswordVisibility(true)
+  }
+
+  const hidepassword = ()=> {
+    setPasswordVisibility(false)
+    }
+
+    const togglePassword =()=>{
+      if (passwordVisibility === false){
+        showPassword()
+      }else{
+        hidepassword()
+      
+      }
+    }
+
+    const renderComponent = () => {
+      switch (passwordVisibility) {
+        case true:
+          return <MdOutlineVisibilityOff />;
+        case false:
+          return <MdOutlineVisibility />;
+        default:
+          return null;
+      }
+    };
 
 
 const [activeTip, setActiveTip] = useState(null);
@@ -208,9 +241,12 @@ return(
     <label htmlFor='Email Address'> Email Address</label>
     <input type='text' name='email' className='p-2 border w-[60%] border-gray-400' required placeholder='Email Address'/>
   </div>
-  <div className='flex justify-between'>
+  <div className='flex justify-between '>
     <label htmlFor='Password'> Password</label>
-    <input type='password' name='password' className='p-2 w-[60%] border border-gray-400' required placeholder='Password'/>
+    <div className='relative w-[60%]  border-gray-400 '>
+    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
+    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+    </div>
   </div>
   <div className='flex justify-between'>
     <label htmlFor='Phone Number'> Phone Number</label>
@@ -323,10 +359,13 @@ return(
         <label htmlFor='Email Address'> Email Address</label>
         <input type='text' name='email' className='p-2 border w-[60%] border-gray-400' required='true' placeholder='Email Address'/>
     </div>
-    <div className='flex justify-between'>
-        <label htmlFor='Password'> Password</label>
-        <input type='password' name='password' className='p-2 w-[60%] border border-gray-400' required='true' placeholder='Password'/>
+    <div className='flex justify-between '>
+    <label htmlFor='Password'> Password</label>
+    <div className='relative w-[60%]  border-gray-400 '>
+    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
+    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
     </div>
+  </div>
     <div className='flex justify-between'>
         <label htmlFor='Phone Number'> Phone Number</label>
         <input type='text' name='mobile' className='p-2 w-[60%] border border-gray-400' required='true' placeholder='Phone Number'/>
@@ -393,7 +432,38 @@ return(
 
 
 export const Signin = ()=> {
-const [loading, setLoading] = useState(false); // Add loading state
+
+const [passwordVisibility, setPasswordVisibility] = useState(false);
+
+const showPassword =() =>{
+   setPasswordVisibility(true)
+  }
+  
+  const hidepassword = ()=> {
+  setPasswordVisibility(false)
+  }
+
+  const togglePassword =()=>{
+      if (passwordVisibility === false){
+        showPassword()
+      }else{
+        hidepassword()
+      
+      }
+    }
+
+    const renderComponent = () => {
+      switch (passwordVisibility) {
+        case true:
+          return <MdOutlineVisibilityOff />;
+        case false:
+          return <MdOutlineVisibility />;
+        default:
+          return null;
+      }
+    };
+
+  const [loading, setLoading] = useState(false); // Add loading state
  const [activeTip, setActiveTip] = useState(null);
 
 
@@ -579,10 +649,13 @@ const Login = async (e) => {
                 <label htmlFor='Email Address'> Email Address</label>
                 <input type='text' name='email' required className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
             </div>
-            <div className='flex justify-between'>
-                <label htmlFor='Password'> Password</label>
-                <input type='password' name='password' required className='p-2 w-[60%] border border-gray-400' placeholder='Password'/>
-            </div>
+            <div className='flex justify-between '>
+    <label htmlFor='Password'> Password</label>
+    <div className='relative w-[60%]  border-gray-400 '>
+    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
+    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+    </div>
+  </div>
             
             <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
         </form>
@@ -635,10 +708,13 @@ const Login = async (e) => {
                 <label htmlFor='Email Address'> Email Address</label>
                 <input type='text' name='email'  className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
             </div>
-            <div className='flex justify-between'>
-                <label htmlFor='Password'> Password</label>
-                <input type='password' name='password'  className='p-2 w-[60%] border border-gray-400' placeholder='Password'/>
-            </div>
+            <div className='flex justify-between '>
+    <label htmlFor='Password'> Password</label>
+    <div className='relative w-[60%]  border-gray-400 '>
+    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
+    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+    </div>
+  </div>
             
             <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
         </form>
@@ -672,6 +748,7 @@ export const Forgotpassword = ()=> {
 
 
 const [loading, setLoading] = useState(false); // Add loading state
+
 
  const [activeTip, setActiveTip] = useState(null);
 
@@ -906,6 +983,38 @@ export const Resetpassword = ()=> {
 
 const [loading, setLoading] = useState(false); // Add loading state
 
+const [passwordVisibility, setPasswordVisibility] = useState(false);
+
+const showPassword = ()=> {
+setPasswordVisibility(true)
+}
+
+const hidepassword = ()=> {
+setPasswordVisibility(false)
+}
+
+const togglePassword =()=>{
+      if (passwordVisibility === false){
+        showPassword()
+      }else{
+        hidepassword()
+      
+      }
+    }
+
+    const renderComponent = () => {
+      switch (passwordVisibility) {
+        case true:
+          return <MdOutlineVisibilityOff />;
+        case false:
+          return <MdOutlineVisibility />;
+        default:
+          return null;
+      }
+    };
+
+
+
  const [activeTip, setActiveTip] = useState(null);
 
 
@@ -1072,10 +1181,13 @@ let tipComponent = null;
                     <label htmlFor='Email Address'> Email Address</label>
                     <input type='text' name='email' required className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
                 </div>
-                <div className='flex justify-between'>
-                    <label htmlFor='Password'> Password</label>
-                    <input type='password' name='password' required className='p-2 w-[60%] border border-gray-400' placeholder='Password'/>
-                </div>
+                <div className='flex justify-between '>
+    <label htmlFor='Password'> Password</label>
+    <div className='relative w-[60%]  border-gray-400 '>
+    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
+    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+    </div>
+  </div>
                 
                 <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
             </form>
@@ -1124,10 +1236,13 @@ let tipComponent = null;
                     <label htmlFor='Email Address'> Email Address</label>
                     <input type='text' name='email'  className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
                 </div>
-                <div className='flex justify-between'>
-                    <label htmlFor='Password'> Password</label>
-                    <input type='password' name='password'  className='p-2 w-[60%] border border-gray-400' placeholder='Password'/>
-                </div>
+                <div className='flex justify-between '>
+    <label htmlFor='Password'> Password</label>
+    <div className='relative w-[60%]  border-gray-400 '>
+    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
+    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+    </div>
+  </div>
                 
                 <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
             </form>

@@ -176,7 +176,7 @@ let tipComponent = null;
   </button>
 </NavLink></div>
         <div className='m-4 mt-[2rem] flex flex-col gap-4 '>
-          <span className='text-4xl text-bold text-[#FFD700]'>
+          <span style={{fontFamily:"merriweather"}} className='text-4xl text-bold text-white'>
             please select your university, polytechnic, or college of education and enter campusify.
           </span>
           <p className='text-xl text-white'>
@@ -189,7 +189,7 @@ let tipComponent = null;
 
       
 
-      <div className='hidden max-lg:block pb-[17rem]'>
+      <div className='hidden max-lg:block pb-[25rem]'>
         
       <div className='flex  justify-between items-center  p-3'>
       <div className='w-[30%]   all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
@@ -227,7 +227,7 @@ let tipComponent = null;
     Search
   </button>
 </NavLink></div></div>
-<div className='  mt-[3rem] flex flex-col gap-4 '><span className='text-[28px] text-bold text-[#FFD700]'> please select your university, polytechnic, or college of education and enter campusify..</span>
+<div className='  mt-[3rem] flex flex-col gap-4 '><span style={{fontFamily:"merriweather"}} className='text-[28px] text-bold text-white'> please select your university, polytechnic, or college of education and enter campusify..</span>
 <p className='text-lg text-white'>the most reliable platform for university, polytechnic, monotechnic and all tertiary institutions campus trading</p></div>
 
       </div>
