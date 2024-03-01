@@ -1,6 +1,7 @@
 import React, { useState, useEffect} from 'react';
 import { useSelector } from 'react-redux';
-import { NavLink, Link } from 'react-router-dom';
+import axios from 'axios';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
 import {Searchcategories} from '../Components/Mobilecategories.js';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import { Productcard } from '../Components/Productcards.js';
@@ -10,9 +11,33 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 const Search = ({props}) => {
 
+  const navigate = useNavigate();
   const university = JSON.parse(localStorage.getItem('universities'));
   const searchKeyword = useSelector(state => state.searchKeyword.searchKeyword);
 
+  const NEW_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&condition=new`;
+  const REFURBISHED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&condition=refurbished`;
+  const USED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&condition=used`;
+  const NEWEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=createdAt`;
+  const OLDEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=-createdAt`;
+  const MOST_EXPENSIVE_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=price`;
+  const CHEAPEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=-price`;
+
+
+
+  const Filterproducts = async (Apikey) => {
+      
+    try {
+        const response = await axios.get(Apikey);
+        console.log(response.data);
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+        navigate(`/search/${university.value}/${searchKeyword}`);
+      
+    } catch (error) {
+      console.error('Error moving forward:', error);
+      alert("No product found!");
+    }
+  };
 
   const [activeTip, setActiveTip] = useState(null);
 
@@ -94,7 +119,7 @@ const Search = ({props}) => {
 <div className='bg-[#4CBB17] py-2 px-3 rounded-md text-white flex justify-center'><button ><strong>Go</strong></button></div>  
       </div> */}
 
-        <div className='bg-[#f5f5f5] shadow-sm my-2'>
+        {/* <div className='bg-[#f5f5f5] shadow-sm my-2'>
           <div className='bg-black text-white text-2xl p-1 m-2 text-center '><h2>Brand </h2></div>
           <div className='flex gap-2 flex-col'>
            <div className='border flex  gap-1 p-2'>
@@ -123,20 +148,20 @@ const Search = ({props}) => {
            </div>
           
           </div>
-        </div>
+        </div> */}
 
         <div className='bg-[#f5f5f5] shadow-sm my-2'>
           <div className='bg-black text-white text-2xl p-1 m-2 text-center '><h2>Condition </h2></div>
           <div className='flex gap-2 flex-col'>
-           <div className='border flex  gap-1 p-2'>
+           <div onClick={()=>Filterproducts(NEW_API_KEY)} className='border flex  gap-1 p-2'>
           <input type='radio' />
            <label>- New</label>
            </div>
-           <div className='border flex  gap-1 p-2'>
+           <div onClick={()=>Filterproducts(REFURBISHED_API_KEY)} className='border flex  gap-1 p-2'>
           <input type='radio' />
            <label>- Refurbished</label>
            </div>
-           <div className='border flex  gap-1 p-2'>
+           <div onClick={()=>Filterproducts(USED_API_KEY)} className='border flex  gap-1 p-2'>
           <input type='radio' />
            <label>- Used</label>
            </div>
@@ -148,12 +173,10 @@ const Search = ({props}) => {
           <div className='text-2xl text-bold'><h1><strong>{searchKeyword} in {university.value}</strong></h1></div>
           <div className='flex m-2 px-1 py-3 shadow-lg items-center'>
           <div>Sort by:</div>
-          <div><Link className='bg-black text-white rounded-sm border p-2 m-2'>Newest</Link></div>
-          <div><Link className='bg-black text-white rounded-sm border p-2 m-2'>Oldest</Link></div>
-          <div><Link className='bg-black text-white rounded-sm border p-2 m-2'>Cheapest</Link></div>
-          <div><Link className='bg-black text-white rounded-sm border p-2 m-2'>Most Expensive</Link></div>
-          <div><Link className='bg-black text-white rounded-sm border p-2 m-2'>Most Popular</Link></div>
-          <div><Link className='bg-black text-white rounded-sm border p-2 m-2'>Least Popular</Link></div>
+          <button onClick={()=>Filterproducts(NEWEST_API_KEY)} className='bg-black text-white rounded-sm border p-2 m-2'>Newest</button>
+          <button onClick={()=>Filterproducts(OLDEST_API_KEY)} className='bg-black text-white rounded-sm border p-2 m-2'>Oldest</button>
+          <button onClick={()=>Filterproducts(CHEAPEST_API_KEY)} className='bg-black text-white rounded-sm border p-2 m-2'>Cheapest</button>
+          <button onClick={()=>Filterproducts(MOST_EXPENSIVE_API_KEY)} className='bg-black text-white rounded-sm border p-2 m-2'>Most Expensive</button>
           </div>
         </div>
         <div className='flex-wrap flex justify-center'><Productcard/></div>

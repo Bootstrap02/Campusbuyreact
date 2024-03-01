@@ -91,7 +91,7 @@ const Productcard = trendingProducts
 
       return (
         <div className='product-card flex w-[30%] max-lg:w-[95%] max-lg:flex-col justify-center items-center my-3 py-3 px-1 ' key={Product._id}>
-          <div className='card mb-3'>
+          <div onClick={moveForward} className='card mb-3'>
             <div className='card-person'>{Product.person}</div>
             <img src={Product.images[0]} className='card-img-top' alt='...' />
             <div className='card-body'>
@@ -205,7 +205,7 @@ return Productcard;
   
           return (
             <div className='product-card  m-1 p-1' key={Product._id}>
-              <div className='card mb-3'>
+              <div onClick={moveForward} className='card mb-3'>
                 <div className='card-person'>{Product.person}</div>
                 <div className='flex gap-2'>
                   <div>
@@ -329,7 +329,7 @@ export const Productcard = () => {
 
       return (
         <div className='product-card flex w-[40%] max-lg:w-[95%] max-lg:flex-col justify-center  m-3 p-3 max-lg:m-0 max-lg:p-0' key={Product._id}>
-           <div className="card mb-3">
+           <div onClick={moveForward} className="card mb-3">
             <div className='card-person'>{Product.person}</div>
             <img src={Product.images[0]} className="card-img-top" alt="..." />
             <div className="card-body">
@@ -489,7 +489,7 @@ const Productcard = searchedProducts ? (
     
     return (
       <div className='product-card m-1 p-1' key={Product._id}>
-        <div className="card mb-3">
+        <div onClick={moveForward} className="card mb-3">
           <div className='card-person'>{Product.person}</div>
           <div className='flex gap-2'>
             <div><img src={Product.images[0]} className="card-img-top" alt="..." /></div>

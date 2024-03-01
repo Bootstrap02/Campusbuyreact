@@ -110,7 +110,8 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
 
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
 
-  const moveForward = async () => {
+  const moveForward = async (e) => {
+    e.preventDefault();
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
     try {
       if(!searchValue){
@@ -222,10 +223,10 @@ const accountNavigate = async () => {
 <div className=''>
   <div className='row justify-between'>
     <div className='col-2'>
-      <Link to="/home"><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></Link>
+      <Link to="/"><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></Link>
     </div>
     <div className='col-4'>
-        <div className='input-group mb-3'>
+    <form onSubmit={moveForward} className='input-group mb-3'>
           <input
             type='text'
             className='form-control py-2'
@@ -235,10 +236,10 @@ const accountNavigate = async () => {
             value={searchValue}
             onChange={handleSearchChange}
           />
-          <button  onClick={moveForward} className='input-group-text p-3' id='basic-addon2' disabled={!searchValue}>
+          <button type="submit" className='input-group-text p-3' id='basic-addon2' disabled={!searchValue}>
             <BsSearch className='fs-6' />
           </button>
-        </div>
+        </form>
 </div>
 
 
