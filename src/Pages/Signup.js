@@ -389,6 +389,19 @@ return(
         isClearable
       />
 </div>
+<div className="w-[100%]">
+      <Select
+        name='state'
+        className="form-control p-2 m-2 border  border-gray-400"
+        options={states.map((state) => ({
+          value: state.title,
+          label: state.title,
+        }))}
+        required
+        placeholder="What state is your School"
+        isClearable
+      />
+    </div>
 <div className="input-group mb-3">
         <Select
         name='sex' 
