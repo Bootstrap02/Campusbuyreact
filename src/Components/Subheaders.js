@@ -45,8 +45,6 @@ export const Miniheader = ()=> {
    
   const dispatch =  useDispatch();
   const navigate= useNavigate();
-  const [modals, setModals] = useState(false);
-  const [successMessage, setSuccessMessage] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
@@ -93,15 +91,6 @@ const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
 
 
-
-  const openSuccessMessage = () => {
-    setSuccessMessage('Product posted sent!');
-  };
-
-  const closeSuccessMessage = () => {
-    setSuccessMessage(false);
-  };
-
  
 
   const handleSearchChange = (e) => {
@@ -131,17 +120,11 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
     }
   };
 
-  const openModals = () => {
-    setModals(true);
-  };
-
-  const closeModals = () => {
-    setModals(false);
-  };
+  
 
   const postProduct = ()=> {
     if(accessedToken){
-      openModals();
+      navigate('/createproductpage')
     }else{
       navigate('/signin')
     }
@@ -367,24 +350,6 @@ const accountNavigate = async () => {
 </div>
 </header> 
 
-<div className='w-[100%]  flex justify-center'>
-              {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
-
-              {successMessage && (
-                        <div className=" max-lg:w-[300px] mt-3 sell-product-response">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] max-lg:p-4">
-                              <button className="bg-white ml-auto" onClick={closeSuccessMessage}>
-                              <MdCancel className="ml-auto w-[30px] h-[30px] bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">{successMessage}</p>
-                              <div><IoMdCloudDone className='sent-message-done' /></div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-</div>
 </div>
   )
 }

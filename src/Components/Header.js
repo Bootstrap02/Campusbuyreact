@@ -13,7 +13,7 @@ import { MdCancel } from "react-icons/md";
 import { IoMdCloudDone } from "react-icons/io";
 import Select from 'react-select';
 import Navbar from './Navbar';
-import {Postproduct} from './Postproduct'
+import Loading from 'react-loading';
 import { universities } from '../Constants/Universities';
 import { Tokenerrormodal } from '../Modals/Forms';
 
@@ -24,9 +24,8 @@ import { Tokenerrormodal } from '../Modals/Forms';
 const Header = () => {
   const [scrollDirection, setScrollDirection] = useState('up');
 const [prevScrollPos, setPrevScrollPos] = useState(0);
-const [modals, setModals] = useState(false);
 const [signin, setSignin] = useState(false);
-const [successMessage, setSuccessMessage] = useState(false);
+const [loading, setLoading] = useState(false);
 const [searchValue, setSearchValue] = useState('');
 const navigate = useNavigate();
 const dispatch = useDispatch();
@@ -39,6 +38,12 @@ const accessedToken = JSON.parse(localStorage.getItem('userData'));
   }
   const closeSignin = ()=>{
     setSignin(false)
+  }
+  const openLoading = ()=>{
+    setLoading(true)
+  }
+  const closeLoading = ()=>{
+    setLoading(false)
   }
 
 let university = JSON.parse(localStorage.getItem("universities"));
@@ -54,21 +59,7 @@ let university = JSON.parse(localStorage.getItem("universities"));
   console.log(university);
 
 
-  const openSuccessMessage = () => {
-    setSuccessMessage('Product posted !');
-  };
-
-  const closeSuccessMessage = () => {
-    setSuccessMessage(false);
-  };
-
-  const openModals = () => {
-    setModals(true);
-  };
-
-  const closeModals = () => {
-    setModals(false);
-  };
+  
 
   const handleSearchChange = (e) => {
     setSearchValue(e.target.value);
@@ -133,7 +124,11 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
       if(!searchValue){
         navigate("#")
       }else{
+        openLoading()
         const response = await axios.get(SEARCH_API_KEY);
+        if(response.data){
+          closeLoading()
+        }
         await sendSearchKeyword(searchValue);
         console.log(SEARCH_API_KEY)
         console.log(response.data);
@@ -142,6 +137,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
       };
       
     } catch (error) {
+      closeLoading()
       console.error('Error moving forward:', error);
       alert("No product found!")
     }
@@ -176,28 +172,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
 }
 
 
-// const loggedinOrOut = async (API, store) => {
-//   try {
-//     if (accessedToken) {
-//       const response = await axiosInstance.get(API);
-//       console.log(response.data);
-//       await localStorage.setItem(store, JSON.stringify(response.data));
-      
-//       // Check if 'id' property exists in accessedToken before navigating
-//       if (accessedToken.id) {
-//         navigate(`/mainpage/${accessedToken.id}`);
-//       } else {
-//         console.error('Error navigating to Your Account: Invalid accessedToken');
-//       }
-//     } else {
-//       await openSignin();
-//       navigate('/signin');
-//       closeSignin();
-//     }
-//   } catch (error) {
-//     console.error('Error navigating to Your Account:', error);
-//   }
-// };
+
 const loggedinOrOut = async (API, store) => {
   try {
     if (accessedToken) {
@@ -270,7 +245,7 @@ const accountNavigate = async () => {
 
   const postProduct =async ()=> {
     if(accessedToken){
-      openModals();
+      navigate('/createproductpage')
     }else{
       await openSignin();
       setTimeout(() => {
@@ -471,24 +446,12 @@ const accountNavigate = async () => {
     <Navbar/>
     </header>  
     <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
-    <div className=' w-[100%] flex justify-center'>
-              {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
-
-              {successMessage && (
-                        <div className=" max-lg:w-[300px] mt-3 sell-product-response">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] max-lg:p-4">
-                              <button className="bg-white ml-auto" onClick={closeSuccessMessage}>
-                              <MdCancel className="ml-auto w-[30px] h-[30px] bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">{successMessage}</p>
-                              <div><IoMdCloudDone className='sent-message-done' /></div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-            </div>
+    <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={40} width={40} />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+  </div>}
+</div>
+    
     </>
   )
 }

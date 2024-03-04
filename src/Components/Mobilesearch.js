@@ -68,42 +68,8 @@ const Mobilesearch = ()=> {
         <div>
           <div className='text-xl text-bold text-center pb-2 mb-2' style={{borderBottom:'solid gray 1px'}}><h1><strong>{searchKeyword} in {university.value}</strong></h1></div>
          <div className='mb-3'>
-         {/* <div className='my-2 text-bold text-center text-xl'><strong>Filter</strong></div> */}
          <div className='flex shadow-lg items-start justify-between px-3'>
-          {/* <div className='col-2'>
-          <div className=''>
-            <button className='bg-yellow-500 rounded-md p-1 border'>Search</button>   
-          </div>
-          </div> */}
-          {/* <div className='col-4'>
-          
-          <div className='bg-green-900 text-white text-2xl rounded-md p-1 m-1text-center gap-2 flex justify-center items-center'><h2>Price </h2> <TbCurrencyNaira className='naira' /></div>
-          <div className='flex justify-between   items-center '>
-           <div className='border flex flex-col   w-[30%]'>
-           <label>Min</label>
-          <input type='text' className=' border border-none w-[100%] '/>
-           </div>
-           -
-           <div className='border flex flex-col   w-[30%]'>
-           <label>Max</label>
-          <input type='text' className=' border border-none w-[100%] '/>
-          </div>
-        </div>
-          </div> */}
-
-          {/* <div class="col-2 dropdown">
-  <button className="btn btn-secondary bg-green-900 dropdown-toggle p-1" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-  <div className='flex gap-2 justify-center items-center'><span  className='text-white rounded-sm border p-2 m-1 text-sm'>  Brand</span></div>
-  </button>
-  <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-    <li><Link className="dropdown-item " to="/account">Apple</Link></li>
-    <li><Link className="dropdown-item " to="/settings">Samsung</Link></li>
-    <li><Link className="dropdown-item " to="#">Infinix</Link></li>
-    <li><Link className="dropdown-item " to="#">Techno</Link></li>
-    <li><Link className="dropdown-item " to="#">Nokia</Link></li>
-    <li><Link className="dropdown-item " to="#">Xiaomi</Link></li>
-  </ul>
-</div> */}
+         
 
 <div className='w-[30%]'><div class=" dropdown">
   <button className="btn btn-secondary bg-green-900 dropdown-toggle p-1" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">

@@ -93,7 +93,7 @@ const Search = ({props}) => {
 </div>
 
       <div className='m-3 p-2 flex justify-start items-center'>
-        <div  className='bg-[#f5f5f5] text-black p-2 m-2 rounded-lg '>Campusbuy</div>
+        <div  className='bg-[#f5f5f5] text-black p-2 m-2 rounded-lg '>Campusify</div>
         /
         <div className='bg-[#f5f5f5] text-black p-2 m-2 rounded-lg '>{searchKeyword} {/* {category} */}</div>
       </div>

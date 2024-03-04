@@ -3,11 +3,11 @@ import {useDispatch, useSelector} from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom'; 
 import { MdCancel } from "react-icons/md";
 import Select from 'react-select';
-import { ColorRing  } from 'react-loader-spinner'
+import { ColorRing  } from 'react-loader-spinner';
+import Loading from 'react-loading';
 import axios from 'axios';
 import { universities, categories } from '../../Constants/Universities'
 import { Tokenerrormodal } from '../../Modals/Forms';
-
 
 
 export const Productdropdowns= ()=> {
@@ -25,7 +25,7 @@ export const Productdropdowns= ()=> {
     const productFormRef = useRef();
 
     const sendProductDropdowns = (product)=> dispatch({ type:'SEND_PRODUCT_DROPDOWNS', product : product })
-    const toggleProductForm = (productToggle)=> dispatch({ type:'TOGGLE_PRODUCT_FORM', productToggle : productToggle })
+    // const toggleProductForm = (productToggle)=> dispatch({ type:'TOGGLE_PRODUCT_FORM', productToggle : productToggle })
 
   const openSignin = ()=>{
     setSignin(true)
@@ -81,8 +81,7 @@ export const Productdropdowns= ()=> {
       console.log(response.data);
 
             sendProductDropdowns(response.data);
-            toggleProductForm('Checkout');
-
+            await navigate('/uploadproductimage')
        }catch (error){
         if(error.response){
           if (error.response.status === 403) {
@@ -313,15 +312,7 @@ export const Productdropdowns= ()=> {
 </div>
           </form>
           <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
-  visible={true}
-  height="80"
-  width="80"
-  ariaLabel="loading..."
-  wrapperStyle={{}}
-  wrapperClass="color-ring-wrapper"
-  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
-  />
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={40} width={40} />
     <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
   </div>}
 </div>
@@ -336,13 +327,13 @@ export const Checkout=()=>{
   const dispatch = useDispatch();
   const UPLOAD_IMAGES_API_KEY = 'https://campusbuy.onrender.com/uploadproductimage';
   const allDropdowns = useSelector((state) => state.productDropdown.productDropdown);
-  const toggleProductForm = (productToggle)=> dispatch({ type:'TOGGLE_PRODUCT_FORM', productToggle : productToggle })
+  // const toggleProductForm = (productToggle)=> dispatch({ type:'TOGGLE_PRODUCT_FORM', productToggle : productToggle })
   const newProductForm = (newProduct)=> dispatch({ type:'NEW_PRODUCT_FORM', newProduct : newProduct })
 
 
   const [signin, setSignin] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [images, setImages] = useState([]);
+  const [viewProduct, setViewProduct] = useState(false);
   const [selectedImages, setSelectedImages] = useState([]);
 
   const storedUserData = JSON.parse(localStorage.getItem('userData'));
@@ -366,6 +357,14 @@ export const Checkout=()=>{
   const closeLoading = () => {
     setLoading(false);
   };
+
+const openViewProduct = ()=>{
+  setViewProduct(true)
+}
+const closeViewProduct = ()=>{
+  setViewProduct(false)
+}
+
 
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com',
@@ -407,7 +406,11 @@ export const Checkout=()=>{
       newProductForm(response.data);
   
       if (response.data) {
-       toggleProductForm('exit');
+         openViewProduct()
+         setTimeout(()=>{
+          closeViewProduct()
+          navigate(`/newproduct/${response.data.id}/${response.data.title}`)
+        },3000)
       }
     } catch (error) {
       if (error.response) {
@@ -444,7 +447,7 @@ export const Checkout=()=>{
           <div className='container  flex flex-col  items-center'>
 <div className='text-xl text-green-700 text-center'><strong>Please insert product images. Only *jpg, jpeg,png and svg* files allowed</strong></div>
 
-<form onSubmit={moveForward}>
+<form onSubmit={moveForward} className='flex justify-center flex-col'>
   <div className="w-[100%] flex justify-between my-3  max-lg:flex-col max-lg:gap-4">
             <div className="flex flex-col gap-1">
               <label>
@@ -482,61 +485,31 @@ export const Checkout=()=>{
 </form>
 </div>
 <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
-  visible={true}
-  height="80"
-  width="80"
-  ariaLabel="loading..."
-  wrapperStyle={{}}
-  wrapperClass="color-ring-wrapper"
-  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
-  />
-    <p style={{ color: 'white', marginTop: '10px' }}>Please wait. creating Product...</p>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={40} width={40} />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
   </div>}
 </div>
   <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
+  <div className='  border p-4'>{viewProduct && <Viewproduct/>}</div>
     </div>
   )
 }
 
 
-export const Viewproduct = ({ closeModal })=> {
-  const navigate = useNavigate(); 
-  const dispatch = useDispatch();
-  const toggleProductForm = (productToggle)=> dispatch({ type:'TOGGLE_PRODUCT_FORM', productToggle : productToggle })
-  const Newproduct = useSelector(state => state.newProduct.newProduct);
-  console.log(Newproduct)
-  console.log(Newproduct.title)
-
-  const closeModals =()=>{
-    toggleProductForm(null)
-    closeModal();
-  }
-
-  const newProduct = ()=> {
-    navigate(`/newproduct/${Newproduct._id}/${Newproduct.title}`)
-    console.log(Newproduct)
-    console.log(Newproduct.title)
-    toggleProductForm(null)
-    closeModal();
-  }
+export const Viewproduct = ()=> {
 
   return(
     <div className='container sell-product-modal'>
       <div className='w-[100%] max-lg:hidden'>
         <div className="p-3 flex justify-between  w-[100%] items-center text-white my-3 shadow-lg shadow-gray-700 ">
-          <a onClick={newProduct} className='text-xl  text-orange-700'><strong>View Product</strong></a>
           <h1 className='text-4xl text-bold text-green-700'>Your product has been uploaded!</h1>
-          <MdCancel onClick={closeModals} className=" w-[30px] h-[30px] sell-product-cancel-button" />
         </div>
        </div>
         
 
         <div className='hidden max-lg:block'>
         <div className="p-1 flex justify-between  w-[100%] items-center text-white my-3 shadow-lg shadow-gray-700 ">
-        <a onClick={newProduct} className='text-xl  text-orange-700'><strong>View Product</strong></a>
           <h1 className='text-xl text-bold text-green-700'>Your product has been uploaded!</h1>
-          <MdCancel onClick={closeModals} className=" w-[50px] h-[50px] sell-product-cancel-button" />
         </div>
         </div>
     </div>

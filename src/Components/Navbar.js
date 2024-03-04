@@ -4,7 +4,7 @@ import { RiAccountPinBoxFill } from "react-icons/ri";
 import { IoMdNotifications } from "react-icons/io";
 import { FaHeart } from "react-icons/fa";
 import { MdOutlineHelp } from "react-icons/md";
-import { MdCancel } from "react-icons/md";
+import Loading from 'react-loading';
 import { IoMdCloudDone } from "react-icons/io";
 import {Postproduct} from './Postproduct';
 import axios from 'axios';
@@ -19,11 +19,11 @@ import { Tokenerrormodal } from '../Modals/Forms';
 const Navbar = () => {
   const [scrollDirection, setScrollDirection] = useState("up");
   const [prevScrollPos, setPrevScrollPos] = useState(0);
-  const [modals, setModals] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   const university = JSON.parse(localStorage.getItem('universities'));
   const [signin, setSignin] = useState(false);
+  const [loading, setLoading] = useState(false);
 
  
   const openSignin = ()=>{
@@ -31,6 +31,12 @@ const Navbar = () => {
   }
   const closeSignin = ()=>{
     setSignin(false)
+  }
+  const openLoading = ()=>{
+    setLoading(true)
+  }
+  const closeLoading = ()=>{
+    setLoading(false)
   }
 
   useEffect(() => {
@@ -81,22 +87,6 @@ const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
 
 
-  const openSuccessMessage = () => {
-    setSuccessMessage('Product posted !');
-  };
-
-  const closeSuccessMessage = () => {
-    setSuccessMessage(false);
-  };
-
-  const openModals = () => {
-    setModals(true);
-  };
-
-  const closeModals = () => {
-    setModals(false);
-  };
-
   const handleSearchChange = (e) => {
     setSearchValue(e.target.value);
   };
@@ -126,7 +116,11 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
       if (!searchValue) {
         navigate("#");
       } else {
+        openLoading()
         const response = await axios.get(SEARCH_API_KEY);
+        if(response.data){
+          closeLoading()
+        }
         await sendSearchKeyword(searchValue);
         console.log(SEARCH_API_KEY);
         console.log(response.data);
@@ -135,6 +129,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
       }
     } catch (error) {
       console.error('Error moving forward:', error);
+      closeLoading()
       alert("No product found!");
     }
   };
@@ -184,20 +179,7 @@ const accountNavigate = async () => {
 };
 
 
-// const loggedinOrOut = async (API, store) => {
-//   try {
-//     if (accessedToken) {
-//       const response = await axiosInstance.get(API);
-//       console.log(response.data);
-//       await localStorage.setItem(store, JSON.stringify(response.data));
-//       navigate(`/mainpage/${accessedToken.id}`);
-//     } else {
-//       navigate('/signin');
-//     }
-//   } catch (error) {
-//     console.error('Error navigating to Your Account:', error);
-//   }
-// };
+
 const loggedinOrOut = async (API, store) => {
   try {
     if (accessedToken) {
@@ -250,7 +232,7 @@ const loggedinOrOut = async (API, store) => {
 
   const postProduct = async()=> {
     if(accessedToken){
-      openModals();
+      navigate('/createproductpage')
       console.log("Clicked")
     }else{
       await openSignin();
@@ -376,27 +358,14 @@ const loggedinOrOut = async (API, store) => {
            <div> <button  disabled={!searchValue} type="submit"
            className="mobile-submit-button p-2 bg-[#98FB98] border border-[#0B6623] rounded-md shadow-lg"><strong>Search</strong></button></div>
         </form>
-        <NavLink  className='mobile-sell-product-button'><button onClick={postProduct} className='p-1 sell-product-btn btn-warning text-[11px] border border-black rounded-md  text-black'><strong>Sell Something</strong></button></NavLink>
+        <a  className='mobile-sell-product-button'><button onClick={postProduct} className='p-1 sell-product-btn btn-warning text-[11px] border border-black rounded-md  text-black'><strong>Sell Something</strong></button></a>
       </header>
       <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
-      <div className='w-[90%]'>
-              {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
-
-              {successMessage && (
-                        <div className="  mt-3 sell-product-response">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] max-lg:p-4">
-                              <button className="bg-white ml-auto" onClick={closeSuccessMessage}>
-                              <MdCancel className="ml-auto w-[20px] h-[20px] bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">{successMessage}</p>
-                              <div><IoMdCloudDone className='sent-message-done' /></div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-   </div>
-   
+      <div  style={{position: "fixed", top: "30%", left:"40%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={30} width={30} />
+    <p style={{ color: 'white', marginTop: '8px' }}>Please wait...</p>
+  </div>}
+</div>
     </div>
   );
 };
