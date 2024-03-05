@@ -149,7 +149,7 @@ const fetchCategories = async (category, categoryApi) => {
 };
 
 return (
-  <div className="w-[100%] p-2 text-sm text-black flex gap-2 flex-wrap m-2 justify-center bg-[#f5f5f5] rounded-lg ">
+  <div className="w-[100%] p-3 border-2  text-sm text-black flex gap-2 flex-wrap m-2 justify-center bg-[#f5f5f5] rounded-lg ">
       {Mobile.slice(0, 15).map((mobile) => (
         <NavLink onClick={()=>{fetchCategories(mobile.title, `${mobile.API}university=${universities.value}&category=${mobile.title}`)}} className="w-[30%]" key={mobile.title}>
             <div className="" key={mobile.title}>

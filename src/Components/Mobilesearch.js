@@ -63,17 +63,17 @@ const Mobilesearch = ()=> {
 
             <div className='bg-[#f5f5f5] shadow-sm my-4'>
           <div className='bg-black text-white text-xl p-2 m-1 text-center'><h2>Check out Products in other Categories</h2></div>
-          <div className='container'><Searchmobilecategories/></div>
+          <div className='container '><Searchmobilecategories/></div>
         </div>
         <div>
-          <div className='text-xl text-bold text-center pb-2 mb-2' style={{borderBottom:'solid gray 1px'}}><h1><strong>{searchKeyword} in {university.value}</strong></h1></div>
+          <div className='text-[1rem] text-bold text-center pb-2 mb-2' style={{borderBottom:'solid gray 1px'}}><h1><strong>{searchKeyword} in {university.value}</strong></h1></div>
          <div className='mb-3'>
          <div className='flex shadow-lg items-start justify-between px-3'>
          
 
 <div className='w-[30%]'><div class=" dropdown">
-  <button className="btn btn-secondary bg-green-900 dropdown-toggle p-1" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-  <div className='flex gap-2 justify-center items-center'><span  className='text-white rounded-sm border p-2 m-1 text-sm'>  Recommended</span> <RiArrowUpDownLine className='mobile-header-react-icons'/></div>
+  <button className="btn btn-secondary shadow-[#3b4149] bg-[#131921] rounded-lg dropdown-toggle p-1" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+  <div className='flex gap-2 justify-center items-center'><span  className='text-white rounded-sm border p-3 bg-[#232f3e] m-1 text-sm'>  Recommended</span> <RiArrowUpDownLine className='mobile-header-react-icons'/></div>
   </button>
   <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton1">
     <li onClick={()=>Filterproducts(NEWEST_API_KEY)} className="dropdown-item " >Newest</li>
@@ -86,8 +86,8 @@ const Mobilesearch = ()=> {
 
 
 <div className='w-[30%]'><div class=" dropdown">
-  <button className="btn btn-secondary bg-green-900 dropdown-toggle p-1" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-  <div className='flex gap-2 justify-center items-center'><span  className='text-white rounded-sm border p-2 m-1 text-sm'>  Condition</span></div>
+  <button className="btn btn-secondary shadow-[#3b4149] bg-[#131921] rounded-lg dropdown-toggle p-1" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+  <div className='flex gap-2 justify-center items-center'><span  className='text-white rounded-sm border p-3 bg-[#232f3e] m-1 text-sm'>  Condition</span></div>
   </button>
   <ul className="dropdown-menu" aria-labelledby="dropdownMenuButton1">
     <li onClick={()=>Filterproducts(NEW_API_KEY)}><Link className="dropdown-item " >New</Link></li>

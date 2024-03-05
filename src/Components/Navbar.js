@@ -361,7 +361,7 @@ const loggedinOrOut = async (API, store) => {
         <a  className='mobile-sell-product-button'><button onClick={postProduct} className='p-1 sell-product-btn btn-warning text-[11px] border border-black rounded-md  text-black'><strong>Sell Something</strong></button></a>
       </header>
       <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
-      <div  style={{position: "fixed", top: "30%", left:"40%"}}>
+      <div  style={{position: "fixed", top: "40%", left:"40%"}}>
  {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={30} width={30} />
     <p style={{ color: 'white', marginTop: '8px' }}>Please wait...</p>
   </div>}
