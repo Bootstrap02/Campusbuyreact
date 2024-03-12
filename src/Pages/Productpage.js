@@ -79,25 +79,42 @@ export const Trendingproductpage = () => {
   }  
   // Now, you can use axiosInstance for your requests with the token included in the headers
   
+
+  const productState = JSON.parse(localStorage.getItem('fullproduct'));
+  console.log(productState)
   
-  const addWishlist = async()=>{
-    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-    const Products = accessedToken?._id;
-  if (!accessedToken) {
-    setTimeout(() => {
-      navigate('/signin');
-    }, 3000);
-  } else {
-  const response = await axiosInstance.put(WISHLIST_API_KEY , Products._id);
-  console.log(response.data);
-  }
-  
-  }
+  const addWishlist = async () => {
+    const accessedToken = JSON.parse(localStorage.getItem('userData'));
+
+    if (!accessedToken) {
+      setTimeout(() => {
+        navigate('/signin');
+      }, 3000);
+    } else {
+      try {
+        const formData = new FormData();
+        formData.append('productId', productState._id);
+
+        const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
+
+        alert("Added to wishlist!");
+        console.log(response.data);
+      } catch (error){
+        if(error.response){
+          if (error.response.status === 403) {
+            navigate('/signin')
+            }else {
+        console.error('Error creating your product:', error);
+      // Handle error as needed
+            }
+       }
+      }
+          }
+        };
 
   
   
-  const productState = JSON.parse(localStorage.getItem('fullproduct'));
-  console.log(productState)
+  
   const initialSelectedImage = productState ? productState.images[0] : null;
   console.log(productState.images[0])
   const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
@@ -340,6 +357,7 @@ export const Productpage = () => {
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
   const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
     headers: {
@@ -364,27 +382,12 @@ export const Productpage = () => {
   // Now, you can use axiosInstance for your requests with the token included in the headers
   
   
-  // const addWishlist = async()=>{
-  //   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-  //   const Products = accessedToken?._id;
-  // if (!accessedToken) {
-  //   setTimeout(() => {
-  //     navigate('/signin');
-  //   }, 3000);
-  // } else {
-  // const response = await axiosInstance.put(WISHLIST_API_KEY , Products);
-  // console.log(response.data);
-  // }
-  
-  // }
-  
-  
-  
   const productState = JSON.parse(localStorage.getItem('mainproduct'));
   console.log(productState)
   const initialSelectedImage = productState ? productState.images[0] : null;
   console.log(productState.images[0])
   const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
+
 
   const addWishlist = async () => {
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -402,12 +405,18 @@ export const Productpage = () => {
 
         alert("Added to wishlist!");
         console.log(response.data);
-      } catch (error) {
-        console.error('Error adding to wishlist:', error);
+      } catch (error){
+        if(error.response){
+          if (error.response.status === 403) {
+            navigate('/signin')
+            }else {
+        console.error('Error creating your product:', error);
+      // Handle error as needed
+            }
+       }
       }
-    }
-  };
-  
+          }
+        };
 
   
   if (!productState) {

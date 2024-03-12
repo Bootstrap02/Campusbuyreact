@@ -153,8 +153,11 @@ export const Productdropdowns= ()=> {
 
 <div className=" flex  gap-1">
     <label><strong>Price</strong></label>
+<div className='flex flex-col '>
   <input name='price' className=" text-black  border-2  rounded-sm  w-[100%]  border-gray-400 inline-block p-2" type="text" placeholder="Product Price" />
-</div>
+  <strong className='text-[10px] max-lg:text-[5px] text-red-700 '>No symbol, comma or letters allowed just numbers</strong>
+  </div>
+  </div>
 
 <div className=" flex  gap-1">
     <label><strong>Product Brand</strong></label>

@@ -67,7 +67,7 @@ const Mobilesearch = ()=> {
         </div>
         <div>
           <div className='text-[1rem] text-bold text-center pb-2 mb-2' style={{borderBottom:'solid gray 1px'}}><h1><strong>{searchKeyword} in {university.value}</strong></h1></div>
-         <div className='mb-3'>
+         <div className='mb-3 container'>
          <div className='flex shadow-lg items-start justify-between px-3'>
          
 

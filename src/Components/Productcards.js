@@ -91,8 +91,9 @@ const Productcard = trendingProducts
 
       return (
         <div className='product-card flex w-[30%] max-lg:w-[95%] max-lg:flex-col justify-center items-center my-3 py-3 px-1 ' key={Product._id}>
-          <div onClick={moveForward} className='card mb-3'>
-            <div className='card-person'>{Product.person}</div>
+          <div  className='card mb-3'>
+            <div onClick={moveForward}>
+              <div className='card-person'>{Product.person}</div>
             <img src={Product.images[0]} className='card-img-top' alt='...' />
             <div className='card-body'>
               <h5 className='card-title'>
@@ -112,6 +113,8 @@ const Productcard = trendingProducts
               <p className='card-brand'>
                 <strong>Condition:</strong> {Product.condition}
               </p>
+              </div>
+              </div>
               <div className='flex justify-between'>
                 <button onClick={moveForward} className='btn btn-primary'>
                   View Product
@@ -119,7 +122,7 @@ const Productcard = trendingProducts
                 <NavLink onClick={addWishlist} className='btn btn-secondary'>
                   Add to Wishlist
                 </NavLink>
-              </div>
+              
             </div>
           </div>
         </div>
@@ -205,9 +208,9 @@ return Productcard;
   
           return (
             <div className='product-card  m-1 p-1' key={Product._id}>
-              <div onClick={moveForward} className='card mb-3'>
+              <div  className='card mb-3'>
                 <div className='card-person'>{Product.person}</div>
-                <div className='flex gap-2'>
+                <div onClick={moveForward} className='flex gap-2'>
                   <div>
                     <img src={Product.images[0]} className='card-img-top' alt='...' />
                   </div>
@@ -329,8 +332,8 @@ export const Productcard = () => {
 
       return (
         <div className='product-card flex w-[40%] max-lg:w-[95%] max-lg:flex-col justify-center  m-3 p-3 max-lg:m-0 max-lg:p-0' key={Product._id}>
-           <div onClick={moveForward} className="card mb-3">
-            <div className='card-person'>{Product.person}</div>
+           <div className="card mb-3">
+            <div onClick={moveForward} ><div className='card-person'>{Product.person}</div>
             <img src={Product.images[0]} className="card-img-top" alt="..." />
             <div className="card-body">
               <h5 className="card-title"><strong>{Product.title}</strong></h5>
@@ -342,10 +345,13 @@ export const Productcard = () => {
               <p className="card-location"><strong>Location:</strong> {Product.location}</p>
               <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
               <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
+              </div>
+              </div>
+            
   <div className='flex justify-between'>
                 <button onClick={moveForward} className="btn btn-primary">View Product</button>
               <NavLink onClick={addWishlist} className="btn btn-secondary">Add to Wishlist</NavLink>
-  </div>          </div>
+  </div>         
           </div>
         </div>
       );
@@ -489,9 +495,9 @@ const Productcard = searchedProducts ? (
     
     return (
       <div className='product-card m-1 p-1' key={Product._id}>
-        <div onClick={moveForward} className="card mb-3">
+        <div className="card mb-3">
           <div className='card-person'>{Product.person}</div>
-          <div className='flex gap-2'>
+          <div onClick={moveForward}  className='flex gap-2'>
             <div><img src={Product.images[0]} className="card-img-top" alt="..." /></div>
             <div>
               <h5 className="card-title"><strong>{Product.title}</strong></h5>

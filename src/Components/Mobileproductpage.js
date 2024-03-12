@@ -11,9 +11,11 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import images from "../Constants/images";
 import {Editproduct} from "./Editproduct";
+import { Tokenerrormodal } from '../Modals/Forms';
 
 export const Mobileproductpage = () => {
 
+    const [signin, setSignin] = useState(false);
     const [modals, setModals] = useState(false);
   const [callbackModals, setCallbackModals] = useState(false);
 
@@ -35,6 +37,14 @@ export const Mobileproductpage = () => {
 
   const closeCallbackSuccessMessage = () => {
     setCallbackSuccessMessage(false);
+  };
+
+  const openSignin = () => {
+    setSignin(true);
+  };
+
+  const closeSignin = () => {
+    setSignin(false);
   };
 
   const openModals = () => {
@@ -80,19 +90,8 @@ export const Mobileproductpage = () => {
   // Now, you can use axiosInstance for your requests with the token included in the headers
   
   
-  const addWishlist = async()=>{
-    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-    const Products = accessedToken?._id;
-  if (!accessedToken) {
-    setTimeout(() => {
-      navigate('/signin');
-    }, 3000);
-  } else {
-  const response = await axiosInstance.put(WISHLIST_API_KEY , Products._id);
-  console.log(response.data);
-  }
   
-  }
+  
 
 
 
@@ -128,6 +127,34 @@ export const Mobileproductpage = () => {
   console.log(productState)
   
 
+const addWishlist = async () => {
+  const accessedToken = JSON.parse(localStorage.getItem('userData'));
+
+  if (!accessedToken) {
+    setTimeout(() => {
+      navigate('/signin');
+    }, 3000);
+  } else {
+    try {
+      const formData = new FormData();
+      formData.append('productId', productState._id);
+
+      const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
+
+      alert("Added to wishlist!");
+      console.log(response.data);
+    } catch (error){
+      if(error.response){
+        if (error.response.status === 403) {
+          navigate('/signin')
+          }else {
+      console.error('Error creating your product:', error);
+    // Handle error as needed
+          }
+     }
+    }
+        }
+      };
 
   if (!productState) {
     return (
@@ -295,6 +322,7 @@ export const Mobileproductpage = () => {
         </div>
         </div>
         <div><Mobileproductcard/></div>
+        <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
     </div>
   )
 
@@ -475,6 +503,7 @@ return (
 
 export const Mobiletrendingproductpage = () => {
 
+  const [signin, setSignin] = useState(false);
   const [modals, setModals] = useState(false);
 const [callbackModals, setCallbackModals] = useState(false);
 
@@ -496,6 +525,14 @@ const openCallbackSuccessMessage = () => {
 
 const closeCallbackSuccessMessage = () => {
   setCallbackSuccessMessage(false);
+};
+
+const openSignin = () => {
+  setSignin(true);
+};
+
+const closeSignin = () => {
+  setSignin(false);
 };
 
 const openModals = () => {
@@ -538,22 +575,7 @@ const setAuthToken = (token) => {
 if (accessedToken && accessedToken.accessToken){
   setAuthToken(accessedToken.accessToken);
 }  
-// Now, you can use axiosInstance for your requests with the token included in the headers
-
-
-const addWishlist = async()=>{
-  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-  const Products = accessedToken?._id;
-if (!accessedToken) {
-  setTimeout(() => {
-    navigate('/signin');
-  }, 3000);
-} else {
-const response = await axiosInstance.put(WISHLIST_API_KEY , Products._id);
-console.log(response.data);
-}
-
-}
+// Now, you can use axiosInstance for your requests with the token included in the header
 
 
 
@@ -588,6 +610,35 @@ const settings = {
 const productState = JSON.parse(localStorage.getItem('fullproduct'));
 console.log(productState)
 
+
+const addWishlist = async () => {
+  const accessedToken = JSON.parse(localStorage.getItem('userData'));
+
+  if (!accessedToken) {
+    setTimeout(() => {
+      navigate('/signin');
+    }, 3000);
+  } else {
+    try {
+      const formData = new FormData();
+      formData.append('productId', productState._id);
+
+      const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
+
+      alert("Added to wishlist!");
+      console.log(response.data);
+    } catch (error){
+      if(error.response){
+        if (error.response.status === 403) {
+          navigate('/signin')
+          }else {
+      console.error('Error creating your product:', error);
+    // Handle error as needed
+          }
+     }
+    }
+        }
+      };
 
 
 if (!productState) {
@@ -757,6 +808,8 @@ return (
       </div>
       </div>
       <div><Mobiletrendingproductscards/></div>
+      <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
+
 
   </div>
 )
