@@ -745,6 +745,7 @@ export const categories = [
     {title: "Materials"},
     {title: "Tutorials"},
     {title: "Perfumes"},
+    {title: "Ebooks"},
     {title: "Skin Care"},
     {title: "Nails"},
     {title: "Body spray"},

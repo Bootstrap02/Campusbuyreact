@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom'; 
 import { MdCancel } from "react-icons/md";
+import { TbCurrencyNaira } from 'react-icons/tb';
 import Select from 'react-select';
 import { ColorRing  } from 'react-loader-spinner';
 import Loading from 'react-loading';
@@ -151,31 +152,31 @@ export const Productdropdowns= ()=> {
 </div>
 <div className="w-[100%] flex justify-between max-lg:flex-col max-lg:gap-4  my-6  ">
 
-<div className=" flex  gap-1">
+<div className=" flex  gap-1 items-center">
     <label><strong>Price</strong></label>
 <div className='flex flex-col '>
-  <input name='price' className=" text-black  border-2  rounded-sm  w-[100%]  border-gray-400 inline-block p-2" type="text" placeholder="Product Price" />
-  <strong className='text-[10px] max-lg:text-[5px] text-red-700 '>No symbol, comma or letters allowed just numbers</strong>
+<div className='flex items-center p-2 border-2  rounded-sm  border-gray-400' ><div className='w-[10%]'><TbCurrencyNaira className="naira w-[100%] h-[100%]" /></div>  <input name='price' className=" text-black  w-[90%] inline-block " type="text" placeholder="0.00" /></div>  
+<strong className='text-[10px] max-lg:text-[7px] text-red-700 '>No symbol, comma or letters allowed just numbers</strong>
   </div>
   </div>
 
-<div className=" flex  gap-1">
+<div className=" flex  gap-1 items-center">
     <label><strong>Product Brand</strong></label>
   <input name='brand' className=" text-black  border-2  rounded-sm  w-[100%]  border-gray-400 inline-block p-2" type="text" placeholder="Product Brand" />
 </div>
 
-<div className=" flex  gap-1">
+<div className=" flex  gap-1 items-center">
     <label><strong>Location</strong></label>
   <input name='location' className=" text-black  border-2  rounded-sm  w-[100%]  border-gray-400 inline-block p-2" type="text" placeholder="eg. Maingate" />
 </div>
 </div>
 
 <div className='w-[100%] flex justify-between max-lg:flex-col my-6 max-lg:gap-4'>
-<div className=" flex  gap-1">
+<div className=" flex  gap-1 items-center">
     <label><strong>Color</strong></label>
   <input name='color' className=" text-black  border-2  rounded-sm  w-[100%]  border-gray-400 inline-block p-2" type="text" placeholder="eg. White" />
 </div>
-<div className=" flex  gap-1">
+<div className=" flex  gap-1 items-center">
     <label><strong>Number of sold</strong></label>
   <input name='sold' className=" text-black rounded-sm border-2   w-[100%]  border-gray-400 inline-block p-2" type="text" placeholder="number of sold items" />
 </div>
