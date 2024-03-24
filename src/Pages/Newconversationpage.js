@@ -13,16 +13,19 @@ export const Newconversationpage = ()=> {
 const senderChatStyle={
   backgroundColor: '#006E04',
   color: 'white',
-  padding: '10px',
+  padding: '1rem',
   marginRight: 'auto',
-  width: '50%'
+  width: '100%',
+  paddingRight: '1rem'
+
 }
 const receiverChatStyle={
   backgroundColor: '#FFD700',
   color: 'white',
-  padding: '10px',
+  padding: '1rem',
   marginLeft: 'auto',
-  width: '50%'
+  width: '100%',
+  paddingLeft: '1rem'
 }
 
 
