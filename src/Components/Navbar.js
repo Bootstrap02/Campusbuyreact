@@ -82,7 +82,7 @@ const Navbar = () => {
 
 const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
 const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
-const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getmessage";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
 const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
 
@@ -143,6 +143,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
      await localStorage.removeItem('wishlistcard');
      await localStorage.removeItem('notificationscard');
      await localStorage.removeItem('yourproductscard');
+     await localStorage.removeItem('conversationscard');
      await localStorage.removeItem('callbackcard');
      await localStorage.removeItem('usercard');
      
@@ -285,7 +286,7 @@ const loggedinOrOut = async (API, store) => {
             <a
               className='dropdown-item'
               
-              onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, "wishlistcard") 
+              onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, "conversationscard") 
               sendMessages('Messages')}}
             >
               Messages

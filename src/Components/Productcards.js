@@ -966,3 +966,105 @@ console.log(Product._id)
   )
 }
 }
+
+
+export const Conversations = () => {  
+ 
+  const conversation = JSON.parse(localStorage.getItem('conversationscard'));
+console.log(conversation)
+   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+  const navigate= useNavigate();
+
+  const dispatch = useDispatch();
+  const sendConversations= (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendConversationId = (conversationId) => dispatch({ type: 'GET_CONVERSATION_ID', conversationId });
+
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+
+    if(conversation && conversation.length > 0){
+    
+    return conversation.map((conversations) => {
+        const truncatedDescription = truncateDescription(conversations.conversation[0].message,25);
+        const DELETE_CONVERSATION_API_KEY= `https://campusbuy.onrender.com/deleteconversation/${conversations._id}`;  
+           const GET_CONVERSATIONS_API_KEY= "https://campusbuy.onrender.com/getconversations";
+    
+
+        const moveForward = async()=>{
+         
+        await  localStorage.setItem('newmessage', JSON.stringify(conversations));
+      await navigate(`/newconversationpage/${conversations?._id}`);
+      sendConversationId(conversations._id)
+
+     }
+    
+     const deleteConversation = async () => {
+      const accessedToken = JSON.parse(localStorage.getItem('userData'));
+    console.log(conversations._id)
+      if (!accessedToken) {
+        setTimeout(() => {
+          navigate('/signin');
+        }, 3000);
+      } else {
+        try {
+          
+          
+          const response = await axiosInstance.delete(DELETE_CONVERSATION_API_KEY);
+          const getConversations = await axiosInstance.get(GET_CONVERSATIONS_API_KEY)
+          await localStorage.setItem("conversationscard", JSON.stringify(getConversations.data));
+          sendConversations('Messages')
+          await navigate((`/mainpage/${accessedToken.id}`))
+    
+          alert("Deleted that Conversation!");
+          console.log(response.data);
+        } catch (error) {
+          console.error('Error deleting your conversation:', error);
+        }
+      }
+    };    
+        return (
+           <div  onClick={moveForward} className='product-card  w-[100%] max-lg:w-[95%] flex  gap-2 justify-center items-center  m-3 p-3 max-lg:m-0 max-lg:p-0' key={conversations._id}>
+          
+             <div className=" mb-3 flex gap-3 relative">
+               <div className="card-body">
+                 <h5 className="card-title"><strong>{conversations.conversation[0].receiver}</strong></h5>
+                 <p className="card-text">{truncatedDescription}</p>
+                
+                 <div className='flex justify-between'> 
+                <button onClick={moveForward} className="btn btn-primary">View Conversation</button>
+                 <button onClick={deleteConversation} className="btn btn-danger">Delete Conversation</button> 
+               </div>
+               </div>
+             </div>
+            
+           </div>
+        );
+   
+  });
+
+}else{
+  return(
+    <div>No messages available</div>
+  )
+}
+};

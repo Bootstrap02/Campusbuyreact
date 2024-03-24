@@ -131,3 +131,92 @@ export const Messagemodals = ({ closeModals, openSuccessMessage }) => {
   );
 };
 
+
+export const Trendingmessagemodals = ({ closeModals, openSuccessMessage }) => {
+  const navigate = useNavigate();
+  const [message, setMessage] = useState('');
+
+  const MESSAGE_API_KEY = 'https://campusbuy.onrender.com/createmessage';
+  const CALLBACK_API_KEY = 'https://campusbuy.onrender.com/requestcallback';
+
+
+  const accessedToken = JSON.parse(localStorage.getItem('userData'));
+
+
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+
+  const productState = JSON.parse(localStorage.getItem('fullproduct'));
+
+
+  const handleMessage = (e)=>{
+    setMessage(e.target.value);
+  }
+  
+    const sendMessage = async(e)=> {
+      e.preventDefault();
+  
+      if (!accessedToken) {
+        setTimeout(() => {
+          navigate('/signin');
+        }, 3000);
+      } else {
+        try {
+          const formData = new FormData();
+          formData.append('message', message);
+  
+          const response = await axiosInstance.post(`${MESSAGE_API_KEY}/${productState._id}`, formData);
+          closeModals();
+          openSuccessMessage();
+            console.log(response.data);
+        } catch (error){
+          if(error.response){
+            if (error.response.status === 403) {
+              navigate('/signin')
+              }else {
+          console.error('Error sending your message:', error);
+        // Handle error as needed
+              }
+         }
+        }
+            }
+  
+    }
+  
+
+
+
+  return (
+    <div className="container border w-full p-4">
+      <form onSubmit={sendMessage}>
+        <div className="flex justify-center">
+          <label htmlFor="message">Type your message:</label>
+          <MdCancel onClick={closeModals} className="ml-auto w-[30px] h-[30px]" />
+        </div>
+        <textarea onChange={handleMessage} id="message" name="message" className="border border-gray-600 w-full p-4" />
+        <button  type="submit" className="border-2 border-green-700 p-2 inline-block w-full m-2">Send Message</button>
+      </form>
+    </div>
+  );
+};
+

@@ -741,6 +741,7 @@ export const categories = [
     {title: "Snacks"},
     {title: "Cooker"},
     {title: "Cylinders"},
+    {title: "Automobiles"},
     {title: "Textbooks"},
     {title: "Materials"},
     {title: "Tutorials"},

@@ -33,7 +33,7 @@ const Mainpage = () => {
 
   const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
 const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
-const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getmessage";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
 const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
   
@@ -99,7 +99,7 @@ const loadPage = async (API, store) => {
         loadPage(GET_NOTIFICATIONS_API_KEY, "wishlistcard")
         return <Notifications />;
       case 'Messages':
-        loadPage(GET_MESSAGES_API_KEY, "wishlistcard")
+        loadPage(GET_MESSAGES_API_KEY, "conversationscard")
         return <Messages />;
       case 'Yourproducts':
         loadPage(GET_YOURPRODUCTS_API_KEY, "yourproductscard")

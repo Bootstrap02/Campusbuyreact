@@ -13,6 +13,7 @@ import FAQs from './Pages/FAQs';
 import { Createproductpage, Uploadproductimage } from './Pages/Createproductpage'
 import { Trendingproductpage, Productpage, } from './Pages/Productpage';
 import {  Editproductpage } from './Pages/Editproductpage';
+import {  Newconversationpage } from './Pages/Newconversationpage';
 import Newproduct from './Pages/Newproduct';
  import Firstpage from './Pages/Firstpage';
 
@@ -49,6 +50,7 @@ function App() {
         <Route path='/forgotpassword' element= {<Forgotpassword />}/>
         <Route path='/resetpassword' element= {<Resetpassword />}/>
         <Route path='/about' element= {<About />}/>
+        <Route path='/newconversationpage/:id' element={<Newconversationpage />}/>
         <Route path='/contact' element= {<Contact />}/>
         <Route path='/faqs' element= {<FAQs />}/>
         <Route path='/createproductpage' element= {<Createproductpage />}/>

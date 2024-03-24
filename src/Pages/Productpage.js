@@ -3,7 +3,7 @@ import {  useSelector } from 'react-redux';
 import { useParams, NavLink, useNavigate } from 'react-router-dom';
 import images from '../Constants/images';
 import axios from 'axios';
-import { Callbackmodals, Messagemodals } from '../Components/Productmodals';
+import { Callbackmodals, Messagemodals, Trendingmessagemodals } from '../Components/Productmodals';
 import { Mobileproductpage, Mobiletrendingproductpage } from '../Components/Mobileproductpage';
 // import Promoproducts from '../Components/Promoproducts';
 import { Trendingproductscards } from '../Components/Productcards';
@@ -233,7 +233,7 @@ export const Trendingproductpage = () => {
                       <span className="text-white">Send a Message</span>
                     </button>
                     <div>
-                      {modals && <Messagemodals closeModals={closeModals} openSuccessMessage={openSuccessMessage} />}
+                      {modals && <Trendingmessagemodals closeModals={closeModals} openSuccessMessage={openSuccessMessage} />}
                       {successMessage && (
                         <div className="container max-lg:w-[300px]">
                           <div className="bg-black rounded-lg flex flex-col justify-center items-center max-lg:p-2 max-lg:m-2 ">

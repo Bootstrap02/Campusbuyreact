@@ -8,6 +8,7 @@ import {editProductToggleReducer} from './editProductToggleReducer';
 import {newProductReducer} from './newProductReducer';
 import {searchKeywordReducer} from './searchKeywordReducer';
 import {EditProductReducer} from './EditProductReducer';
+import {conversationIdReducer} from './conversationIdReducer';
 const rootReducer = combineReducers({
     category: categoryReducer,
     activePage: activePageReducer,
@@ -17,6 +18,7 @@ const rootReducer = combineReducers({
     productToggle: productToggleReducer,
     newProduct: newProductReducer,
     editProduct: EditProductReducer,
+    conversationId: conversationIdReducer,
     searchKeyword: searchKeywordReducer,
 });
 

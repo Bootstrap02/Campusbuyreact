@@ -155,7 +155,7 @@ export const Productdropdowns= ()=> {
 <div className=" flex  gap-1 items-center">
     <label><strong>Price</strong></label>
 <div className='flex flex-col '>
-<div className='flex items-center p-2 border-2  rounded-sm  border-gray-400' ><div className='w-[10%]'><TbCurrencyNaira className="naira w-[100%] h-[100%]" /></div>  <input name='price' className=" text-black  w-[90%] inline-block " type="text" placeholder="0.00" /></div>  
+<div className='flex items-center p-2 border-2  rounded-sm  border-gray-400' ><div className='w-[10%]'><TbCurrencyNaira className="naira w-[100%] h-[100%]" /></div>  <input name='price' className=" text-black border-none  w-[90%] inline-block " type="text" placeholder="0.00" /></div>  
 <strong className='text-[10px] max-lg:text-[7px] text-red-700 '>No symbol, comma or letters allowed just numbers</strong>
   </div>
   </div>

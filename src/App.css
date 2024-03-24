@@ -19,6 +19,11 @@ body {
   background: #fafafa;
 }
 
+.border-none {
+  border: none;
+}
+
+
 .sell-product-response{
 position: fixed;
 }
