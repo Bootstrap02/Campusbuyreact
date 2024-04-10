@@ -120,6 +120,7 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
   
       } catch (error) {
         // Handle error
+        alert('Invalid image format or network issues');
         console.error('Error updating avatar:', error);
       } 
     
@@ -152,11 +153,16 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
               closeSignin();
               navigate('/signin')
             }, 3000);
-          }else {
-      console.error('Error creating your product:', error);
-    // Handle error as needed
+          }else if(error.response.status === 404) {
+            alert('User not found. please signin');
           }
-     }
+          else {
+            alert('Connection error. Please check your network');
+          }
+        } else {
+          alert('Connection error. Please check your network');
+          console.error('Unexpected error:', error);
+        }
     }finally {
       closeLoading(); // Set loading to false after the request (whether success or failure)
     }
@@ -178,6 +184,8 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
               closeSignin();
               navigate('/signin')
             }, 3000);
+          }else if(error.response.status === 404) {
+            alert('User not found. please signin');
           }else {
       console.error('Error creating your product:', error);
     // Handle error as needed

@@ -6,7 +6,7 @@ import { ColorRing  } from 'react-loader-spinner'
 import axios from 'axios';
 import { MdAccountCircle } from "react-icons/md";
 import { MdModeEdit } from "react-icons/md";
-import {Signedupmodal, signedUpModal} from "../Modals/Forms"
+import { Signedinmodal } from "../Modals/Forms"
 
 const EmploymentForm = () => {
   const [signin, setSignin] = useState(false);
@@ -404,7 +404,7 @@ const EmploymentForm = () => {
 
 
 
-      <div className='  border p-4'>{signin && <Signedupmodal/>}</div>
+      <div className='  border p-4'>{signin && <Signedinmodal/>}</div>
       <div  style={{position: "fixed", top: "50%", left:"50%"}}>
         {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
           visible={true}

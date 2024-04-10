@@ -25,10 +25,10 @@ const Mainpage = () => {
       setModal(true);
     }
   };
-
   openModal();
 
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
+
 
 
   const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
@@ -230,6 +230,7 @@ let tipComponent = null;
         <div>
           {modal && <Editproduct  />}
         </div>
+        
       </div>
       <div className='w-[100%] hidden max-lg:block my-4'>
         <div className='row '>
@@ -286,6 +287,7 @@ let tipComponent = null;
       <div>
           {modal && <Editproduct  />}
         </div>
+       
       <div className=''><Minifooter /></div>
     </div>
   );

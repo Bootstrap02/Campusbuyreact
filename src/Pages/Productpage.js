@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {  useSelector } from 'react-redux';
-import { useParams, NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, Link, useNavigate, useParams } from 'react-router-dom';
 import images from '../Constants/images';
 import axios from 'axios';
 import { Callbackmodals, Messagemodals, Trendingmessagemodals } from '../Components/Productmodals';
@@ -13,12 +13,27 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 
 export const Trendingproductpage = () => {
+  const {id, title} = useParams()
   const [modals, setModals] = useState(false);
   const [callbackModals, setCallbackModals] = useState(false);
 
   // Separate state variables for success messages
   const [successMessage, setSuccessMessage] = useState(false);
   const [callbackSuccessMessage, setCallbackSuccessMessage] = useState(false);
+
+
+  const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
+
+  useEffect(() => {
+    const Reload = async()=> {
+      const response = await axios.get(GET_PRODUCT_API_KEY);
+      console.log(response.data);
+        await localStorage.setItem('fullproduct', JSON.stringify(response.data));
+        navigate(`/productpage/${id}/${title}`)
+    }
+    Reload()
+  },[]);
+
 
   const openSuccessMessage = () => {
     setSuccessMessage('message sent!');
@@ -314,12 +329,28 @@ export const Trendingproductpage = () => {
 
 
 export const Productpage = () => {
+  const {id, title} = useParams()
+
   const [modals, setModals] = useState(false);
   const [callbackModals, setCallbackModals] = useState(false);
 
   // Separate state variables for success messages
   const [successMessage, setSuccessMessage] = useState(false);
   const [callbackSuccessMessage, setCallbackSuccessMessage] = useState(false);
+
+  const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
+
+  useEffect(() => {
+    const Reload = async()=> {
+      const response = await axios.get(GET_PRODUCT_API_KEY);
+      console.log(response.data);
+        await localStorage.setItem('mainproduct', JSON.stringify(response.data));
+        navigate(`/productpage/${id}/${title}`)
+    }
+    Reload()
+  },[]);
+
+
 
   const openSuccessMessage = () => {
     setSuccessMessage('message sent!');
@@ -385,7 +416,7 @@ export const Productpage = () => {
   const productState = JSON.parse(localStorage.getItem('mainproduct'));
   console.log(productState)
   const initialSelectedImage = productState ? productState.images[0] : null;
-  console.log(productState.images[0])
+  // console.log(productState.images[0])
   const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
 
 
@@ -536,7 +567,7 @@ export const Productpage = () => {
                       {successMessage && (
                         <div className="container max-lg:w-[300px]">
                           <div className="bg-black rounded-lg flex flex-col justify-center items-center max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] max-lg:p-4">
+                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] max-lg:p-2">
                               <button className="bg-white ml-auto" onClick={closeSuccessMessage}>
                               <MdCancel className="ml-auto w-[30px] h-[30px] bg-black text-white" />
                               </button>
@@ -565,7 +596,7 @@ export const Productpage = () => {
                       {callbackSuccessMessage && (
                         <div className="container max-lg:w-[300px]">
                           <div className="bg-black rounded-lg flex flex-col justify-center items-center  max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] p-8 max-lg:p-4">
+                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410]  max-lg:p-2">
                               <button className="bg-white ml-auto" onClick={closeCallbackSuccessMessage}>
                                 <MdCancel className="ml-auto w-[30px] h-[30px]  bg-black text-white" />
                               </button>

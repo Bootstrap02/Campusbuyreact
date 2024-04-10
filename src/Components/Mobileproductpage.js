@@ -1,6 +1,6 @@
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import axios from 'axios';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import {  useSelector } from 'react-redux';
 import { Mobiletrendingproductscards, Mobileproductcard } from "./Productcards";
 import { Callbackmodals, Messagemodals } from './Productmodals';
@@ -14,6 +14,7 @@ import {Editproduct} from "./Editproduct";
 import { Tokenerrormodal } from '../Modals/Forms';
 
 export const Mobileproductpage = () => {
+  const {id, title} = useParams()
 
     const [signin, setSignin] = useState(false);
     const [modals, setModals] = useState(false);
@@ -22,6 +23,18 @@ export const Mobileproductpage = () => {
   // Separate state variables for success messages
   const [successMessage, setSuccessMessage] = useState(false);
   const [callbackSuccessMessage, setCallbackSuccessMessage] = useState(false);
+
+  const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
+
+  useEffect(() => {
+    const Reload = async()=> {
+      const response = await axios.get(GET_PRODUCT_API_KEY);
+      console.log(response.data);
+        await localStorage.setItem('mainproduct', JSON.stringify(response.data));
+        navigate(`/productpage/${id}/${title}`)
+    }
+    Reload()
+  },[]);
 
   const openSuccessMessage = () => {
     setSuccessMessage('message sent!');
@@ -502,7 +515,7 @@ return (
 
 
 export const Mobiletrendingproductpage = () => {
-
+  const {id, title} = useParams()
   const [signin, setSignin] = useState(false);
   const [modals, setModals] = useState(false);
 const [callbackModals, setCallbackModals] = useState(false);
@@ -510,6 +523,19 @@ const [callbackModals, setCallbackModals] = useState(false);
 // Separate state variables for success messages
 const [successMessage, setSuccessMessage] = useState(false);
 const [callbackSuccessMessage, setCallbackSuccessMessage] = useState(false);
+
+const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
+
+  useEffect(() => {
+    const Reload = async()=> {
+      const response = await axios.get(GET_PRODUCT_API_KEY);
+      console.log(response.data);
+        await localStorage.setItem('fullproduct', JSON.stringify(response.data));
+        navigate(`/productpage/${id}/${title}`)
+    }
+    Reload()
+  },[]);
+
 
 const openSuccessMessage = () => {
   setSuccessMessage('message sent!');

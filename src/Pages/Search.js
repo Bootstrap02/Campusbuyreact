@@ -1,7 +1,7 @@
 import React, { useState, useEffect} from 'react';
-import { useSelector } from 'react-redux';
+import { useSelector, } from 'react-redux';
 import axios from 'axios';
-import { NavLink, Link, useNavigate } from 'react-router-dom';
+import { NavLink, Link, useNavigate, useParams } from 'react-router-dom';
 import {Searchcategories} from '../Components/Mobilecategories.js';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import { Productcard } from '../Components/Productcards.js';
@@ -10,19 +10,30 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 
 const Search = ({props}) => {
-
+  const {university, title} = useParams()
   const navigate = useNavigate();
-  const university = JSON.parse(localStorage.getItem('universities'));
+  const universities = JSON.parse(localStorage.getItem('universities'));
   const searchKeyword = useSelector(state => state.searchKeyword.searchKeyword);
+console.log(university)
+console.log(title)
+  const NEW_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=new`;
+  const REFURBISHED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=refurbished`;
+  const USED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=used`;
+  const NEWEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=createdAt`;
+  const OLDEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-createdAt`;
+  const MOST_EXPENSIVE_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=price`;
+  const CHEAPEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-price`;
+  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university}&search=${title}`;
 
-  const NEW_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&condition=new`;
-  const REFURBISHED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&condition=refurbished`;
-  const USED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&condition=used`;
-  const NEWEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=createdAt`;
-  const OLDEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=-createdAt`;
-  const MOST_EXPENSIVE_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=price`;
-  const CHEAPEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=-price`;
-
+  useEffect(() => {
+    const Reload = async()=> {
+      const response = await axios.get(SEARCH_API_KEY);
+      console.log(response.data);
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+        navigate(`/search/${university}/${title}`)
+    }
+    Reload()
+  }, [title]);
 
 
   const Filterproducts = async (Apikey) => {
@@ -31,7 +42,7 @@ const Search = ({props}) => {
         const response = await axios.get(Apikey);
         console.log(response.data);
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-        navigate(`/search/${university.value}/${searchKeyword}`);
+        navigate(`/search/${universities.value}/${searchKeyword}`);
       
     } catch (error) {
       console.error('Error moving forward:', error);
@@ -170,7 +181,7 @@ const Search = ({props}) => {
         </div>
         <div className= 'flex flex-col gap-2'>
         <div>
-          <div className='text-2xl text-bold'><h1><strong>{searchKeyword} in {university.value}</strong></h1></div>
+          <div className='text-2xl text-bold'><h1><strong>{searchKeyword} in {universities.value}</strong></h1></div>
           <div className='flex m-2 px-1 py-3 shadow-lg items-center'>
           <div>Sort by:</div>
           <button onClick={()=>Filterproducts(NEWEST_API_KEY)} className='bg-black text-white rounded-sm border p-2 m-2'>Newest</button>

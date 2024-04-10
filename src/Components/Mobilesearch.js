@@ -1,5 +1,5 @@
-import React from 'react';
-import { NavLink, Link, useNavigate } from 'react-router-dom';
+import React, {useEffect} from 'react';
+import { NavLink, Link, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import {Searchmobilecategories} from './Mobilecategories.js';
 import { TbCurrencyNaira } from 'react-icons/tb';
@@ -11,9 +11,9 @@ import { useSelector } from 'react-redux';
 
 
 const Mobilesearch = ()=> {
-
+  const {university, title} = useParams()
   const navigate =  useNavigate();
-  const university = JSON.parse(localStorage.getItem('universities'));
+  const universities = JSON.parse(localStorage.getItem('universities'));
   const searchKeyword = useSelector(state => state.searchKeyword.searchKeyword);
 
   const backgroundImageStyle = {
@@ -25,14 +25,24 @@ const Mobilesearch = ()=> {
     color: "white",
   };
 
-  const NEW_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&condition=new`;
-  const REFURBISHED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&condition=refurbished`;
-  const USED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&condition=used`;
-  const NEWEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=createdAt`;
-  const OLDEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=-createdAt`;
-  const MOST_EXPENSIVE_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=price`;
-  const CHEAPEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchKeyword}&sort=-price`;
+  const NEW_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=new`;
+  const REFURBISHED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=refurbished`;
+  const USED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=used`;
+  const NEWEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=createdAt`;
+  const OLDEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-createdAt`;
+  const MOST_EXPENSIVE_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=price`;
+  const CHEAPEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-price`;
+  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university}&search=${title}`;
 
+  useEffect(() => {
+    const Reload = async()=> {
+      const response = await axios.get(SEARCH_API_KEY);
+      console.log(response.data);
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+        navigate(`/search/${university}/${title}`)
+    }
+    Reload()
+  }, [title]);
 
 
   const Filterproducts = async (Apikey) => {
@@ -41,7 +51,7 @@ const Mobilesearch = ()=> {
         const response = await axios.get(Apikey);
         console.log(response.data);
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-        navigate(`/search/${university.value}/${searchKeyword}`);
+        navigate(`/search/${universities.value}/${searchKeyword}`);
       
     } catch (error) {
       console.error('Error moving forward:', error);
@@ -66,7 +76,7 @@ const Mobilesearch = ()=> {
           <div className='container '><Searchmobilecategories/></div>
         </div>
         <div>
-          <div className='text-[1rem] text-bold text-center pb-2 mb-2' style={{borderBottom:'solid gray 1px'}}><h1><strong>{searchKeyword} in {university.value}</strong></h1></div>
+          <div className='text-[1rem] text-bold text-center pb-2 mb-2' style={{borderBottom:'solid gray 1px'}}><h1><strong>{searchKeyword} in {universities.value}</strong></h1></div>
          <div className='mb-3 container'>
          <div className='flex shadow-lg items-start justify-between px-3'>
          

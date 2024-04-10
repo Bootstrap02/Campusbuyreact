@@ -9,6 +9,7 @@ import Loading from 'react-loading';
 import axios from 'axios';
 import { universities, categories } from '../../Constants/Universities'
 import { Tokenerrormodal } from '../../Modals/Forms';
+import { Pageloader } from '../../Modals/Loaders';
 
 
 export const Productdropdowns= ()=> {
@@ -16,6 +17,7 @@ export const Productdropdowns= ()=> {
   const [universitySelectedOption, setUniversitySelectedOption] = useState(null);
   const [signin, setSignin] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [price, setPrice] = useState('');
   const CREATE_PRODUCT_API_KEY = 'https://campusbuy.onrender.com/createproduct'
   const navigate = useNavigate();
   const { id } = useParams();
@@ -65,7 +67,14 @@ export const Productdropdowns= ()=> {
     setAuthToken(storedUserData.accessToken);
   }  
   // Now, you can use axiosInstance for your requests with the token included in the headers
-    
+
+  
+  const handlePriceChange = (e) => {
+    // Filter out non-numeric characters from the input value
+    const inputPrice = e.target.value.replace(/\D/g, '');
+    setPrice(inputPrice);
+  };
+
     const moveForward = async (e)=> {
         e.preventDefault();
     
@@ -92,6 +101,7 @@ export const Productdropdowns= ()=> {
                 navigate('/signin')
               }, 3000);
             }else {
+        alert('No symbols or letters allowed in Price only Numbers. or check your Network');
         console.error('Error creating your product:', error);
       // Handle error as needed
             }
@@ -152,13 +162,23 @@ export const Productdropdowns= ()=> {
 </div>
 <div className="w-[100%] flex justify-between max-lg:flex-col max-lg:gap-4  my-6  ">
 
-<div className=" flex  gap-1 items-center">
-    <label><strong>Price</strong></label>
-<div className='flex flex-col '>
-<div className='flex items-center p-2 border-2  rounded-sm  border-gray-400' ><div className='w-[10%]'><TbCurrencyNaira className="naira w-[100%] h-[100%]" /></div>  <input name='price' className=" text-black border-none  w-[90%] inline-block " type="text" placeholder="0.00" /></div>  
-<strong className='text-[10px] max-lg:text-[7px] text-red-700 '>No symbol, comma or letters allowed just numbers</strong>
-  </div>
-  </div>
+<div className="w-[100%] flex gap-2 rounded-sm items-center pl-2">
+              <label><strong>Price</strong></label>
+              <div className='flex flex-col'>
+                <div className='flex items-center p-2 border-2 rounded-sm border-gray-400'>
+                  <div className='w-[10%]'><TbCurrencyNaira className="naira w-[100%] h-[100%]" /></div>
+                  <input
+                    name='price'
+                    value={price}
+                    onChange={handlePriceChange}
+                    className="text-black border-none w-[90%] inline-block"
+                    type="text"
+                    placeholder="0.00"
+                  />
+                </div>
+                <strong className='text-[10px] max-lg:text-[7px] text-red-700 '>No symbol, comma or letters allowed just numbers</strong>
+              </div>
+            </div>
 
 <div className=" flex  gap-1 items-center">
     <label><strong>Product Brand</strong></label>
@@ -285,7 +305,7 @@ export const Productdropdowns= ()=> {
 </div>
 
 <div className='flex justify-center max-lg:flex-col gap-4 my-3'>
-<div className=" flex flex-col gap-1 w-[40%]  max-lg:w-[100%]">
+<div className=" flex flex-col gap-1 w-[40%] 7">
     <label><strong>Your Name</strong></label>
   <input name='seller' className=" text-black rounded-sm border-2  w-[100%]  border-gray-400 inline-block p-2" type="text" placeholder="Add your name" />
 </div>
@@ -316,8 +336,10 @@ export const Productdropdowns= ()=> {
 </div>
           </form>
           <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={40} width={40} />
-    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center max-lg:my-[6rem] max-lg:py-[6rem]'>    
+ <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Creating Product...</p>
+<div className='w-[40%] max-lg:w-[70%]'><Pageloader 
+  /></div>
   </div>}
 </div>
           <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
@@ -425,10 +447,12 @@ const closeViewProduct = ()=>{
             navigate('/signin');
           }, 3000);
         } else {
+          alert('WRONG IMAGE FORMAT: only jpg, jpeg,png and svg formats allowed');
           console.error('Error creating your product:', error);
         }
       } else {
         console.error('Unexpected error:', error);
+        alert('WRONG IMAGE FORMAT: only jpg, jpeg,png and svg formats allowed');
       }
     } finally {
       closeLoading();
@@ -489,8 +513,10 @@ const closeViewProduct = ()=>{
 </form>
 </div>
 <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={40} width={40} />
-    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center max-lg:my-[6rem] max-lg:py-[6rem]'>    
+ <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Adding Images...</p>
+<div className='w-[40%] max-lg:w-[70%]'><Pageloader 
+  /></div>
   </div>}
 </div>
   <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>

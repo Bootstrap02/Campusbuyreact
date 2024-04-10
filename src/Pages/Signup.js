@@ -11,8 +11,10 @@ import Loading from 'react-loading';
 import { MdOutlineVisibility } from "react-icons/md";
 import { MdOutlineVisibilityOff } from "react-icons/md";
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
-import { Signedupmodal, Existingusermodal, Signedinmodal,Unauthorizedpasswordmodal, Unexistingusermodal,
+import { Pageloader } from '../Modals/Loaders';
+import { Existingusermodal, Signedinmodal,Unauthorizedpasswordmodal, Unexistingusermodal,
          Forgotpasswordmodal, Passwordupdated, Resetpasswordexpired } from '../Modals/Forms';
+        
 
 export const Signup = ()=> {
 
@@ -296,19 +298,13 @@ return(
 </div>
 </div>
 <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
-  visible={true}
-  height="80"
-  width="80"
-  ariaLabel="creating Account..."
-  wrapperStyle={{}}
-  wrapperClass="color-ring-wrapper"
-  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
-  />
-    <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Creating Account...</p>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+ <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Creating Account...</p>
+<div className='w-[40%]'><Pageloader 
+  /></div>
   </div>}
 </div>
-<div className='  border p-4'>{createAccountModals && <Signedupmodal/>}</div>
+<div className='  border p-4'>{createAccountModals && <Signedinmodal/>}</div>
 <div className='  border p-4'>{createAccountErrorModals && <Existingusermodal/>}</div></div>
 
 
@@ -331,8 +327,6 @@ return(
 
 <p className=' text-[12px]'>Create an account <strong>or</strong><NavLink to='/signin' className='underline text-blue-500'>Sign in to your Account</NavLink></p>
 </div>
-{loading && <Loading type="spin" color="#141052" height={40} width={40} />}
-
 <div className='w-[100%] p-4 text-[12px]'>
 <form onSubmit={createAccount} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
     <div className='flex justify-between'>
@@ -398,8 +392,15 @@ return(
 
 </div>
 </div>
+<div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
+ <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Creating Account...</p>
+<div className='w-[70%]'><Pageloader 
+  /></div>
+  </div>}
+</div>
 <div><Minifooter/></div>
-<div className='  border p-4'>{createAccountModals && <Signedupmodal/>}</div>
+<div className='  border p-4'>{createAccountModals && <Signedinmodal/>}</div>
 <div className='  border p-4'>{createAccountErrorModals && <Existingusermodal/>}</div>
 </div>
 </div>
@@ -638,16 +639,10 @@ const Login = async (e) => {
         <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
        </div>
         <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
-  visible={true}
-  height="80"
-  width="80"
-  ariaLabel="logging into your Account..."
-  wrapperStyle={{}}
-  wrapperClass="color-ring-wrapper"
-  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
-  />
-    <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+ <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
+<div className='w-[40%]'><Pageloader 
+  /></div>
   </div>}
 </div>
         </div>
@@ -677,7 +672,6 @@ const Login = async (e) => {
 
         <p className=' text-[10px]'>Sign in to your Account <strong>or</strong> <NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
         </div>
-        {loading && <Loading type="spin" color="#141052" height={40} width={40} />}
 
        <div className='w-[100%] p-4 text-[12px]'>
        <form onSubmit={Login} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
@@ -698,7 +692,13 @@ const Login = async (e) => {
         <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
        </div>
         </div>
-        
+        <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
+ <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
+<div className='w-[70%] '><Pageloader 
+  /></div>
+  </div>}
+</div>
         <div><Minifooter/></div>
         <div className=' border p-4'>{loginModals && <Signedinmodal/>}</div>
         <div className=' border p-4'>{unauthorizedModals && <Unauthorizedpasswordmodal/>}</div>
@@ -872,19 +872,12 @@ const closeUnexistingUserModal = () => {
        </div>
         </div>
         <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
-  visible={true}
-  height="80"
-  width="80"
-  ariaLabel="loading..."
-  wrapperStyle={{}}
-  wrapperClass="color-ring-wrapper"
-  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
-  />
-    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+ <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+<div className='w-[40%]'><Pageloader 
+  /></div>
   </div>}
 </div>
-        <div><Minifooter/></div>
         <div className=' border p-4'>{forgotPasswordModal && <Forgotpasswordmodal/>}</div>
         <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
 
@@ -908,9 +901,8 @@ const closeUnexistingUserModal = () => {
   {tipComponent}
 </div>
 
-        <p className=' text-center'>Please input your email <strong>or</strong><NavLink  to= '/signin' className='underline text-blue-500'>Login to your Account</NavLink></p>
+        <p className=' text-center text-[10px]'>Please input your email <strong>or</strong><NavLink  to= '/signin' className='underline text-blue-500'>Login to your Account</NavLink></p>
         </div>
-        {loading && <Loading type="spin" color="#141052" height={40} width={40} />}
 
        <div className='w-[100%] p-4 text-[12px]'>
        <form onSubmit={forgotPassword} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
@@ -923,7 +915,13 @@ const closeUnexistingUserModal = () => {
         </form>
        </div>
         </div>
-        
+        <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
+ <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+<div className='w-[70%]'><Pageloader 
+  /></div>
+  </div>}
+</div>
         <div><Minifooter/></div>
         <div className='border p-4'>{forgotPasswordModal && <Forgotpasswordmodal/>}</div>
                 <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
@@ -1149,16 +1147,10 @@ let tipComponent = null;
            </div>
             </div>
             <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
-  visible={true}
-  height="80"
-  width="80"
-  ariaLabel="loading..."
-  wrapperStyle={{}}
-  wrapperClass="color-ring-wrapper"
-  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
-  />
-    <p style={{ color: 'white', marginTop: '10px' }}>Please wait. resetting your Password...</p>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+ <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Resetting Password...</p>
+<div className='w-[40%]'><Pageloader 
+  /></div>
   </div>}
 </div>
             <div><Minifooter/></div>
@@ -1183,7 +1175,6 @@ let tipComponent = null;
             <h1 className='text-2xl text-bold my-3'>Welcome</h1>
            <p className=' text-[12px]'>Reset your password <strong>or</strong> <NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
             </div>
-            {loading && <Loading type="spin" color="#141052" height={40} width={40} />}
 
            <div className='w-[100%] p-4 text-[12px]'>
            <form onSubmit={Login} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
@@ -1204,6 +1195,13 @@ let tipComponent = null;
             <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
            </div>
             </div>
+            <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
+ <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Resetting Password...</p>
+<div className='w-[70%]'><Pageloader 
+  /></div>
+  </div>}
+</div>
             <div><Minifooter/></div>
             
             <div className='ml-auto login-modal border p-4'>{loginModals && <Passwordupdated/>}</div>

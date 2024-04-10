@@ -16,6 +16,7 @@ import Navbar from './Navbar';
 import Loading from 'react-loading';
 import { universities } from '../Constants/Universities';
 import { Tokenerrormodal } from '../Modals/Forms';
+import { Noticemodal } from './Productmodals';
 
 
 
@@ -31,6 +32,7 @@ const navigate = useNavigate();
 const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
 const accessedToken = JSON.parse(localStorage.getItem('userData'));
+const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
 
  
   const openSignin = ()=>{
@@ -203,6 +205,42 @@ const loggedinOrOut = async (API, store) => {
       navigate('/signin')
       closeSignin();
       }, 3000);
+    }else{
+      alert('Connection error. Please check your Network')
+    }
+  }
+};
+
+const myStoreFunction = async (API, store) => {
+  try {
+    if (accessedToken) {
+      const response = await axiosInstance.get(API);
+      console.log(response.data);
+      await localStorage.setItem(store, JSON.stringify(response.data));
+      
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mystore/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }
+  } catch (error) {
+    console.error('Error navigating to Your Account:', error);
+    if (error.response && error.response.status === 403) {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }{
+      alert('Connection error. Please check your Network')
     }
   }
 };
@@ -225,18 +263,44 @@ const accountNavigate = async () => {
   }
 };
 
-  const [selectedOption, setSelectedOption] = useState(null);
-  
-  const changeSchool = (selectedOption) => {
-    if(selectedOption){
-  setSelectedOption(selectedOption);
-    localStorage.setItem("universities", JSON.stringify(selectedOption));
-    console.log(selectedOption?.value);
-    console.log(university.value)
-    }else{
-      localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+
+ const [selectedOption, setSelectedOption] = useState(null);
+
+useEffect(() => {
+  if (selectedOption) {
+    trendingProducts();
+  }
+}, [selectedOption]);
+
+const trendingProducts = async () => {
+  try {
+    const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+
+    const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+    
+    if (response.data) {
+      localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+       window.location.reload(); // Reload the page after updating localStorage
     }
-  };
+  } catch (error) {
+    if (error.response && error.response.status === 404) {
+      localStorage.removeItem('trendingproducts');
+      console.log('Trending products not found. Local storage cleared.');
+    } else {
+      console.error('Error fetching trending products:', error);
+    }
+  }
+};
+
+const changeSchool = (selectedOption) => {
+  if (selectedOption) {
+    setSelectedOption(selectedOption);
+    localStorage.setItem("universities", JSON.stringify(selectedOption));
+  } else {
+    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+  }
+};
+
 
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
@@ -324,9 +388,9 @@ const accountNavigate = async () => {
         <div className='col-6'>
           <div className='row '>
 
-          <div className='col-3 dropdown'>
+          <div className='col-3 dropdown '>
           <button
-    className='btn btn-secondary dropdown-toggle p-1'
+    className='btn btn-secondary dropdown-toggle p-1 relative'
     type='button'
     id='dropdownMenuButton1'
     data-bs-toggle='dropdown'
@@ -336,8 +400,10 @@ const accountNavigate = async () => {
       <RiAccountPinBoxFill className='header-react-icons' />
       <span className='text-white'> Account</span>
     </div>
+    {Messagenotice ? <div style={{ position: 'absolute', top: '50%', right: '5%' }}>
+      <Noticemodal/></div> : null}
   </button>
-  <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
+  <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1 relative'>
           <li>
             <a
               className='dropdown-item'
@@ -351,7 +417,7 @@ const accountNavigate = async () => {
               Account
             </a>
           </li>
-          <li>
+          <li className='relative'>
             <a
               className='dropdown-item'
               
@@ -360,6 +426,8 @@ const accountNavigate = async () => {
             >
               Messages
             </a>
+            {Messagenotice ? <div style={{ position: 'absolute', top: '25%', right: '5%' }}>
+      <Noticemodal/></div> : null}
           </li>
           <li>
             <a
@@ -387,6 +455,16 @@ const accountNavigate = async () => {
             </a>
           </li>
           
+          <li>
+            <a
+              className='dropdown-item'
+              
+              onClick={() => { myStoreFunction(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+                sendYourproducts('Yourproducts')}}
+            >
+              My Store
+            </a>
+          </li>
 
         </ul>
       </div>

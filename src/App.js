@@ -1,21 +1,25 @@
-import React, { useEffect} from 'react';
+import React, { useEffect, lazy, Suspense} from 'react';
+import { Pageloader } from "./Modals/Loaders";
 import { BrowserRouter, Routes, Route,  } from 'react-router-dom';
 import './App.css';
 import Layout from './Components/Layout';
-import Home from './Pages/Home';
 import {About} from './Pages/About';
-import Search from './Pages/Search';
 import Contact from './Pages/Contact';
 import {Signup, Signin, Forgotpassword, Resetpassword} from './Pages/Signup';
 import EmploymentForm from './Pages/Useguide';
-import Mainpage from './Pages/Accessories/Mainpage';
+import Mystore from './Pages/Accessories/Mystore';
 import FAQs from './Pages/FAQs';
 import { Createproductpage, Uploadproductimage } from './Pages/Createproductpage'
-import { Trendingproductpage, Productpage, } from './Pages/Productpage';
 import {  Editproductpage } from './Pages/Editproductpage';
 import {  Newconversationpage } from './Pages/Newconversationpage';
 import Newproduct from './Pages/Newproduct';
- import Firstpage from './Pages/Firstpage';
+import Home from  './Pages/Home';
+import Search from './Pages/Search';
+import Mainpage from  './Pages/Accessories/Mainpage';
+import {Trendingproductpage, Productpage } from   './Pages/Productpage';
+
+const Firstpage = lazy(() => import("./Pages/Firstpage"));
+
 
 function App() {
 
@@ -35,7 +39,14 @@ function App() {
     <>
     <BrowserRouter>
     <Routes>
-      <Route path="/" element={<Firstpage />}/>
+    <Route
+          path="/"
+          element={
+            <Suspense fallback={<Pageloader/>}>
+              <Firstpage />
+            </Suspense>
+          }
+        />
         <Route path="/" element={<Layout />}>
           <Route path="/home" element= {<Home />}/> 
           <Route path='/search/:university/:title' element= {<Search />}/>          
@@ -43,6 +54,9 @@ function App() {
 <Route path='/productpage/:id/:title' element={<Productpage />}/>
 <Route path='/editproductpage/:id/:title' element={<Editproductpage />}/>
 <Route path='/newproduct/:id/:title' element={<Newproduct />}/>
+<Route path='/mystore/:id' element= {<Mystore />}/>
+<Route path='/newconversationpage/:id' element={<Newconversationpage />}/>
+
         </Route>
         <Route path='/mainpage/:id' element= {<Mainpage />}/>
         <Route path='/signup' element= {<Signup />}/>
@@ -50,7 +64,6 @@ function App() {
         <Route path='/forgotpassword' element= {<Forgotpassword />}/>
         <Route path='/resetpassword' element= {<Resetpassword />}/>
         <Route path='/about' element= {<About />}/>
-        <Route path='/newconversationpage/:id' element={<Newconversationpage />}/>
         <Route path='/contact' element= {<Contact />}/>
         <Route path='/faqs' element= {<FAQs />}/>
         <Route path='/createproductpage' element= {<Createproductpage />}/>

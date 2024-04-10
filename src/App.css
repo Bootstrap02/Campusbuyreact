@@ -319,8 +319,11 @@ Footer:not(:first-child){
 
 /* Homepage */
 .loading-modal{
+  position: fixed;
+  top: 0;
+  left: 0;
   padding: 2rem 0 2rem 0;
- z-index: 3000;
+  z-index: 3000;
   background-color: rgba(14, 13, 13, 0.938);
   width:100%;
   padding: 1rem;
@@ -429,6 +432,57 @@ Footer:not(:first-child){
   display: block;
   padding: 10px;
 }
+
+/* loader modal here */
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 400px; /* Adjust width as needed */
+}
+
+.front {
+  animation: slide-front 2s infinite;
+}
+
+.back {
+  animation: slide-back 2s infinite;
+}
+
+@keyframes slide-front {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(0) translateY(0) rotate(45deg);
+  }
+  50% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes slide-back {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateX(0) translateY(0) rotate(-45deg);
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+}
+
+
+
+
 /* Homepage ends here */
 
 @media screen and (min-width: 768px) and (max-width: 820px) {

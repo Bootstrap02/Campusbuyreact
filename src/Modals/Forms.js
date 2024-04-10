@@ -1,25 +1,17 @@
 import React from "react";
 import images from '../Constants/images';
+import Success from '../assets/Group 231.png';
 
 
 export const Signedinmodal = ()=> {
        return(   
-           <div className="login-modal  flex gap-2">
-      <h1 className="text-center text-xl text-green-700">You have  signed in successfully!</h1>
-      <div><img src={images.picture.sent} width={20} alt="success_image" />
+           <div style={{zIndex: "5000", top: "10%", right: "10%"}} className=" fixed">
+      <div className="max-lg:hidden"><img src={Success} width={120} alt="success_image" /></div>
+      <div className="hidden max-lg:block"><img src={Success} width={70} alt="success_image" /></div>
 </div>
-    </div>
        )
     }
-export const Signedupmodal = ()=> {
-       return(   
-           <div className="login-modal  flex gap-2">
-      <h1 className="text-center text-xl text-green-700">You have created an account successfully!</h1>
-      <div><img src={images.picture.sent} width={20} alt="success_image" />
-</div>
-    </div>
-       )
-    } 
+
 export const Signeduperror = ()=> {
        return(   
            <div className="login-modal flex gap-2">

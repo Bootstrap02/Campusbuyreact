@@ -11,21 +11,20 @@ export const Newconversationpage = ()=> {
     const [message, setMessage] = useState([]);
 
 const senderChatStyle={
-  backgroundColor: '#006E04',
-  color: 'white',
+  backgroundColor: '#F0FFF0',
+  color: 'black',
   padding: '1rem',
-  marginRight: 'auto',
-  width: '100%',
-  paddingRight: '1rem'
-
+  textAlign: "left",
+  borderRadius: '10px',
+  
 }
 const receiverChatStyle={
-  backgroundColor: '#FFD700',
-  color: 'white',
+  backgroundColor: '#FAB972',
+  color: 'black',
   padding: '1rem',
-  marginLeft: 'auto',
-  width: '100%',
-  paddingLeft: '1rem'
+  textAlign: "right",
+   borderRadius: '10px'
+
 }
 
 
@@ -97,22 +96,20 @@ const receiverChatStyle={
       }
       if(Newmessage){
       return(
-        <div className=' w-[100%] flex flex-col justify-center items-center  text-white max-lg:py-5'>
-        <div className='w-[98%]'><Miniheader/></div>
-        <strong className='text-xl text-black'>Conversation between {Newmessage.conversation[0].sender} and {Newmessage.conversation[0].receiver}</strong>
-       <div>
+        <div className=' container flex flex-col justify-center items-center   text-white max-lg:py-[9rem]'>
+        <strong className='text-xl text-black mb-[2rem] max-lg:mb-[1rem] max-lg:text-lg'>Conversation between {Newmessage.conversation[0].sender} and {Newmessage.conversation[0].receiver}</strong>
+       <div className='container  border bg-slate-200'>
     {Newmessage.conversation.map((Message)=> {
     return(
-      <div className='container my-4 p-2' key={Message._id}>
+      <div style={{justifyContent: Message.sender === accessedToken.firstname? 'start' : 'end' }} className='w-[100%] flex text-sm   m-2' key={Message._id}>
     <div style={Message.sender === accessedToken.firstname? senderChatStyle : receiverChatStyle}>{Message.message}</div>
     </div>
     )})}
-    <form onSubmit={sendMessage} className='text-black' >
-      <input placeholder='type here' onChange={handleMessage}/>
-      <button  type="submit" className="border-2 border-green-700 p-2 inline-block w-full m-2">Send Message</button>
+    <form onSubmit={sendMessage} className='text-black my-[5rem]' >
+    <div className='w-[100%] m-2 rounded-lg shadow-lg text-black'><input className='w-[100%] bg-[#f5f5f5] p-2 rounded-xl' placeholder='type here' onChange={handleMessage}/></div>
+      <button  type="submit" className="border-2 text-white  bg-green-700 p-2 inline-block w-full m-2"><strong>Send Message</strong></button>
       </form>
     </div>                
-        <div className='w-[98%]'><Minifooter/></div>
     
     </div>
     )

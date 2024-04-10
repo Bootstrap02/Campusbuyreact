@@ -1,47 +1,112 @@
 import React, { useState } from "react";
 import { MdCancel } from "react-icons/md";
-import images from '../Constants/images';
 import axios from 'axios';
 import { useParams, NavLink, useNavigate } from 'react-router-dom';
 
-
 export const Callbackmodals = ({ closeCallbackModals, openCallbackSuccessMessage }) => {
- 
-  const handleFormSubmit = async (e) => {
+  const navigate = useNavigate();
+  const CALLBACK_API_KEY = 'https://campusbuy.onrender.com/requestcallback';
+  const accessedToken = JSON.parse(localStorage.getItem('userData'));
+  const productState = JSON.parse(localStorage.getItem('fullproduct'));
+  const [fullname, setFullname] = useState('');
+  const [mobile, setMobile] = useState('');
+
+
+
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+
+
+  const handleNameChange = (e) => {
+    setFullname(e.target.value);
+  };
+
+  const handlePhoneChange = (e) => {
+    setMobile(e.target.value);
+  };
+
+  const sendCallback = async (e) => {
     e.preventDefault();
 
-    try {
-      console.log("Callback sent successfully!");
-      closeCallbackModals();
-      openCallbackSuccessMessage();
-    } catch (error) {
-      console.error("Callback sending failed:", error);
-      // Handle error (show an error message to the user, etc.)
+    if (!accessedToken) {
+      setTimeout(() => {
+        navigate('/signin');
+      }, 3000);
+    } else {
+      try {
+        const formData = new FormData();
+        formData.append('fullname', fullname);
+        formData.append('mobile', mobile);
+
+        const response = await axiosInstance.post(`${CALLBACK_API_KEY}/${productState._id}`, formData);
+        closeCallbackModals();
+        openCallbackSuccessMessage();
+        console.log(response.data);
+        
+      } catch (error) {
+        if (error.response && error.response.status === 403) {
+          navigate('/signin');
+        } else {
+          alert('Connection error. Please check your network');
+          console.error('Error sending your Callback:', error);
+        }
+      }
     }
   };
 
   return (
     <div className="container border">
-      <form onSubmit={handleFormSubmit} className="w-[100%] flex flex-col gap-3 py-3 ">
+      <form onSubmit={sendCallback} className="w-[100%] flex flex-col gap-3 py-3 ">
         <div className="flex justify-center items-center gap-3">
           <h3>Input your details</h3>
-          <MdCancel onClick={closeCallbackModals} className="ml-auto w-[30px] h-[30px]" />
+          <MdCancel onSubmit={closeCallbackModals} className="ml-auto w-[30px] h-[30px]" />
         </div>
-        <div className="w-[100%] ">
-          <input className="border border-gray-600 w-[100%] inline-block p-2" type="text" placeholder="Your Name" />
+        <div className="w-[100%]">
+          <input
+            name="fullname"
+            onChange={handleNameChange}
+            className="border border-gray-600 w-[100%] inline-block p-2"
+            type="text"
+            placeholder="Your Name"
+          />
         </div>
         <div>
           <input
+            name="mobile"
+            onChange={handlePhoneChange}
             className="border border-gray-600 w-[100%] inline-block p-2"
-            type="Tel"
+            type="tel"
             placeholder="Your Phone number"
           />
         </div>
-        <button className="border-2 border-green-700 p-2 inline-block w-full m-2">Request Callback</button>
+        <button type="submit" className="border-2 border-green-700 p-2 inline-block w-full m-2">
+          Request Callback
+        </button>
       </form>
     </div>
   );
 };
+
 
 export const Messagemodals = ({ closeModals, openSuccessMessage }) => {
   const navigate = useNavigate();
@@ -105,6 +170,7 @@ export const Messagemodals = ({ closeModals, openSuccessMessage }) => {
             if (error.response.status === 403) {
               navigate('/signin')
               }else {
+          alert('Connection error. Please check your network');
           console.error('Error sending your message:', error);
         // Handle error as needed
               }
@@ -137,7 +203,6 @@ export const Trendingmessagemodals = ({ closeModals, openSuccessMessage }) => {
   const [message, setMessage] = useState('');
 
   const MESSAGE_API_KEY = 'https://campusbuy.onrender.com/createmessage';
-  const CALLBACK_API_KEY = 'https://campusbuy.onrender.com/requestcallback';
 
 
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -194,7 +259,8 @@ export const Trendingmessagemodals = ({ closeModals, openSuccessMessage }) => {
             if (error.response.status === 403) {
               navigate('/signin')
               }else {
-          console.error('Error sending your message:', error);
+                alert('Connection error. Please check your network');
+                console.error('Error sending your message:', error);
         // Handle error as needed
               }
          }
@@ -220,3 +286,13 @@ export const Trendingmessagemodals = ({ closeModals, openSuccessMessage }) => {
   );
 };
 
+export const Noticemodal = ()=> {
+
+  const messageNotice = JSON.parse(localStorage.getItem('messagenotice'))
+
+  return(
+    <div className=''>
+      <strong style={{zIndex: "4000"}} className='px-2 py-1 rounded-full bg-red-700 text-white '>{messageNotice}</strong>
+    </div>
+  )
+}

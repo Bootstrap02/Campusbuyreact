@@ -6,6 +6,7 @@ import { Mobilecategories } from '../Components/Mobilecategories.js';
 import { Trendingproductscards, Mobiletrendingproductscards } from '../Components/Productcards.js';
 import {Mobile} from "../Constants/Hardjson.js"; 
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
+import { Pageloader } from '../Modals/Loaders';
 
 
 
@@ -49,10 +50,15 @@ const Home = () => {
 
    const dispatch = useDispatch();
    const navigate = useNavigate();
+   const [pageloader, setPageloader] = useState(null);
+
 
    useEffect(() => {
     const trendingProducts = async () => {
       try {
+        // setTimeout(()=> {
+        //    setPageloader(true)
+        // }, 3000)
         const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
 
         const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
@@ -260,6 +266,7 @@ let tipComponent = null;
     <Mobiletrendingproductscards/>
     </div>
     </section>
+    {/* {pageloader && <Pageloader/>} */}
     </div>
   )
 }

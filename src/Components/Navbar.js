@@ -209,21 +209,83 @@ const loggedinOrOut = async (API, store) => {
       navigate('/signin')
       closeSignin();
       }, 3000);
+    }{
+      alert('Connection error. Please check your Network')
     }
   }
 };
 
-  const [selectedOption, setSelectedOption] = useState(null);
-  const changeSchool = (selectedOption) => {
-    if(selectedOption){
-  setSelectedOption(selectedOption);
-    localStorage.setItem("universities", JSON.stringify(selectedOption));
-    console.log(selectedOption?.value);
-    console.log(university.value)
-    }else{
-      localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+const myStoreFunction = async (API, store) => {
+  try {
+    if (accessedToken) {
+      const response = await axiosInstance.get(API);
+      console.log(response.data);
+      await localStorage.setItem(store, JSON.stringify(response.data));
+      
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mystore/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
     }
-  };
+  } catch (error) {
+    console.error('Error navigating to Your Account:', error);
+    if (error.response && error.response.status === 403) {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }{
+      alert('Connection error. Please check your Network')
+    }
+  }
+};
+
+const [selectedOption, setSelectedOption] = useState(null);
+
+useEffect(() => {
+  if (selectedOption) {
+    trendingProducts();
+  }
+}, [selectedOption]);
+
+const trendingProducts = async () => {
+  try {
+    const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+
+    const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+    
+    if (response.data) {
+      localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+      window.location.reload(); // Reload the page after updating localStorage
+    }
+  } catch (error) {
+    if (error.response && error.response.status === 404) {
+      localStorage.removeItem('trendingproducts');
+      console.log('Trending products not found. Local storage cleared.');
+    } else {
+      console.error('Error fetching trending products:', error);
+    }
+  }
+};
+
+const changeSchool = (selectedOption) => {
+  if (selectedOption) {
+    setSelectedOption(selectedOption);
+    localStorage.setItem("universities", JSON.stringify(selectedOption));
+  } else {
+    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+  }
+};
+
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
@@ -318,7 +380,17 @@ const loggedinOrOut = async (API, store) => {
             </a>
           </li>
           
-
+          <li>
+            <a
+              className='dropdown-item'
+              
+              onClick={() => { myStoreFunction(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+                sendYourproducts('Yourproducts')}}
+            >
+              My Store
+            </a>
+          </li>
+          
         </ul>
       </div>
             

@@ -193,6 +193,23 @@ const accountNavigate = async () => {
     }
   };
 
+  const myStoreFunction = async (API, store) => {
+    try {
+      if (accessedToken) {
+        const response = await axiosInstance.get(API);
+        console.log(response.data);
+        await localStorage.setItem(store, JSON.stringify(response.data));
+        navigate(`/mystore/${accessedToken.id}`);
+      } else {
+        navigate('/signin');
+      }
+    } catch (error) {
+      console.error('Error navigating to Your Account:', error);
+    }
+  };
+
+  
+
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
@@ -293,7 +310,17 @@ const accountNavigate = async () => {
             </a>
           </li>
           
-
+          <li>
+            <a
+              className='dropdown-item'
+              
+              onClick={() => { myStoreFunction(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+                sendYourproducts('Yourproducts')}}
+            >
+              My Store
+            </a>
+          </li>
+          
         </ul>
       </div>
       <div className='col-3'>
