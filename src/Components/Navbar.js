@@ -13,6 +13,8 @@ import { useNavigate } from 'react-router-dom';
 import Select from 'react-select';
 import { universities } from "../Constants/Universities";
 import { Tokenerrormodal } from '../Modals/Forms';
+import { Noticemodal } from './Productmodals';
+
 
 
 
@@ -21,6 +23,7 @@ const Navbar = () => {
   const [prevScrollPos, setPrevScrollPos] = useState(0);
   const [searchValue, setSearchValue] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+  const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
   const university = JSON.parse(localStorage.getItem('universities'));
   const [signin, setSignin] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -329,6 +332,8 @@ const changeSchool = (selectedOption) => {
             <RiAccountPinBoxFill className='mobile-header-react-icons' />
             <span className='text-white text-[8px]'> Account</span>
           </div>
+          {Messagenotice ? <div style={{ position: 'absolute', top: '50%', right: '5%' }}>
+      <Noticemodal/></div> : null}
         </button>
         <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
           <li>
@@ -353,6 +358,8 @@ const changeSchool = (selectedOption) => {
             >
               Messages
             </a>
+            {Messagenotice ? <div style={{ position: 'absolute', top: '20%', right: '15%' }}>
+      <Noticemodal/></div> : null}
           </li>
           <li>
             <a
