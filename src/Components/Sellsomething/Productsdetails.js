@@ -101,7 +101,7 @@ export const Productdropdowns= ()=> {
                 navigate('/signin')
               }, 3000);
             }else {
-        alert('No symbols or letters allowed in Price only Numbers. or check your Network');
+        alert('Connection Problems. Please check your Network');
         console.error('Error creating your product:', error);
       // Handle error as needed
             }
@@ -354,7 +354,6 @@ export const Checkout=()=>{
   const UPLOAD_IMAGES_API_KEY = 'https://campusbuy.onrender.com/uploadproductimage';
   const allDropdowns = useSelector((state) => state.productDropdown.productDropdown);
   // const toggleProductForm = (productToggle)=> dispatch({ type:'TOGGLE_PRODUCT_FORM', productToggle : productToggle })
-  const newProductForm = (newProduct)=> dispatch({ type:'NEW_PRODUCT_FORM', newProduct : newProduct })
 
 
   const [signin, setSignin] = useState(false);
@@ -429,7 +428,7 @@ const closeViewProduct = ()=>{
       const response = await axiosInstance.put(`${UPLOAD_IMAGES_API_KEY}/${productId}`, formData);
   
       console.log("Response:", response.data);
-      newProductForm(response.data);
+      localStorage.setItem('newproduct', JSON.stringify(response.data));
   
       if (response.data) {
          openViewProduct()
