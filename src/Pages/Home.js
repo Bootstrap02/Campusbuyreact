@@ -143,10 +143,10 @@ let tipComponent = null;
   
   return (
     <div className='container mb-[5rem] '>
-     <div className="application">
-        {/* <Helmet>
+    
+     <Helmet>
             <meta charSet="utf-8" />
-            <title>Homepage:Buy and Sell Anything on Campus (Nigeria)</title>
+            <title>Homepage - Campusify</title>
             <link rel="canonical" href="http://campusify.net/home" />
 
             <meta property="og:type" content="website" />
@@ -160,23 +160,9 @@ let tipComponent = null;
             <meta name="twitter:title" content="Campusify - Student Trading Platform" />
             <meta name="twitter:description" content="The biggest student to student online trading platform in Nigeria. Buy and sell anything from your fellow students." />
             <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
-            <meta name="twitter:site" content="@campusify2" />
-            
-            
-        </Helmet> */}
-        <Helmet>
-  {/* Other meta tags */}
-  <meta property="og:url" content="http://campusify.net/home" />
-  <meta property="og:title" content="Campusify: Buy and Sell Anything on Campus (Nigeria)" />
-  <meta
-    property="og:description"
-    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
-  />
-  <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
-  {/* Add other Open Graph meta tags like og:site_name */}
-</Helmet>
-    </div>
-
+            <meta name="twitter:site" content="campusify2" />
+        </Helmet>
+        
     <section className='home-wrapper-1 m-2 p-2 max-lg:hidden'>
       <div className='container-xxl  '>
         <div className='row'>
