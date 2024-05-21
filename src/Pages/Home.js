@@ -143,14 +143,18 @@ let tipComponent = null;
   
   return (
     <div className='container mb-[5rem] '>
-      <div className="application">
+     <div className="application">
             <Helmet>
                 <meta charSet="utf-8" />
-                <title>Homepage</title>
+                <title>Homepage:Buy and Sell Anything on Campus (Nigeria)</title>
                 <link rel="canonical" href="http://campusify.net/home" />
+                <meta
+                name="description"
+                content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery.."
+    />
             </Helmet>
             ...
-        </div>
+        </div> 
     <section className='home-wrapper-1 m-2 p-2 max-lg:hidden'>
       <div className='container-xxl  '>
         <div className='row'>
