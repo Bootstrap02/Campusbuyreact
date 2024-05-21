@@ -67,7 +67,7 @@ export const Callbackmodals = ({ closeCallbackModals, openCallbackSuccessMessage
         if (error.response && error.response.status === 403) {
           navigate('/signin');
         } else {
-          alert('Connection error. Please check your network');
+          alert('Connection error. Please refresh your network');
           console.error('Error sending your Callback:', error);
         }
       }
@@ -170,7 +170,7 @@ export const Messagemodals = ({ closeModals, openSuccessMessage }) => {
             if (error.response.status === 403) {
               navigate('/signin')
               }else {
-          alert('Connection error. Please check your network');
+          alert('Connection error. Please refresh your network');
           console.error('Error sending your message:', error);
         // Handle error as needed
               }
@@ -259,7 +259,7 @@ export const Trendingmessagemodals = ({ closeModals, openSuccessMessage }) => {
             if (error.response.status === 403) {
               navigate('/signin')
               }else {
-                alert('Connection error. Please check your network');
+                alert('Connection error. Please refresh your network');
                 console.error('Error sending your message:', error);
         // Handle error as needed
               }

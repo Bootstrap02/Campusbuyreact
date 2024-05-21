@@ -50,7 +50,7 @@ export const Existingusermodal = ()=> {
 export const Networkerrormodal = ()=> {
        return(   
            <div className="login-modal flex gap-2">
-      <h1 className="text-center text-xl text-green-700"><strong>Connection Problems: </strong>Please check your Network </h1>
+      <h1 className="text-center text-xl text-green-700"><strong>Connection Problems: </strong>Please refresh your network </h1>
     </div>
        )
     

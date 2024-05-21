@@ -181,10 +181,10 @@ const createAccount = async (e) => {
                   closeCreateAccountErrorModal();
                 }, 3000);
               }else {
-                alert('Connection error. Please check your network');
+                alert('Connection error. Please refresh your network');
               }
         }else{
-            alert('Connection error. Please check your network');
+            alert('Connection error. Please refresh your network');
               console.error('Error creating Account:', error);
         }
         
@@ -585,10 +585,10 @@ const Login = async (e) => {
               closeUnauthorizedmodal();
             }, 9000);
           } else {
-            alert('Connection error. Please check your network');
+            alert('Connection error. Please refresh your network');
           }
         } else {
-          alert('Connection error. Please check your network');
+          alert('Connection error. Please refresh your network');
           console.error('Unexpected error:', error);
         }
       }finally {
@@ -811,7 +811,7 @@ const closeUnexistingUserModal = () => {
             }, 3000);
           } else {
             alert({
-              message: 'Connection error. Please check your network',
+              message: 'Connection error. Please refresh your network',
             });
           }
         } catch (error) {
@@ -823,9 +823,9 @@ const closeUnexistingUserModal = () => {
               navigate('/signup');
             }, 4000);
           } else {
-             alert('Connection error. Please check your network');
+             alert('Connection error. Please refresh your network');
           }}else{
-           alert('Connection error. Please check your network');
+           alert('Connection error. Please refresh your network');
           
           console.error('Error resetting your password:', error);
         }}finally {
@@ -1089,11 +1089,11 @@ let tipComponent = null;
                       navigate('/forgotpassword');
                   }, 4000);
               } else {
-                  alert('Connection error. Please check your network');
+                  alert('Connection error. Please refresh your network');
                   console.error(error);
               }
           } else {
-              alert('Connection error. Please check your network');
+              alert('Connection error. Please refresh your network');
               console.error('Error Resetting your Password:', error);
           }
       } finally {

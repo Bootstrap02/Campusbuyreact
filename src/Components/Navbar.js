@@ -213,7 +213,7 @@ const loggedinOrOut = async (API, store) => {
       closeSignin();
       }, 3000);
     }{
-      alert('Connection error. Please check your Network')
+      alert('Connection error. Please refresh your network')
     }
   }
 };
@@ -247,7 +247,7 @@ const myStoreFunction = async (API, store) => {
       closeSignin();
       }, 3000);
     }{
-      alert('Connection error. Please check your Network')
+      alert('Connection error. Please refresh your network')
     }
   }
 };

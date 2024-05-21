@@ -145,6 +145,14 @@ let tipComponent = null;
   
   return (
     <div className='container mb-[5rem] '>
+      <div className="application">
+            <Helmet>
+                <meta charSet="utf-8" />
+                <title>Homepage</title>
+                <link rel="canonical" href="http://campusify.net/home" />
+            </Helmet>
+            ...
+        </div>
     <section className='home-wrapper-1 m-2 p-2 max-lg:hidden'>
       <div className='container-xxl  '>
         <div className='row'>

@@ -157,10 +157,10 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
             alert('User not found. please signin');
           }
           else {
-            alert('Connection error. Please check your network');
+            alert('Connection error. Please refresh your network');
           }
         } else {
-          alert('Connection error. Please check your network');
+          alert('Connection error. Please refresh your network');
           console.error('Unexpected error:', error);
         }
     }finally {

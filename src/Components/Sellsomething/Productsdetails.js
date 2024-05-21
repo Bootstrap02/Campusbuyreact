@@ -101,7 +101,7 @@ export const Productdropdowns= ()=> {
                 navigate('/signin')
               }, 3000);
             }else {
-        alert('Connection Problems. Please check your Network');
+        alert('Connection Problems. Please refresh your network');
         console.error('Error creating your product:', error);
       // Handle error as needed
             }
@@ -434,7 +434,7 @@ const closeViewProduct = ()=>{
          openViewProduct()
          setTimeout(()=>{
           closeViewProduct()
-          navigate(`/newproduct/${response.data.id}/${response.data.title}`)
+          navigate(`/newproduct/${response.data._id}/${response.data.title}`)
         },3000)
       }
     } catch (error) {
@@ -451,7 +451,7 @@ const closeViewProduct = ()=>{
         }
       } else {
         console.error('Unexpected error:', error);
-        alert('WRONG IMAGE FORMAT: only jpg, jpeg,png and svg formats allowed');
+        alert('Connection problems. Please refresh your network');
       }
     } finally {
       closeLoading();
