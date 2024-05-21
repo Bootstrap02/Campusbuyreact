@@ -139,7 +139,7 @@ let tipComponent = null;
   return (
     <div className='' style={mainBG}>
       <div className="application">
-        <Helmet>
+        {/* <Helmet>
             <meta charSet="utf-8" />
             <title>Firstpage:Buy and Sell Anything on Campus (Nigeria)</title>
             <link rel="canonical" href="http://campusify.net/home" />
@@ -157,7 +157,18 @@ let tipComponent = null;
             <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
             <meta name="twitter:site" content="@campusify2" />
             
-        </Helmet>
+        </Helmet> */}
+        <Helmet>
+  {/* Other meta tags */}
+  <meta property="og:url" content="http://campusify.net/home" />
+  <meta property="og:title" content="Campusify: Buy and Sell Anything on Campus (Nigeria)" />
+  <meta
+    property="og:description"
+    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+  />
+  <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+  {/* Add other Open Graph meta tags like og:site_name */}
+</Helmet>
     </div>
 
       <div className='flex  justify-between items-center  p-4 max-lg:hidden'>
