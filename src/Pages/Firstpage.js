@@ -139,23 +139,16 @@ let tipComponent = null;
   return (
     <div className='' style={mainBG}>
       <Helmet>
-            <meta charSet="utf-8" />
-            <title>Homepage - Campusify</title>
-            <link rel="canonical" href="http://campusify.net/home" />
-
-            <meta property="og:type" content="website" />
-            <meta property="og:title" content="Campusify - Student Trading Platform" />
-            <meta property="og:description" content="The biggest student to student online trading platform in Nigeria. Buy and sell anything from your fellow students." />
-            <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
-            <meta property="og:url" content="http://campusify.net/home" />
-            <meta property="og:site_name" content="Campusify" />
-
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content="Campusify - Student Trading Platform" />
-            <meta name="twitter:description" content="The biggest student to student online trading platform in Nigeria. Buy and sell anything from your fellow students." />
-            <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
-            <meta name="twitter:site" content="campusify2" />
-        </Helmet>
+  {/* Other meta tags */}
+  <meta property="og:url" content="http://campusify.net/home" />
+  <meta property="og:title" content="Campusify: Buy and Sell Anything on Campus (Nigeria)" />
+  <meta
+    property="og:description"
+    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+  />
+  <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+  {/* Add other Open Graph meta tags like og:site_name */}
+</Helmet>
 
       <div className='flex  justify-between items-center  p-4 max-lg:hidden'>
       <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
