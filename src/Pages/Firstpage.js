@@ -5,7 +5,7 @@ import { Minifooter } from '../Components/Subheaders';
 import {universities} from '../Constants/Universities';
 import Select from 'react-select';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
-
+import {Helmet} from "react-helmet";
 
 const Firstpage = () => {
 
@@ -138,6 +138,14 @@ let tipComponent = null;
 
   return (
     <div className='' style={mainBG}>
+      <div className="application">
+            <Helmet>
+                <meta charSet="utf-8" />
+                <title>Firstpage</title>
+                <link rel="canonical" href="http://campusify.net" />
+            </Helmet>
+            ...
+        </div>
       <div className='flex  justify-between items-center  p-4 max-lg:hidden'>
       <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}

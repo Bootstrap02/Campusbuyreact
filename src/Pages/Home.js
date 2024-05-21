@@ -4,10 +4,8 @@ import { useSelector, useDispatch } from 'react-redux';
 import axios from 'axios';
 import { Mobilecategories } from '../Components/Mobilecategories.js';
 import { Trendingproductscards, Mobiletrendingproductscards } from '../Components/Productcards.js';
-import {Mobile} from "../Constants/Hardjson.js"; 
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
-import { Pageloader } from '../Modals/Loaders';
-
+import {Helmet} from "react-helmet";
 
 
 const Home = () => { 
