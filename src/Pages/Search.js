@@ -3,7 +3,7 @@ import { useSelector, } from 'react-redux';
 import axios from 'axios';
 import { NavLink, Link, useNavigate, useParams } from 'react-router-dom';
 import {Searchcategories} from '../Components/Mobilecategories.js';
-import { TbCurrencyNaira } from 'react-icons/tb';
+import { Helmet } from 'react-helmet';
 import { Productcard } from '../Components/Productcards.js';
 import Mobilesearch from '../Components/Mobilesearch.js'
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
@@ -98,6 +98,17 @@ console.log(title)
   // const {category} = props;
   return (
     <div className='w-[100%]'>
+      <Helmet>
+  {/* Other meta tags */}
+  <meta property="og:url" content="https://campusify.net/home" />
+  <meta property="og:title" content="Search: Find any product on Campusify" />
+  <meta
+    property="og:description"
+    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+  />
+  <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+  {/* Add other Open Graph meta tags like og:site_name */}
+</Helmet>
       <div className='w-[100%] flex flex-col gap-2 max-lg:hidden'>
       <div style={{zIndex:"5000"}} className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}

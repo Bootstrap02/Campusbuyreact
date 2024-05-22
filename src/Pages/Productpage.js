@@ -5,7 +5,7 @@ import images from '../Constants/images';
 import axios from 'axios';
 import { Callbackmodals, Messagemodals, Trendingmessagemodals } from '../Components/Productmodals';
 import { Mobileproductpage, Mobiletrendingproductpage } from '../Components/Mobileproductpage';
-// import Promoproducts from '../Components/Promoproducts';
+import {Helmet} from 'react-helmet';
 import { Trendingproductscards } from '../Components/Productcards';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import { MdCancel } from 'react-icons/md';
@@ -145,6 +145,17 @@ export const Trendingproductpage = () => {
 
   return (
     <div className="container my-6">
+      <Helmet>
+  {/* Other meta tags */}
+  <meta property="og:url" content="https://campusify.net/home" />
+  <meta property="og:title" content="Products: Buy and Sell Anything on Campus (Nigeria)" />
+  <meta
+    property="og:description"
+    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+  />
+  <meta property="og:image" content={productState.images[0]} />
+  {/* Add other Open Graph meta tags like og:site_name */}
+</Helmet>
       <div className="row max-lg:hidden">
       
 
@@ -461,6 +472,17 @@ export const Productpage = () => {
 
   return (
     <div className="container my-6">
+      <Helmet>
+  {/* Other meta tags */}
+  <meta property="og:url" content="https://campusify.net/home" />
+  <meta property="og:title" content="Products: Buy and Sell Anything on Campus (Nigeria)" />
+  <meta
+    property="og:description"
+    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+  />
+  <meta property="og:image" content={productState.images[0]} />
+  {/* Add other Open Graph meta tags like og:site_name */}
+</Helmet>
       <div className="row max-lg:hidden">
       
 

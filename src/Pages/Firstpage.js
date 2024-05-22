@@ -189,7 +189,7 @@ let tipComponent = null;
 </NavLink></div>
         <div className='m-4 mt-[2rem] flex flex-col gap-4 '>
           <span style={{fontFamily:"merriweather"}} className='text-4xl text-bold text-white'>
-            please select your university, polytechnic, or college of education and enter campusify.
+            please select your country, state, or local government of origin and enter campusify.
           </span>
           <p className='text-xl text-white'>
             the most reliable platform for university, polytechnic, monotechnic, and all tertiary institutions campus trading
