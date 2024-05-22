@@ -140,7 +140,7 @@ let tipComponent = null;
     <div className='' style={mainBG}>
       <Helmet>
   {/* Other meta tags */}
-  <meta property="og:url" content="https://campusify.net/home" />
+  <meta property="og:url" content="https://campusify.net/" />
   <meta property="og:title" content="Campusify: Buy and Sell Anything on Campus (Nigeria)" />
   <meta
     property="og:description"

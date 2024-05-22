@@ -213,7 +213,7 @@ return(
 <div className='w-[100%] mb-[4rem]'>
 <Helmet>
   {/* Other meta tags */}
-  <meta property="og:url" content="https://campusify.net/home" />
+  <meta property="og:url" content="https://campusify.net/signup" />
   <meta property="og:title" content="Homepage: Buy and Sell Anything on Campus (Nigeria)" />
   <meta
     property="og:description"
@@ -225,7 +225,7 @@ return(
     <meta property="og:title" content="Campusify" />
     <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
     <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
-    <meta property="og:url" content="https://campusify.net/" />
+    <meta property="og:url" content="https://campusify.net/signup" />
     <meta property="og:type" content="website" />
 
     
@@ -627,7 +627,7 @@ const Login = async (e) => {
     <div className='w-[100%]'>
       <Helmet>
   {/* Other meta tags */}
-  <meta property="og:url" content="https://campusify.net/home" />
+  <meta property="og:url" content="https://campusify.net/signin" />
   <meta property="og:title" content="Homepage: Buy and Sell Anything on Campus (Nigeria)" />
   <meta
     property="og:description"
@@ -639,7 +639,7 @@ const Login = async (e) => {
     <meta property="og:title" content="Campusify" />
     <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
     <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
-    <meta property="og:url" content="https://campusify.net/" />
+    <meta property="og:url" content="https://campusify.net/signin" />
     <meta property="og:type" content="website" />
 
     
@@ -890,7 +890,7 @@ const closeUnexistingUserModal = () => {
     <div className='w-[100%]'>
       <Helmet>
   {/* Other meta tags */}
-  <meta property="og:url" content="https://campusify.net/home" />
+  <meta property="og:url" content="https://campusify.net/forgotpassword" />
   <meta property="og:title" content="Homepage: Buy and Sell Anything on Campus (Nigeria)" />
   <meta
     property="og:description"
@@ -902,7 +902,7 @@ const closeUnexistingUserModal = () => {
     <meta property="og:title" content="Campusify" />
     <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
     <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
-    <meta property="og:url" content="https://campusify.net/" />
+    <meta property="og:url" content="https://campusify.net/forgotpassword" />
     <meta property="og:type" content="website" />
 
     
@@ -1180,7 +1180,7 @@ let tipComponent = null;
         <div className='w-[100%]'>
           <Helmet>
   {/* Other meta tags */}
-  <meta property="og:url" content="https://campusify.net/home" />
+  <meta property="og:url" content="https://campusify.net/resetpassword" />
   <meta property="og:title" content="Homepage: Buy and Sell Anything on Campus (Nigeria)" />
   <meta
     property="og:description"
@@ -1192,7 +1192,7 @@ let tipComponent = null;
     <meta property="og:title" content="Campusify" />
     <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
     <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
-    <meta property="og:url" content="https://campusify.net/" />
+    <meta property="og:url" content="https://campusify.net/resetpassword" />
     <meta property="og:type" content="website" />
 
     
