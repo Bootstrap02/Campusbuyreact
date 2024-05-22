@@ -214,7 +214,7 @@ return(
 <Helmet>
   {/* Other meta tags */}
   <meta property="og:url" content="https://campusify.net/signup" />
-  <meta property="og:title" content="Homepage: Buy and Sell Anything on Campus (Nigeria)" />
+  <meta property="og:title" content="Signup: Join the student market on campus  " />
   <meta
     property="og:description"
     content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
@@ -628,7 +628,7 @@ const Login = async (e) => {
       <Helmet>
   {/* Other meta tags */}
   <meta property="og:url" content="https://campusify.net/signin" />
-  <meta property="og:title" content="Homepage: Buy and Sell Anything on Campus (Nigeria)" />
+  <meta property="og:title" content="Signin: Join the student market on campus" />
   <meta
     property="og:description"
     content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
@@ -891,7 +891,7 @@ const closeUnexistingUserModal = () => {
       <Helmet>
   {/* Other meta tags */}
   <meta property="og:url" content="https://campusify.net/forgotpassword" />
-  <meta property="og:title" content="Homepage: Buy and Sell Anything on Campus (Nigeria)" />
+  <meta property="og:title" content="Forgot Password: Retrieve your password" />
   <meta
     property="og:description"
     content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
@@ -1181,7 +1181,7 @@ let tipComponent = null;
           <Helmet>
   {/* Other meta tags */}
   <meta property="og:url" content="https://campusify.net/resetpassword" />
-  <meta property="og:title" content="Homepage: Buy and Sell Anything on Campus (Nigeria)" />
+  <meta property="og:title" content="Reset Password: Retrieve your password" />
   <meta
     property="og:description"
     content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
