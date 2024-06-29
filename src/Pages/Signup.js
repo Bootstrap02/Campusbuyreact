@@ -7,7 +7,7 @@ import {Firstheader} from '../Components/Subheaders';
 import { universities, states } from '../Constants/Universities';
 import {Minifooter} from '../Components/Subheaders';
 import { ColorRing  } from 'react-loader-spinner';
-import Loading from 'react-loading';
+import {Helmet} from 'react-helmet';
 import { MdOutlineVisibility } from "react-icons/md";
 import { MdOutlineVisibilityOff } from "react-icons/md";
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
@@ -23,6 +23,7 @@ const [createAccountModals, setCreateAccountModals] = useState(false);
 const [createAccountErrorModals, setCreateAccountErrorModals] = useState(false);
 const [loading, setLoading] = useState(false); // Add loading state
 const CREATE_USER_API_KEY = 'https://campusbuy.onrender.com/createuser';
+
 
 const openCreateAccountModal = () => {
     setCreateAccountModals(true);
@@ -210,6 +211,30 @@ console.log(localStorage.getItem('userData'))
 
 return(
 <div className='w-[100%] mb-[4rem]'>
+<Helmet>
+  {/* Other meta tags */}
+  <meta property="og:url" content="https://campusify.net/signup" />
+  <meta property="og:title" content="Signup: Join the student market on campus  " />
+  <meta
+    property="og:description"
+    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+  />
+  <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+  {/* Add other Open Graph meta tags like og:site_name */}
+
+    <meta property="og:title" content="Campusify" />
+    <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    <meta property="og:url" content="https://campusify.net/signup" />
+    <meta property="og:type" content="website" />
+
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Campusify" />
+    <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    </Helmet>
+
 <div className='max-lg:hidden'>
 <div className='text-black mt-3  '><Firstheader/></div>
 <div className='flex justify-between items-center p-2'>
@@ -592,6 +617,29 @@ const Login = async (e) => {
 
    return(
     <div className='w-[100%]'>
+      <Helmet>
+  {/* Other meta tags */}
+  <meta property="og:url" content="https://campusify.net/signin" />
+  <meta property="og:title" content="Signin: Join the student market on campus" />
+  <meta
+    property="og:description"
+    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+  />
+  <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+  {/* Add other Open Graph meta tags like og:site_name */}
+
+    <meta property="og:title" content="Campusify" />
+    <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    <meta property="og:url" content="https://campusify.net/signin" />
+    <meta property="og:type" content="website" />
+
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Campusify" />
+    <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    </Helmet>
         <div className='max-lg:hidden'>
         <div className='text-black mt-3 '><Firstheader/></div>
         <div className='flex justify-between items-center p-2'>
@@ -832,6 +880,29 @@ const closeUnexistingUserModal = () => {
 
     return(
     <div className='w-[100%]'>
+      <Helmet>
+  {/* Other meta tags */}
+  <meta property="og:url" content="https://campusify.net/forgotpassword" />
+  <meta property="og:title" content="Forgot Password: Retrieve your password" />
+  <meta
+    property="og:description"
+    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+  />
+  <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+  {/* Add other Open Graph meta tags like og:site_name */}
+
+    <meta property="og:title" content="Campusify" />
+    <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    <meta property="og:url" content="https://campusify.net/forgotpassword" />
+    <meta property="og:type" content="website" />
+
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Campusify" />
+    <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    </Helmet>
         <div className='max-lg:hidden'>
         <div className='text-black mt-3 '><Firstheader/></div>
         <div className='flex justify-between items-center p-2'>
@@ -1099,6 +1170,29 @@ let tipComponent = null;
     
        return(
         <div className='w-[100%]'>
+          <Helmet>
+  {/* Other meta tags */}
+  <meta property="og:url" content="https://campusify.net/resetpassword" />
+  <meta property="og:title" content="Reset Password: Retrieve your password" />
+  <meta
+    property="og:description"
+    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+  />
+  <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+  {/* Add other Open Graph meta tags like og:site_name */}
+
+    <meta property="og:title" content="Campusify" />
+    <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    <meta property="og:url" content="https://campusify.net/resetpassword" />
+    <meta property="og:type" content="website" />
+
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Campusify" />
+    <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    </Helmet>
             <div className='max-lg:hidden'>
             <div className='text-black mt-3 '><Firstheader/></div>
             <div className='flex justify-between items-center p-2'>
