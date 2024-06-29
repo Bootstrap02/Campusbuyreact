@@ -245,7 +245,6 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
       <input type='text' placeholder='Lastname' name='lastname' className='p-2 m-2  border border-gray-400'/>
       <input type='text' placeholder='Email address' name='email' className='p-2 m-2  border border-gray-400'/>
       <input type='text' placeholder='Main Phone Number' name='mobile' className='p-2 m-2  border border-gray-400'/>
-      <input type='text' placeholder='Second Phone Number' name='mobile2' className='p-2 m-2  border border-gray-400'/>
       <input type='text' name='password' placeholder='Password' className='p-2 m-2  w-full inline-block border border-gray-400'/>
       <div className='flex justify-between'>
       <div className="w-[100%]">
@@ -345,7 +344,6 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
       <input type='text' placeholder='Lastname' name='lastname' className='p-2   border border-gray-400'/>
       <input type='text' placeholder='Email address' name='email' className='p-2   border border-gray-400'/>
       <input type='text' placeholder='Main Phone Number' name='mobile' className='p-2   border border-gray-400'/>
-      <input type='text' placeholder='Second Phone Number' name='mobile2' className='p-2   border border-gray-400'/>
       <input type='text' name='password' placeholder='Password' className='p-2   w-full inline-block border border-gray-400'/>
       <div>
       <div className="w-[100%]">

@@ -130,7 +130,7 @@ const createAccount = async (e) => {
     try {
       openLoading(); // Set loading to true when starting the request
       // Check if any required field is empty
-      const requiredFields = ['firstname', 'lastname', 'email', 'password', 'mobile', 'mobile2', 'university', 'sex', 'address'];
+      const requiredFields = ['firstname', 'lastname', 'email', 'password', 'mobile', 'university', 'sex', 'address'];
       const formData = new FormData(e.target);
       let hasEmptyField = false;
   
@@ -256,10 +256,6 @@ return(
     <input type='text' name='mobile' className='p-2 w-[60%] border border-gray-400' required placeholder='Phone Number'/>
   </div>
   <div className='flex justify-between'>
-    <label htmlFor='Phone Number 2'> Phone Number 2</label>
-    <input type='text' name='mobile2' className='p-2 w-[60%] border border-gray-400' required placeholder='Phone Number2'/>
-  </div>
-  <div className='flex justify-between'>
     <div className="w-[100%]">
       <Select
         name='university'
@@ -351,10 +347,6 @@ return(
     <div className='flex justify-between'>
         <label htmlFor='Phone Number'> Phone Number</label>
         <input type='text' name='mobile' className='p-2 w-[60%] border border-gray-400' required='true' placeholder='Phone Number'/>
-    </div>
-    <div className='flex justify-between'>
-        <label htmlFor='Phone Number 2'> Phone Number 2</label>
-        <input type='text' name='mobile2' className='p-2 w-[60%] border border-gray-400' required='true' placeholder='Phone Number2'/>
     </div>
     <div>
       <div className="w-[100%]">
