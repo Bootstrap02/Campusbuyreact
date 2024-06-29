@@ -30,8 +30,9 @@ export const Mobileproductpage = () => {
     const Reload = async()=> {
       const response = await axios.get(GET_PRODUCT_API_KEY);
       console.log(response.data);
-        await localStorage.setItem('mainproduct', JSON.stringify(response.data));
-        navigate(`/productpage/${id}/${title}`)
+      await localStorage.setItem('mainproduct', JSON.stringify(response.data));
+      await localStorage.setItem('sellerproduct', JSON.stringify(response.data));
+      navigate(`/productpage/${id}/${title}`)
     }
     Reload()
   },[]);
@@ -530,8 +531,8 @@ const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
     const Reload = async()=> {
       const response = await axios.get(GET_PRODUCT_API_KEY);
       console.log(response.data);
-        await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-        navigate(`/productpage/${id}/${title}`)
+      await localStorage.setItem('fullproduct', JSON.stringify(response.data));
+      await localStorage.setItem('sellerproduct', JSON.stringify(response.data));
     }
     Reload()
   },[]);

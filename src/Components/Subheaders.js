@@ -1,45 +1,519 @@
 import React, { useEffect, useState } from 'react';
-import {NavLink, Link, useNavigate} from 'react-router-dom';
+import axios from "axios";
+import { useDispatch } from 'react-redux';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { RiAccountPinBoxFill } from "react-icons/ri";
 import { IoMdNotifications } from "react-icons/io";
+import { FaHeart } from "react-icons/fa";
+import { MdCancel } from "react-icons/md";
+import { IoMdCloudDone } from "react-icons/io";
+import Select from 'react-select';
+import Navbar from './Navbar';
+import Loading from 'react-loading';
+import { universities } from '../Constants/Universities';
+import { Tokenerrormodal } from '../Modals/Forms';
+import { Noticemodal } from './Productmodals';
+import { IoIosAdd } from "react-icons/io";
 import { MdHome } from "react-icons/md";
 import { MdAddIcCall } from "react-icons/md";
 import { BsFillQuestionCircleFill } from "react-icons/bs";
 import { TbWorld } from "react-icons/tb";
-import {Postproduct} from './Postproduct'
 import {BsSearch} from 'react-icons/bs';
-import axios from 'axios';
-import { useDispatch } from 'react-redux';
-import { MdCancel } from "react-icons/md";
-import { IoMdCloudDone } from "react-icons/io";
 
-import { FaHeart } from "react-icons/fa";
 
-export const Firstheader = ()=> {
 
-   return(
-    <>
-     <header className='first-header  w-[100%] max-lg:hidden '>
-   
-    <div className='flex justify-center gap-3  '>
-      <div className='mx-2 '>
-        <NavLink to='/home'><span>Home</span></NavLink>
+
+
+export const Secondheader = () => {
+  const [scrollDirection, setScrollDirection] = useState('up');
+const [prevScrollPos, setPrevScrollPos] = useState(0);
+const [signin, setSignin] = useState(false);
+const [loading, setLoading] = useState(false);
+const [searchValue, setSearchValue] = useState('');
+const navigate = useNavigate();
+const dispatch = useDispatch();
+// Move the declaration of 'university' above its usage
+const accessedToken = JSON.parse(localStorage.getItem('userData'));
+const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
+
+ 
+  const openSignin = ()=>{
+    setSignin(true)
+  }
+  const closeSignin = ()=>{
+    setSignin(false)
+  }
+  const openLoading = ()=>{
+    setLoading(true)
+  }
+  const closeLoading = ()=>{
+    setLoading(false)
+  }
+
+let university = JSON.parse(localStorage.getItem("universities"));
+
+  if (!university) {
+      university = {
+          label: "University of Benin, Benin-city",
+          value: "University of Benin, Benin-city"
+      };
+      localStorage.setItem("universities", JSON.stringify(university));
+  }
+  
+  console.log(university);
+
+
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+  
+const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
+const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
+const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
+const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
+  
+  
+
+
+  const handleScroll = () => {
+    const currentScrollPos = document.documentElement.scrollTop;
+
+    if (currentScrollPos > prevScrollPos) {
+      setScrollDirection('down');
+    } else {
+      setScrollDirection('up');
+    }
+
+    setPrevScrollPos(currentScrollPos);
+  };
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [prevScrollPos]);
+
+
+  const postProduct =async ()=> {
+    if(accessedToken){
+      navigate('/createproductpage')
+    }else{
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }
+
+  }
+
+  const handleSearchChange = (e) => {
+    setSearchValue(e.target.value);
+  };
+
+  const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+  const moveForward = async (e) => {
+    e.preventDefault();
+    const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    try {
+      if(!searchValue){
+        navigate("#")
+      }else{
+        openLoading()
+        const response = await axios.get(SEARCH_API_KEY);
+        if(response.data){
+          closeLoading()
+        }
+        await sendSearchKeyword(searchValue);
+        console.log(SEARCH_API_KEY)
+        console.log(response.data);
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+        navigate(`/search/${university.value}/${searchValue}`)
+      };
+      
+    } catch (error) {
+      closeLoading()
+      console.error('Error moving forward:', error);
+      alert("No product found!")
+    }
+  };
+ 
+ 
+
+   const Signout= async() => {
+    try{
+     await localStorage.removeItem('userData');
+     await localStorage.removeItem('wishlistcard');
+     await localStorage.removeItem('notificationscard');
+     await localStorage.removeItem('yourproductscard');
+     await localStorage.removeItem('conversationscard');
+     await localStorage.removeItem('newmessage');
+     await localStorage.removeItem('callbackcard');
+     await localStorage.removeItem('usercard');
+     
+      navigate('/');
+}catch (error){
+      console.error('Error signing out Account:', error);
+    }
+    
+  }
+
+  const loginOrOut = () =>{
+    if(accessedToken){
+      Signout();
+  }else{
+    navigate('/signin')
+  }
+}
+
+
+
+const loggedinOrOut = async (API, store) => {
+  try {
+    if (accessedToken) {
+      const response = await axiosInstance.get(API);
+      console.log(response.data);
+      await localStorage.setItem(store, JSON.stringify(response.data));
+      
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }
+  } catch (error) {
+    console.error('Error navigating to Your Account:', error);
+    if (error.response && error.response.status === 403) {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }else{
+      alert('Connection error. Please refresh your network')
+    }
+  }
+};
+
+const myStoreFunction = async (API, store) => {
+  try {
+    if (accessedToken) {
+      const response = await axiosInstance.get(API);
+      console.log(response.data);
+      await localStorage.setItem(store, JSON.stringify(response.data));
+      
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mystore/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }
+  } catch (error) {
+    console.error('Error navigating to Your Account:', error);
+    if (error.response && error.response.status === 403) {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }{
+      alert('Connection error. Please refresh your network')
+    }
+  }
+};
+
+
+const accountNavigate = async () => {
+  try {
+    if (accessedToken) {
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      navigate('/signin');
+    }
+  } catch (error) {
+    console.error('Error navigating to Your Account:', error);
+  }
+};
+
+
+ const [selectedOption, setSelectedOption] = useState(null);
+
+useEffect(() => {
+  if (selectedOption) {
+    trendingProducts();
+  }
+}, [selectedOption]);
+
+const trendingProducts = async () => {
+  try {
+    const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+
+    const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+    
+    if (response.data) {
+      localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+       window.location.reload(); // Reload the page after updating localStorage
+    }
+  } catch (error) {
+    if (error.response && error.response.status === 404) {
+      localStorage.removeItem('trendingproducts');
+      console.log('Trending products not found. Local storage cleared.');
+    } else {
+      console.error('Error fetching trending products:', error);
+    }
+  }
+};
+
+const changeSchool = (selectedOption) => {
+  if (selectedOption) {
+    setSelectedOption(selectedOption);
+    localStorage.setItem("universities", JSON.stringify(selectedOption));
+  } else {
+    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+  }
+};
+
+const customStyles = {
+  placeholder: (provided) => ({
+    ...provided,
+    color: '#FEBD69',
+    fontWeight: 'bold',
+  }),
+  control: (provided) => ({
+    ...provided,
+    borderColor: 'black',
+    borderWidth: 2,
+    borderRadius: '0.375rem', // rounded-md equivalent
+  }),
+};
+  const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendMessages = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+
+  
+  
+  return (
+    <div className='w-[100%] header-top-strip max-lg:hidden'>
+    <header>
+      <div className='container-xxl'>
+        <div className='flex justify-between items-center py-2'>
+            <button onClick={postProduct} className ='flex gap-1 text-[10px] text-[#FEBD69] text-bold justify-center items-center bg-[#0C0908] p-1.5 rounded-md sell-something-button'>
+            <span>Sell on Campus</span> <IoIosAdd className='header-react-icons-add' /></button>
+            <div className=' text-bold  w-[60%]'>
+        <form onSubmit={moveForward} className='flex items-center justify-center w-full' >
+          <input
+            type='text'
+            className='  sell-something-button w-full px-[1rem] py-[0.6rem]  '
+            placeholder='Search for Product here...'
+            aria-label='Search for Product here...'
+            aria-describedby='basic-addon2'
+            value={searchValue}
+            onChange={handleSearchChange}
+          />
+          <button type="submit" className=' px-[1rem] py-[0.7rem] sell-something-button bg-[#0C0908]' id='basic-addon2' disabled={!searchValue}>
+            <BsSearch className='header-react-icons-add' />
+          </button>
+        </form>
+          </div>
+          <div className='col-md-3 search-for-schools '>
+          <div className="search-container flex w-[100%]">
+          <Select
+  className='w-[100%] rounded-md border-2 border-[#424242]'
+  value={selectedOption? selectedOption : university.value}
+  onChange={changeSchool}
+  options={universities.map((university) => ({
+    value: university.title,
+    label: university.title,
+  }))}
+  placeholder={selectedOption? selectedOption : university.value}
+    isClearable 
+    styles={customStyles}
+/>
+
+</div>
+          </div>
+        </div>
       </div>
-      <div className='mx-2 '>
-        <NavLink to='/about'><span>About us</span></NavLink>
+    </header>
+    <header className={`second-header-upper w-[100%] pt-2 pb-1 text-[12px] max-lg:hidden ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
+      <div className='flex justify-between items-center px-4'>
+        <div>
+          <Link to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={40} alt='logo'/></Link>
+        </div>
+        <div className='flex justify-center gap-[1.5rem]'>
+      <div>
+        <NavLink to='/'><span  className=' text-white'>Home</span></NavLink>
       </div>
-      <div className='mx-2 '>
-        <NavLink to='/contact'><span>Contact</span></NavLink>
+      <div>
+        <NavLink to='/about'><span  className=' text-white'>About us</span></NavLink>
       </div>
-      <div className='mx-2 '>
-        <NavLink to='/faqs'><span>FAQs</span></NavLink>
+      <div>
+        <NavLink to='/contact'><span  className=' text-white'>Contact</span></NavLink>
+      </div>
+      <div>
+        <NavLink to='/faqs'><span  className=' text-white'>FAQs</span></NavLink>
       </div>
     </div>
-  
-   </header> 
-    </>
-   )
+   <div className='flex justify-center items-center gap-[1.5rem]'>
+   <div className='col-3'>
+       <a
+           className=' flex justify-center items-center'
+            onClick={() =>{ loggedinOrOut(GET_NOTIFICATIONS_API_KEY, "notificationscard")
+             sendNotifications('Notifications')
+            }}
+            >
+           <IoMdNotifications className='header-react-icons' />
+         </a>
+       </div>
+       <div className= 'dropdown mt-[-0.38rem]'>
+        <button
+          className=' btn btn-secondary dropdown-toggle  dropdown-toggle-no-caret border-none'
+          type='button'
+          id='dropdownMenuButton1'
+          data-bs-toggle='dropdown'
+          aria-expanded='false'
+        >
+          <div className='flex  flex-col gap-1 justify-center items-center'>
+            <RiAccountPinBoxFill className='mobile-header-react-icons' />
+          </div>
+          {Messagenotice ? <div style={{ position: 'absolute', bottom: '50%', right: '5%' }}>
+      <Noticemodal/></div> : null}
+        </button>
+        <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
+          <li>
+            <a
+              className='dropdown-item text-[12px]'
+              
+              onClick={() => {
+                accountNavigate();
+                sendAccount('Account');
+                console.log('Clicked Account');
+              }}
+              >
+              Account
+            </a>
+          </li>
+          <li>
+            <a
+              className='dropdown-item text-[12px]'
+              
+              onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, "conversationscard") 
+              sendMessages('Messages')}}
+            >
+              Messages
+            </a>
+            {Messagenotice ? <div style={{ position: 'absolute', top: '20%', right: '15%' }}>
+      <Noticemodal/></div> : null}
+          </li>
+          <li>
+            <a
+              className='dropdown-item text-[12px]'
+              
+              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+              sendYourproducts('Yourproducts')}}
+            >
+              Your Products
+            </a>
+          </li>
+          <li>
+            <a
+              className='dropdown-item text-[12px]'
+              
+              onClick={() => {  loggedinOrOut(GET_CALLBACK_API_KEY, "callbackcard") 
+              sendCallbacks('Callbacks')}}
+            >
+              Callbacks
+            </a>
+          </li>
+          <li>
+            <a
+              className='dropdown-item text-[12px]'
+              
+              onClick={() => {  loggedinOrOut(GET_WISHLIST_API_KEY, "wishlistcard") 
+            sendWishlist('Wishlist')}}
+            >
+            Wishlist
+            </a>
+          </li>
+          
+          <li>
+            <a
+              className='dropdown-item text-[12px]'
+              
+              onClick={() => { myStoreFunction(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+                sendYourproducts('Yourproducts')}}
+            >
+              My Store
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+            
+      <div>
+      <a onClick={loginOrOut} className='dropdown-item py-2 p-3 rounded-[40px] bg-[#FEBD69] text-bold '>
+             {accessedToken ? 'Sign Out' : 'Sign In'}
+         </a>
+       </div>
+      </div>
+      </div>
+      </header>
+    
+   <header className='header-mobile w-[100%] hidden max-lg:block'>
+    <Navbar/>
+    </header>  
+    {signin && <div className='  border p-4'><Tokenerrormodal/></div>}
+    <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={40} width={40} />
+    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
+  </div>}
+</div>
+    
+    </div>
+  )
 }
+
 
 export const Miniheader = ()=> {
    
@@ -151,13 +625,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
    
 
 
-  const loginOrOut = () =>{
-    if(accessedToken){
-      Signout();
-  }else{
-    navigate('/signin')
-  }
-}
+  
 
 
 const accountNavigate = async () => {
@@ -220,163 +688,45 @@ const accountNavigate = async () => {
    
   return(
     <div className='container'>
-    <header className=' w-[100%] mini-header-upper py-3 max-lg:hidden '>
-<div className=''>
-  <div className='row justify-between'>
-    <div className='col-2'>
-      <Link to="/"><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></Link>
-    </div>
-    <div className='col-4'>
-    <form onSubmit={moveForward} className='input-group mb-3'>
-          <input
-            type='text'
-            className='form-control py-2'
-            placeholder='Search for Product here...'
-            aria-label='Search for Product here...'
-            aria-describedby='basic-addon2'
-            value={searchValue}
-            onChange={handleSearchChange}
-          />
-          <button type="submit" className='input-group-text p-3' id='basic-addon2' disabled={!searchValue}>
-            <BsSearch className='fs-6' />
-          </button>
-        </form>
-</div>
+    <header className='w-[100%] header-top-strip  max-lg:hidden'>
+      <div className='container-xxl'>
+        <div className='flex justify-between items-center py-2'>
+          <div className='flex text-[10px] text-[#FEBD69] text-bold gap-[2rem] mx-[1.5rem] items-center '>
+            <button onClick={postProduct} className ='flex gap-1 justify-center items-center bg-black p-1.5 rounded-md sell-something-button'>
+            <span>Sell on Campus</span> <IoIosAdd className='header-react-icons-add' /></button>
+            <div className=' text-center'>
+            <NavLink to= "">
+            <span>Logistics</span></NavLink>
+          </div>
+          <div className=' text-center'>
+            <NavLink to='/'>
+              <span>  Excro Payment</span></NavLink>
+          </div>
+          <div className=' text-center'>
+            <NavLink to='/'>
+             <span>  Premium Services</span></NavLink>
+          </div>
+          </div>
+          <div className='col-md-3 search-for-schools '>
+          {/* <div className="search-container flex w-[100%]">
+          <Select
+  className='w-[100%] rounded-md border-2 border-black'
+  value={selectedOption? selectedOption : university.value}
+  onChange={changeSchool}
+  options={universities.map((university) => ({
+    value: university.title,
+    label: university.title,
+  }))}
+  placeholder={selectedOption? selectedOption : university.value}
+    isClearable 
+    styles={customStyles}
+/>
 
-
-<div className='col-6'>
-          <div className='row '>
-
-          <div className='col-3 dropdown'>
-          <button
-    className='btn btn-secondary dropdown-toggle p-1'
-    type='button'
-    id='dropdownMenuButton1'
-    data-bs-toggle='dropdown'
-    aria-expanded='false'
-  >
-    <div className='flex gap-2 justify-center items-center'>
-      <RiAccountPinBoxFill className='header-react-icons' />
-      <span className='text-white'> Account</span>
-    </div>
-  </button>
-  <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
-          <li>
-            <a
-              className='dropdown-item'
-              
-              onClick={() => {
-                accountNavigate();
-                sendAccount('Account');
-                console.log('Clicked Account');
-              }}
-              >
-              Account
-            </a>
-          </li>
-          <li>
-            <a
-              className='dropdown-item'
-              
-              onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, "conversationscard") 
-                sendMessages('Messages')}}
-            >
-              Messages
-            </a>
-          </li>
-          <li>
-            <a
-              className='dropdown-item'
-              
-              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
-                sendYourproducts('Yourproducts')}}
-            >
-              Your Products
-            </a>
-          </li>
-          <li>
-            <a
-              className='dropdown-item'
-              
-              onClick={() => {  loggedinOrOut(GET_CALLBACK_API_KEY, "callbackcard") 
-                sendCallbacks('Callbacks')}}
-            >
-              Callbacks
-            </a>
-          </li>
-          <li>
-            <a onClick={loginOrOut} className='dropdown-item'>
-             {accessedToken ? 'Sign Out' : 'Sign Up/Sign In'}
-            </a>
-          </li>
-          
-          <li>
-            <a
-              className='dropdown-item'
-              
-              onClick={() => { myStoreFunction(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
-                sendYourproducts('Yourproducts')}}
-            >
-              My Store
-            </a>
-          </li>
-          
-        </ul>
-      </div>
-      <div className='col-3'>
-        <a
-          
-          className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'
-          onClick={() => {  loggedinOrOut(GET_WISHLIST_API_KEY, "wishlistcard") 
-            sendWishlist('Wishlist')}}
-        >
-          <FaHeart className='header-react-icons' />
-          <span className=' text-white'> Wishlist</span>
-        </a>
-      </div>
-      <div className='col-3'>
-        <a
-          
-          className='bg-secondary p-1 flex gap-2 justify-center items-center'
-           onClick={() =>{ loggedinOrOut(GET_NOTIFICATIONS_API_KEY, "notificationscard")
-            sendNotifications('Notifications')
-           }}
-         
-        >
-          <IoMdNotifications className='header-react-icons' />
-          <span className=' text-white'> Notification</span>
-        </a>
-      </div>
-      <div className='col-3'>
-        <a>
-          <button className='p-2 sell-product-btn btn-warning text-black' onClick={postProduct}>Sell Something</button>
-        </a>
-      </div>
-            
-      
+</div> */}
           </div>
         </div>
-  </div>
-</div>
-</header>
-<header className='mini-header-bottom py-3  mb-[6rem] max-lg:hidden'>
-<div className=''>
-<div className='row justify-content-center'>
-  <div className='col-2'>
-    <NavLink to='/home'><span  className=' text-white'>Home</span></NavLink>
-  </div>
-  <div className='col-2'>
-    <NavLink to='/about'><span  className=' text-white'>About us</span></NavLink>
-  </div>
-  <div className='col-2'>
-    <NavLink to='/contact'><span  className=' text-white'>Contact</span></NavLink>
-  </div>
-  <div className='col-2'>
-    <NavLink to='/faqs'><span  className=' text-white'>FAQs</span></NavLink>
-  </div>
-</div>
-</div>
-</header> 
+      </div>
+    </header>
 
 </div>
   )
@@ -398,12 +748,275 @@ export const Minifooter= ()=> {
     </footer>
     <footer className='mobile-footer w-[100%] hidden max-lg:block bg-[#232f3e] shadow-md shadow-[#3b4149]'>
     <div className="upper-mobile-links flex gap-2 m-2 p-2 justify-between items-center">
-            <div><NavLink to='/home' className='flex  flex-col gap-1 justify-center items-center'><MdHome className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Home</span></NavLink></div>           
+            <div><NavLink to='/' className='flex  flex-col gap-1 justify-center items-center'><MdHome className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Home</span></NavLink></div>           
             <div><NavLink to='/faqs' className='flex  flex-col gap-1 justify-center items-center'><BsFillQuestionCircleFill  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  FAQs</span></NavLink></div>
             <div><NavLink to='/about' className='flex  flex-col gap-1 justify-center items-center'><TbWorld className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  About</span></NavLink></div>
             <div><NavLink to='/contact' className='flex  flex-col gap-1 justify-center items-center'><MdAddIcCall  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Contact</span></NavLink></div>
             </div>
     </footer>
   </>
+  )
+}
+
+export const Firstheader= ()=> {
+  const dispatch =  useDispatch();
+  const navigate= useNavigate();
+  const [searchValue, setSearchValue] = useState('');
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+
+  
+  let university = JSON.parse(localStorage.getItem("universities"));
+
+  if (!university) {
+      university = {
+          label: "University of Benin, Benin-city",
+          value: "University of Benin, Benin-city"
+      };
+      localStorage.setItem("universities", JSON.stringify(university));
+  }
+  
+  console.log(university);
+
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+  
+const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
+const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
+const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
+const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
+
+
+ 
+
+  const handleSearchChange = (e) => {
+    setSearchValue(e.target.value);
+  };
+
+  const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+
+  const moveForward = async (e) => {
+    e.preventDefault();
+    const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    try {
+      if(!searchValue){
+        navigate("#")
+      }else{
+        const response = await axios.get(SEARCH_API_KEY);
+        await sendSearchKeyword(searchValue);
+        console.log(SEARCH_API_KEY)
+        console.log(response.data);
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+        navigate(`/search/${university.value}/${searchValue}`)
+      };
+      
+    } catch (error) {
+      console.error('Error moving forward:', error);
+      alert("No product found!")
+    }
+  };
+
+  
+
+  const postProduct = ()=> {
+    if(accessedToken){
+      navigate('/createproductpage')
+    }else{
+      navigate('/signin')
+    }
+
+  }
+
+
+   const Signout= async() => {
+    try{
+     await localStorage.removeItem('userData');
+     await localStorage.removeItem('wishlistcard');
+     await localStorage.removeItem('notificationscard');
+     await localStorage.removeItem('yourproductscard');
+     await localStorage.removeItem('conversationscard');
+     await localStorage.removeItem('callbackcard');
+     await localStorage.removeItem('usercard');
+     
+      navigate('/');
+}catch (error){
+      console.error('Error signing out Account:', error);
+    }
+    
+  }
+   
+
+
+  
+
+
+const accountNavigate = async () => {
+  try {
+    if (accessedToken) {
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      navigate('/signin');
+    }
+  } catch (error) {
+    console.error('Error navigating to Your Account:', error);
+  }
+};
+
+
+  const loggedinOrOut = async (API, store) => {
+    try {
+      if (accessedToken) {
+        const response = await axiosInstance.get(API);
+        console.log(response.data);
+        await localStorage.setItem(store, JSON.stringify(response.data));
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        navigate('/signin');
+      }
+    } catch (error) {
+      console.error('Error navigating to Your Account:', error);
+    }
+  };
+
+  const myStoreFunction = async (API, store) => {
+    try {
+      if (accessedToken) {
+        const response = await axiosInstance.get(API);
+        console.log(response.data);
+        await localStorage.setItem(store, JSON.stringify(response.data));
+        navigate(`/mystore/${accessedToken.id}`);
+      } else {
+        navigate('/signin');
+      }
+    } catch (error) {
+      console.error('Error navigating to Your Account:', error);
+    }
+  };
+
+  
+
+  const [selectedOption, setSelectedOption] = useState(null);
+
+useEffect(() => {
+  if (selectedOption) {
+    trendingProducts();
+  }
+}, [selectedOption]);
+
+const trendingProducts = async () => {
+  try {
+    const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+
+    const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+    
+    if (response.data) {
+      localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+       window.location.reload(); // Reload the page after updating localStorage
+    }
+  } catch (error) {
+    if (error.response && error.response.status === 404) {
+      localStorage.removeItem('trendingproducts');
+      console.log('Trending products not found. Local storage cleared.');
+    } else {
+      console.error('Error fetching trending products:', error);
+    }
+  }
+};
+
+const changeSchool = (selectedOption) => {
+  if (selectedOption) {
+    setSelectedOption(selectedOption);
+    localStorage.setItem("universities", JSON.stringify(selectedOption));
+  } else {
+    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+  }
+};
+
+const customStyles = {
+  placeholder: (provided) => ({
+    ...provided,
+    color: '#FEBD69',
+    fontWeight: 'bold',
+  }),
+  control: (provided) => ({
+    ...provided,
+    borderColor: 'black',
+    borderWidth: 2,
+    borderRadius: '0.375rem', // rounded-md equivalent
+  }),
+};
+  const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendMessages = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+
+   
+  return(
+    <header className='w-[100%] header-top-strip  max-lg:hidden'>
+      <div className='container-xxl'>
+        <div className='flex justify-between items-center py-2'>
+          <div className='flex text-[10px] text-[#FEBD69] text-bold gap-[2rem] mx-[1.5rem] items-center '>
+            <button onClick={postProduct} className ='flex gap-1 justify-center items-center bg-black p-1.5 rounded-md sell-something-button'>
+            <span>Sell on Campus</span> <IoIosAdd className='header-react-icons-add' /></button>
+            <div className=' text-center'>
+            <NavLink to= "">
+            <span>Logistics</span></NavLink>
+          </div>
+          <div className=' text-center'>
+            <NavLink to='/'>
+              <span>  Excro Payment</span></NavLink>
+          </div>
+          <div className=' text-center'>
+            <NavLink to='/'>
+             <span>  Premium Services</span></NavLink>
+          </div>
+          </div>
+          <div className='col-md-3 search-for-schools '>
+          <div className="search-container flex w-[100%]">
+          <Select
+  className='w-[100%] rounded-md border-2 border-black'
+  value={selectedOption? selectedOption : university.value}
+  onChange={changeSchool}
+  options={universities.map((university) => ({
+    value: university.title,
+    label: university.title,
+  }))}
+  placeholder={selectedOption? selectedOption : university.value}
+    isClearable 
+    styles={customStyles}
+/>
+
+</div>
+          </div>
+        </div>
+      </div>
+    </header>
   )
 }

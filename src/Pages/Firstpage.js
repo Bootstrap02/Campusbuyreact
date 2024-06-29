@@ -1,15 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 import { Firstheader } from '../Components/Subheaders';
-import { Minifooter } from '../Components/Subheaders';
 import {universities} from '../Constants/Universities';
+import { Tokenerrormodal } from '../Modals/Forms';
 import Select from 'react-select';
+import {BsSearch} from 'react-icons/bs';
+import axios from 'axios';
+import Header from '../Components/Header';
+import Footer from '../Components/Footer';
+import Home from './Home';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 import {Helmet} from "react-helmet";
+import { IoIosAdd } from "react-icons/io";
 
 const Firstpage = () => {
 
   const navigate=useNavigate();
+  const dispatch = useDispatch();
+
   const backgroundImages = [
   'https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png',
 'https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png',
@@ -27,11 +36,65 @@ const Firstpage = () => {
 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425273/Default/Rectangle_303-removebg-preview_rph0lk.png',
 ];
 
+const [loading, setLoading] = useState(false);
+const [searchValue, setSearchValue] = useState('');
+const [selectedOption, setSelectedOption] = useState(null);
+const [randomModelImage, setRandomModelImage] = useState('');
+const [formValid, setFormValid] = useState(false);
+const [signin, setSignin] = useState(false);
+// Move the declaration of 'university' above its usage
+const accessedToken = JSON.parse(localStorage.getItem('userData'));
+ 
+  const openSignin = ()=>{
+    setSignin(true)
+  }
+  const closeSignin = ()=>{
+    setSignin(false)
+  }
+  const openLoading = ()=>{
+    setLoading(true)
+  }
+  const closeLoading = ()=>{
+    setLoading(false)
+  }
 
+let university = JSON.parse(localStorage.getItem("universities"));
 
-  const [randomModelImage, setRandomModelImage] = useState('');
-  const [formValid, setFormValid] = useState(false);
+  if (!university) {
+      university = {
+          label: "University of Benin, Benin-city",
+          value: "University of Benin, Benin-city"
+      };
+      localStorage.setItem("universities", JSON.stringify(university));
+  }
   
+
+const axiosInstance = axios.create({
+  baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+  headers: {
+    'Content-Type': 'application/json',
+    // Other default headers can be added here
+  },
+});
+
+// Function to set JWT token in the headers
+const setAuthToken = (token) => {
+  if (token) {
+    axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+  } else {
+    delete axiosInstance.defaults.headers.common['Authorization'];
+  }
+};
+
+// Use this function to set the token when the user logs in or the token is available
+if (accessedToken && accessedToken.accessToken){
+  setAuthToken(accessedToken.accessToken);
+}  
+// Now, you can use axiosInstance for your requests with the token included in the headers
+
+
+  
+
   useEffect(() => {
     const randomIndex = Math.floor(Math.random() * backgroundImages.length);
     setRandomImage(backgroundImages[randomIndex]);
@@ -39,10 +102,51 @@ const Firstpage = () => {
     const modelIndex = Math.floor(Math.random() * modelImages.length);
     setRandomModelImage(modelImages[modelIndex]);
   }, []);
+
+  const handleSearchChange = (e) => {
+    setSearchValue(e.target.value);
+  };
   
-  const [selectedOption, setSelectedOption] = useState(null);
 
+  const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+  const moveForward = async (e) => {
+    e.preventDefault();
+    const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    try {
+      if(!searchValue){
+        navigate("#")
+      }else{
+        openLoading()
+        const response = await axios.get(SEARCH_API_KEY);
+        if(response.data){
+          closeLoading()
+        }
+        await sendSearchKeyword(searchValue);
+        console.log(SEARCH_API_KEY)
+        console.log(response.data);
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+        navigate(`/search/${university.value}/${searchValue}`)
+      };
+      
+    } catch (error) {
+      closeLoading()
+      console.error('Error moving forward:', error);
+      alert("No product found!")
+    }
+  };
 
+  const postProduct =async ()=> {
+    if(accessedToken){
+      navigate('/createproductpage')
+    }else{
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }
+
+  }
 
   const handleChange = (selectedOption) => {
     setSelectedOption(selectedOption);
@@ -67,7 +171,6 @@ const Firstpage = () => {
 
 
 
-  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
    const Signout= async() => {
     try{
      await localStorage.removeItem('userData');
@@ -137,7 +240,7 @@ let tipComponent = null;
 
 
   return (
-    <div className='' style={mainBG}>
+    <div className='bg-[#222121]' >
       <Helmet>
   {/* Other meta tags */}
   <meta property="og:url" content="https://campusify.net/" />
@@ -160,58 +263,51 @@ let tipComponent = null;
     <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
     </Helmet>
 
+<div style={mainBG}>
+  <Header className='mb-[2rem]'/>
+
       <div className='flex  justify-between items-center  p-4 max-lg:hidden'>
-      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-
-      <div className='flex gap-2 items-center'>
-          <NavLink><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
-       <h2><strong className='text-[#4d56d1] text-xl'>Campusify</strong></h2>
-        </div>
-        <div className='text-white'>
-          <Firstheader />
-        </div>
-        <div><button onClick={loginOrOut} className='text-white text-bold'>{accessedToken ? 'Sign Out' : 'Sign Up/Sign In'}</button></div>
+      
       </div>
-      <div className='flex justify-between items-center max-lg:hidden my-[6rem]'>
-      <div className='w-[60%] mt-[-6rem]'>
-        
-        <div className="search-container flex w-[100%]">
-      <Select className='w-[100%]  rounded-md border-2 border-black'
-        value={selectedOption}
-        onChange={handleChange}
-        options={universities.map((university) => ({
-          value: university.title,
-          label: university.title,
-        }))}
-        placeholder="Search for your School..."
-        isClearable
-      />
-<NavLink to={formValid ? '/home' : '#'}>
-  <button
-    className="search-button p-2 bg-[#FFD700] border-2 rounded-md border-black"
-    onClick={Universities}
-    disabled={!formValid}
-  >
-    Search
-  </button>
-</NavLink></div>
-        <div className='m-4 mt-[2rem] flex flex-col gap-4 '>
-          <span style={{fontFamily:"merriweather"}} className='text-4xl text-bold text-white'>
-            please select your university, polytechnic, or college of education and enter campusify.
+      <div className='flex justify-between items-center mt-4 max-lg:hidden'>
+      <div className='w-[40%]'>
+      <div className='mx-4 mt-[-2rem] flex flex-col gap-4 '>
+          <span style={{fontFamily:"Roobert"}} className='text-[48px] text-bold text-white'>
+            Campus<span className='text-[#FEBD69]'> E-commerce</span> Platform.
           </span>
           <p className='text-xl text-white'>
             the most reliable platform for university, polytechnic, monotechnic, and all tertiary institutions campus trading
           </p>
         </div>
+        
+<div className=' text-bold m-4 w-full'>
+        <form onSubmit={moveForward} className='flex items-center justify-center w-full' >
+          <input
+            type='text'
+            className='  sell-something-button w-full px-[1rem] py-[0.6rem]  '
+            placeholder='Search for Product here...'
+            aria-label='Search for Product here...'
+            aria-describedby='basic-addon2'
+            value={searchValue}
+            onChange={handleSearchChange}
+          />
+          <button type="submit" className=' px-[1rem] py-[0.7rem] sell-something-button bg-black' id='basic-addon2' disabled={!searchValue}>
+            <BsSearch className='header-react-icons-add' />
+          </button>
+        </form>
+</div>
+<button onClick={postProduct} className='flex w-full mx-4 py-2 rounded-sm items-center justify-center sell-something-button text-bold text-[#FEBD69]'><span>Sell Something</span><IoIosAdd className='header-react-icons-add'/> </button>
       </div>
-      <div className='w-[35%]'><img src={randomModelImage} alt='random model' /></div>
+      <div className='w-[40%] '><img src={randomModelImage} alt='random model' /></div>
     </div>
 
-      
+         
 
       <div className='hidden max-lg:block pb-[25rem]'>
+
         
       <div className='flex  justify-between items-center  p-3'>
       <div className='w-[30%]   all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
@@ -240,7 +336,7 @@ let tipComponent = null;
         placeholder="Search for your school..."
         isClearable
       />
-<NavLink to={formValid ? '/home' : '#'}>
+<NavLink to={formValid ? '/' : '#'}>
   <button
     className="search-button p-2 bg-[#FFD700] border-2 rounded-md border-black"
     onClick={Universities}
@@ -257,7 +353,13 @@ let tipComponent = null;
 
       </div>
       </div>
-      <div> <Minifooter/></div>
+      </div>
+    
+      <div>
+        <Home/>
+      </div>
+      <div >{signin && <div className='  border p-4'><Tokenerrormodal/></div>}</div>
+      <div> <Footer/></div>
           </div>
     
   );

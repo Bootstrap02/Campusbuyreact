@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {Link, NavLink, useNavigate} from 'react-router-dom'
-import { Miniheader, Minifooter } from '../Components/Subheaders';
+import Header from '../Components/Header';
+import Footer from '../Components/Footer';
 import {Postproduct} from '../Components/Postproduct';
 import { MdCancel } from "react-icons/md";
 import { IoMdCloudDone } from "react-icons/io";
@@ -43,18 +44,23 @@ export const About= ()=> {
 
 
 return(
-    <div className=' w-[100%] flex flex-col justify-center items-center  max-lg:py-5'>
-    <div className='w-[98%]'><Miniheader/></div>
-   <div className='container max-lg:mb-6'>
-    <div className='container'>
-        
-    <div>
-   <div className='bg-blue-700 text-2xl inline-block w-full p-4 border mb-4'> <p><strong> Our Company</strong></p></div>
-   <div className=' flex justify-center'> <img className='w-[60%]' src='https://res.cloudinary.com/dneejvhch/image/upload/v1703146123/Campusbuy/Rectangle_295_beijh7.png' alt='Our Company'/></div>
-    </div>
+    <div className=' w-[100%]   max-lg:py-5'>
+        <Header className='mb-[2rem] bg-black'/>
+      <div className='w-[100%] bg-black p-4'>
+<div className='my-[6rem] py=[2rem] text-white '>
+<div className=' text-2xl text-center mb-6'> <p><strong> About Us</strong></p></div>
+<div className=' flex justify-center gap-2'><NavLink to='/'>Home ||</NavLink> <NavLink to='/about'>About</NavLink></div>
+</div>
+</div>
+   <div className=' w-[100%] max-lg:mb-6'>
+    <div className='w-[100%]'>
+      
+    
 
-    <div className='mt-4'>
-        <div className='mb-4'><strong>We bring commerce to your doorstep by connecting trade with your immediate environment.</strong> </div>
+    <div className='mt-4 p-[4rem]'>
+        <div className='mb-4 text-2xl'><strong>We bring commerce to your doorstep by 
+connecting trade with your immediate environment
+.</strong> </div>
         <div>
         At campusify, we focus on connecting buyers and sellers from the same locality. This means that the seller or buyer are never far away from each other. In this way, we eliminate one of the major hinderances of trade <strong>DISTANCE</strong>. Efficient business to business websites exist and they do a good job. However, Distance in trade is the problem we are trying to solve. Normally, Logistics services look like the perfect answer to distant trading. However, logistics cost more money, wastes time and could develop complications. It is always easier and more convenient for both the buyer and the seller if there is no distance between them. Many times people have gone through the difficulty of buying things far away because they could not find them nearby. It may not mean it was not available nearby, they just could not connect with the sellers. What we wish to solve are the problems associated with distance trading.  We wish to connect buyers and sellers within their locality, together  and our focus is in the tertiary institutions.
      Also, second hand products trading is a vibing market. It has thrived always in the background looking for an outlet. A lot of people have things they do not need anymore and wish they could sell but have no way of putting it out there for buyers to see. This is another problem we are here to solve. We are launching a platform where people can put things directly to people who really need those items.( The items a student possesses are most likely what another student needs). We are connecting trade between a student and another student. These are people in similar situations. It makes trading likely and when done with us, it becomes possible and easy.
@@ -63,37 +69,37 @@ Campusify.Inc, launched this month, is a pioneering business-to-business platfor
         </div>
 
     </div>
-    <div className='flex flex-col gap-5 mt-4'>
-        <div className='bg-black p-2 text-2xl inline-block w-full my-4 text-white'>How to use Campusify</div>
+    <div className='flex flex-col gap-5 p-[4rem]'>
+        <div className=' p-2 text-2xl text-center w-full my-4 '><strong>How to use Campusify</strong></div>
         <div className='my-2'>
-            <div className='text-xl text-bold '><strong>Sell on Campusify</strong></div>
+            <div className='text-xl text-[#FF9000]  '><strong>Sell on Campusify</strong></div>
             <div className='flex justify-between p-4'>
             <div className='flex flex-col gap-3 '>
-                <div><strong>1. </strong>Type in your school and choose it on the homepage</div>
+                <div className='bg-[#FDDFB9] p-3 rounded-lg'><strong>1. </strong>Type in your school and choose it on the homepage</div>
                 <div><strong>2. </strong>Click on  
                  <NavLink to=''>
-          <button className='p-2 sell-product-btn btn-warning text-black' onClick={postProduct}>Sell Something</button>
+          <NavLink className='p-2   text-[#FF9000]' onClick={postProduct}>Sell Something</NavLink>
         </NavLink>
                  </div>
                  <div><strong>3. </strong>Fill the form.</div>
                  <div><strong>4. </strong>Click Submit button.</div>
             </div>
-                <div className='w-[40%] max-lg:hidden'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1703146123/Campusbuy/Rectangle_295_beijh7.png' alt='sell_on_campusbuy'/></div>
+                <div className='w-[40%] max-lg:hidden'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png' alt='sell_on_campusify'/></div>
     
             </div>
         </div>
 
         <div  className='my-2 '>
-            <div className='text-xl text-bold '><strong>Buy on Campusify</strong></div>
+            <div className='text-xl text-[#FF9000] '><strong>Buy on Campusify</strong></div>
             <div className='flex justify-between p-4'>
+            <div className='w-[40%] max-lg:hidden'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png' alt='buy on_campusify'/></div>
             <div className='flex flex-col gap-3 '>
-            <div><strong>1. </strong>Type in your school and choose it on the homepage</div>
+            <div className='bg-[#FDDFB9] p-3 rounded-lg'><strong>1. </strong>Type in your school and choose it on the homepage</div>
                 <div><strong>1. </strong>Search for your Product on the search bar</div>
                  <div><strong>2. </strong>Click on the product you want to buy.</div>
                  <div><strong>3. </strong>Contact the seller via the seller information.</div>
                  <div><strong>4. </strong>Meet the seller in a public place and do business.</div>
             </div>
-                <div className='w-[40%] max-lg:hidden'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1703146123/Campusbuy/Rectangle_295_beijh7.png' alt='sell_on_campusbuy'/></div>
     
             </div>
         </div>
@@ -118,7 +124,7 @@ Campusify.Inc, launched this month, is a pioneering business-to-business platfor
                       )}
 
             </div>
-    <div className='w-[98%]'><Minifooter/></div>
+    <div><Footer/></div>
 
 </div>
 )

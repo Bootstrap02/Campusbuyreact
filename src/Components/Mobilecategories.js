@@ -150,10 +150,10 @@ const fetchCategories = async (category, categoryApi) => {
 
 return (
   <div className="w-[100%] p-2 border-2  text-sm text-black flex gap-2 flex-wrap m-2 justify-center bg-[#f5f5f5] rounded-lg ">
-      {Mobile.slice(0, 15).map((mobile) => (
+      {Mobile.slice(0, 3).map((mobile) => (
         <NavLink onClick={()=>{fetchCategories(mobile.title, `${mobile.API}university=${universities.value}&category=${mobile.title}`)}} className="w-[30%]" key={mobile.title}>
             <div className="" key={mobile.title}>
-              <div className="flex flex-col gap-2 m-2 p-1 ">
+              <div className="flex flex-col gap-2  p-1 text-[8px] ">
                 <img src={mobile.image} alt={mobile.title} width={40} />
                 <strong>{mobile.title}</strong>
               </div>

@@ -1,6 +1,6 @@
 import React from "react";
 import images from '../Constants/images';
-import Success from '../assets/Group 231.png';
+import Success from '../assets/success.png';
 
 
 export const Signedinmodal = ()=> {

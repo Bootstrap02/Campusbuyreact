@@ -292,7 +292,7 @@ export const Noticemodal = ()=> {
 
   return(
     <div className=''>
-      <strong style={{zIndex: "4000"}} className='px-2 py-1 rounded-full bg-red-700 text-white '>{messageNotice}</strong>
+      <strong style={{zIndex: "4000"}} className='px-2 py-1 rounded-full bg-red-700 text-white text-[10px]'>{messageNotice}</strong>
     </div>
   )
 }

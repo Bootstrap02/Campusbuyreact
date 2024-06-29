@@ -5,7 +5,7 @@
 }
 
 :root {
-  --color-Fancyblack: #131921;
+  --color-Fancyblack: #424242;
   --color-Fancygray: #3b4149;
   --color-Fancyyellow: #febd69;
   --color-FancyNavyblue: #232f3e;
@@ -60,15 +60,39 @@ a:hover, .nav-link:hover {
 
 /* Header part */
 .header-top-strip {
-  background-color: var(--color-Fancyblack);
+  background-color: black;
   border-bottom: 1px solid var(--color-Fancygray);
+  position: fixed;
+  z-index: 3000;
+}
+
+.sell-something-button {
+  border: 1px solid #FEBD69;
 }
 
 .header-react-icons {
-  width:30px;
-  height:30px;
+  width:20px;
+  height:20px;
   font-weight:bold;
   color: white;
+}
+.header-react-icons-add {
+  width:20px;
+  height:20px;
+  font-weight:bold;
+  color: #FEBD69;
+}
+.wishlist-react-icons {
+  width:15px;
+  height:15px;
+  font-weight:bold;
+  color: red;
+}
+.categories-react-icons-arrow {
+  width:20px;
+  height:20px;
+  font-weight:bold;
+  color: #646161;
 }
 .mobile-header-react-icons {
   width:20px;
@@ -84,10 +108,6 @@ a:hover, .nav-link:hover {
   color: white;
 }
 
-.header-top-strip{
-  position: fixed;
-  z-index: 3000;
-}
 
 /* Add this CSS to your stylesheet or in a style tag within your component */
 
@@ -127,8 +147,11 @@ a:hover, .nav-link:hover {
 
 .header-upper {
   position: sticky;
-  top: 9%;
+  top: 7%;
   z-index: 2000;
+}
+.second-header-upper  {
+  border-top: 1px solid #FFD700;
 }
 
 .header-bottom {
@@ -212,10 +235,6 @@ a:hover, .nav-link:hover {
 
 
 
-.header-upper {
-  background-color: var(--color-Fancyblack);
-  border-bottom: 1px solid var(--color-Fancygray);
-}
 
 .form-control {
   border-color: inherit;
@@ -252,12 +271,22 @@ a:hover, .nav-link:hover {
   width:100%;
    
 }
+ .dropdown-menu{
+  background-color: var(--color-Fancyblack);
+  width:100%;
+   
+}
 .header-top-strip .dropdown-menu .dropdown-item{
   color: white;
   border-bottom: 1px solid wheat;
   padding:10px;
 }
 .header-upper .dropdown-menu .dropdown-item{
+  color: white;
+  border-bottom: 1px solid wheat;
+  padding:10px;
+}
+ .dropdown-menu .dropdown-item{
   color: white;
   border-bottom: 1px solid wheat;
   padding:10px;
@@ -273,7 +302,7 @@ a:hover, .nav-link:hover {
 
 /* Footer Part */
 Footer{
-  background-color: var(--color-Fancyblack); 
+  background-color: black; 
 }
 
 Footer:not(:first-child){
@@ -290,8 +319,8 @@ Footer:not(:first-child){
   margin: 3px;
   color: white;
   border-radius: 5px;
-  border:1px solid var(--color-Fancygray);
-  background-color: var(--color-Fancyblack);
+  border:1px solid var(--color-Fancyblack);
+  background-color: black;
 }
 
 .footer-top-newsletter{
@@ -330,51 +359,23 @@ Footer:not(:first-child){
   border-radius: 12px;
 }
 
+.categories-container {
+  height: 700px;
+  overflow-y: scroll;
+  border: 1px solid #ccc; /* Optional: to visualize the container */
+}
 
 .all-round-tips{
   position: fixed;
-  top: 5%;
-  left: 70%
+  top: 20%;
+  left: 80%;
+  z-index: 3000;
 }
 
-.home-wrapper-1 .homepage-hot-categories
+.homepage-hot-categories
 {
-  background-color:var(--color-Fancyharsh);
-  display: flex;
-  gap: 15px;
-  border-radius: 15px;
-}
-.home-wrapper-1 .homepage-hot-categories .header{
-  color:var(--color-Fancytopicheaders)
-}
-.home-wrapper-1 .homepage-hot-categories .text{
-  color:var(--color-Fancytextheaders);
-  font-weight: bold;
-}
-
-.home-wrapper-1 .homepage-hot-seller-deals .best-sellers{
-  background-color: #febd69;
-  border-radius: 10px;
-  padding: 10px;
-}
-.home-wrapper-1 .homepage-hot-seller-deals .newest-products{
-  background-color: #B4B4E7;
-  border-radius: 10px;
-  padding: 10px;
-}
-.home-wrapper-1 .homepage-hot-seller-deals .main-stores{
-  background-color: #919191;
-  border-radius: 10px;
-  padding: 10px;
-}
-.home-wrapper-1 .homepage-hot-seller-deals .hot-deals{
-  background-color: #DDEB82;
-  border-radius: 10px;
-  padding: 10px;
-}
-
-.home-wrapper-1 .homepage-hot-seller-deals h6{
-  color:var(--color-Fancytextheaders)
+  border-bottom: 1px solid silver;
+  padding: 5px;
 }
 
 .guidesvideos{
@@ -384,13 +385,11 @@ Footer:not(:first-child){
 
 
 .product-card{
-  background-color: whitesmoke;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  background-color: black;
 }
 
 .product-card .card-price-text{
-  color:var(--color-Fancytextheaders);
+  color:var(--color-Fancyyellow);
   font-weight: bold;
 }
 
@@ -432,6 +431,94 @@ Footer:not(:first-child){
   display: block;
   padding: 10px;
 }
+
+.signup-border{
+border: 1px solid #FFB04A;
+}
+.contact-border{
+border-bottom: 1px solid white;
+padding: 5px;
+}
+
+.contact-button{
+  border: 1px solid #FFD700
+};
+
+.overlay-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  position: relative;
+  transform: scale(0.8);
+  animation: scaleIn 0.5s ease-out;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from {
+      opacity: 0;
+  }
+  to {
+      opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+      transform: scale(0.8);
+  }
+  to {
+      transform: scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+      opacity: 1;
+  }
+  to {
+      opacity: 0;
+  }
+}
+
+@keyframes scaleOut {
+  from {
+      transform: scale(1);
+  }
+  to {
+      transform: scale(0.8);
+  }
+}
+.overlay-modal.closing {
+  animation: fadeOut 0.5s ease-out forwards;
+}
+
+.modal-content.closing {
+  animation: scaleOut 0.5s ease-out forwards;
+}
+
 
 /* loader modal here */
 

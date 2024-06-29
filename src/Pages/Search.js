@@ -5,11 +5,13 @@ import { NavLink, Link, useNavigate, useParams } from 'react-router-dom';
 import {Searchcategories} from '../Components/Mobilecategories.js';
 import { Helmet } from 'react-helmet';
 import { Productcard } from '../Components/Productcards.js';
-import Mobilesearch from '../Components/Mobilesearch.js'
+import Mobilesearch from '../Components/Mobilesearch.js';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
+import { Secondheader } from '../Components/Subheaders.js';
+import Footer from '../Components/Footer.js'; 
 
 
-const Search = ({props}) => {
+const Search = () => {
   const {university, title} = useParams()
   const navigate = useNavigate();
   const universities = JSON.parse(localStorage.getItem('universities'));
@@ -97,7 +99,7 @@ console.log(title)
 
   // const {category} = props;
   return (
-    <div className='w-[100%]'>
+    <div className='w-[100%] bg-[#0C0908]'>
       <Helmet>
   {/* Other meta tags */}
   <meta property="og:url" content="https://campusify.net/search" />
@@ -120,20 +122,25 @@ console.log(title)
     <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
     </Helmet>
       <div className='w-[100%] flex flex-col gap-2 max-lg:hidden'>
-      <div style={{zIndex:"5000"}} className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
+<div className='mb-[7rem]'><Secondheader/></div>
 
-      <div className='m-3 p-2 flex justify-start items-center'>
-        <div  className='bg-[#f5f5f5] text-black p-2 m-2 rounded-lg '>Campusify</div>
+      <div className ='flex justify-center gap-[2rem] items-center text-white m-4'>
+        <div className=' p-2 flex justify-start items-center'>
+        <div  className='p-2 m-2 rounded-lg '>Campusify</div>
         /
-        <div className='bg-[#f5f5f5] text-black p-2 m-2 rounded-lg '>{searchKeyword} {/* {category} */}</div>
+        <div className='p-2 m-2 rounded-lg '>{searchKeyword} {/* {category} */}</div>
       </div>
-      <div className='flex gap-3'>
+      <div className='text-2xl text-bold'><h1><strong>{searchKeyword} in {universities.value}</strong></h1></div>
+    </div>
+      <div className='flex gap-3 items-start'>
         <div className='flex flex-col gap-2 w-[40%]'>
         <div className='bg-[#f5f5f5] shadow-sm my-2'>
-          <div className='bg-black text-white text-2xl p-3 m-2 text-center'><h2>Check out other categories</h2></div>
+          <div className=' text-white text-xl p-1 text-center bg-black'><h2>Categories</h2></div>
           <div className='container'><Searchcategories/></div>
+          <NavLink className='ml-[2rem]'><strong className='underline text-blue-500 text-center'>see more...</strong></NavLink>
         </div>
         {/* <div className='bg-[#f5f5f5] shadow-sm my-2'> 
           <div className='bg-black text-white text-2xl p-1 m-2 text-center gap-2 flex'><h2>Price </h2> <TbCurrencyNaira className='naira' /></div>
@@ -183,7 +190,7 @@ console.log(title)
         </div> */}
 
         <div className='bg-[#f5f5f5] shadow-sm my-2'>
-          <div className='bg-black text-white text-2xl p-1 m-2 text-center '><h2>Condition </h2></div>
+          <div className='bg-black text-white text-xl p-1 text-center '><h2>Condition </h2></div>
           <div className='flex gap-2 flex-col'>
            <div onClick={()=>Filterproducts(NEW_API_KEY)} className='border flex  gap-1 p-2'>
           <input type='radio' />
@@ -200,20 +207,20 @@ console.log(title)
           </div>
         </div>
         </div>
-        <div className= 'flex flex-col gap-2'>
-        <div>
-          <div className='text-2xl text-bold'><h1><strong>{searchKeyword} in {universities.value}</strong></h1></div>
-          <div className='flex m-2 px-1 py-3 shadow-lg items-center'>
+        <div className= 'flex flex-col gap-1'>
+        <div className='flex justify-center items-center'>
+          <div className='flex px-1 py-3 shadow-lg items-center text-white'>
           <div>Sort by:</div>
-          <button onClick={()=>Filterproducts(NEWEST_API_KEY)} className='bg-black text-white rounded-sm border p-2 m-2'>Newest</button>
-          <button onClick={()=>Filterproducts(OLDEST_API_KEY)} className='bg-black text-white rounded-sm border p-2 m-2'>Oldest</button>
-          <button onClick={()=>Filterproducts(CHEAPEST_API_KEY)} className='bg-black text-white rounded-sm border p-2 m-2'>Cheapest</button>
-          <button onClick={()=>Filterproducts(MOST_EXPENSIVE_API_KEY)} className='bg-black text-white rounded-sm border p-2 m-2'>Most Expensive</button>
+          <button onClick={()=>Filterproducts(NEWEST_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Newest</button>
+          <button onClick={()=>Filterproducts(OLDEST_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Oldest</button>
+          <button onClick={()=>Filterproducts(CHEAPEST_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Cheapest</button>
+          <button onClick={()=>Filterproducts(MOST_EXPENSIVE_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Most Expensive</button>
           </div>
         </div>
         <div className='flex-wrap flex justify-center'><Productcard/></div>
         </div>
       </div>
+      <Footer/>
     </div>
     <div className='hidden max-lg:block'>
     <div style={{zIndex:"4000"}} className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>

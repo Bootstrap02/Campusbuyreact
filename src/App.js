@@ -13,7 +13,6 @@ import { Createproductpage, Uploadproductimage } from './Pages/Createproductpage
 import {  Editproductpage } from './Pages/Editproductpage';
 import {  Newconversationpage } from './Pages/Newconversationpage';
 import Newproduct from './Pages/Newproduct';
-import Home from  './Pages/Home';
 import Search from './Pages/Search';
 import Mainpage from  './Pages/Accessories/Mainpage';
 import {Trendingproductpage, Productpage } from   './Pages/Productpage';
@@ -37,6 +36,7 @@ function App() {
 
   return (
     <>
+    
     <BrowserRouter>
     <Routes>
     <Route
@@ -48,16 +48,14 @@ function App() {
           }
         />
         <Route path="/" element={<Layout />}>
-          <Route path="/home" element= {<Home />}/> 
-          <Route path='/search/:university/:title' element= {<Search />}/>          
 <Route path='/trendingproductpage/:id/:title' element={<Trendingproductpage />}/>
 <Route path='/productpage/:id/:title' element={<Productpage />}/>
 <Route path='/editproductpage/:id/:title' element={<Editproductpage />}/>
 <Route path='/newproduct/:id/:title' element={<Newproduct />}/>
 <Route path='/mystore/:id' element= {<Mystore />}/>
 <Route path='/newconversationpage/:id' element={<Newconversationpage />}/>
-
         </Route>
+        <Route path='/search/:university/:title' element= {<Search />}/>          
         <Route path='/mainpage/:id' element= {<Mainpage />}/>
         <Route path='/signup' element= {<Signup />}/>
         <Route path='/signin' element= {<Signin />}/>

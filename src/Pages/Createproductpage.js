@@ -2,13 +2,34 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, NavLink, useNavigate } from 'react-router-dom'; 
 import {Minifooter} from '../Components/Subheaders';
+import {Secondheader} from '../Components/Subheaders';
 import {Firstheader} from '../Components/Subheaders';
+import Footer from '../Components/Footer';
+import ProductsNav from '../Components/Sellsomething/Products/Nav';
+import ServicesNav from '../Components/Sellsomething/Services/Nav';
 import { Productdropdowns, Checkout, Viewproduct } from '../Components/Sellsomething/Productsdetails';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 export const Createproductpage = () => {
 
+  const activeButton ={
+ backgroundColor: '#FEBD69',
+ color: 'black',
+ fontWeight: 'bold',
+ padding: '5px',
+//  borderRadius: '6px 0 0 6px '
+  };
+
+  const inActiveButton ={
+ backgroundColor: 'gray',
+ color: 'white',
+ fontWeight: 'bold',
+ padding: '5px',
+//  borderRadius: ' 0 6px 6px 0'
+  }
+
   const [activeTip, setActiveTip] = useState(null);
+  const [activeComponent, setActiveComponent] = useState('ProductsNav'); // Initial active component
 
 const closeTips = () => {
     setActiveTip(false);
@@ -47,51 +68,41 @@ let tipComponent = null;
     tipComponent = <Purchasetips closeTips={closeTips} />;
   } else if (activeTip === 'Bulkgoodstips') {
     tipComponent = <Bulkgoodstips closeTips={closeTips} />;
-  }
+  };
+
+
+  const handleButtonClick = (componentName,) => {
+    setActiveComponent(componentName);
+  };
+
+
+    
+  const renderComponent = () => {
+    switch (activeComponent) {
+      case 'ProductsNav':
+        return <ProductsNav />;
+      case 'ServicesNav':
+          return <ServicesNav />;
+      default:
+        return null;
+    }
+  };  
   
     return (
-      <div className="w-[100%]  flex flex-col justify-center">
-        <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className="w-[100%]  flex flex-col justify-center bg-[#0C0908]">
+        <div className='w-[20%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
- <div className='w-[100%] max-lg:hidden'>
+<div className=''><Secondheader/></div>
 
-        <div className='flex justify-between items-center p-2'>
-        <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
-        </div>
-        <div className='text-black mt-3 '><Firstheader/></div>
-
-        <div className='underline text-blue-500'><Link  to='/faqs'>Help</Link></div>
-          </div>
-
-          <div className="p-3   w-[100%] items-center text-xl text-black my-3 shadow-lg shadow-gray-700 ">
-              <strong>Input product details below</strong> 
-            </div>
-
-            <div className='w-[100%] bg-white border-2  border-[#FFD700]'><Productdropdowns /></div>
-        </div>
-        <div className='hidden max-lg:block'>
-          <div className='my-2'>
-          <div className='flex justify-between items-center p-2'>
-        <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={45} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
-        </div>
-        <div className='text-black mt-3 '><Firstheader/></div>
-
-        <div className='underline text-blue-500'><Link  to='/faqs'>Help</Link></div>
-          </div>
-          
-          <div className="p-3   w-[100%] items-center text-lg text-black my-3 shadow-lg shadow-gray-700 ">
-              <strong>Input product details below</strong> 
-            </div>
-
-            <div className='w-[100%] bg-white border-2  border-[#FFD700]'><Productdropdowns /></div>
-          </div>
-          <div><Minifooter/></div>
-          </div>
+ <div className='flex mt-[8rem] border-2 border-white w-[fit-content] rounded-[6px] mx-4'>
+  <button className='' style={activeComponent === 'ProductsNav' ? activeButton : inActiveButton} 
+  onClick={() => handleButtonClick('ProductsNav')}>Products</button>
+  <button className='' style={activeComponent === 'ServicesNav' ? activeButton : inActiveButton} 
+  onClick={() => handleButtonClick('ServicesNav')}>Services</button>
+ </div>
+          <div className= 'w-[100%]'>{renderComponent()}</div>
+          <Footer/>
         </div>
     );
   
@@ -149,16 +160,15 @@ let tipComponent = null;
      {tipComponent}
    </div>
     <div className='w-[100%] max-lg:hidden'>
-   
-           <div className='flex justify-between items-center p-2'>
+    <div className=''><Firstheader/></div>
+           {/* <div className='flex justify-between items-center p-2'>
            <div className='flex  items-center max-lg:flex-col'>
              <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
           <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
            </div>
-           <div className='text-black mt-3 '><Firstheader/></div>
    
            <div className='underline text-blue-500'><Link  to='/faqs'>Help</Link></div>
-             </div>
+             </div> */}
    
              <div className="p-3   w-[100%] items-center text-xl text-black my-3 shadow-lg shadow-gray-700 ">
                  <strong>Add Images to your product</strong> 
