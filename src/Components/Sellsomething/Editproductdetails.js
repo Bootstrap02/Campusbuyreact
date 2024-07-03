@@ -10,54 +10,71 @@ import { universities, categories } from '../../Constants/Universities'
 import { Tokenerrormodal } from '../../Modals/Forms';
 import { Pageloader } from '../../Modals/Loaders';
 
-
-
-export const Editproductdropdowns= ()=> {
+export const Editproductdropdowns = () => {
   const [selectedOption, setSelectedOption] = useState(null);
   const [universitySelectedOption, setUniversitySelectedOption] = useState(null);
   const [signin, setSignin] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
   const [price, setPrice] = useState('');
+  const [brand, setBrand] = useState('');
+  const [location, setLocation] = useState('');
+  const [color, setColor] = useState('');
+  const [sold, setSold] = useState('');
+  const [details, setDetails] = useState('');
+  const [seller, setSeller] = useState('');
+  const [sellerLocation, setSellerLocation] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [mobile2, setMobile2] = useState('');
+
   const yourProductCard = JSON.parse(localStorage.getItem('editproduct'));
-  const UPDATE_PRODUCT_API_KEY = `https://campusbuy.onrender.com/updateproduct/${yourProductCard._id}`
-  console.log(yourProductCard._id)
+  const UPDATE_PRODUCT_API_KEY = `https://campusbuy.onrender.com/updateproduct/${yourProductCard._id}`;
   const navigate = useNavigate();
-  const storedUserData = JSON.parse(localStorage.getItem('userData'));  
+  const storedUserData = JSON.parse(localStorage.getItem('userData'));
 
+  const dispatch = useDispatch();
+  const productFormRef = useRef();
 
-    const dispatch = useDispatch()
-    const productFormRef = useRef();
+  const sendEditProductDropdowns = (editProduct) => dispatch({ type: 'SEND_EDIT_PRODUCT_DROPDOWNS', editProduct });
+  const toggleEditProductForm = (editProductToggle) => dispatch({ type: 'TOGGLE_EDIT_PRODUCT_FORM', editProductToggle });
 
-    const sendEditProductDropdowns = (editProduct)=> dispatch({ type:'SEND_EDIT_PRODUCT_DROPDOWNS', editProduct : editProduct })
-    const toggleEditProductForm = (editProductToggle)=> dispatch({ type:'TOGGLE_EDIT_PRODUCT_FORM', editProductToggle : editProductToggle })
+  const openSignin = () => {
+    setSignin(true);
+  };
+  const closeSignin = () => {
+    setSignin(false);
+  };
+  const openLoading = () => {
+    setLoading(true);
+  };
+  const closeLoading = () => {
+    setLoading(false);
+  };
 
-  const openSignin = ()=>{
-    setSignin(true)
-  }
-  const closeSignin = ()=>{
-    setSignin(false)
-  }
-  const openLoading = ()=>{
-    setLoading(true)
-  }
-  const closeLoading = ()=>{
-    setLoading(false)
-  }
   useEffect(() => {
+    setTitle(yourProductCard.title);
+    setDescription(yourProductCard.description);
     setPrice(yourProductCard.price);
-  }, [yourProductCard.price]);
+    setBrand(yourProductCard.brand);
+    setLocation(yourProductCard.location);
+    setColor(yourProductCard.color);
+    setSold(yourProductCard.sold);
+    setDetails(yourProductCard.details);
+    setSeller(yourProductCard.seller);
+    setSellerLocation(yourProductCard.sellerLocation);
+    setMobile(yourProductCard.mobile);
+    setMobile2(yourProductCard.mobile2);
+  }, []);
+  
 
-
-    // Create an Axios instance with default headers
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
-      // Other default headers can be added here
     },
   });
-  
-  // Function to set JWT token in the headers
+
   const setAuthToken = (token) => {
     if (token) {
       axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
@@ -65,104 +82,146 @@ export const Editproductdropdowns= ()=> {
       delete axiosInstance.defaults.headers.common['Authorization'];
     }
   };
-  
-  // Use this function to set the token when the user logs in or the token is available
-  if (storedUserData && storedUserData.accessToken){
+
+  if (storedUserData && storedUserData.accessToken) {
     setAuthToken(storedUserData.accessToken);
-  }  
-  // Now, you can use axiosInstance for your requests with the token included in the headers
+  }
 
   const handlePriceChange = (e) => {
-    // Filter out non-numeric characters from the input value
     const inputPrice = e.target.value.replace(/\D/g, '');
     setPrice(inputPrice);
   };
-    
-    const moveForward = async (e)=> {
-        e.preventDefault();
-    
-       try{
-        openLoading()
-        const formData = new FormData(productFormRef.current);            
-        const userData = {};
-            formData.forEach((value, key) => {
-                userData[key] = value;
-            });
-            const response = await axiosInstance.put(UPDATE_PRODUCT_API_KEY , userData);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    switch (name) {
+      case 'title':
+        setTitle(value);
+        break;
+      case 'description':
+        setDescription(value);
+        break;
+      case 'brand':
+        setBrand(value);
+        break;
+      case 'location':
+        setLocation(value);
+        break;
+      case 'color':
+        setColor(value);
+        break;
+      case 'sold':
+        setSold(value);
+        break;
+      case 'details':
+        setDetails(value);
+        break;
+      case 'seller':
+        setSeller(value);
+        break;
+      case 'sellerLocation':
+        setSellerLocation(value);
+        break;
+      case 'mobile':
+        setMobile(value);
+        break;
+      case 'mobile2':
+        setMobile2(value);
+        break;
+      default:
+        break;
+    }
+  };
   
-      // Log the parsed user data
-      console.log(response.data);
+  const moveForward = async (e) => {
+    e.preventDefault();
 
-            sendEditProductDropdowns(response.data);
-            toggleEditProductForm('Editcheckout');
+    try {
+      openLoading();
+      const formData = new FormData(productFormRef.current);
+      const userData = {};
+      formData.forEach((value, key) => {
+        userData[key] = value;
+      });
+      const response = await axiosInstance.put(UPDATE_PRODUCT_API_KEY, userData);
 
-       }catch (error){
-        if(error.response){
-          if (error.response.status === 403) {
-              openSignin(true);
-              setTimeout(() => {
-                closeSignin();
-                navigate('/signin')
-              }, 3000);
-            }else {
-        console.error('Error updating your product:', error);
-      // Handle error as needed
-            }
-       }
-      }finally {
-        closeLoading(); // Set loading to false after the request (whether success or failure)
+      sendEditProductDropdowns(response.data);
+      toggleEditProductForm('Editcheckout');
+    } catch (error) {
+      if (error.response) {
+        if (error.response.status === 403) {
+          openSignin(true);
+          setTimeout(() => {
+            closeSignin();
+            navigate('/signin');
+          }, 3000);
+        } else {
+          console.error('Error updating your product:', error);
+        }
       }
-          };
+    } finally {
+      closeLoading();
+    }
+  };
 
-    const handleChange = (selectedOption) => {
-      setSelectedOption(selectedOption);
-    };
-    const handleUniversityChange = (universitySelectedOption) => {
-      setUniversitySelectedOption(universitySelectedOption);
-    };
-    
-    
-    const conditionOptions = [
-      { value: 'new', label: 'New' },
-      { value: 'refurbished', label: 'Refurbished' },
-      { value: 'used', label: 'Used' },
-    ];
-    const personOptions = [
-      { value: 'individual', label: 'Individual' },
-      { value: 'store', label: 'Store' },
-      { value: 'company', label: 'Company' },
-    ];
-    const faultOptions = [
-      { value: 'none', label: 'None' },
-      { value: 'minor', label: 'Minor' },
-      { value: 'major', label: 'Major' },
-    ];
-    const stockOptions = [
-      { value: '1-10', label: '1-10' },
-      { value: '10-100', label: '10-100' },
-      { value: '100-above', label: '100-above' },
-    ];
+  const handleCategoryChange = (selectedOption) => {
+    setSelectedOption(selectedOption);
+  };
+  const handleUniversityChange = (universitySelectedOption) => {
+    setUniversitySelectedOption(universitySelectedOption);
+  };
 
+  const conditionOptions = [
+    { value: 'new', label: 'New' },
+    { value: 'refurbished', label: 'Refurbished' },
+    { value: 'used', label: 'Used' },
+  ];
+  const personOptions = [
+    { value: 'individual', label: 'Individual' },
+    { value: 'store', label: 'Store' },
+    { value: 'company', label: 'Company' },
+  ];
+  const faultOptions = [
+    { value: 'none', label: 'None' },
+    { value: 'minor', label: 'Minor' },
+    { value: 'major', label: 'Major' },
+  ];
+  const stockOptions = [
+    { value: '1-10', label: '1-10' },
+    { value: '10-100', label: '10-100' },
+    { value: '100-above', label: '100-above' },
+  ];
 
-    return(
-        <div className='container my-6'>
-          <form ref={productFormRef} onSubmit={moveForward}>
-
-<div className='w-[100%] '>
-<div className='flex flex-col gap-3 w-[100%] my-6'>
-<div className="w-[100%] flex gap-2 rounded-sm  items-center pl-2">
-           <label><h3><strong>Product title</strong></h3></label>
-          <input name='title' className="border-2 text-black  border-gray-400 w-[90%] inline-block p-2" value={yourProductCard.title} type="text" placeholder="Your Product Name" />
-        </div>
-        <div className="w-[100%] flex gap-2 rounded-sm   items-center pl-2">
-            <label><strong>Product description</strong></label>
-          <textarea name='description' className="border-2 text-black border-gray-400 w-[90%] inline-block p-4" value={yourProductCard.description} type="text" placeholder="Describe your product" />
-        </div>
-</div>
-<div className="w-[100%] flex justify-between max-lg:flex-col max-lg:gap-4  my-6  ">
-
-
-<div className=" flex  gap-1">
+  return (
+    <div className='container my-6'>
+      <form ref={productFormRef} onSubmit={moveForward}>
+        <div className='w-[100%]'>
+          <div className='flex flex-col gap-3 w-[100%] my-6'>
+            <div className="w-[100%] flex gap-2 rounded-sm items-center pl-2">
+              <label><h3><strong>Product title</strong></h3></label>
+              <input
+                name='title'
+                className="border-2 text-black border-gray-400 w-[90%] inline-block p-2"
+                value={title}
+                type="text"
+                placeholder="Your Product Name"
+                onChange={handleChange}
+              />
+            </div>
+            <div className="w-[100%] flex gap-2 rounded-sm items-center pl-2">
+              <label><strong>Product description</strong></label>
+              <textarea
+                name='description'
+                className="border-2 text-black border-gray-400 w-[90%] inline-block p-4"
+                value={description}
+                type="text"
+                placeholder="Describe your product"
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+          <div className="w-[100%] flex justify-between max-lg:flex-col max-lg:gap-4 my-6">
+            <div className="flex gap-1">
               <label><strong>Price</strong></label>
               <div className='flex flex-col'>
                 <div className='flex items-center p-2 border-2 rounded-sm border-gray-400'>
@@ -171,180 +230,126 @@ export const Editproductdropdowns= ()=> {
                     name='price'
                     value={price}
                     onChange={handlePriceChange}
-                    className="text-black  border-2  rounded-sm  w-[100%]  border-gray-400 inline-block p-2"
+                    className="text-black border-2 rounded-sm w-[100%] border-gray-400 inline-block p-2"
                     type="text"
                   />
                 </div>
-                <strong className='text-[10px] max-lg:text-[7px] text-red-700 '>No symbol, comma or letters allowed just numbers</strong>
+                <strong className='text-[10px] max-lg:text-[7px] text-red-700'>No symbol, comma or letters allowed just numbers</strong>
               </div>
             </div>
-
-<div className=" flex  gap-1">
-    <label><strong>Product Brand</strong></label>
-  <input name='brand' className=" text-black  border-2  rounded-sm  w-[100%]  border-gray-400 inline-block p-2" value={yourProductCard.brand} type="text" placeholder="Product Brand" />
-</div>
-
-<div className=" flex  gap-1">
-    <label><strong>Location</strong></label>
-  <input name='location' className=" text-black  border-2  rounded-sm  w-[100%]  border-gray-400 inline-block p-2" value={yourProductCard.location} type="text" placeholder="eg. Maingate" />
-</div>
-</div>
-
-<div className='w-[100%] flex justify-between max-lg:flex-col my-6 max-lg:gap-4'>
-<div className=" flex  gap-1">
-    <label><strong>Color</strong></label>
-  <input name='color' className=" text-black  border-2  rounded-sm  w-[100%]  border-gray-400 inline-block p-2" value={yourProductCard.color} type="text" placeholder="eg. White" />
-</div>
-<div className=" flex  gap-1">
-    <label><strong>Number of sold</strong></label>
-  <input name='sold' className=" text-black rounded-sm border-2   w-[100%]  border-gray-400 inline-block p-2" value={yourProductCard.sold} type="text" placeholder="number of sold items" />
-</div>
-</div>
-
-<div className="w-[100%] my-6 ">
-            <label><strong className='text-xl'>Any other product Details</strong></label>
-          <textarea name = 'details' className="rounded-sm border-2   text-black  w-[100%] inline-block p-4" value={yourProductCard.details} type="text" placeholder="Every other detail about your product" />
+            <div className="flex gap-1">
+              <label><strong>Product Brand</strong></label>
+              <input
+                name='brand'
+                className="text-black border-2 rounded-sm w-[100%] border-gray-400 inline-block p-2"
+                value={brand}
+                type="text"
+                placeholder="Product Brand"
+                onChange={handleChange}
+              />
+            </div>
+          </div>
+          <div className="w-[100%] justify-between max-lg:flex-col max-lg:gap-4 my-6">
+            <div className="w-[100%] flex justify-between max-lg:flex-col max-lg:gap-4 my-6">
+              <div className="flex gap-1">
+                <label><strong>Product location</strong></label>
+                <input
+                  name='location'
+                  className="text-black border-2 rounded-sm w-[100%] border-gray-400 inline-block p-2"
+                  value={location}
+                  type="text"
+                  placeholder="Product Location"
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="flex gap-1">
+                <label><strong>Product color</strong></label>
+                <input
+                  name='color'
+                  className="text-black border-2 rounded-sm w-[100%] border-gray-400 inline-block p-2"
+                  value={color}
+                  type="text"
+                  placeholder="Product Color"
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="flex gap-1">
+                <label><strong>Product sold</strong></label>
+                <input
+                  name='sold'
+                  className="text-black border-2 rounded-sm w-[100%] border-gray-400 inline-block p-2"
+                  value={sold}
+                  type="text"
+                  placeholder="Product Sold"
+                  onChange={handleChange}
+                />
+              </div>
+            </div><div className="flex gap-1">
+                <label><strong>Additional details</strong></label>
+                <textarea
+                  name='details'
+                  className="text-black border-2 rounded-sm w-[100%] border-gray-400 inline-block p-4"
+                  value={details}
+                  type="text"
+                  placeholder="Additional Details"
+                  onChange={handleChange}
+                />
+              </div>
+            <div className="w-[100%] flex justify-between max-lg:flex-col max-lg:gap-4 my-6">
+              <div className="flex gap-1">
+                <label><strong>Seller</strong></label>
+                <input
+                  name='seller'
+                  className="text-black border-2 rounded-sm w-[100%] border-gray-400 inline-block p-2"
+                  value={seller}
+                  type="text"
+                  placeholder="Seller"
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="flex gap-1">
+                <label><strong>Seller Location</strong></label>
+                <input
+                  name='sellerLocation'
+                  className="text-black border-2 rounded-sm w-[100%] border-gray-400 inline-block p-2"
+                  value={sellerLocation}
+                  type="text"
+                  placeholder="Seller Location"
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="flex gap-1">
+                <label><strong>Mobile</strong></label>
+                <input
+                  name='mobile'
+                  className="text-black border-2 rounded-sm w-[100%] border-gray-400 inline-block p-2"
+                  value={mobile}
+                  type="text"
+                  placeholder="Mobile"
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="flex gap-1">
+                <label><strong>Mobile 2</strong></label>
+                <input
+                  name='mobile2'
+                  className="text-black border-2 rounded-sm w-[100%] border-gray-400 inline-block p-2"
+                  value={mobile2}
+                  type="text"
+                  placeholder="Mobile 2"
+                  onChange={handleChange}
+                />
+              </div>
+            </div>
+          </div>
+          <div className="flex justify-center items-center gap-4 my-6">
+            <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded-md">Update Product</button>
+          </div>
         </div>
-</div>
-
-          <div className="w-[100%] flex justify-between my-3 max-lg:flex-col max-lg:gap-4 ">
-
-<div className='flex m-2 p-1 items-center  border-2 rounded-sm  border-gray-400'>
-<div className="input-group-prepend">
-<label className="input-group-text" for="inputGroupSelect01"><strong>Category</strong></label>
-</div>
-<Select           
-      name='category' 
-      className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-        value={selectedOption}
-        onChange={handleChange}
-        options={categories.map((category) => ({
-          value: category.title,
-          label: category.title,
-        }))}
-        placeholder="Select product category..."
-        isClearable
-      />
-</div>
-
-<div className='flex m-2 p-1 items-center  border-2 rounded-sm  border-gray-400'>
-<div className="input-group-prepend">
-<label className="input-group-text" for="inputGroupSelect01"><strong>Condition</strong></label>
-</div>
-<Select
-        name='condition' 
-          className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-          options={conditionOptions}
-          placeholder='Product condition'
-          isClearable
-        />
-</div>
-
-<div className='flex m-2 p-1 items-center  border-2 rounded-sm  border-gray-400'>
-<div className="input-group-prepend">
-<label className="input-group-text" for="inputGroupSelect01"><strong>Status</strong></label>
-</div>
-<Select
-        name='person' 
-          className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-          options={personOptions}
-          placeholder='Seller status'
-          isClearable
-        />
-</div>
-</div>
-
-<div className="w-[100%] flex justify-between my-3 max-lg:flex-col max-lg:gap-4">
-
-<div className='flex m-2 p-1 items-center  border-2 rounded-sm  border-gray-400'>
-<div className="input-group-prepend">
-<label className="input-group-text" for="inputGroupSelect01"><strong>Number of Stock</strong></label>
-</div>
-<Select
-        name='stock' 
-          className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-          options={stockOptions}
-          placeholder='Number of Stock'
-          isClearable
-        />
-</div>
-
-
-
-<div className='flex m-2 p-1 items-center  border-2 rounded-sm  border-gray-400'>
-<div className="input-group-prepend">
-<label className="input-group-text" for="inputGroupSelect01"><strong>Faults</strong></label>
-</div>
-<Select
-        name='fault' 
-          className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-          options={faultOptions}
-          placeholder='Any Faults ?'
-          isClearable
-        />
-</div>
-<div className='flex m-2 p-1 items-center  border-2 rounded-sm  border-gray-400'>
-<div className="input-group-prepend">
-<label className="input-group-text" for="inputGroupSelect01"><strong>University</strong></label>
-</div>
-<Select           
-      name='university' 
-      className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-        value={universitySelectedOption}
-        onChange={handleUniversityChange}
-        options={universities.map((university) => ({
-          value: university.title,
-          label: university.title,
-        }))}
-        placeholder="Search for your School..."
-        isClearable
-      />
-</div>
-
-</div>
-
-<div className='flex justify-center max-lg:flex-col gap-4 my-3'>
-<div className=" flex flex-col gap-1 w-[40%]  max-lg:w-[100%]">
-    <label><strong>Your Name</strong></label>
-  <input name='seller' className=" text-black rounded-sm border-2  w-[100%]  border-gray-400 inline-block p-2" value={yourProductCard.seller} type="text" placeholder="Add your name" />
-</div>
-
-<div className=" flex flex-col gap-1 w-[60%]  max-lg:w-[100%]">
-    <label><strong>Your Location</strong></label>
-  <input name='sellerLocation' className=" text-black rounded-sm border-2  border-gray-400  w-[100%] inline-block p-2" value={yourProductCard.sellerLocation} type="text" placeholder="Add your location" />
-</div>
-
-</div>
-
-
-<div className="w-[100%] flex justify-between my-3">
-
-<div className=" flex flex-col gap-1">
-    <label><strong>Phone Number_1</strong></label>
-  <input name='mobile' className=" text-black rounded-sm border-2   w-[100%] inline-block p-2" value={yourProductCard.mobile} type="text" placeholder="Your first phone number" />
-</div>
-
-<div className=" flex flex-col gap-1">
-    <label><strong>Phone Number_2</strong></label>
-  <input name='mobile2' className=" text-black rounded-sm border-2   w-[100%] inline-block p-2" value={yourProductCard.mobile2} type="text" placeholder="Your second phone number" />
-</div>
-</div>
-
-          <div className='product-nav-buttons flex justify-center'>
-    <button onClick={moveForward} className='forward-button p-3 bg-[#00D467] rounded-md'><strong>Next</strong></button>
-</div>
-          </form>
-          <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center max-lg:my-[6rem] max-lg:py-[6rem]'>    
- <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Editing Product...</p>
-<div className='w-[40%] max-lg:w-[70%]'><Pageloader 
-  /></div>
-  </div>}
-</div>
-          <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
-        </div>
-    )
-}
+      </form>
+    </div>
+  );
+};
 
 
 export const Editcheckout=()=>{

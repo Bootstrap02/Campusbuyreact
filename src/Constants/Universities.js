@@ -751,8 +751,8 @@ export const categories = [
     {title: "Nails"},
     {title: "Body spray"},
     {title: "Relaxer"},
-    // {title: "Body spray"},
-    // {title: "Body spray"},
+    {title: "Services"},
+    {title: "Jobs"},
     // {title: "Body spray"},
     // {title: "Body spray"},
 ]
