@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Header from '../Components/Header';
 import axios from 'axios';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { Negativepopup } from '../Modals/Pages/Contact'
+import { Categoriesmodal } from '../Modals/General/Categories';
 
 
 const Contact = () => {
@@ -143,7 +143,7 @@ if (storedUserData && storedUserData.accessToken){
 <div className=' text-2xl text-center mb-6'> <p><strong>Contact</strong></p></div>
 <div className=' flex justify-center gap-2'><NavLink to='/'>Home ||</NavLink> <NavLink to='/contact'>Contact</NavLink></div>
 </div>
-<Negativepopup />
+<Categoriesmodal />
 </div>
       <div className='bg-black p-4 flex justify-between'>
       <form onSubmit={sendMessage} className='p-1  w-[30%] flex flex-col gap-[1.5rem] mt-[1rem]'>

@@ -81,6 +81,9 @@ export const Signup = () => {
     mobile: Yup.string()
       .matches(/^[0-9]{11}$/, 'Mobile number must be exactly 11 digits and contain only numbers.')
       .required('Mobile number is required'),
+    mobile2: Yup.string()
+      .matches(/^[0-9]{11}$/, 'Mobile number must be exactly 11 digits and contain only numbers.')
+      .required('Mobile number is required'),
     university: Yup.string().required('University is required'),
     sex: Yup.string().required('Gender is required'),
     address: Yup.string().required('Address is required'),
@@ -259,6 +262,7 @@ export const Signup = () => {
                 email: '',
                 password: '',
                 mobile: '',
+                mobile2: '',
                 university: '',
                 sex: '',
                 address: ''
@@ -297,6 +301,11 @@ export const Signup = () => {
      <label className='text-bold' htmlFor='Phone Number'><strong>Phone Number</strong></label>
      <Field type='text' name='mobile' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Phone Number'/>
        <ErrorMessage name='mobile' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Phone Number'><strong>Phone Number 2</strong></label>
+     <Field type='text' name='mobile2' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Second Phone Number'/>
+       <ErrorMessage name='mobile2' component='div' className='text-red-500' />
    </div>
    <div className="col-span-2">
   <label className="font-bold">University</label>
