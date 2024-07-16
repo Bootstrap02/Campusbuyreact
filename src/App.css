@@ -65,6 +65,24 @@ a:hover, .nav-link:hover {
   position: fixed;
   z-index: 3000;
 }
+.header-upper {
+  position: sticky;
+  top: 7%;
+  z-index: 2000;
+}
+.subheader-upper {
+  position: fixed;
+  background-color: #272829;
+  top: 10%;
+  z-index: 2000;
+}
+.subheader-top-strip {
+  background-color: black;
+  position: fixed;
+  top: 0;
+  border-bottom: 1px solid var(--color-Fancygray);
+  z-index: 3000;
+}
 
 .sell-something-button {
   border: 1px solid #FEBD69;
@@ -130,6 +148,12 @@ a:hover, .nav-link:hover {
   color: #00ff00; /* Bright green color */
   padding: 20px; /* Adjust the padding value as needed */
 }
+.button-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .login-modal {
   position: fixed;
   z-index: 3000;
@@ -145,11 +169,7 @@ a:hover, .nav-link:hover {
 }
 
 
-.header-upper {
-  position: sticky;
-  top: 7%;
-  z-index: 2000;
-}
+
 .second-header-upper  {
   border-top: 1px solid #FFD700;
 }
@@ -385,7 +405,8 @@ Footer:not(:first-child){
 
 
 .product-card{
-  background-color: black;
+  background-color: white;
+  color: black;
 }
 
 .product-card .card-price-text{
@@ -396,6 +417,10 @@ Footer:not(:first-child){
 .product-card .naira{
   width: 30px;
   height: 30px;
+}
+.product-card .wishlist-naira{
+  width: 15px;
+  height: 15px;
 }
 
 .product-card .card-person{
@@ -438,6 +463,22 @@ border: 1px solid #FFB04A;
 .contact-border{
 border-bottom: 1px solid white;
 padding: 5px;
+}
+
+.mainpage-components {
+  border-bottom: 1px solid black;
+  padding: 0.5rem;
+  width: 100%
+}
+.hidden-input {
+  display: none;
+}
+
+.file-label {
+  display: inline-block;
+  cursor: pointer;
+  color: #007bff;
+  text-decoration: underline;
 }
 
 .contact-button{
@@ -517,6 +558,19 @@ padding: 5px;
 
 .modal-content.closing {
   animation: scaleOut 0.5s ease-out forwards;
+}
+
+.ps__rail-y {
+  opacity: 1 !important;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.ps__thumb-y {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.ps__rail-y:hover, .ps__rail-y:focus, .ps__rail-y:active {
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
 

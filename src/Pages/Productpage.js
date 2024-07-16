@@ -6,7 +6,7 @@ import axios from 'axios';
 import { Callbackmodals, Messagemodals, Trendingmessagemodals } from '../Components/Productmodals';
 import { Mobileproductpage, Mobiletrendingproductpage } from '../Components/Mobileproductpage';
 import {Helmet} from 'react-helmet';
-import { Trendingproductscards } from '../Components/Productcards';
+import { Trendingproductscards, Productcard } from '../Components/Productcards';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import { MdCancel } from 'react-icons/md';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
@@ -188,7 +188,7 @@ export const Trendingproductpage = () => {
               src={image}
               width={70} 
               alt="main_image"
-              className="mb-2"
+              className=""
               onClick={() => setSelectedImage(image)}
             />
           </div>
@@ -199,30 +199,48 @@ export const Trendingproductpage = () => {
         <div className="col-5 text-white">
             <div className="my-2">
               <h1 className=" text-2xl p-2">
-                <strong>{productState.title}</strong>
+                <strong>{productState.title || productState.name}</strong>
               </h1>
               <div className="my-2 flex flex-col gap-3 p-2 w-[80%]">
               <div className=""><strong>Description: </strong> {productState.description}</div>
-                <div className=""><strong>Details: </strong> {productState.details}</div>
-                <div className=""><strong>Brand: </strong> {productState.brand}</div>
-                <div className=""><strong>Condition: </strong> {productState.condition}</div>
-                <div className=""><strong>Location: </strong> {productState.location}</div>
-                <div className='flex justify-between'>
-                <div className=""><strong>Available Stock: </strong> {productState.stock}</div>
-                  <div className="text-2xl flex gap-2 text-[#FFD700]">
+                <div className=""><strong>{productState.title ? "Details: ": "Terms "} </strong> {productState.details || productState.terms}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                <div className=""><strong>{productState.title ? "Condition: ": "Area Coverage "} </strong> {productState.Condition || productState.coverage}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                {productState.title ? (
+                  <div className='flex justify-between'>
+                <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[6px] text-gray-400'>{productState.promoQuantity}</div></div></div>
+                  <div className='flex gap-2'><strong>Price: </strong><div className="text-2xl flex gap-1 text-[#FFD700]">
                     <TbCurrencyNaira className="naira" />
                     <h3 className="card-price-text text-2xl">{productState.price}</h3>
                 </div>
                 </div>
-                <div className=""><strong>Color: </strong> {productState.color}</div>
-                <div className=""><strong>Business Status: </strong> {productState.person}</div>
-                <div className=""><strong>Fault: </strong> {productState.fault}</div>   
+                </div>
+                ) : (
+                  <div className='my-2'>
+                  <strong className='my-2'>Our Catalog:</strong> 
+                  <div className='flex justify-between'>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service1}</strong> <p className='text-[6px]'>{productState.price1}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service2}</strong> <p className='text-[6px]'>{productState.price2}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service3}</strong> <p className='text-[6px]'>{productState.price3}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service4}</strong> <p className='text-[6px]'>{productState.price4}</p>
+                  </div> 
+                </div>
+                </div>
+                )}
+                <div className=""><strong>{productState.title ? "Color: ": "Duration "} </strong> {productState.color || productState.duration}</div>
+                <div className=""><strong>{productState.title ? "Business Status: ": "Our Location "} </strong> {productState.person || productState.sellerLocation}</div>
+                <div className="">{productState.title ? (
+                  <div><strong>Fault: </strong> {productState.fault}</div>) : null}</div>   
                 
               </div>
-                         
-            
-                
-
           </div>
          
         </div>
@@ -234,14 +252,14 @@ export const Trendingproductpage = () => {
         </div>
 
           <div className="text-center text-bold text-[#FFD700] text-2xl m-2 p-2">
-           <div> More products from this seller</div>
-        <div  className='w-[100%] border-2'>
-        <Sellerproducts className='mb-4'/>
+           <div> More products/services from this seller</div>
+        <div  className='w-[100%]'>
+        <Sellerproducts className=''/>
       </div>
           </div>
         </div>
         <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
-           <div> More products like this</div>
+           <div> More /services like this</div>
         <div  className='m-2 border-2'>
        <Otherproducts className='mb-4'/>
 
@@ -252,8 +270,9 @@ export const Trendingproductpage = () => {
             <Mobiletrendingproductpage/>
          </div>
       <div className='container'>
-        <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
-        <h2>Other products you might like</h2>
+        <div className='w-[100%] my-4 text-2xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
+        <h2 className='my-2'>Other products you might like</h2>
+        <Trendingproductscards/>
       </div>     
       </div>
     </div>
@@ -592,89 +611,117 @@ export const Productpage = () => {
   return (
     <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
       <Helmet>
-        {/* Other meta tags */}
-        <meta property="og:url" content="https://campusify.net/home" />
-        <meta property="og:title" content="Products: Buy and Sell Anything on Campus (Nigeria)" />
-        <meta
-          property="og:description"
-          content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
-        />
-        <meta property="og:image" content={productState.images && productState.images[0]} />
-        {/* Add other Open Graph meta tags like og:site_name */}
-        <meta property="og:title" content="Campusify" />
-        <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
-        <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
-        <meta property="og:url" content="https://campusify.net/" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Campusify" />
-        <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
-        <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
-      </Helmet>
+  {/* Other meta tags */}
+  <meta property="og:url" content="https://campusify.net/home" />
+  <meta property="og:title" content="Products: Buy and Sell Anything on Campus (Nigeria)" />
+  <meta
+    property="og:description"
+    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+  />
+  <meta property="og:image" content={productState.images[0]} />
+  {/* Add other Open Graph meta tags like og:site_name */}
+    <meta property="og:title" content="Campusify" />
+    <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    <meta property="og:url" content="https://campusify.net/" />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Campusify" />
+    <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    </Helmet>
       <div className="row max-lg:hidden">
+      
+
         <div className="col-3 flex flex-col gap-2 ">
-          <div className="">
+        <div className="">
             <img src={selectedImage} alt="big_image" width={500} />
-          </div>
-          <div className=" w-[100%] flex gap-2 ">
-            {productState.images && productState.images.map((image, index) => (
-              <div
-                className=""
-                key={index}
-                style={{
-                  border: selectedImage === image ? '1px solid #FFD700' : 'transparent',
-                }}
-              >
-                <img
-                  src={image}
-                  width={70}
-                  alt="main_image"
-                  className="mb-2"
-                  onClick={() => setSelectedImage(image)}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="col-5 text-white">
-          <div className="my-2">
-            <h1 className=" text-2xl p-2">
-              <strong>{productState.title}</strong>
-            </h1>
-            <div className="my-2 flex flex-col gap-3 p-2 w-[80%]">
-              <div className=""><strong>Description: </strong> {productState.description}</div>
-              <div className=""><strong>Details: </strong> {productState.details}</div>
-              <div className=""><strong>Brand: </strong> {productState.brand}</div>
-              <div className=""><strong>Condition: </strong> {productState.condition}</div>
-              <div className=""><strong>Location: </strong> {productState.location}</div>
-              <div className='flex justify-between'>
-                <div className=""><strong>Available Stock: </strong> {productState.stock}</div>
-                <div className="text-2xl flex gap-2 text-[#FFD700]">
-                  <TbCurrencyNaira className="naira" />
-                  <h3 className="card-price-text text-2xl">{productState.price}</h3>
-                </div>
-              </div>
-              <div className=""><strong>Color: </strong> {productState.color}</div>
-              <div className=""><strong>Business Status: </strong> {productState.person}</div>
-              <div className=""><strong>Fault: </strong> {productState.fault}</div>
             </div>
+            <div className=" w-[100%] flex gap-2 ">
+          {Object.values(productState.images).map((image, index) => (
+            <div  className=""
+            key={index}
+            style={{
+              border: selectedImage === image ? '1px solid #FFD700' : 'transparent',
+            }}
+          >
+            <img
+              src={image}
+              width={70} 
+              alt="main_image"
+              className=""
+              onClick={() => setSelectedImage(image)}
+            />
           </div>
+          ))}
+        </div> 
+        </div>
+
+        <div className="col-5 text-white">
+            <div className="my-2">
+              <h1 className=" text-2xl p-2">
+                <strong>{productState.title || productState.name}</strong>
+              </h1>
+              <div className="my-2 flex flex-col gap-3 p-2 w-[80%]">
+              <div className=""><strong>Description: </strong> {productState.description}</div>
+                <div className=""><strong>{productState.title ? "Details: ": "Terms "} </strong> {productState.details || productState.terms}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                <div className=""><strong>{productState.title ? "Condition: ": "Area Coverage "} </strong> {productState.Condition || productState.coverage}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                {productState.title ? (
+                  <div className='flex justify-between'>
+                <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[6px] text-gray-400'>{productState.promoQuantity}</div></div></div>
+                  <div className='flex gap-2'><strong>Price: </strong><div className="text-2xl flex gap-1 text-[#FFD700]">
+                    <TbCurrencyNaira className="naira" />
+                    <h3 className="card-price-text text-2xl">{productState.price}</h3>
+                </div>
+                </div>
+                </div>
+                ) : (
+                  <div className='my-2'>
+                  <strong className='my-2'>Our Catalog:</strong> 
+                  <div className='flex justify-between'>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service1}</strong> <p className='text-[6px]'>{productState.price1}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service2}</strong> <p className='text-[6px]'>{productState.price2}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service3}</strong> <p className='text-[6px]'>{productState.price3}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service4}</strong> <p className='text-[6px]'>{productState.price4}</p>
+                  </div> 
+                </div>
+                </div>
+                )}
+                <div className=""><strong>{productState.title ? "Color: ": "Duration "} </strong> {productState.color || productState.duration}</div>
+                <div className=""><strong>{productState.title ? "Business Status: ": "Our Location "} </strong> {productState.person || productState.sellerLocation}</div>
+                <div className="">{productState.title ? (
+                  <div><strong>Fault: </strong> {productState.fault}</div>) : null}</div>   
+                
+              </div>
+          </div>
+         
         </div>
         <div className="col-4 flex flex-col gap-4">
-          <div className='flex gap-2'>
-            <button onClick={addWishlist} className="btn btn-primary">Add to Wishlist</button>
-            <button onClick={addWishlist} className="btn btn-primary">Contact Seller</button>
-            <button onClick={addWishlist} className="btn btn-primary">Safety tips</button>
-          </div>
+        <div className='flex gap-2'>
+        <button onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</button>
+        <button onClick={addWishlist}  className="btn btn-primary">Contact Seller</button>
+        <button onClick={addWishlist}  className="btn btn-primary">Safety tips</button>
+        </div>
+
           <div className="text-center text-bold text-[#FFD700] text-2xl m-2 p-2">
-           <div> More products from this seller</div>
-        <div  className='w-[100%] border-2'>
-        <Sellerproducts className='mb-4'/>
+           <div> More products/services from this seller</div>
+        <div  className='w-[100%]'>
+        <Sellerproducts className=''/>
       </div>
           </div>
         </div>
         <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
-           <div> More products like this</div>
+           <div> More /services like this</div>
         <div  className='m-2 border-2'>
        <Otherproducts className='mb-4'/>
 
@@ -682,12 +729,13 @@ export const Productpage = () => {
           </div>
       </div>
       <div className="hidden max-lg:block">
-        <Mobiletrendingproductpage />
-      </div>
+            <Mobiletrendingproductpage/>
+         </div>
       <div className='container'>
-        <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
-          <h2>Other products you might like</h2>
-        </div>
+        <div className='w-[100%] my-4 text-2xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
+        <h2 className='my-2'>Other products you might like</h2>
+        <Productcard/>
+      </div>     
       </div>
     </div>
   );

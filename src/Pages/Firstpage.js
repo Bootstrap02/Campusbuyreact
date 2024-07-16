@@ -44,7 +44,12 @@ const [formValid, setFormValid] = useState(false);
 const [signin, setSignin] = useState(false);
 // Move the declaration of 'university' above its usage
 const accessedToken = JSON.parse(localStorage.getItem('userData'));
- 
+const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
+const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
+const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
+const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
+
   const openSignin = ()=>{
     setSignin(true)
   }
@@ -93,7 +98,72 @@ if (accessedToken && accessedToken.accessToken){
 // Now, you can use axiosInstance for your requests with the token included in the headers
 
 
-  
+useEffect(()=>{
+  const getApis = async () => {
+    try{
+      if (accessedToken && accessedToken.accessToken){
+        const wishlist =  await axiosInstance.get(GET_WISHLIST_API_KEY);
+        localStorage.setItem('wishlistcard', JSON.stringify(wishlist.data));
+        console.log(wishlist.data)
+      }}catch(error){
+      console.error('Error getting APIs:', error);
+}
+  };
+getApis();
+},[])
+useEffect(()=>{
+  const getApis = async () => {
+    try{
+      if (accessedToken && accessedToken.accessToken){
+        const notifications = await axiosInstance.get(GET_NOTIFICATIONS_API_KEY);
+       localStorage.setItem('notificationscard', JSON.stringify(notifications.data));
+        console.log(notifications.data)
+      }}catch(error){
+      console.error('Error getting APIs:', error);
+    }
+  };
+getApis();
+},[])
+useEffect(()=>{
+  const getApis = async () => {
+    try{
+      if (accessedToken && accessedToken.accessToken){
+        const conversations = await axiosInstance.get(GET_MESSAGES_API_KEY);
+        localStorage.setItem('conversationscard', JSON.stringify(conversations.data));
+        console.log(conversations.data)
+      }}catch(error){
+      console.error('Error getting APIs:', error);
+    }
+  };
+getApis();
+},[])
+useEffect(()=>{
+  const getApis = async () => {
+    try{
+      if (accessedToken && accessedToken.accessToken){
+        const callback = await axiosInstance.get(GET_CALLBACK_API_KEY);
+        localStorage.setItem('callbackcard', JSON.stringify(callback.data));
+        console.log(callback.data)
+      }}catch(error){
+      console.error('Error getting APIs:', error);
+
+    }
+  };
+getApis();
+},[])
+useEffect(()=>{
+  const getApis = async () => {
+    try{
+      if (accessedToken && accessedToken.accessToken){
+        const yourproducts = await axiosInstance.get(GET_YOURPRODUCTS_API_KEY);
+        localStorage.setItem('yourproductscard', JSON.stringify(yourproducts.data));
+        console.log(yourproducts.data)
+      }}catch(error){
+      console.error('Error getting APIs:', error);
+    }
+  };
+getApis();
+},[])
 
   useEffect(() => {
     const randomIndex = Math.floor(Math.random() * backgroundImages.length);

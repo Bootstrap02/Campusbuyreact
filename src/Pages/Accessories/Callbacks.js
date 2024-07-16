@@ -67,7 +67,7 @@ const Callbacks = () => {
   };  
 
   return (
-    <div className='container'>
+    <div className='w-[100%]'>
       <div className='max-lg:hidden'>
         <div className='text-2xl font-bold my-4 border shadow-md inline-block w-full max-lg:text-xl'>
           <h1>Callbacks</h1>

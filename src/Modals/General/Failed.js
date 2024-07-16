@@ -48,3 +48,15 @@ export const Somethingwentwrong = ({closeModal})=> {
     )
  }
  
+ export const Sessiontimeout = ({closeModal})=> {
+   return(   
+    <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+    <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >    
+    <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+    </div>
+    <div className='flex flex-col justify-center items-center p-[1rem]'>
+    <strong className=" text-md mb-2 text-[#8B0000] text-bold">Session timeout. Please sign in.</strong>
+    </div>
+</div>
+   )
+}

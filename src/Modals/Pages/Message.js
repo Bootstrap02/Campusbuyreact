@@ -73,3 +73,18 @@ export const Messagedeleteverifcation = ({closeModal})=> {
  </div>
     )
  }
+
+ export const ContactSeller = ({closeModal, productState})=> {
+   return(   
+    <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+    <strong className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
+    Contact Seller
+    </strong>
+    <div className='flex flex-col gap-4 justify-center items-center'>
+    <strong className=" text-md my-2 text-[#FEBD69]">{productState.seller}</strong>
+    <div className='text-black'>{productState.mobile}/{productState.mobile2}</div>
+    </div>
+    <button className="p-2 mb-2 bg-[#FEBD69] text-black text-bold rounded-lg" onClick={closeModal}>Close</button>
+</div>
+   )
+}

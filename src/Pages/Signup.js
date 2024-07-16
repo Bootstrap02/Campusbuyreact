@@ -5,7 +5,7 @@ import axios from 'axios';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { NavLink, Link} from 'react-router-dom';
-import {Firstheader} from '../Components/Subheaders';
+import {Secondheader} from '../Components/Subheaders';
 import { universities, states } from '../Constants/Universities';
 import {Minifooter} from '../Components/Subheaders';
 import { ColorRing  } from 'react-loader-spinner';
@@ -13,9 +13,11 @@ import {Helmet} from 'react-helmet';
 import { MdOutlineVisibility } from "react-icons/md";
 import { MdOutlineVisibilityOff } from "react-icons/md";
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
-import { Pageloader } from '../Modals/Loaders';
+import { Bigloader } from '../Modals/Loaders';
+import { Useralreadyexists, Userdoesnotexist, Resetpasswordlinkexpired, Incorrectpassword,Loginsuccessful,
+         Createaccountsuccessful, Resetpasswordemail, Resetpasswordsuccessful, Createaccountmobileerror, Createaccountmobile2error } from '../Modals/Pages/Signin';
 import { Existingusermodal, Signedinmodal,Unauthorizedpasswordmodal, Unexistingusermodal,
-         Forgotpasswordmodal, Passwordupdated, Resetpasswordexpired } from '../Modals/Forms';
+          Forgotpasswordmodal, Passwordupdated, Resetpasswordexpired } from '../Modals/Forms';
         
 
 
@@ -23,6 +25,8 @@ export const Signup = () => {
   const navigate = useNavigate();
   const [createAccountModals, setCreateAccountModals] = useState(false);
   const [createAccountErrorModals, setCreateAccountErrorModals] = useState(false);
+  const [mobileErrorModal, setMobileErrorModal] = useState(false);
+  const [mobile2ErrorModal, setMobile2ErrorModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [passwordVisibility, setPasswordVisibility] = useState(false);
   const [activeTip, setActiveTip] = useState(null);
@@ -37,6 +41,14 @@ export const Signup = () => {
     width: '100%',
     height: '100%'
   };
+
+  const modal = {
+    position: 'fixed',
+    top: '10%',
+    right: '5%',
+    zIndex: '4000',
+    width: '50%,'
+  }
 
   const customStyles = {
     placeholder: (provided) => ({
@@ -101,6 +113,18 @@ export const Signup = () => {
   const closeCreateAccountErrorModal = () => {
     setCreateAccountErrorModals(false);
   };
+  const openMobileErrorModal = () => {
+    setMobileErrorModal(true);
+  };
+  const closeMobileErrorModal = () => {
+    setMobileErrorModal(false);
+  };
+  const openMobile2ErrorModal = () => {
+    setMobile2ErrorModal(true);
+  };
+  const closeMobile2ErrorModal = () => {
+    setMobile2ErrorModal(false);
+  };
   const openLoading = () => {
     setLoading(true);
   };
@@ -146,7 +170,7 @@ export const Signup = () => {
 
     const displayTipTimeout = setTimeout(() => {
       displayRandomTip();
-    }, 30000);
+    }, 50000);
 
     const changeTipInterval = setInterval(() => {
       displayRandomTip();
@@ -174,6 +198,7 @@ export const Signup = () => {
       const response = await axios.post(CREATE_USER_API_KEY, values);
       if (response.data) {
         localStorage.setItem('userData', JSON.stringify(response.data));
+        console.log(response.data)
         setTimeout(() => {
           localStorage.removeItem('userData');
         }, 24 * 60 * 60 * 1000);
@@ -182,20 +207,20 @@ export const Signup = () => {
         setTimeout(() => {
           closeCreateAccountModal();
           navigate('/');
-        }, 3000);
+        }, 5000);
       }
     } catch (error) {
       if (error.response && error.response.status === 400) {
         openCreateAccountErrorModal();
         setTimeout(() => {
           closeCreateAccountErrorModal();
-        }, 3000);
-      } else if (error.response && error.response.status === 401) {
-        openCreateAccountErrorModal();
-        setTimeout(() => {
-          closeCreateAccountErrorModal();
-        }, 3000);
-      } else {
+          navigate('/signin');
+        }, 4000);
+      }  else if (error.response && error.response.status === 411) {
+        openMobileErrorModal();
+      } else if (error.response && error.response.status === 412) {
+        openMobile2ErrorModal();
+      }  else {
         alert('Connection error. Please refresh your network');
       }
     } finally {
@@ -241,11 +266,11 @@ export const Signup = () => {
     <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-       <div className=''><Firstheader/></div>
+       <div className=''><Secondheader/></div>
 
 <div className='max-lg:hidden w-[100%]'>
 <div className='flex justify-between'>
-<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white'>
+<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white mt-[7rem] '>
 <div className='flex justify-end items-center m-1 gap-20 mr-4'>
   <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={60} alt='logo'/></NavLink>
   <p className=' text-[12px] text-center'>Already have an account? <NavLink to='/signin'><strong>Sign in</strong></NavLink></p>
@@ -373,12 +398,13 @@ export const Signup = () => {
  <div  style={{position: "fixed", top: "50%", left:"50%"}}>
   {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
   <p style={{ color: 'white', marginTop: '10px' }}>Logging in. Please wait...</p>
- <div className='w-[40%]'><Pageloader 
-   /></div>
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader /></div>
    </div>}
  </div>
-  {createAccountModals && <div className=' border p-4'><Signedinmodal/></div>}
-   {createAccountErrorModals && <div className=' border p-4'><Unauthorizedpasswordmodal/></div>}
+   {createAccountModals && <div style={modal}><Createaccountsuccessful  closeModal={closeCreateAccountModal}/></div>}
+   {createAccountErrorModals && <div style={modal}><Useralreadyexists closeModal={closeCreateAccountErrorModal}/></div>}
+   {mobileErrorModal && <div style={modal}><Createaccountmobileerror closeModal={closeMobileErrorModal}/></div>}
+   {mobile2ErrorModal && <div style={modal}><Createaccountmobile2error closeModal={closeMobile2ErrorModal}/></div>}
  </div>
 
          
@@ -424,12 +450,14 @@ export const Signup = () => {
          <div  style={{position: "fixed", top: "50%", left:"50%"}}>
   {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
   <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
- <div className='w-[70%] '><Pageloader 
+ <div className='w-[70%] '><Bigloader 
    /></div>
    </div>}
  </div>
          <div><Minifooter/></div>
          </div>
+         {createAccountModals && <div className=' border p-4'><Createaccountsuccessful/></div>}
+         {createAccountErrorModals && <div className=' border p-4'><Useralreadyexists/></div>}
      </div>
   );
 };
@@ -445,6 +473,14 @@ const mainBG = {
   width: '100%',
   height: '100%'
 };
+
+const modal = {
+    position: 'fixed',
+    top: '10%',
+    right: '5%',
+    zIndex: '4000',
+    width: '50%,'
+  }
 
 
   const [passwordVisibility, setPasswordVisibility] = useState(false);
@@ -508,7 +544,7 @@ useEffect(() => {
     // Display a random tip 30 seconds after the page mounts
     const displayTipTimeout = setTimeout(() => {
       displayRandomTip();
-    }, 30000);
+    }, 50000);
 
     // Change the tip every 10 minutes
     const changeTipInterval = setInterval(() => {
@@ -560,13 +596,14 @@ const handleLogin= async (values, { resetForm }) => {
       const response = await axios.post(LOGIN_API_KEY, values);
       if (response.data) {
         localStorage.setItem('userData', JSON.stringify(response.data));
+        console.log(response.data)
         setTimeout(() => localStorage.removeItem('userData'), 24 * 60 * 60 * 1000);
         openLoginModal();
         resetForm();
         setTimeout(() => {
           closeLoginModal();
           navigate('/');
-        }, 3000);
+        }, 5000);
       }
     } catch (error) {
         if (error.response) {
@@ -623,11 +660,11 @@ const handleLogin= async (values, { resetForm }) => {
     <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-       <div className=''><Firstheader/></div>
+       <div className=''><Secondheader/></div>
 
 <div className='max-lg:hidden w-[100%]'>
 <div className='flex justify-between'>
-<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white'>
+<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white mt-[7rem]'>
 <div className='flex justify-end items-center m-1 gap-20 mr-4'>
   <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={60} alt='logo'/></NavLink>
   <p className=' text-[12px] text-center'>Don't have an account? <NavLink to='/signup'><strong>Sign up</strong></NavLink></p>
@@ -682,13 +719,13 @@ const handleLogin= async (values, { resetForm }) => {
  <div  style={{position: "fixed", top: "50%", left:"50%"}}>
   {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
   <p style={{ color: 'white', marginTop: '10px' }}>Logging in. Please wait...</p>
- <div className='w-[40%]'><Pageloader 
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader 
    /></div>
    </div>}
  </div>
-  {loginModals && <div className=' border p-4'><Signedinmodal/></div>}
-   {unauthorizedModals && <div className=' border p-4'><Unauthorizedpasswordmodal/></div>}
-   {unexistingUserModals && <div className=' border p-4'><Unexistingusermodal/></div>}
+  {loginModals && <div style={modal}><Loginsuccessful closeModal={closeLoginModal}/></div>}
+   {unauthorizedModals && <div style={modal}><Incorrectpassword closeModal={closeUnauthorizedModal}/></div>}
+   {unexistingUserModals && <div style={modal}><Userdoesnotexist closeModal={closeUnexistingUserModal}/></div>}
  </div>
 
          
@@ -734,7 +771,7 @@ const handleLogin= async (values, { resetForm }) => {
          <div  style={{position: "fixed", top: "50%", left:"50%"}}>
   {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
   <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
- <div className='w-[70%] '><Pageloader 
+ <div className='w-[70%] '><Bigloader 
    /></div>
    </div>}
  </div>
@@ -758,6 +795,14 @@ const mainBG = {
   width: '100%',
   height: '100%'
 };
+
+const modal = {
+    position: 'fixed',
+    top: '10%',
+    right: '5%',
+    zIndex: '4000',
+    width: '50%,'
+  }
 
 const [loading, setLoading] = useState(false); // Add loading state
 
@@ -790,7 +835,7 @@ useEffect(() => {
     // Display a random tip 30 seconds after the page mounts
     const displayTipTimeout = setTimeout(() => {
       displayRandomTip();
-    }, 30000);
+    }, 50000);
 
     // Change the tip every 10 minutes
     const changeTipInterval = setInterval(() => {
@@ -855,7 +900,7 @@ const closeUnexistingUserModal = () => {
     
             setTimeout(() => {
               closeForgotPasswordModal();
-            }, 3000);
+            }, 5000);
           } else {
             alert({
               message: 'Connection error. Please refresh your network',
@@ -913,10 +958,10 @@ const closeUnexistingUserModal = () => {
     <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-   <div className=''><Firstheader/></div>
+   <div className=''><Secondheader/></div>
     <div className='max-lg:hidden w-[100%]'>
 <div className='flex justify-between'>
-<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white'>
+<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white mt-[7rem]'>
 <div className='flex justify-end items-center m-1 gap-20 mr-4'>
   <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={60} alt='logo'/></NavLink>
   <p className=' text-[12px] text-center'>Already have an account? <NavLink to='/signin'><strong>Sign in</strong></NavLink></p>
@@ -950,14 +995,14 @@ const closeUnexistingUserModal = () => {
 
 
 <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
- <p style={{ color: 'white', marginTop: '10px' }}>Logging in. Please wait...</p>
-<div className='w-[40%]'><Pageloader 
-  /></div>
-  </div>}
-</div>
-  {forgotPasswordModal && <div className='border p-4'><Forgotpasswordmodal/></div>}
-  {unexistingUserModals && <div className='border p-4'><Unexistingusermodal/></div>}
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Sending email. Please wait...</p>
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader 
+   /></div>
+   </div>}
+ </div>
+  {forgotPasswordModal && <div  style={modal}><Resetpasswordemail closeModal={closeForgotPasswordModal}/></div>}
+  {unexistingUserModals && <div  style={modal}><Userdoesnotexist closeModal={closeUnexistingUserModal}/></div>}
 </div>
 
          
@@ -995,7 +1040,7 @@ const closeUnexistingUserModal = () => {
         <div  style={{position: "fixed", top: "50%", left:"50%"}}>
  {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
  <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
-<div className='w-[70%]'><Pageloader 
+<div className='w-[70%]'><Bigloader 
   /></div>
   </div>}
 </div>
@@ -1022,6 +1067,14 @@ const mainBG = {
   width: '100%',
   height: '100%'
 };
+
+const modal = {
+    position: 'fixed',
+    top: '10%',
+    right: '5%',
+    zIndex: '4000',
+    width: '50%,'
+  }
 
 
 
@@ -1085,7 +1138,7 @@ useEffect(() => {
     // Display a random tip 30 seconds after the page mounts
     const displayTipTimeout = setTimeout(() => {
       displayRandomTip();
-    }, 30000);
+    }, 50000);
 
     // Change the tip every 10 minutes
     const changeTipInterval = setInterval(() => {
@@ -1167,7 +1220,7 @@ const LoginSchema = Yup.object().shape({
               setTimeout(() => {
                   closeLoginModal();
                   navigate('/signin');
-              }, 3000);
+              }, 5000);
           }
   
       } catch (error) {
@@ -1219,11 +1272,11 @@ const LoginSchema = Yup.object().shape({
      <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
    {tipComponent}
  </div>
-        <div className=''><Firstheader/></div>
+        <div className=''><Secondheader/></div>
  
  <div className='max-lg:hidden w-[100%]'>
  <div className='flex justify-between'>
- <div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white'>
+ <div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white mt-[7rem]'>
  <div className='flex justify-end items-center m-1 gap-20 mr-4'>
    <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={60} alt='logo'/></NavLink>
    <p className=' text-[12px] text-center'>Don't have an account? <NavLink to='/signup'><strong>Sign up</strong></NavLink></p>
@@ -1276,14 +1329,14 @@ const LoginSchema = Yup.object().shape({
  
  
   <div  style={{position: "fixed", top: "50%", left:"50%"}}>
-   {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
-   <p style={{ color: 'white', marginTop: '10px' }}>Logging in. Please wait...</p>
-  <div className='w-[40%]'><Pageloader 
-    /></div>
-    </div>}
-  </div>
-  <div className=' border p-4'>{loginModals && <Passwordupdated/>}</div>
-  <div className=' border p-4'>{resetPasswordModals && <Resetpasswordexpired/>}</div>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Resetting password. Please wait...</p>
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader 
+   /></div>
+   </div>}
+ </div>
+  {loginModals && <div style={modal}><Resetpasswordsuccessful closeModal={closeLoginModal}/></div>}
+  {resetPasswordModals && <div style={modal}><Resetpasswordlinkexpired closeModal={closeResetPasswordModal}/></div>}
   </div>
  
           
@@ -1329,7 +1382,7 @@ const LoginSchema = Yup.object().shape({
           <div  style={{position: "fixed", top: "50%", left:"50%"}}>
    {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
    <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
-  <div className='w-[70%] '><Pageloader 
+  <div className='w-[70%] '><Bigloader 
     /></div>
     </div>}
   </div>

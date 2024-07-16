@@ -2,6 +2,7 @@ import React, { useEffect, lazy, Suspense} from 'react';
 import { Pageloader } from "./Modals/Loaders";
 import { BrowserRouter, Routes, Route,  } from 'react-router-dom';
 import './App.css';
+import axios from 'axios';
 import Layout from './Components/Layout';
 import {About} from './Pages/About';
 import Contact from './Pages/Contact';
@@ -11,6 +12,7 @@ import Mystore from './Pages/Accessories/Mystore';
 import FAQs from './Pages/FAQs';
 import { Createproductpage, Uploadproductimage } from './Pages/Createproductpage'
 import {  Editproductpage } from './Pages/Editproductpage';
+import {  Yourproductspage } from './Pages/Yourproductspage';
 import {  Newconversationpage } from './Pages/Newconversationpage';
 import Newproduct from './Pages/Newproduct';
 import Search from './Pages/Search';
@@ -21,7 +23,6 @@ const Firstpage = lazy(() => import("./Pages/Firstpage"));
 
 
 function App() {
-
   let university = JSON.parse(localStorage.getItem("universities"));
 
   if (!university) {
@@ -31,9 +32,7 @@ function App() {
       };
       localStorage.setItem("universities", JSON.stringify(university));
   }
-  console.log(university);
-  
-
+ 
   return (
     <>
     
@@ -50,11 +49,12 @@ function App() {
         <Route path="/" element={<Layout />}>
 <Route path='/trendingproductpage/:id/:title' element={<Trendingproductpage />}/>
 <Route path='/productpage/:id/:title' element={<Productpage />}/>
-<Route path='/editproductpage/:id/:title' element={<Editproductpage />}/>
+<Route path='/yourproductspage/:id/:title' element={<Yourproductspage />}/>
 <Route path='/newproduct/:id/:title' element={<Newproduct />}/>
 <Route path='/mystore/:id' element= {<Mystore />}/>
 <Route path='/newconversationpage/:id' element={<Newconversationpage />}/>
         </Route>
+        <Route path='/editproductpage/:id/:title' element={<Editproductpage />}/>
         <Route path='/search/:university/:title' element= {<Search />}/>          
         <Route path='/mainpage/:id' element= {<Mainpage />}/>
         <Route path='/signup' element= {<Signup />}/>

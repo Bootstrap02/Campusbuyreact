@@ -64,7 +64,7 @@ export const Callbackdeleteverifcation = ({closeModal})=> {
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
-     <strong className=" text-md mb-2 text-[#8B0000] text-bold">Are you sure you want to delete this conversation?.</strong>
+     <strong className=" text-md mb-2 text-[#8B0000] text-bold">Are you sure you want to delete this callback request?.</strong>
      <div className='flex justify-between p-4 my-2 '>
         <button className='p-2 rounded-sm bg-[#379B07] text-white'>Yes</button>
         <button className='p-2 rounded-sm border border-[#8B0000] text-[#8B0000]'>No</button>

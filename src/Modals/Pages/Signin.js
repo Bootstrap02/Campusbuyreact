@@ -4,6 +4,8 @@ import axios from 'axios';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { NavLink, useNavigate } from 'react-router-dom';
+import success from '../../assets/success.png'
+import failed from '../../assets/failed.png'
 
 export const Loginmodal = ({ closeModal }) => {
   const navigate = useNavigate();
@@ -84,8 +86,8 @@ export const Loginmodal = ({ closeModal }) => {
   };
 
   return (
-    <div className="w-[30%] flex flex-col justify-center items-center bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
-      <div className='w-[100%] flex justify-between items-center rounded-lg text-center text-xl text-bold bg-[#FEBD69] p-[1rem]'>
+    <div className="w-[100%]  flex flex-col justify-center items-center bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+      <div className='w-[100%] flex justify-between items-center rounded-lg text-center text-xl text-bold bg-[#FEBD69] px-4 py-2'>
       <h1 className=" text-md mt-2 text-[#379B07]">Sign in!</h1>
       <MdCancel onClick={closeModal} className='w-[25px] h-[25px]  text-black' />
       </div>
@@ -120,11 +122,11 @@ export const Loginmodal = ({ closeModal }) => {
 
 export const Sessionexpired = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
-     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
+     <div className=" w-[100%]   flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Timeout! Your Session has expired!
      </div>
-     <div className='flex flex-col justify-center items-center'>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
      <h1 className=" text-md mt-2 text-[#8B0000]">Please sign in again.</h1>
      <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
      </div>
@@ -135,11 +137,11 @@ export const Sessionexpired = ({closeModal})=> {
 
 export const Useralreadyexists = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
-     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Whoops! User already exists!
      </div>
-     <div className='flex flex-col justify-center items-center'>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
      <h1 className=" text-md mt-2 text-[#8B0000]">Please sign in.</h1>
      <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
      </div>
@@ -149,12 +151,40 @@ export const Useralreadyexists = ({closeModal})=> {
  }
 export const Userdoesnotexist = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
-     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Whoops! User does not exist!
      </div>
-     <div className='flex flex-col justify-center items-center'>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
      <h1 className=" text-md mt-2 text-[#8B0000]">Please create an account.</h1>
+     <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
+     </div>
+     <button className="p-2 mb-2 bg-[#FEBD69] text-black text-bold rounded-lg" onClick={closeModal}>Close</button>
+ </div>
+    )
+ }
+export const Createaccountmobileerror = ({closeModal})=> {
+    return(   
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
+     Whoops! Mobile Number 1 already used!
+     </div>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <h1 className=" text-md mt-2 text-[#8B0000]">Your phone number 1 has already been registered with a user. please change it.</h1>
+     <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
+     </div>
+     <button className="p-2 mb-2 bg-[#FEBD69] text-black text-bold rounded-lg" onClick={closeModal}>Close</button>
+ </div>
+    )
+ }
+export const Createaccountmobile2error = ({closeModal})=> {
+    return(   
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
+     Whoops! Mobile Number 2 already used!
+     </div>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <h1 className=" text-md mt-2 text-[#8B0000]">Your phone number 2 has already been registered with a user. please change it.</h1>
      <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
      </div>
      <button className="p-2 mb-2 bg-[#FEBD69] text-black text-bold rounded-lg" onClick={closeModal}>Close</button>
@@ -163,11 +193,11 @@ export const Userdoesnotexist = ({closeModal})=> {
  }
 export const Resetpasswordlinkexpired = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
-     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Whoops! Password Link Expired!
      </div>
-     <div className='flex flex-col justify-center items-center'>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
      <h1 className=" text-md mt-2 text-[#8B0000]">Your reset password link has expired. Please try again later</h1>
      <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
      </div>
@@ -178,11 +208,11 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
 
  export const Incorrectpassword = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
-     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
-     <div className='flex flex-col justify-center items-center'>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
      <strong className=" text-md mb-2 text-[#8B0000] text-bold">Incorrect Password! Please try again.</strong>
      </div>
  </div>
@@ -191,11 +221,11 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
 
  export const Loginsuccessful = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
-     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
-     <div className='flex flex-col justify-center items-center'>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
      <strong className=" text-md mb-2 text-[#379B07] text-bold">You have successfully signed in to your account.</strong>
      </div>
  </div>
@@ -204,24 +234,37 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
 
  export const Createaccountsuccessful = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
-     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
-     <div className='flex flex-col justify-center items-center'>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
      <strong className=" text-md mb-2 text-[#379B07] text-bold">Your account has been successfully created.</strong>
      </div>
  </div>
     )
  }
 
+ export const Updateaccountsuccessful = ({closeSigninAgain})=> {
+    return(   
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
+     Account updated successfully!
+     </div>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <h1 className=" text-md mt-2 text-black">Your account has been updated successfully. Please sign in again.</h1>
+     </div>
+     <button className="p-2 mb-2 bg-[#FEBD69] text-black text-bold rounded-lg" onClick={closeSigninAgain}>Close</button>
+ </div>
+    )
+ }
  export const Resetpasswordemail = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
-     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Email sent successfully!
      </div>
-     <div className='flex flex-col justify-center items-center'>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
      <h1 className=" text-md mt-2 text-black">A reset password link has been sent to your email. please check your email.</h1>
      </div>
      <button className="p-2 mb-2 bg-[#FEBD69] text-black text-bold rounded-lg" onClick={closeModal}>Close</button>
@@ -231,11 +274,11 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
 
  export const Resetpasswordsuccessful = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
-     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Password reset successful!
      </div>
-     <div className='flex flex-col justify-center items-center'>
+     <div className='flex flex-col justify-center items-center p-[1rem]'>
      <h1 className=" text-md mt-2 text-[#379B07]">Your password has been successfully updated. Please sign in</h1>
      <div><img src={success} alt='success' className='w-[40px] h-[40px] ' /></div>
      </div>

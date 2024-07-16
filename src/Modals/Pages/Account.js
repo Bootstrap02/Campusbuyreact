@@ -4,60 +4,62 @@ import success from '../../assets/success.png'
 import failed from '../../assets/failed.png'
 
 
-export const Accountdeleteverifcation = ({closeModal})=> {
+export const Accountdeleteverifcation = ({deleteAccount, closeAccountDelete})=> {
+   
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+     <MdCancel onClick={closeAccountDelete}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
-     <strong className=" text-md mb-2 text-[#8B0000] text-bold">Are you sure you want to delete your account?.</strong>
-     <div className='flex justify-between p-4 my-2 '>
-        <button className='p-2 rounded-sm bg-[#379B07] text-white'>Yes</button>
-        <button className='p-2 rounded-sm border border-[#8B0000] text-[#8B0000]'>No</button>
+     <strong className=" text-md mb-2 text-[#8B0000] text-bold p-2">Are you sure you want to delete your account?.</strong>
+     <div className='flex gap-[4rem] p-4 my-2 '>
+        <button onClick={deleteAccount} className='py-2 px-4 rounded-sm bg-[#379B07] text-white'>Yes</button>
+        <button style={{border: "2px solid #8B0000"}} onClick={closeAccountDelete} className='py-2 px-4 rounded-sm border  text-[#8B0000]'>No</button>
         </div>
      </div>
  </div>
     )
  }
 
- export const Accountdeleted = ({closeModal})=> {
+ export const Accountdeleted = ({closeAccountDeleted})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+     <MdCancel onClick={closeAccountDeleted}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
-     <strong className=" text-md mb-2 text-[#379B07] text-bold">Account successfully deleted.</strong>
+     <strong className=" text-md mb-2 text-[#379B07] text-bold p-2">Account successfully deleted.</strong>
      </div>
  </div>
     )
  }
 
- export const Accountnotdeleted = ({closeModal})=> {
+ export const Accountnotdeleted = ({closeAccountNotDeleted})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+     <MdCancel onClick={closeAccountNotDeleted}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
-     <strong className=" text-md mb-2 text-[#8B0000] text-bold">Account not deleted! Please try again.</strong>
+     <strong className=" text-md mb-2 text-[#8B0000] text-bold p-2">Account not deleted! Please try again.</strong>
      </div>
  </div>
     )
  }
 
-export const Accountupdateverifcation = ({closeModal})=> {
+export const Accountupdateverifcation = ({closeSaveVerification, updateUser})=> {
+   
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+     <MdCancel onClick={closeSaveVerification}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
-     <strong className=" text-md mb-2 text-[#8B0000] text-bold">Are you sure you want to save these changes to your account?.</strong>
-     <div className='flex justify-between p-4 my-2 '>
-        <button className='p-2 rounded-sm bg-[#379B07] text-white'>Yes</button>
-        <button className='p-2 rounded-sm border border-[#8B0000] text-[#8B0000]'>No</button>
+     <strong className=" text-md mb-2 text-[#8B0000] text-bold p-2">Are you sure you want to save these changes to your account?.</strong>
+     <div className='flex gap-[4rem] p-4 my-2 '>
+        <button onClick={updateUser} className='py-2 px-4 rounded-sm bg-[#379B07] text-white'>Yes</button>
+        <button style={{border: "2px solid #8B0000"}} onClick={closeSaveVerification} className='py-2 px-4 rounded-sm border  text-[#8B0000]'>No</button>
         </div>
      </div>
  </div>
@@ -66,12 +68,12 @@ export const Accountupdateverifcation = ({closeModal})=> {
 
  export const Accountupdated = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
-     <strong className=" text-md mb-2 text-[#379B07] text-bold">Account successfully updated.</strong>
+     <strong className=" text-md mb-2 text-[#379B07] text-bold p-2">Account successfully updated.</strong>
      </div>
  </div>
     )
@@ -79,12 +81,12 @@ export const Accountupdateverifcation = ({closeModal})=> {
 
  export const Accountnotupdated = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
-     <strong className=" text-md mb-2 text-[#8B0000] text-bold">Account not updated! Please try again.</strong>
+     <strong className=" text-md mb-2 text-[#8B0000] text-bold p-2">Account not updated! Please try again.</strong>
      </div>
  </div>
     )

@@ -1,166 +1,200 @@
 import React, { useState, useEffect } from 'react';
-import {  useSelector } from 'react-redux';
-import { useParams, NavLink, useNavigate } from 'react-router-dom';
-import images from '../Constants/images';
-import axios from 'axios';
-import { Editmobileproductpage } from '../Components/Mobileproductpage';
-import { Trendingproductscards } from '../Components/Productcards';
-import { TbCurrencyNaira } from 'react-icons/tb';
-import { MdCancel } from 'react-icons/md';
-import { Editproduct } from '../Components/Editproduct';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link, NavLink, useNavigate } from 'react-router-dom'; 
+import {Minifooter} from '../Components/Subheaders';
+import {Secondheader} from '../Components/Subheaders';
+import {Firstheader} from '../Components/Subheaders';
+import Footer from '../Components/Footer';
+import ProductsNav from '../Components/Editsomething/Products/Nav';
+import ServicesNav from '../Components/Editsomething/Services/Nav';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
-
 export const Editproductpage = () => {
-    const [modals, setModals] = useState(false);
-  
-  
-    const openModals = () => {
-      setModals(true);
+
+  const activeButton ={
+ backgroundColor: '#FEBD69',
+ color: 'black',
+ fontWeight: 'bold',
+ padding: '5px',
+//  borderRadius: '6px 0 0 6px '
+  };
+
+  const inActiveButton ={
+ backgroundColor: 'gray',
+ color: 'white',
+ fontWeight: 'bold',
+ padding: '5px',
+//  borderRadius: ' 0 6px 6px 0'
+  }
+
+  const [activeTip, setActiveTip] = useState(null);
+  const [activeComponent, setActiveComponent] = useState('ProductsNav'); // Initial active component
+
+const closeTips = () => {
+    setActiveTip(false);
+};
+
+const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomTip = () => {
+      const randomTip = getRandomTip();
+      setActiveTip(randomTip);
     };
-  
-    const closeModals = () => {
-      setModals(false);
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayTipTimeout = setTimeout(() => {
+      displayRandomTip();
+    }, 30000);
+
+    // Change the tip every 10 minutes
+    const changeTipInterval = setInterval(() => {
+      displayRandomTip();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayTipTimeout);
+      clearInterval(changeTipInterval);
     };
-  
-  
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let tipComponent = null;
+
+  if (activeTip === 'Pricetips') {
+    tipComponent = <Pricetips closeTips={closeTips} />;
+  } else if (activeTip === 'Purchasetips') {
+    tipComponent = <Purchasetips closeTips={closeTips} />;
+  } else if (activeTip === 'Bulkgoodstips') {
+    tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+  };
+
+
+  const handleButtonClick = (componentName,) => {
+    setActiveComponent(componentName);
+  };
+
+
     
-    
-    const productState = JSON.parse(localStorage.getItem('editproduct'));
-    console.log(productState)
-    const initialSelectedImage = productState ? productState.images[0] : null;
-    console.log(productState.images[0])
-    const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
-    
-    if (!productState) {
-      return (
-        <div>
-          <h2 className="text-center">Product not found</h2>
-        </div>
-      );
+  const renderComponent = () => {
+    switch (activeComponent) {
+      case 'ProductsNav':
+        return <ProductsNav />;
+      case 'ServicesNav':
+          return <ServicesNav />;
+      default:
+        return null;
     }
-    
+  };  
   
     return (
-      <div className="container my-6">
-     <div className='w-[100%] flex justify-center'>{modals && <Editproduct closeModals= {closeModals}/>} </div>
+      <div className="w-[100%]  flex flex-col justify-center bg-[#0C0908]">
+        <div className='w-[20%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+<div className=''><Secondheader/></div>
 
-        <div className="row max-lg:hidden">
-        
-  
-          <div className="col-1 border border-gray-700 flex flex-col gap-3 ">
-            {Object.values(productState.images).map((image, index) => (
-              <div
-              key={index}
-              style={{
-                borderBottom: '1px solid #A3B1C1',
-                border: selectedImage === image ? '1px solid #FFD700' : 'transparent',
-              }}
-            >
-              <img
-                src={image}
-                alt="main_image"
-                className="mb-2"
-                onClick={() => setSelectedImage(image)}
-              />
-            </div>
-            ))}
-          </div>
-  
-          <div className="col-8">
-            <div className="row flex justify-between">
-              <div className="col-6">
-              <img src={selectedImage} alt="big_image" />
-              </div>
-              <div className="col-6">
-                <h1 className="text-center text-2xl text-black text-bold shadow-md p-3 m-2">
-                  {productState.title}
-                </h1>
-                <div className="m-2 flex flex-col gap-3 p-2">
-                  <div className="m-1"><strong>Condition: </strong>{productState.condition}</div>
-                  <div className="m-1"><strong>Brand: </strong>{productState.brand}</div>
-                  <div className="m-1"><strong>Location: </strong>{productState.location}</div>
-                  <div className="m-1"><strong>Remaining Stock: </strong>{productState.stock}</div>
-                  <div className='flex justify-between'><div className="product-price d-flex gap-2 m-1 align-items-center">
-                    <strong>Price: </strong>
-                    <div className="text-2xl flex gap-2 text-[#5C1818]">
-                      <TbCurrencyNaira className="naira" />
-                      <h3 className="card-price-text text-2xl">{productState.price}</h3>
-                    </div>
-                  </div>
-                  </div>
-                </div>
-                <div className='flex justify-between'>
-                  <div className="m-1"><strong>Color: </strong>{productState.color}</div>
-                  <div className="m-1"><strong>Owner Status: </strong>{productState.person}</div>
-                  <div className="m-1"><strong>Fault: </strong>{productState.fault}</div>
-  
-                  </div>
-                  <div className="m-1"><strong>Sold: </strong>{productState.amountSold}</div>
-              </div>
-                  <div className="m-1"><strong>Description:</strong> {productState.description}</div>
-                  <div className="m-1"><strong>Details:</strong> {productState.details}</div>
-            </div>
-           
-          </div>
-          <div className="col-3 flex flex-col gap-4 border border-red-800">
-            <div className="text-center text-bold text-[#5C1818] text-2xl m-2 p-2">
-              Seller Information
-            </div>
-            <div className="flex flex-col gap-6 m-2 justify-center w-[100%] ">
-              <div className="flex gap-3 ">
-                <div className="flex flex-col gap-3 justify-center ">
-                  <div className="flex gap-4 justify-center items-center mb-2">
-                    <div className="bg-[#f5f5f5] rounded-full shadow-lg">
-                      {productState.sellerImage && productState.sellerImage.length > 0 && (
-    <img src={productState.sellerImage} width={100} alt="seller_image" />
-  )}
-  
-                    </div>
-  
-                    <div>
-                      <div className="text-bold text-lg">{productState.seller}</div>
-                      <div className="text-sm text-gray-600">{productState.sellerLocation}</div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col gap-2 justify-center">
-                    <div>
-                      <h1 className="text-lg text-orange-700 underline text-center rounded-sm border inline-block">
-                        Seller Phone Number
-                      </h1>
-                      <p className="text-[#5C1818] text-bold m-1 p-1">
-                        {productState.phone_number_1}
-                        <br />
-                        {productState.phone_number_2}
-                      </p>
-                    </div>
-                    <div className='container flex justify-center'>
-                    <button  onClick={openModals} className="btn btn-warning">Edit Product</button>
-                    </div>
-                  </div>
-                  <div>
-                    <h1 className="text-lg text-orange-700 underline text-bold text-center m-2 p-2">
-                      Safety Tips
-                    </h1>
-                    <ul className="flex flex-col gap-2">
-                      <li className="p-2">Never pay in advance, even for delivery</li>
-                      <li className="p-2">Always meet with the seller at a safe public place</li>
-                      <li className="p-2">Never hurry. Take your time when buying</li>
-                      <li className="p-2">Inspect the item thoroughly and ensure it's exactly what you want</li>
-                      <li className="p-2">Pay only when you're satisfied</li>
-                      <li className="p-2">Keep in touch with the seller</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+ <div className='flex mt-[8rem] border-2 border-white w-[fit-content] rounded-[6px] mx-4'>
+  <button className='' style={activeComponent === 'ProductsNav' ? activeButton : inActiveButton} 
+  onClick={() => handleButtonClick('ProductsNav')}>Products</button>
+  <button className='' style={activeComponent === 'ServicesNav' ? activeButton : inActiveButton} 
+  onClick={() => handleButtonClick('ServicesNav')}>Services</button>
+ </div>
+          <div className= 'w-[100%]'>{renderComponent()}</div>
+          <Footer/>
         </div>
-        <div className="container hidden max-lg:block">
-              <Editmobileproductpage/>
-           </div>
-        
-      </div>
     );
-  };
   
+};
+
+
+
+// export const Uploadproductimage = () => {
+
+// const [activeTip, setActiveTip] = useState(null);
+  
+// const closeTips = () => {
+//     setActiveTip(false);
+// };
+
+// const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+// const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
+// useEffect(() => {
+//     const displayRandomTip = () => {
+//       const randomTip = getRandomTip();
+//       setActiveTip(randomTip);
+//     };
+
+//     // Display a random tip 30 seconds after the page mounts
+//     const displayTipTimeout = setTimeout(() => {
+//       displayRandomTip();
+//     }, 30000);
+
+//     // Change the tip every 10 minutes
+//     const changeTipInterval = setInterval(() => {
+//       displayRandomTip();
+//     }, 600000);
+
+//     // Clear the interval when the component unmounts
+//     return () => {
+//       clearTimeout(displayTipTimeout);
+//       clearInterval(changeTipInterval);
+//     };
+//   }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+// let tipComponent = null;
+
+//   if (activeTip === 'Pricetips') {
+//     tipComponent = <Pricetips closeTips={closeTips} />;
+//   } else if (activeTip === 'Purchasetips') {
+//     tipComponent = <Purchasetips closeTips={closeTips} />;
+//   } else if (activeTip === 'Bulkgoodstips') {
+//     tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+//   }
+
+
+//   return (
+//     <div className="w-[100%]  flex flex-col justify-center">
+//       <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+//      {tipComponent}
+//    </div>
+//     <div className='w-[100%] max-lg:hidden'>
+//     <div className=''><Firstheader/></div>
+//            {/* <div className='flex justify-between items-center p-2'>
+//            <div className='flex  items-center max-lg:flex-col'>
+//              <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
+//           <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
+//            </div>
+   
+//            <div className='underline text-blue-500'><Link  to='/faqs'>Help</Link></div>
+//              </div> */}
+   
+//              <div className="p-3   w-[100%] items-center text-xl text-black my-3 shadow-lg shadow-gray-700 ">
+//                  <strong>Add Images to your product</strong> 
+//                </div>
+   
+//                <div className='w-[100%] bg-white border-2  border-[#FFD700]'><Checkout /></div>
+//            </div>
+//            <div className='my-2'>
+//              <div className='hidden max-lg:block'>
+//              <div className='flex justify-between items-center p-2'>
+//            <div className='flex  items-center max-lg:flex-col'>
+//              <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={45} alt='logo'/></NavLink>
+//           <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
+//            </div>
+   
+//            <div className='underline text-blue-500'><Link  to='/faqs'>Help</Link></div>
+//              </div>
+   
+//                <div className="p-1 flex justify-between  w-[100%] items-center text-blak my-3 shadow-lg shadow-gray-700 ">
+//                  <strong className='text-[10px]'>Add Images to your product</strong>
+//                </div>
+   
+//                <div className='w-[100%] bg-white border-2  border-[#FFD700]'><Checkout /></div>
+//                <div><Minifooter/></div>
+//                </div>
+//              </div>
+//          </div>
+//   );
+
+// }

@@ -368,7 +368,7 @@ const changeSchool = (selectedOption) => {
               onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
               sendYourproducts('Yourproducts')}}
             >
-              Your Products
+              My Products
             </a>
           </li>
           <li>

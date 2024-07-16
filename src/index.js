@@ -6,6 +6,8 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import './index.css';
 import rootReducer from './Reducers/rootReducer';
+import { Messagemodals } from './Components/Productmodals';
+import { Newconversationpage } from './Pages/Newconversationpage';
 
 const store = createStore(rootReducer);
 
@@ -26,3 +28,5 @@ root.render(
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
 
+// Productmodals/Messagemodals
+// Newconversationpage
