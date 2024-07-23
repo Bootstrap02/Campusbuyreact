@@ -808,6 +808,7 @@ export const Yourproductscards = () => {
   const [showModal, setShowModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState('');
   const [copiedLinkId, setCopiedLinkId] = useState('');
+  const [copiedLinkTitle, setCopiedLinkTitle] = useState('');
   const [buttonLoading, setButtonLoading] = useState(false);
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
   const yourProductCard = JSON.parse(localStorage.getItem('yourproductscard'));
@@ -836,10 +837,11 @@ export const Yourproductscards = () => {
     setAuthToken(accessedToken.accessToken);
   }
 
-  const handleCopyLink = (link, ID) => {
+  const handleCopyLink = (link, ID, title) => {
     navigator.clipboard.writeText(link).then(() => {
       setCopiedLink(link);
       setCopiedLinkId(ID);
+      setCopiedLinkTitle(title);
       setShowModal(true);
       setTimeout(() => {
         setShowModal(false);
@@ -910,7 +912,7 @@ export const Yourproductscards = () => {
             <p className="card-condition"><strong>Condition:</strong> {Product.condition}</p>
             <div className='flex justify-between items-center'>
               <button onClick={deleteProduct} className="text-[8px] p-1 mx-2" style={{ border: "1px solid #8B0000", borderRadius: "5px" }}><strong>{buttonLoading ? (<div><Buttonloader /></div>) : ('Delete Product')}</strong></button>
-              <button onClick={() => handleCopyLink(productLink, Product._id)} className="text-[8px] bg-[#FEBD69] rounded-md p-1 mx-2"><strong>{showModal && copiedLinkId === Product._id? (<div><Buttoncopy /></div>) : ('Copy Link')}</strong></button>
+              <button onClick={() => handleCopyLink(productLink, Product._id, Product.title || Product.name)} className="text-[8px] bg-[#FEBD69] rounded-md p-1 mx-2"><strong>{showModal && copiedLinkId === Product._id? (<div><Buttoncopy /></div>) : ('Copy Link')}</strong></button>
             </div>
           </div>
         </div>
