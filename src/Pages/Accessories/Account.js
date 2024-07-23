@@ -7,6 +7,7 @@ import axios from 'axios';
 import { Tokenerrormodal } from '../../Modals/Forms';
 import { MdAccountCircle } from "react-icons/md";
 import { Mediumloader } from '../../Modals/Loaders';
+import { Buttoncopy } from '../../Modals/Loaders';
 import { Updateaccountsuccessful } from '../../Modals/Pages/Signin';
 import { Accountupdateverifcation } from '../../Modals/Pages/Account';
 
@@ -17,12 +18,32 @@ const navigate = useNavigate();
 const [signin, setSignin] = useState(false);
 const [signinAgain, setSigninAgain] = useState(false);
 const [loading, setLoading] = useState(false);
+const [buttonLoading, setButtonLoading]= useState(false);
 const [mobileValidation, setMobileValidation] = useState(false);
 const [emailValidation, setEmailValidation] = useState(false);
 const [passwordValidation, setPasswordValidation] = useState(false);
 const [saveVerification, setSaveVerification] = useState(false);
 const [selectedOption, setSelectedOption] = useState(null);
-const storedUserData = JSON.parse(localStorage.getItem('userData'));  
+const storedUserData = JSON.parse(localStorage.getItem('userData')); 
+const [link, setLink] = useState('');
+const [showModal, setShowModal] = useState(false);
+
+
+  useEffect(() => {
+    setLink(`https://campusify.net/signuplink/${storedUserData._id}`);
+  }, [storedUserData._id]);
+
+  const AccountreferralLink = () => {
+    navigator.clipboard.writeText(link).then(() => {
+      setShowModal(true);
+      setTimeout(() => {
+        setShowModal(false);
+      }, 2000); // Hide modal after 2 seconds
+    }).catch((err) => {
+      console.error('Failed to copy: ', err);
+    });
+  };
+
 
 const [formData, setFormData] = useState({
   firstname: '',
@@ -178,6 +199,7 @@ const avatar= {
 
   const updateUser = async () => {
     closeSaveVerification();
+    setButtonLoading(true);
     try {
       openLoading();
       
@@ -185,6 +207,7 @@ const avatar= {
       
       await localStorage.setItem("userData", JSON.stringify(response.data));
       openSigninAgain();
+      setButtonLoading(false);
       setTimeout(() => {
         closeSigninAgain();
         navigate('/signin');
@@ -232,7 +255,9 @@ const avatar= {
   return (
     <div className=' w-full '>
       <div className='max-lg:hidden '>
-     <div>
+     <div className='flex justify-between ites-center w-[60%]'>
+      <div><button onClick={AccountreferralLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Copy Link')}</button>
+      </div>
      <div className="flex justify-center items-center relative">
   {storedUserData && storedUserData.image && storedUserData.image[0] ? (
     <div className='flex flex-col gap-1 justify-center items-center'>

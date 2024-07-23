@@ -137,7 +137,15 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
     }
   };
   
-
+  const GET_SEARCH_INPUTS_ARRAY_API_KEY = "https://campusbuy.onrender.com/getsearchinputs";
+  const sendSearchInputs = (searchInputs) => dispatch({ type: 'GET_SEARCH_INPUTS', searchInputs });
+ useEffect(() => {
+   const Getsearchinputs= async()=> {
+     const response = await axios.get(GET_SEARCH_INPUTS_ARRAY_API_KEY);
+     sendSearchInputs(response.data)
+   }
+ }, []);
+ 
   
  
    const Signout= async() => {

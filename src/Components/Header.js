@@ -190,39 +190,6 @@ const loggedinOrOut = async (API, store) => {
   }
 };
 
-const myStoreFunction = async (API, store) => {
-  try {
-    if (accessedToken) {
-      const response = await axiosInstance.get(API);
-      console.log(response.data);
-      await localStorage.setItem(store, JSON.stringify(response.data));
-      
-      // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id) {
-        navigate(`/mystore/${accessedToken.id}`);
-      } else {
-        console.error('Error navigating to Your Account: Invalid accessedToken');
-      }
-    } else {
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }
-  } catch (error) {
-    console.error('Error navigating to Your Account:', error);
-    if (error.response && error.response.status === 403) {
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }{
-      alert('Connection error. Please refresh your network')
-    }
-  }
-};
 
 
 const accountNavigate = async () => {
@@ -244,12 +211,20 @@ const accountNavigate = async () => {
 
 
  const [selectedOption, setSelectedOption] = useState(null);
+ const GET_SEARCH_INPUTS_ARRAY_API_KEY = "https://campusbuy.onrender.com/getsearchinputs";
+ const sendSearchInputs = (searchInputs) => dispatch({ type: 'GET_SEARCH_INPUTS', searchInputs });
 
 useEffect(() => {
   if (selectedOption) {
     trendingProducts();
   }
 }, [selectedOption]);
+useEffect(() => {
+  const Getsearchinputs= async()=> {
+    const response = await axios.get(GET_SEARCH_INPUTS_ARRAY_API_KEY);
+    sendSearchInputs(response.data)
+  }
+}, []);
 
 const trendingProducts = async () => {
   try {
@@ -299,6 +274,7 @@ const customStyles = {
   const sendMessages = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendMystore = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
   
   
@@ -448,8 +424,8 @@ const customStyles = {
             <a
               className='dropdown-item text-[12px]'
               
-              onClick={() => { myStoreFunction(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
-                sendYourproducts('Yourproducts')}}
+              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+                sendMystore   ('Mystore')}}
             >
               My Store
             </a>

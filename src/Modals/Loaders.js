@@ -99,6 +99,11 @@ export const Pageloader = ()=> {
               </div>
       )
     }
+    export const Buttoncopy = () => {
+      return (
+        <button className='p-1 bg-[#FC6600]  rounded-lg text-black'>Copied!</button>
+      )
+  }
 
     
     

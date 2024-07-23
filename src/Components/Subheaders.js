@@ -221,39 +221,7 @@ const loggedinOrOut = async (API, store) => {
   }
 };
 
-const myStoreFunction = async (API, store) => {
-  try {
-    if (accessedToken) {
-      const response = await axiosInstance.get(API);
-      console.log(response.data);
-      await localStorage.setItem(store, JSON.stringify(response.data));
-      
-      // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id) {
-        navigate(`/mystore/${accessedToken.id}`);
-      } else {
-        console.error('Error navigating to Your Account: Invalid accessedToken');
-      }
-    } else {
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }
-  } catch (error) {
-    console.error('Error navigating to Your Account:', error);
-    if (error.response && error.response.status === 403) {
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }{
-      alert('Connection error. Please refresh your network')
-    }
-  }
-};
+
 
 
 const accountNavigate = async () => {
@@ -281,6 +249,16 @@ useEffect(() => {
     trendingProducts();
   }
 }, [selectedOption]);
+
+const GET_SEARCH_INPUTS_ARRAY_API_KEY = "https://campusbuy.onrender.com/getsearchinputs";
+  const sendSearchInputs = (searchInputs) => dispatch({ type: 'GET_SEARCH_INPUTS', searchInputs });
+ useEffect(() => {
+   const Getsearchinputs= async()=> {
+     const response = await axios.get(GET_SEARCH_INPUTS_ARRAY_API_KEY);
+     sendSearchInputs(response.data)
+   }
+ }, []);
+ 
 
 const trendingProducts = async () => {
   try {
@@ -330,6 +308,7 @@ const customStyles = {
   const sendMessages = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendMystore = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
   
   
@@ -481,8 +460,8 @@ const customStyles = {
             <a
               className='dropdown-item text-[12px]'
               
-              onClick={() => { myStoreFunction(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
-                sendYourproducts('Yourproducts')}}
+              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+                sendMystore   ('Mystore')}}
             >
               My Store
             </a>
@@ -712,39 +691,7 @@ const loggedinOrOut = async (API, store) => {
   }
 };
 
-const myStoreFunction = async (API, store) => {
-  try {
-    if (accessedToken) {
-      const response = await axiosInstance.get(API);
-      console.log(response.data);
-      await localStorage.setItem(store, JSON.stringify(response.data));
-      
-      // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id) {
-        navigate(`/mystore/${accessedToken.id}`);
-      } else {
-        console.error('Error navigating to Your Account: Invalid accessedToken');
-      }
-    } else {
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }
-  } catch (error) {
-    console.error('Error navigating to Your Account:', error);
-    if (error.response && error.response.status === 403) {
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }{
-      alert('Connection error. Please refresh your network')
-    }
-  }
-};
+
 
 
 const accountNavigate = async () => {
@@ -802,6 +749,16 @@ const changeSchool = (selectedOption) => {
   }
 };
 
+const GET_SEARCH_INPUTS_ARRAY_API_KEY = "https://campusbuy.onrender.com/getsearchinputs";
+  const sendSearchInputs = (searchInputs) => dispatch({ type: 'GET_SEARCH_INPUTS', searchInputs });
+ useEffect(() => {
+   const Getsearchinputs= async()=> {
+     const response = await axios.get(GET_SEARCH_INPUTS_ARRAY_API_KEY);
+     sendSearchInputs(response.data)
+   }
+ }, []);
+ 
+
 const customStyles = {
   placeholder: (provided) => ({
     ...provided,
@@ -821,6 +778,7 @@ const customStyles = {
   const sendMessages = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendMystore = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
   
   
@@ -972,8 +930,8 @@ const customStyles = {
             <a
               className='dropdown-item text-[12px]'
               
-              onClick={() => { myStoreFunction(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
-                sendYourproducts('Yourproducts')}}
+              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+                sendMystore   ('Mystore')}}
             >
               My Store
             </a>
@@ -1009,7 +967,6 @@ export const Miniheader = ()=> {
    
   const dispatch =  useDispatch();
   const navigate= useNavigate();
-  const [searchValue, setSearchValue] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
   
@@ -1047,42 +1004,8 @@ export const Miniheader = ()=> {
     setAuthToken(accessedToken.accessToken);
   }  
   // Now, you can use axiosInstance for your requests with the token included in the headers
-  
-const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
-const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
-const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
-const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
-const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
-
-
- 
-
-  const handleSearchChange = (e) => {
-    setSearchValue(e.target.value);
-  };
 
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
-
-  const moveForward = async (e) => {
-    e.preventDefault();
-    const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    try {
-      if(!searchValue){
-        navigate("#")
-      }else{
-        const response = await axios.get(SEARCH_API_KEY);
-        await sendSearchKeyword(searchValue);
-        console.log(SEARCH_API_KEY)
-        console.log(response.data);
-        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-        navigate(`/search/${university.value}/${searchValue}`)
-      };
-      
-    } catch (error) {
-      console.error('Error moving forward:', error);
-      alert("No product found!")
-    }
-  };
 
   
 
@@ -1093,89 +1016,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
       navigate('/signin')
     }
 
-  }
-
-
-   const Signout= async() => {
-    try{
-     await localStorage.removeItem('userData');
-     await localStorage.removeItem('wishlistcard');
-     await localStorage.removeItem('notificationscard');
-     await localStorage.removeItem('yourproductscard');
-     await localStorage.removeItem('conversationscard');
-     await localStorage.removeItem('callbackcard');
-     await localStorage.removeItem('usercard');
-     
-      navigate('/');
-}catch (error){
-      console.error('Error signing out Account:', error);
-    }
-    
-  }
-   
-
-
-  
-
-
-const accountNavigate = async () => {
-  try {
-    if (accessedToken) {
-      // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id) {
-        navigate(`/mainpage/${accessedToken.id}`);
-      } else {
-        console.error('Error navigating to Your Account: Invalid accessedToken');
-      }
-    } else {
-      navigate('/signin');
-    }
-  } catch (error) {
-    console.error('Error navigating to Your Account:', error);
-  }
-};
-
-
-  const loggedinOrOut = async (API, store) => {
-    try {
-      if (accessedToken) {
-        const response = await axiosInstance.get(API);
-        console.log(response.data);
-        await localStorage.setItem(store, JSON.stringify(response.data));
-        navigate(`/mainpage/${accessedToken.id}`);
-      } else {
-        navigate('/signin');
-      }
-    } catch (error) {
-      console.error('Error navigating to Your Account:', error);
-    }
-  };
-
-  const myStoreFunction = async (API, store) => {
-    try {
-      if (accessedToken) {
-        const response = await axiosInstance.get(API);
-        console.log(response.data);
-        await localStorage.setItem(store, JSON.stringify(response.data));
-        navigate(`/mystore/${accessedToken.id}`);
-      } else {
-        navigate('/signin');
-      }
-    } catch (error) {
-      console.error('Error navigating to Your Account:', error);
-    }
-  };
-
-  
-
-  const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendMessages = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-
-   
+  }  
   return(
     <div className='container'>
     <header className='w-[100%] header-top-strip  max-lg:hidden'>
@@ -1198,21 +1039,6 @@ const accountNavigate = async () => {
           </div>
           </div>
           <div className='col-md-3 search-for-schools '>
-          {/* <div className="search-container flex w-[100%]">
-          <Select
-  className='w-[100%] rounded-md border-2 border-black'
-  value={selectedOption? selectedOption : university.value}
-  onChange={changeSchool}
-  options={universities.map((university) => ({
-    value: university.title,
-    label: university.title,
-  }))}
-  placeholder={selectedOption? selectedOption : university.value}
-    isClearable 
-    styles={customStyles}
-/>
-
-</div> */}
           </div>
         </div>
       </div>

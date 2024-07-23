@@ -4,11 +4,11 @@ import success from '../../assets/success.png'
 import failed from '../../assets/failed.png'
 
 
-export const Callbacknotsent = ({closeModal})=> {
+export const Callbacknotsent = ({closeCallbacknotsent})=> {
     return(   
      <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+     <MdCancel onClick={closeCallbacknotsent}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
      <strong className=" text-md mb-2 text-[#8B0000] text-bold">Callback not sent! Please check your network.</strong>
@@ -17,11 +17,11 @@ export const Callbacknotsent = ({closeModal})=> {
     )
  }
 
-export const Callbacksent = ({closeModal})=> {
+export const Callbacksent = ({closeCallbacksent})=> {
     return(   
      <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+     <MdCancel onClick={closeCallbacksent}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
      <strong className=" text-md mb-2 text-[#379B07] text-bold">Callback sent successfully.</strong>

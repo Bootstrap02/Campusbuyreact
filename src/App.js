@@ -8,7 +8,7 @@ import {About} from './Pages/About';
 import Contact from './Pages/Contact';
 import {Signup, Signin, Forgotpassword, Resetpassword} from './Pages/Signup';
 import EmploymentForm from './Pages/Useguide';
-import Mystore from './Pages/Accessories/Mystore';
+// import Mystore from './Pages/Accessories/Mystore';
 import FAQs from './Pages/FAQs';
 import { Createproductpage, Uploadproductimage } from './Pages/Createproductpage'
 import {  Editproductpage } from './Pages/Editproductpage';
@@ -18,6 +18,8 @@ import Newproduct from './Pages/Newproduct';
 import Search from './Pages/Search';
 import Mainpage from  './Pages/Accessories/Mainpage';
 import {Trendingproductpage, Productpage } from   './Pages/Productpage';
+import Store from './Pages/Links/Store';
+import { Signuplink } from './Pages/Links/Signuplink';
 
 const Firstpage = lazy(() => import("./Pages/Firstpage"));
 
@@ -51,9 +53,11 @@ function App() {
 <Route path='/productpage/:id/:title' element={<Productpage />}/>
 <Route path='/yourproductspage/:id/:title' element={<Yourproductspage />}/>
 <Route path='/newproduct/:id/:title' element={<Newproduct />}/>
-<Route path='/mystore/:id' element= {<Mystore />}/>
+{/* <Route path='/mystore/:id' element= {<Mystore />}/> */}
 <Route path='/newconversationpage/:id' element={<Newconversationpage />}/>
         </Route>
+        <Route path='/store/:id' element={<Store />}/>
+        <Route path='/signuplink/:id' element={<Signuplink />}/>
         <Route path='/editproductpage/:id/:title' element={<Editproductpage />}/>
         <Route path='/search/:university/:title' element= {<Search />}/>          
         <Route path='/mainpage/:id' element= {<Mainpage />}/>

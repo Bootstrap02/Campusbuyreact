@@ -7,6 +7,7 @@ import {productToggleReducer} from './productToggleReducer';
 import {editProductToggleReducer} from './editProductToggleReducer';
 import {newProductReducer} from './newProductReducer';
 import {searchKeywordReducer} from './searchKeywordReducer';
+import {searchInputsReducer} from './searchInputsReducer';
 import {universityReducer} from './universityReducer';
 import {editProductReducer} from './EditProductReducer';
 import {createProductReducer} from './createProductReducer';
@@ -25,6 +26,7 @@ const rootReducer = combineReducers({
     createService: createServiceReducer,
     conversationId: conversationIdReducer,
     searchKeyword: searchKeywordReducer,
+    searchInputs: searchInputsReducer,
     university: universityReducer,
 });
 

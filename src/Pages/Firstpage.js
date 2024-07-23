@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Firstheader } from '../Components/Subheaders';
 import {universities} from '../Constants/Universities';
 import { Tokenerrormodal } from '../Modals/Forms';
 import Select from 'react-select';
+import Creatable from 'react-select/creatable';
 import {BsSearch} from 'react-icons/bs';
 import axios from 'axios';
 import Header from '../Components/Header';
@@ -18,7 +19,7 @@ const Firstpage = () => {
 
   const navigate=useNavigate();
   const dispatch = useDispatch();
-
+  const getSearchInputs = useSelector((state) => state.searchInputs.searchInputs);
   const backgroundImages = [
   'https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png',
 'https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png',
@@ -38,6 +39,7 @@ const Firstpage = () => {
 
 const [loading, setLoading] = useState(false);
 const [searchValue, setSearchValue] = useState('');
+const [searchInputs, setSearchInputs] = useState(false);
 const [selectedOption, setSelectedOption] = useState(null);
 const [randomModelImage, setRandomModelImage] = useState('');
 const [formValid, setFormValid] = useState(false);
@@ -173,8 +175,35 @@ getApis();
     setRandomModelImage(modelImages[modelIndex]);
   }, []);
 
-  const handleSearchChange = (e) => {
-    setSearchValue(e.target.value);
+  // const handleSearchChange = (e) => {
+  //   setSearchValue(e.target.value);
+  //   setSearchInputs(true);
+  // };
+  const [filteredInputs, setFilteredInputs] = useState([]);
+
+  const handleSearchChange = (selected) => {
+    if (selected) {
+      setSearchValue(selected.label);
+    } else {
+      setSearchValue('');
+    }
+    setSelectedOption(selected);
+  };
+
+  useEffect(() => {
+    if (searchValue) {
+      const filtered = getSearchInputs.filter(input =>
+        input.toLowerCase().includes(searchValue.toLowerCase())
+      );
+      setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
+    } else {
+      setFilteredInputs([]);
+    }
+  }, [searchValue, getSearchInputs]);
+  
+  const handleSearchInputs = (input) => {
+    setSearchValue(input);
+    setSearchInputs(false);
   };
   
 
@@ -182,27 +211,28 @@ getApis();
   const moveForward = async (e) => {
     e.preventDefault();
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    try {
-      if(!searchValue){
-        navigate("#")
-      }else{
-        openLoading()
-        const response = await axios.get(SEARCH_API_KEY);
-        if(response.data){
-          closeLoading()
-        }
-        await sendSearchKeyword(searchValue);
-        console.log(SEARCH_API_KEY)
-        console.log(response.data);
-        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-        navigate(`/search/${university.value}/${searchValue}`)
-      };
+    console.log(searchValue)
+    // try {
+    //   if(!searchValue){
+    //     navigate("#")
+    //   }else{
+    //     openLoading()
+    //     const response = await axios.get(SEARCH_API_KEY);
+    //     if(response.data){
+    //       closeLoading()
+    //     }
+    //     await sendSearchKeyword(searchValue);
+    //     console.log(SEARCH_API_KEY)
+    //     console.log(response.data);
+    //     await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+    //     navigate(`/search/${university.value}/${searchValue}`)
+    //   };
       
-    } catch (error) {
-      closeLoading()
-      console.error('Error moving forward:', error);
-      alert("No product found!")
-    }
+    // } catch (error) {
+    //   closeLoading()
+    //   console.error('Error moving forward:', error);
+    //   alert("No product found!")
+    // }
   };
 
   const postProduct =async ()=> {
@@ -353,7 +383,7 @@ let tipComponent = null;
           </p>
         </div>
         
-<div className=' text-bold m-4 w-full'>
+{/* <div className=' text-bold m-4 w-full'>
         <form onSubmit={moveForward} className='flex items-center justify-center w-full' >
           <input
             type='text'
@@ -368,7 +398,27 @@ let tipComponent = null;
             <BsSearch className='header-react-icons-add' />
           </button>
         </form>
-</div>
+        <ul>
+                  {searchInputs.map((input, index) => (
+                    <li onClick={()=>{handleSearchInputs(input)}} key={index}>{input}</li>
+                  ))}
+                </ul></div> */}
+                <div className='text-bold m-4 w-full'>
+            <form onSubmit={moveForward} className='flex items-center justify-center w-full'>
+              <Creatable
+                className='w-full'
+                value={selectedOption}
+                onChange={handleSearchChange}
+                options={filteredInputs}
+                placeholder="Search for Product here..."
+                isClearable
+              />
+              <button type="submit" className='px-[1rem] py-[0.7rem] sell-something-button bg-black' id='basic-addon2' disabled={!searchValue}>
+                <BsSearch className='header-react-icons-add' />
+              </button>
+            </form>
+          </div>
+
 <button onClick={postProduct} className='flex w-full mx-4 py-2 rounded-sm items-center justify-center sell-something-button text-bold text-[#FEBD69]'><span>Sell Something</span><IoIosAdd className='header-react-icons-add'/> </button>
       </div>
       <div className='w-[40%] '><img src={randomModelImage} alt='random model' /></div>

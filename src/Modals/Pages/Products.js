@@ -4,11 +4,11 @@ import success from '../../assets/success.png'
 import failed from '../../assets/failed.png'
 
 
-export const Notaddedtowishlist = ({closeModal})=> {
+export const Notaddedtowishlist = ({closeWishlistfailed})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+     <MdCancel onClick={closeWishlistfailed}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
      <strong className=" text-md mb-2 text-[#8B0000] text-bold">Product not added to wishlist! Please try again.</strong>
@@ -17,14 +17,14 @@ export const Notaddedtowishlist = ({closeModal})=> {
     )
  }
 
-export const Addedtowishlist = ({closeModal})=> {
+export const Addedtowishlist = ({closeWishlist})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+     <MdCancel onClick={closeWishlist}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
-     <strong className=" text-md mb-2 text-[#379B07] text-bold">Product added to wishlist! Please try again.</strong>
+     <strong className=" text-md mb-2 text-[#379B07] text-bold">Product added to wishlist.</strong>
      </div>
  </div>
     )
