@@ -44,10 +44,10 @@ export const About= ()=> {
 
 
 return(
-    <div className=' w-[100%]   max-lg:py-5'>
+    <div className=' w-[100%] '>
         <Header className='mb-[2rem] bg-black'/>
       <div className='w-[100%] bg-black p-4'>
-<div className='my-[6rem] py=[2rem] text-white '>
+<div className='my-[6rem] max-lg:m-[3rem]  text-white '>
 <div className=' text-2xl text-center mb-6'> <p><strong> About Us</strong></p></div>
 <div className=' flex justify-center gap-2'><NavLink to='/'>Home ||</NavLink> <NavLink to='/about'>About</NavLink></div>
 </div>
@@ -57,8 +57,8 @@ return(
       
     
 
-    <div className='mt-4 p-[4rem]'>
-        <div className='mb-4 text-2xl'><strong>We bring commerce to your doorstep by 
+    <div className='mt-4 p-[4rem] max-lg:mt-2 max-lg:p-[2rem] '>
+        <div className='mb-4 text-2xl max-lg:text-xl max-lg:mb-1'><strong>We bring commerce to your doorstep by 
 connecting trade with your immediate environment
 .</strong> </div>
         <div>

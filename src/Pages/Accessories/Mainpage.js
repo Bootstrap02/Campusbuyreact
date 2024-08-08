@@ -138,7 +138,6 @@ const loadPage = async (API, store) => {
 
           if (accessedToken) {
             const response = await axiosInstance.get(API);
-            console.log(response.data);
             await localStorage.setItem(store, JSON.stringify(response.data));
           }
         } catch (error) {
@@ -158,9 +157,7 @@ const loadPage = async (API, store) => {
             localStorage.setItem('userData', JSON.stringify(response.data));
             navigate(`/mainpage/${storedUserData.id}`)
         
-            // Log the parsed user data
-            console.log(response.data);
-    
+            // Log the parsed user data    
       
           } catch (error) {
             // Handle error
@@ -235,7 +232,6 @@ const loadPage = async (API, store) => {
       closeAccountDelete();
         openLoading();
         const response = await axiosInstance.delete(`${DELETE_USER_API_KEY}/${storedUserData.id}`)
-        console.log(response)
         setTimeout(() => {
           closeLoading();
           openAccountDeleted();

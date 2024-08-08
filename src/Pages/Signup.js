@@ -6,7 +6,8 @@ import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { NavLink, Link} from 'react-router-dom';
 import {Secondheader} from '../Components/Subheaders';
-import { universities, states } from '../Constants/Universities';
+import Footer from '../Components/Footer'
+import { schools, states } from '../Constants/Universities';
 import {Minifooter} from '../Components/Subheaders';
 import { ColorRing  } from 'react-loader-spinner';
 import {Helmet} from 'react-helmet';
@@ -270,7 +271,7 @@ export const Signup = () => {
 
 <div className='max-lg:hidden w-[100%]'>
 <div className='flex justify-between'>
-<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white mt-[7rem] '>
+<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem] '>
 <div className='flex justify-end items-center m-1 gap-20 mr-4'>
   <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={60} alt='logo'/></NavLink>
   <p className=' text-[12px] text-center'>Already have an account? <NavLink to='/signin'><strong>Sign in</strong></NavLink></p>
@@ -337,20 +338,18 @@ export const Signup = () => {
   <Field name="university">
     {({ field, form }) => (
       <Select
-        options={universities.map((university) => ({
-          value: university.title,
-          label: university.title,
-        }))}
+        options={schools}
         styles={customStyles}
         placeholder="Select School"
         isClearable
-        value={universities.find(option => option.value === field.value) || null}
+        value={schools.find(option => option.value === field.value) || null}
         onChange={(option) => form.setFieldValue(field.name, option ? option.value : '')}
       />
     )}
   </Field>
   <ErrorMessage name="university" component="div" className="text-red-500 text-sm" />
 </div>
+
 
 
 <div className="col-span-2">
@@ -397,7 +396,7 @@ export const Signup = () => {
 
  <div  style={{position: "fixed", top: "50%", left:"50%"}}>
   {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
-  <p style={{ color: 'white', marginTop: '10px' }}>Logging in. Please wait...</p>
+  <p style={{ color: 'white', marginTop: '10px' }}>Creating account. Please wait...</p>
  <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader /></div>
    </div>}
  </div>
@@ -408,54 +407,138 @@ export const Signup = () => {
  </div>
 
          
-         <div className='hidden max-lg:block'>
-         <div className='flex justify-between items-center p-2'>
-         <div className='flex  items-center max-lg:flex-col'>
-           <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={45} alt='logo'/></NavLink>
-        <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
-         </div>
-         <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
-    
-         </div>
-    
-         <div className='flex flex-col gap-4 justify-center items-center'>
-         <div className='text-center'>
-         <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-       <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-   {tipComponent}
+ <div className='hidden max-lg:block w-[100%]'>
+<div className=''>
+<div className='w-[100%] text-center p-2'>
+<p style={{position: "fixed", top: "15%", left:"5%", zIndex:"3000" }} className='text-[10px] text-center text-white'>Already have an account? <NavLink to='/signin'><strong className='text-[#F6BD63]'>Sign in</strong></NavLink></p>
+<img className='' src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+/>
+   <div className=' text-white'>
+     <h1 className=' text-xl m-4'><strong>Campusify</strong></h1>
+     <p className='my-2'>Sign up today and unlock a world of possiblities. Your adventure begins here.</p>
+   </div>
  </div>
+<div className='bg-[#0C0908] w-[100%] py-[1rem] px-[2rem] text-white  '>
 
-         <p className=' text-[10px]'>Sign in to your Account <strong>or</strong> <NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
-         </div>
+<div className='flex flex-col gap-1 justify-center items-center'>
+<Formik
+              initialValues={{
+                firstname: '',
+                lastname: '',
+                email: '',
+                password: '',
+                mobile: '',
+                mobile2: '',
+                university: '',
+                sex: '',
+                address: ''
+              }}
+              validationSchema={SignupSchema}
+              onSubmit={createAccount}
+            >
+                {({ isSubmitting }) => (
 
-        <div className='w-[100%] p-4 text-[12px]'>
-        <form  className='p-2 border rounded-[10px] border-gray-400  w-full flex flex-col gap-5'>
-             <div className='flex justify-between'>
-                 <label htmlFor='Email Address'> Email Address</label>
-                 <input type='text' name='email'  className='p-2 border rounded-[10px] w-[60%] border-gray-400' placeholder='Email Address'/>
-             </div>
-             <div className='flex justify-between '>
-     <label htmlFor='Password'> Password</label>
-     <div className='relative w-[60%]  border-gray-400 '>
-     <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
+ <Form  className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+  
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='First Name'><strong>First Name</strong></label>
+     <Field type='text' name='firstname' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='First Name'/>
+     <ErrorMessage name='firstname' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Last Name'><strong>Last Name</strong></label>
+     <Field type='text' name='lastname' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Last Name'/>
+       <ErrorMessage name='lastname' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+     <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+       <ErrorMessage name='email' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px]  '>
+     <label className='text-bold' htmlFor='Password'><strong> Password</strong></label>
+     <div className='relative rounded-[6px]  signup-border bg-[#F6BD63] text-black '>
+     <Field type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password'/>
      <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
      </div>
+     <ErrorMessage name='password' component='div' className='text-red-500' />
    </div>
-            
-             <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-         </form>
-         <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
-        </div>
-         </div>
-         <div  style={{position: "fixed", top: "50%", left:"50%"}}>
-  {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
-  <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
- <div className='w-[70%] '><Bigloader 
-   /></div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Phone Number'><strong>Phone Number</strong></label>
+     <Field type='text' name='mobile' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Phone Number'/>
+       <ErrorMessage name='mobile' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Phone Number'><strong>Phone Number 2</strong></label>
+     <Field type='text' name='mobile2' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Second Phone Number'/>
+       <ErrorMessage name='mobile2' component='div' className='text-red-500' />
+   </div>
+   <div className="col-span-2">
+  <label className="font-bold">University</label>
+  <Field name="university">
+    {({ field, form }) => (
+      <Select
+        options={schools}
+        styles={customStyles}
+        placeholder="Select School"
+        isClearable
+        value={schools.find(option => option.value === field.value) || null}
+        onChange={(option) => form.setFieldValue(field.name, option ? option.value : '')}
+      />
+    )}
+  </Field>
+  <ErrorMessage name="university" component="div" className="text-red-500 text-sm" />
+</div>
+
+
+
+<div className="col-span-2">
+  <label className="font-bold">Gender</label>
+  <Field name="sex">
+    {({ field, form }) => (
+      <Select
+        options={sexOptions}
+        styles={customStyles}
+        placeholder="Select Gender"
+        value={sexOptions.find(option => option.value === field.value) || null}
+        onChange={(option) => form.setFieldValue(field.name, option ? option.value : '')}
+      />
+    )}
+  </Field>
+  <ErrorMessage name="sex" component="div" className="text-red-500 text-sm" />
+</div>
+
+                  <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Address'><strong>Address</strong></label>
+     <Field type='text' name='address' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Address'/>
+     <ErrorMessage name='address' component='div' className='text-red-500' />
+   </div>
+   
+   <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
+
+   <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+ </Form>
+)}
+</Formik>
+ </div>
+ <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
+ </div>
+ 
+ </div>
+
+
+ <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Creating account. Please wait...</p>
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader /></div>
    </div>}
  </div>
-         <div><Minifooter/></div>
-         </div>
+   {createAccountModals && <div style={modal}><Createaccountsuccessful  closeModal={closeCreateAccountModal}/></div>}
+   {createAccountErrorModals && <div style={modal}><Useralreadyexists closeModal={closeCreateAccountErrorModal}/></div>}
+   {mobileErrorModal && <div style={modal}><Createaccountmobileerror closeModal={closeMobileErrorModal}/></div>}
+   {mobile2ErrorModal && <div style={modal}><Createaccountmobile2error closeModal={closeMobile2ErrorModal}/></div>}
+   <div><Footer/></div>
+ </div>
          {createAccountModals && <div className=' border p-4'><Createaccountsuccessful/></div>}
          {createAccountErrorModals && <div className=' border p-4'><Useralreadyexists/></div>}
      </div>
@@ -664,7 +747,7 @@ const handleLogin= async (values, { resetForm }) => {
 
 <div className='max-lg:hidden w-[100%]'>
 <div className='flex justify-between'>
-<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white mt-[7rem]'>
+<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem]'>
 <div className='flex justify-end items-center m-1 gap-20 mr-4'>
   <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={60} alt='logo'/></NavLink>
   <p className=' text-[12px] text-center'>Don't have an account? <NavLink to='/signup'><strong>Sign up</strong></NavLink></p>
@@ -729,57 +812,63 @@ const handleLogin= async (values, { resetForm }) => {
  </div>
 
          
-         <div className='hidden max-lg:block'>
-         <div className='flex justify-between items-center p-2'>
-         <div className='flex  items-center max-lg:flex-col'>
-           <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={45} alt='logo'/></NavLink>
-        <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
-         </div>
-         <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
-    
-         </div>
-    
-         <div className='flex flex-col gap-4 justify-center items-center'>
-         <div className='text-center'>
-         <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-       <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-   {tipComponent}
+ <div className='hidden max-lg:block w-[100%]'>
+<div className=''>
+<div className='w-[100%] text-center p-2'>
+<p style={{position: "fixed", top: "15%", left:"5%", zIndex:"3000" }} className='text-[10px] text-center text-white'>Don't have an account? <NavLink to='/signup'><strong className='text-[#F6BD63]'>Sign up</strong></NavLink></p>
+<img className='' src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+/>
+   <div className=' text-white'>
+     <h1 className=' text-xl m-4'><strong>Campusify</strong></h1>
+     <p className='my-2'>Sign in today and unlock a world of possiblities. Your adventure begins here.</p>
+   </div>
  </div>
+<div className='bg-[#0C0908] w-[100%] py-[1rem] px-[2rem] text-white  '>
 
-         <p className=' text-[10px]'>Sign in to your Account <strong>or</strong> <NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
-         </div>
+<div className='flex flex-col gap-1 justify-center items-center'>
+<Formik
+                initialValues={{ email: '', password: '' }}
+                validationSchema={LoginSchema}
+                onSubmit={handleLogin}
+              >
+                {({ isSubmitting }) => (
 
-        <div className='w-[100%] p-4 text-[12px]'>
-        <form  className='p-2 border rounded-[10px] border-gray-400  w-full flex flex-col gap-5'>
-             <div className='flex justify-between'>
-                 <label htmlFor='Email Address'> Email Address</label>
-                 <input type='text' name='email'  className='p-2 border rounded-[10px] w-[60%] border-gray-400' placeholder='Email Address'/>
-             </div>
-             <div className='flex justify-between '>
-     <label htmlFor='Password'> Password</label>
-     <div className='relative w-[60%]  border-gray-400 '>
-     <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
+ <Form  className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+     <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+       <ErrorMessage name='email' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px]  '>
+     <label className='text-bold' htmlFor='Password'><strong> Password</strong></label>
+     <div className='relative rounded-[6px]  signup-border bg-[#F6BD63] text-black '>
+     <Field type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password'/>
      <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
      </div>
+     <ErrorMessage name='password' component='div' className='text-red-500' />
    </div>
-            
-             <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-         </form>
-         <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
-        </div>
-         </div>
-         <div  style={{position: "fixed", top: "50%", left:"50%"}}>
-  {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
-  <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
- <div className='w-[70%] '><Bigloader 
-   /></div>
+   <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
+
+   <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+ </Form>
+)}
+</Formik>
+ </div>
+ <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
+ </div>
+ 
+ </div>
+ <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Logging in. Please wait...</p>
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader /></div>
    </div>}
  </div>
-         <div><Minifooter/></div>
-         <div className=' border p-4'>{loginModals && <Signedinmodal/>}</div>
-         <div className=' border p-4'>{unauthorizedModals && <Unauthorizedpasswordmodal/>}</div>
-         <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
-         </div>
+ {loginModals && <div style={modal}><Loginsuccessful closeModal={closeLoginModal}/></div>}
+   {unauthorizedModals && <div style={modal}><Incorrectpassword closeModal={closeUnauthorizedModal}/></div>}
+   {unexistingUserModals && <div style={modal}><Userdoesnotexist closeModal={closeUnexistingUserModal}/></div>}
+   <div><Footer/></div>
+ </div>
      </div>
     )
 
@@ -961,7 +1050,7 @@ const closeUnexistingUserModal = () => {
    <div className=''><Secondheader/></div>
     <div className='max-lg:hidden w-[100%]'>
 <div className='flex justify-between'>
-<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white mt-[7rem]'>
+<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem]'>
 <div className='flex justify-end items-center m-1 gap-20 mr-4'>
   <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={60} alt='logo'/></NavLink>
   <p className=' text-[12px] text-center'>Already have an account? <NavLink to='/signin'><strong>Sign in</strong></NavLink></p>
@@ -1006,48 +1095,46 @@ const closeUnexistingUserModal = () => {
 </div>
 
          
-        <div className='hidden max-lg:block'>
-        <div className='flex justify-between items-center p-2'>
-        <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={45} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
-        </div>
-        <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
-    
-        </div>
-    
-        <div className='flex flex-col gap-4 justify-center items-center'>
-        <div className='text-center'>
-        <h1 className='text-2xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
-</div>
+<div className='hidden max-lg:block w-[100%]'>
+<div className=''>
+<div className='w-[100%] text-center p-2'>
+<p style={{position: "fixed", top: "15%", left:"5%", zIndex:"3000" }} className='text-[10px] text-center text-white'>Already have an account? <NavLink to='/signin'><strong className='text-[#F6BD63]'>Sign in</strong></NavLink></p>
+<img className='' src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+/>
+   <div className=' text-white'>
+     <h1 className=' text-xl m-4'><strong>Campusify</strong></h1>
+     <p className=' text-sm'>Please input your Email address to retrieve your password.</p>
+     </div>
+ </div>
+<div className='bg-[#0C0908] w-[100%] py-[1rem] px-[2rem] text-white  '>
 
-        <p className=' text-center text-[10px]'>Please input your email <strong>or</strong><NavLink  to= '/signin' className='underline text-blue-500'>Login to your Account</NavLink></p>
-        </div>
+<div className='flex flex-col gap-1 justify-center items-center'>
 
-       <div className='w-[100%] p-4 text-[12px]'>
-       <form onSubmit={forgotPassword} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
-            <div className='flex justify-between'>
-                <label htmlFor='Email Address'> Email Address</label>
-                <input type='text' name='email'  className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
-            </div>
-           
-            <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-        </form>
-       </div>
-        </div>
-        <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
- <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
-<div className='w-[70%]'><Bigloader 
-  /></div>
-  </div>}
+<form onSubmit={forgotPassword} className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+  
+  <div className='flex flex-col gap-1  text-[12px] '>
+    <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+    <input type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+  </div>
+
+  <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+</form>
 </div>
-        <div><Minifooter/></div>
-        <div className='border p-4'>{forgotPasswordModal && <Forgotpasswordmodal/>}</div>
-         <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
-        </div>
+ <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
+ </div>
+ 
+ </div>
+ <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Sending email. Please wait...</p>
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader 
+   /></div>
+   </div>}
+ </div>
+  {forgotPasswordModal && <div  style={modal}><Resetpasswordemail closeModal={closeForgotPasswordModal}/></div>}
+  {unexistingUserModals && <div  style={modal}><Userdoesnotexist closeModal={closeUnexistingUserModal}/></div>}
+  <div><Footer/></div>
+ </div>
     </div>
    )
 }
@@ -1276,7 +1363,7 @@ const LoginSchema = Yup.object().shape({
  
  <div className='max-lg:hidden w-[100%]'>
  <div className='flex justify-between'>
- <div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] mt-[3rem] text-white mt-[7rem]'>
+ <div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem]'>
  <div className='flex justify-end items-center m-1 gap-20 mr-4'>
    <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={60} alt='logo'/></NavLink>
    <p className=' text-[12px] text-center'>Don't have an account? <NavLink to='/signup'><strong>Sign up</strong></NavLink></p>
@@ -1318,7 +1405,7 @@ const LoginSchema = Yup.object().shape({
   <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
   </div>
   <div className='w-[50%] text-center p-2'>
-    <div className=' text-white  mt-[8rem]'>
+    <div className=' text-white  '>
       <h1 className=' text-2xl m-4'><strong>Campusify</strong></h1>
       <p className='my-2'>For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc. Campusify is the place you need to be to find these things</p>
     </div>
@@ -1340,56 +1427,63 @@ const LoginSchema = Yup.object().shape({
   </div>
  
           
-          <div className='hidden max-lg:block'>
-          <div className='flex justify-between items-center p-2'>
-          <div className='flex  items-center max-lg:flex-col'>
-            <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={45} alt='logo'/></NavLink>
-         <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
-          </div>
-          <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
-     
-          </div>
-     
-          <div className='flex flex-col gap-4 justify-center items-center'>
-          <div className='text-center'>
-          <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-        <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-    {tipComponent}
-  </div>
+  <div className='hidden max-lg:block w-[100%]'>
+<div className=''>
+<div className='w-[100%] text-center p-2'>
+<p style={{position: "fixed", top: "15%", left:"5%", zIndex:"3000" }} className='text-[10px] text-center text-white'>Don't have an account? <NavLink to='/signup'><strong className='text-[#F6BD63]'>Sign up</strong></NavLink></p>
+<img className='mt-[8rem]' src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+/>
+   <div className=' text-white'>
+     <h1 className=' text-xl m-4'><strong>Campusify</strong></h1>
+     <p className=' text-sm'>Retrieve your password today and unlock a world of possiblities. Your adventure begins here.</p>
+     </div>
+ </div>
+<div className='bg-[#0C0908] w-[100%] py-[1rem] px-[2rem] text-white  '>
+
+<div className='flex flex-col gap-1 justify-center items-center'>
+<Formik
+                initialValues={{ email: '', password: '' }}
+                validationSchema={LoginSchema}
+                onSubmit={Login}
+              >
+                {({ isSubmitting }) => (
+
+ <Form  className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+     <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+       <ErrorMessage name='email' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px]  '>
+     <label className='text-bold' htmlFor='Password'><strong> Password</strong></label>
+     <div className='relative rounded-[6px]  signup-border bg-[#F6BD63] text-black '>
+     <Field type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password'/>
+     <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+     </div>
+     <ErrorMessage name='password' component='div' className='text-red-500' />
+   </div>
+   <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
+
+   <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+ </Form>
+)}
+</Formik>
+ </div>
+ <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
+ </div>
  
-          <p className=' text-[10px]'>Sign in to your Account <strong>or</strong> <NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
-          </div>
- 
-         <div className='w-[100%] p-4 text-[12px]'>
-         <form  className='p-2 border rounded-[10px] border-gray-400  w-full flex flex-col gap-5'>
-              <div className='flex justify-between'>
-                  <label htmlFor='Email Address'> Email Address</label>
-                  <input type='text' name='email'  className='p-2 border rounded-[10px] w-[60%] border-gray-400' placeholder='Email Address'/>
-              </div>
-              <div className='flex justify-between '>
-      <label htmlFor='Password'> Password</label>
-      <div className='relative w-[60%]  border-gray-400 '>
-      <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
-      <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
-      </div>
-    </div>
-             
-              <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-          </form>
-          <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
-         </div>
-          </div>
-          <div  style={{position: "fixed", top: "50%", left:"50%"}}>
-   {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
-   <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
-  <div className='w-[70%] '><Bigloader 
-    /></div>
-    </div>}
-  </div>
-          <div><Minifooter/></div>
-          <div className=' border p-4'>{loginModals && <Passwordupdated/>}</div>
-          <div className=' border p-4'>{resetPasswordModals && <Resetpasswordexpired/>}</div>
-          </div>
+ </div>
+ <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Resetting password. Please wait...</p>
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader 
+   /></div>
+   </div>}
+ </div>
+  {loginModals && <div style={modal}><Resetpasswordsuccessful closeModal={closeLoginModal}/></div>}
+  {resetPasswordModals && <div style={modal}><Resetpasswordlinkexpired closeModal={closeResetPasswordModal}/></div>}
+  <div><Footer/></div>
+ </div>
       </div>
        )
     

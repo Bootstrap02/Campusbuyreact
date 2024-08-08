@@ -1,159 +1,430 @@
-// import React, {useState} from 'react';
-// import {Link, NavLink, useNavigate} from 'react-router-dom'
-// import { Miniheader, Minifooter } from '../Components/Subheaders';
-// import { useSelector } from 'react-redux'; 
+// import React, { useState, useEffect, useRef } from 'react';
+// import { useNavigate } from 'react-router-dom';
+// import { Buttonloader } from '../Modals/Loaders';
 // import axios from 'axios';
+// import whiteBG from '../assets/whiteBG.png';
+// import unreadIMG from '../assets/unreadIMG.png';
+// import readIMG from '../assets/readIMG.png';
+
+// export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
+//   const navigate = useNavigate();
+//   const [message, setMessage] = useState('');
+//   const [buttonloading, setButtonloading] = useState(false);
+//   const ws = useRef(null);
+
+//   const Unread = {
+//     fontWeight: "bold",
+//   };
+//   const backgroundStyle = {
+//     backgroundImage: `url(${whiteBG})`,
+//     backgroundSize: 'cover',
+//     backgroundPosition: 'center',
+//     backgroundRepeat: 'no-repeat',
+//     width: '100%',
+//     height: '100%'
+//   };
+//   const senderChatStyle = {
+//     backgroundColor: '#D9D9D9',
+//     color: 'black',
+//     padding: '1rem',
+//     marginRight: '1rem',
+//     borderRadius: '10px',
+//   };
+//   const receiverChatStyle = {
+//     backgroundColor: '#FEBD69',
+//     color: 'black',
+//     padding: '1rem',
+//     marginleft: '1rem',
+//     borderRadius: '10px'
+//   };
+
+//   const formatTime = (dateString) => {
+//     const date = new Date(dateString);
+//     return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+//   };
+
+//   const formatDay = (dateString) => {
+//     const date = new Date(dateString);
+//     return date.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+//   };
+
+//   let previousDay = null;
 
 
-// export const Newconversationpage = ()=> {
+//   const conversationId = chatRoom ? chatRoom._id : null;
+//   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
-//     const navigate = useNavigate();
-//     const [message, setMessage] = useState([]);
+//   const axiosInstance = axios.create({
+//     baseURL: 'https://campusbuy.onrender.com',
+//     headers: {
+//       'Content-Type': 'application/json',
+//     },
+//   });
 
-// const senderChatStyle={
-//   backgroundColor: '#F0FFF0',
-//   color: 'black',
-//   padding: '1rem',
-//   textAlign: "left",
-//   borderRadius: '10px',
-  
-// }
-// const receiverChatStyle={
-//   backgroundColor: '#FAB972',
-//   color: 'black',
-//   padding: '1rem',
-//   textAlign: "right",
-//    borderRadius: '10px'
+//   const setAuthToken = (token) => {
+//     if (token) {
+//       axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+//     } else {
+//       delete axiosInstance.defaults.headers.common['Authorization'];
+//     }
+//   };
 
-// }
+//   if (accessedToken && accessedToken.accessToken) {
+//     setAuthToken(accessedToken.accessToken);
+//   }
 
+//   useEffect(() => {
+//     ws.current = new WebSocket('ws://localhost:3000');
 
+//     ws.current.onopen = () => {
+//       console.log('WebSocket Client Connected');
+//     };
 
-//     const conversationId = useSelector(state => state.conversationId.conversationId);
-//     const Newmessage = JSON.parse(localStorage.getItem('newmessage'));
-//     console.log(Newmessage)
-//     console.log(conversationId)
-  
-//     const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-//     const UPDATE_CONVERSATION_API_KEY = `https://campusbuy.onrender.com/updateconversation/${conversationId}`
-//     const GET_CONVERSATION_API_KEY = `https://campusbuy.onrender.com/getconversation/${conversationId}`
-
-//     const axiosInstance = axios.create({
-//       baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
-//       headers: {
-//         'Content-Type': 'application/json',
-//         // Other default headers can be added here
-//       },
-//     });
     
-//     // Function to set JWT token in the headers
-//     const setAuthToken = (token) => {
-//       if (token) {
-//         axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-//       } else {
-//         delete axiosInstance.defaults.headers.common['Authorization'];
+//     ws.current.onmessage = (message) => {
+//       const parsedMessage = JSON.parse(message.data);
+//       if (parsedMessage.type === 'MESSAGE_RECEIVED' && parsedMessage.payload.conversationId === conversationId) {
+//         setChatRoom((prevChatRoom) => ({
+//           ...prevChatRoom,
+//           conversation: [...prevChatRoom.conversation, parsedMessage.payload.message],
+//         }));
 //       }
 //     };
-    
-//     // Use this function to set the token when the user logs in or the token is available
-//     if (accessedToken && accessedToken.accessToken){
-//       setAuthToken(accessedToken.accessToken);
-//     }
-//     // Now, you can use axiosInstance for your requests with the token included in the headers
 
-//     const handleMessage = (e)=>{
-//       setMessage(e.target.value);
-//     }
-    
-//       const sendMessage = async(e)=> {
-//         e.preventDefault();
-    
-//         if (!accessedToken) {
-//           setTimeout(() => {
-//             navigate('/signin');
-//           }, 3000);
-//         } else {
-//           try {
-//             const formData = new FormData();
-//             formData.append('message', message);
-    
-//             const response = await axiosInstance.put(UPDATE_CONVERSATION_API_KEY, formData);
-//               console.log(response.data);
-//               await  localStorage.setItem('newmessage', JSON.stringify(response.data));
-//               await navigate(`/newconversationpage/${conversationId}`);
-//           } catch (error){
-//             if(error.response){
-//               if (error.response.status === 403) {
-//                 navigate('/signin')
-//                 }else {
-//             console.error('Error sending your message:', error);
-//           // Handle error as needed
-//                 }
-//            }
+//     ws.current.onclose = () => {
+//       console.log('WebSocket Client Disconnected');
+//     };
+
+//     return () => {
+//       ws.current.close();
+//     };
+//   }, [conversationId]);
+
+//   const handleMessage = (e) => {
+//     setMessage(e.target.value);
+//   }
+
+//   const sendMessage = async (e) => {
+//     e.preventDefault();
+//     setButtonloading(true);
+//     if (!accessedToken) {
+//       setTimeout(() => {
+//         navigate('/signin');
+//       }, 3000);
+//     } else {
+//       try {
+//         // Send message through WebSocket
+//         const newMessage = {
+//           type: 'NEW_MESSAGE',
+//           payload: {
+//             yourId: accessedToken.id,
+//             message,
+//             conversationId,
 //           }
-//               }
-    
-//       }
-//       if(Newmessage){
-//       return(
-//         <div className=' container flex flex-col justify-center items-center   text-white max-lg:py-[9rem]'>
-//         <strong className='text-xl text-black mb-[2rem] max-lg:mb-[1rem] max-lg:text-lg'>Conversation between {Newmessage.conversation[0].sender} and {Newmessage.conversation[0].receiver}</strong>
-//        <div className='container  border bg-slate-200'>
-//     {Newmessage.conversation.map((Message)=> {
-//     return(
-//       <div style={{justifyContent: Message.sender === accessedToken.firstname? 'start' : 'end' }} className='w-[100%] flex text-sm   m-2' key={Message._id}>
-//     <div style={Message.sender === accessedToken.firstname? senderChatStyle : receiverChatStyle}>{Message.message}</div>
-//     </div>
-//     )})}
-//     <form onSubmit={sendMessage} className='text-black my-[5rem]' >
-//     <div className='w-[100%] m-2 rounded-lg shadow-lg text-black'><input className='w-[100%] bg-[#f5f5f5] p-2 rounded-xl' placeholder='type here' onChange={handleMessage}/></div>
-//       <button  type="submit" className="border-2 text-white  bg-green-700 p-2 inline-block w-full m-2"><strong>Send Message</strong></button>
-//       </form>
-//     </div>                
-    
-//     </div>
-//     )
-// }else{
-//   return(
-//     <div>  
-//       <div className=' w-[100%] flex flex-col justify-center items-center max-lg:py-5'>
-//     <div className='w-[98%]'><Miniheader/></div>
-//     <strong className='text-xl text-black'>Conversation between{Newmessage.conversation[0].sender} and {Newmessage.conversation[0].receiver}</strong>
-//     </div>
-//     <p>There are no messages in this conversation</p>
-//     <div className='w-[98%]'><Minifooter/></div>
-//     </div>
-//   )
-// }
-// }
-import React, { useState, useEffect, useRef } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Miniheader, Minifooter } from '../Components/Subheaders';
-import { useSelector } from 'react-redux';
-import axios from 'axios';
+//         };
 
-export const Newconversationpage = () => {
+//         ws.current.send(JSON.stringify(newMessage));
+        
+//         // Update local conversation state
+//         setMessage('');
+//         setButtonloading(false);
+//       } catch (error) {
+//         setButtonloading(false);
+//         console.error('Error sending your message:', error);
+//       }
+//     }
+//   }
+
+//   return (
+//     <div style={backgroundStyle} className='w-[100%] flex flex-col justify-center items-center text-black max-lg:py-[9rem]'>
+//       <div className='w-[100%] flex text-sm m-2 flex-1'>
+//         <div className='w-[100%]'>{chatRoom ? chatRoom.conversation.map((conversations, index) => {
+//           const currentDay = formatDay(conversations.createdAt);
+//           const formattedTime = formatTime(conversations.createdAt);
+//           const displayDay = currentDay !== previousDay ? currentDay : null;
+//           previousDay = currentDay;
+//           console.log(conversations)
+//           console.log(accessedToken)
+//           return(
+//             <div className='w-[100%] flex flex-col' key={index}>
+//               {displayDay && <h5 className='text-center text-gray-700 m-2'>{displayDay}</h5>}
+//               <div className='w-[100%] px-2'><div className='w-[100%] flex text-sm' style={conversations.sender === accessedToken.id ? senderChatStyle : receiverChatStyle}>
+//                 <div className='w-[100%]'>
+//                   <div classname='w-[90%] flex items-start'>{conversations.message}</div> 
+//                 </div>
+//                 <div className='w-[90%] flex justify-end items-end'><img src={conversations.unread === true ? unreadIMG : readIMG}alt="." width={20}/></div>
+//               </div>
+//               <div className='text-[8px] text-gray-700 w-[100%] flex justify-between items-start'>
+//                 {conversations.sender === accessedToken.id ? <strong>You</strong> : null}
+//                 <strong>{formattedTime}</strong>
+//               </div>
+//               </div>
+//             </div>
+//           )
+//           }): null}</div>
+//       </div>
+//       <form onSubmit={sendMessage} className='text-black mt-[1rem] p-2 w-[100%] rounded-lg shadow-lg'>
+//         <input className='w-[100%] bg-[#F0FFF0] p-2 rounded-sm' placeholder='Type here' value={message} onChange={handleMessage} />
+//         <button type="submit" className="border-2 text-black bg-[#379B07] rounded-sm p-2 inline-block w-full mt-2">
+//           <strong>{buttonloading ? (<div><Buttonloader /></div>) : ('Send')}</strong>
+//         </button>
+//       </form>
+//     </div>
+//   );
+// };
+// import React, { useState, useEffect, useRef } from 'react';
+// import { useNavigate } from 'react-router-dom';
+// import { Buttonloader } from '../Modals/Loaders';
+// import axios from 'axios';
+// import whiteBG from '../assets/whiteBG.png';
+// import unreadIMG from '../assets/unreadIMG.png';
+// import readIMG from '../assets/readIMG.png';
+// import PerfectScrollbar from 'react-perfect-scrollbar';
+// import 'react-perfect-scrollbar/dist/css/styles.css';
+
+// export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
+//   const navigate = useNavigate();
+//   const [message, setMessage] = useState('');
+//   const [buttonloading, setButtonloading] = useState(false);
+//   const ws = useRef(null);
+//   const chatContainerRef = useRef(null); // Ref for the chat container
+
+//   const backgroundStyle = {
+//     backgroundImage: `url(${whiteBG})`,
+//     backgroundSize: 'cover',
+//     backgroundPosition: 'center',
+//     backgroundRepeat: 'no-repeat',
+//     width: '100%',
+//     height: '100%',
+//   };
+
+//   const senderChatStyle = {
+//     backgroundColor: '#D9D9D9',
+//     color: 'black',
+//     padding: '1rem',
+//     textAlign: 'left',
+//     borderRadius: '10px',
+//   };
+
+//   const receiverChatStyle = {
+//     backgroundColor: '#FEBD69',
+//     color: 'black',
+//     padding: '1rem',
+//     textAlign: 'right',
+//     borderRadius: '10px',
+//   };
+
+//   const formatTime = (dateString) => {
+//     const date = new Date(dateString);
+//     return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+//   };
+
+//   const formatDay = (dateString) => {
+//     const date = new Date(dateString);
+//     return date.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+//   };
+
+//   let previousDay = null;
+
+//   const conversationId = chatRoom ? chatRoom._id : null;
+//   const accessedToken = JSON.parse(localStorage.getItem('userData'));
+
+//   const axiosInstance = axios.create({
+//     baseURL: 'https://campusbuy.onrender.com',
+//     headers: {
+//       'Content-Type': 'application/json',
+//     },
+//   });
+
+//   const setAuthToken = (token) => {
+//     if (token) {
+//       axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+//     } else {
+//       delete axiosInstance.defaults.headers.common['Authorization'];
+//     }
+//   };
+
+//   if (accessedToken && accessedToken.accessToken) {
+//     setAuthToken(accessedToken.accessToken);
+//   }
+
+//   useEffect(() => {
+//     if (chatContainerRef.current) {
+//       chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+//     }
+//   }, []);
+
+//   useEffect(() => {
+//     ws.current = new WebSocket('ws://localhost:3000');
+
+//     ws.current.onopen = () => {
+//       console.log('WebSocket Client Connected');
+//     };
+
+//     ws.current.onmessage = (message) => {
+//       const parsedMessage = JSON.parse(message.data);
+//       if (parsedMessage.type === 'MESSAGE_RECEIVED' && parsedMessage.payload.conversationId === conversationId) {
+//         setChatRoom((prev) => ({
+//           ...prev,
+//           conversation: [...prev.conversation, parsedMessage.payload.message],
+//         }));
+//       }
+//     };
+
+//     ws.current.onclose = () => {
+//       console.log('WebSocket Client Disconnected');
+//     };
+
+//     return () => {
+//       ws.current.close();
+//     };
+//   }, [conversationId]);
+
+//   const handleMessage = (e) => {
+//     setMessage(e.target.value);
+//   };
+
+//   const sendMessage = async (e) => {
+//     e.preventDefault();
+//     setButtonloading(true);
+//     if (!accessedToken) {
+//       setTimeout(() => {
+//         navigate('/signin');
+//       }, 3000);
+//     } else {
+//       try {
+//         // Send message through WebSocket
+//         const newMessage = {
+//           type: 'NEW_MESSAGE',
+//           payload: {
+//             senderId: accessedToken._id,
+//             receiverId: chatRoom.receiverId, // Ensure you have this in chatRoom
+//             message,
+//             conversationId,
+//           },
+//         };
+
+//         ws.current.send(JSON.stringify(newMessage));
+
+//         // Update local conversation state
+//         setMessage('');
+//         setButtonloading(false);
+//       } catch (error) {
+//         setButtonloading(false);
+//         console.error('Error sending your message:', error);
+//       }
+//     }
+//   };
+
+//   return (
+//     <div style={backgroundStyle} className="w-[100%] flex flex-col justify-start items-center text-black max-lg:py-[9rem]">
+//       <PerfectScrollbar style={{ height: '100%', width: '100%' }} ref={chatContainerRef}>
+//         <div className="w-[100%] flex text-sm m-2 flex-1">
+//           <div className="w-[100%]">
+//             {chatRoom
+//               ? chatRoom.conversation.map((conversations, index) => {
+//                   const currentDay = formatDay(conversations.createdAt);
+//                   const formattedTime = formatTime(conversations.createdAt);
+//                   const displayDay = currentDay !== previousDay ? currentDay : null;
+//                   previousDay = currentDay;
+//                   return (
+//                     <div className="w-[100%] flex flex-col" key={index}>
+//                       {displayDay && <h5 className="text-center text-gray-700 m-2">{displayDay}</h5>}
+//                       <div className="w-[100%] px-2">
+//                         <div
+//                           className="w-[100%] flex text-sm"
+//                           style={conversations.sender === accessedToken.id ? senderChatStyle : receiverChatStyle}
+//                         >
+//                           <div className="w-[100%]">
+//                             <div className="w-[90%] flex items-start">{conversations.message}</div>
+//                           </div>
+//                           {conversations.sender === accessedToken.id ? (
+//                             <div className="w-[90%] flex justify-end items-end">
+//                               <img src={conversations.unread === true ? unreadIMG : readIMG} alt="." width={20} />
+//                             </div>
+//                           ) : null}
+//                         </div>
+//                         <div className="text-[8px] text-gray-700 w-[100%] flex justify-between items-start">
+//                           {conversations.sender === accessedToken.id ? <strong>You</strong> : null}
+//                           <strong>{formattedTime}</strong>
+//                         </div>
+//                       </div>
+//                     </div>
+//                   );
+//                 })
+//               : null}
+//           </div>
+//         </div>
+//       </PerfectScrollbar>
+//       <form onSubmit={sendMessage} className="text-black mt-[1rem] p-2 w-[100%] rounded-lg shadow-lg">
+//         <input
+//           className="w-[100%] bg-[#F0FFF0] p-2 rounded-sm"
+//           placeholder="Type here"
+//           value={message}
+//           onChange={handleMessage}
+//         />
+//         <button type="submit" className="border-2 text-black bg-[#379B07] rounded-sm p-2 inline-block w-full mt-2">
+//           <strong>{buttonloading ? <Buttonloader /> : 'Send'}</strong>
+//         </button>
+//       </form>
+//     </div>
+//   );
+// };
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import PerfectScrollbar from 'react-perfect-scrollbar';
+import 'react-perfect-scrollbar/dist/css/styles.css'; // Import PerfectScrollbar styles
+import { Buttonloader } from '../Modals/Loaders';
+import axios from 'axios';
+import whiteBG from '../assets/whiteBG.png';
+import unreadIMG from '../assets/unreadIMG.png';
+import readIMG from '../assets/readIMG.png';
+
+export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
   const navigate = useNavigate();
   const [message, setMessage] = useState('');
-  const [conversation, setConversation] = useState([]);
+  const [buttonloading, setButtonloading] = useState(false);
   const ws = useRef(null);
+  const chatContainerRef = useRef(null);
+
+  const backgroundStyle = {
+    backgroundImage: `url(${whiteBG})`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+    width: '100%',
+    height: '100%',
+  };
 
   const senderChatStyle = {
-    backgroundColor: '#F0FFF0',
+    backgroundColor: '#D9D9D9',
     color: 'black',
     padding: '1rem',
-    textAlign: "left",
+    textAlign: 'left',
     borderRadius: '10px',
   };
+
   const receiverChatStyle = {
-    backgroundColor: '#FAB972',
+    backgroundColor: '#FEBD69',
     color: 'black',
     padding: '1rem',
-    textAlign: "right",
-    borderRadius: '10px'
+    textAlign: 'right',
+    borderRadius: '10px',
   };
 
-  const conversationId = useSelector(state => state.conversationId.conversationId);
+  const formatTime = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  };
+
+  const formatDay = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+  };
+
+  let previousDay = null;
+
+  const conversationId = chatRoom ? chatRoom._id : null;
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
@@ -171,9 +442,23 @@ export const Newconversationpage = () => {
     }
   };
 
-  if (accessedToken && accessedToken.accessToken){
+  if (accessedToken && accessedToken.accessToken) {
     setAuthToken(accessedToken.accessToken);
   }
+
+  const scrollToBottom = () => {
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, []);
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [chatRoom.conversation]);
 
   useEffect(() => {
     ws.current = new WebSocket('ws://localhost:3000');
@@ -184,8 +469,11 @@ export const Newconversationpage = () => {
 
     ws.current.onmessage = (message) => {
       const parsedMessage = JSON.parse(message.data);
-      if (parsedMessage.type === 'new_message' && parsedMessage.data.conversationId === conversationId) {
-        setConversation(prev => [...prev, parsedMessage.data]);
+      if (parsedMessage.type === 'MESSAGE_RECEIVED' && parsedMessage.payload.conversationId === conversationId) {
+        setChatRoom((prev) => ({
+          ...prev,
+          conversation: [...prev.conversation, parsedMessage.payload.message],
+        }));
       }
     };
 
@@ -198,75 +486,90 @@ export const Newconversationpage = () => {
     };
   }, [conversationId]);
 
-  useEffect(() => {
-    const getConversation = async () => {
-      try {
-        const response = await axiosInstance.get(`https://campusbuy.onrender.com/getconversation/${conversationId}`);
-        setConversation(response.data.conversation);
-      } catch (error) {
-        console.error('Error fetching conversation:', error);
-      }
-    };
-
-    getConversation();
-  }, [conversationId]);
-
   const handleMessage = (e) => {
     setMessage(e.target.value);
-  }
+  };
 
   const sendMessage = async (e) => {
     e.preventDefault();
-
+    setButtonloading(true);
     if (!accessedToken) {
       setTimeout(() => {
         navigate('/signin');
       }, 3000);
     } else {
       try {
-        const formData = new FormData();
-        formData.append('message', message);
+        const newMessage = {
+          type: 'NEW_MESSAGE',
+          payload: {
+            yourId: accessedToken.id,
+            message,
+            conversationId,
+          },
+        };
 
-        const response = await axiosInstance.put(`https://campusbuy.onrender.com/updateconversation/${conversationId}`, formData);
-        console.log(response.data);
-        
-        // Send message through WebSocket
-        ws.current.send(JSON.stringify({
-          type: 'new_message',
-          data: response.data
-        }));
+        ws.current.send(JSON.stringify(newMessage));
 
         setMessage('');
-      } catch (error){
-        if(error.response){
-          if (error.response.status === 403) {
-            navigate('/signin')
-          } else {
-            console.error('Error sending your message:', error);
-          }
-        }
+        setButtonloading(false);
+      } catch (error) {
+        setButtonloading(false);
+        console.error('Error sending your message:', error);
       }
     }
-  }
+  };
 
   return (
-    <div className='container flex flex-col justify-center items-center text-white max-lg:py-[9rem]'>
-      <strong className='text-xl text-black mb-[2rem] max-lg:mb-[1rem] max-lg:text-lg'>Conversation</strong>
-      <div className='container border bg-slate-200'>
-        {conversation.map((Message) => {
-          return (
-            <div style={{ justifyContent: Message.sender === accessedToken.firstname ? 'start' : 'end' }} className='w-[100%] flex text-sm m-2' key={Message._id}>
-              <div style={Message.sender === accessedToken.firstname ? senderChatStyle : receiverChatStyle}>{Message.message}</div>
-            </div>
-          );
-        })}
-        <form onSubmit={sendMessage} className='text-black my-[5rem]'>
-          <div className='w-[100%] m-2 rounded-lg shadow-lg text-black'>
-            <input className='w-[100%] bg-[#f5f5f5] p-2 rounded-xl' placeholder='type here' value={message} onChange={handleMessage} />
+    <div style={backgroundStyle} className="w-[100%] flex flex-col justify-start items-center text-black max-lg:py-[9rem]">
+      <PerfectScrollbar style={{ height: 'calc(100vh - 150px)',  }} containerRef={(ref) => chatContainerRef.current = ref}>
+        <div className="w-[100%] flex text-sm m-2 flex-1">
+          <div className="w-[100%]">
+            {chatRoom
+              ? chatRoom.conversation.map((conversations, index) => {
+                  const currentDay = formatDay(conversations.createdAt);
+                  const formattedTime = formatTime(conversations.createdAt);
+                  const displayDay = currentDay !== previousDay ? currentDay : null;
+                  previousDay = currentDay;
+                  return (
+                    <div className="w-[100%] flex flex-col" key={index}>
+                      {displayDay && <h5 className="text-center text-gray-700 m-2">{displayDay}</h5>}
+                      <div className="w-[100%] px-2">
+                        <div
+                          className="w-[100%] flex text-sm"
+                          style={conversations.sender === accessedToken.id ? senderChatStyle : receiverChatStyle}
+                        >
+                          <div className="w-[100%]">
+                            <div className="w-[90%] flex items-start">{conversations.message}</div>
+                          </div>
+                          {conversations.sender === accessedToken.id ? (
+                            <div className="w-[20%] flex justify-end items-end">
+                              <img src={conversations.unread === true ? unreadIMG : readIMG} alt="." width={20} />
+                            </div>
+                          ) : null}
+                        </div>
+                        <div className="text-[8px] text-gray-700 w-[100%] flex justify-between items-start">
+                          {conversations.sender === accessedToken.id ? <strong>You</strong> : null}
+                          <strong>{formattedTime}</strong>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              : null}
           </div>
-          <button type="submit" className="border-2 text-white bg-green-700 p-2 inline-block w-full m-2"><strong>Send Message</strong></button>
-        </form>
-      </div>
+        </div>
+      </PerfectScrollbar>
+      <form onSubmit={sendMessage} className="text-black mt-[1rem] p-2 w-[100%] rounded-lg shadow-lg">
+        <input
+          className="w-[100%] bg-[#F0FFF0] p-2 rounded-sm"
+          placeholder="Type here"
+          value={message}
+          onChange={handleMessage}
+        />
+        <button type="submit" className="border-2 text-black bg-[#379B07] rounded-sm p-2 inline-block w-full mt-2">
+          <strong>{buttonloading ? <Buttonloader /> : 'Send'}</strong>
+        </button>
+      </form>
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { universities,  } from '../../Constants/Universities'; 
+import { schools,  } from '../../Constants/Universities'; 
 import { useNavigate, useParams } from 'react-router-dom'; 
 import Select from 'react-select';
 import { ColorRing  } from 'react-loader-spinner'
@@ -30,7 +30,7 @@ const [showModal, setShowModal] = useState(false);
 
 
   useEffect(() => {
-    setLink(`https://campusify.net/signuplink/${storedUserData._id}`);
+    setLink(`https://campusify.net/signuplink/${storedUserData.id}`);
   }, [storedUserData._id]);
 
   const AccountreferralLink = () => {
@@ -256,7 +256,7 @@ const avatar= {
     <div className=' w-full '>
       <div className='max-lg:hidden '>
      <div className='flex justify-between ites-center w-[60%]'>
-      <div><button onClick={AccountreferralLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Copy Link')}</button>
+      <div><button onClick={AccountreferralLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Referral Link')}</button>
       </div>
      <div className="flex justify-center items-center relative">
   {storedUserData && storedUserData.image && storedUserData.image[0] ? (
@@ -416,10 +416,7 @@ const avatar= {
       className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 bg-[#D9D9D9]"
       value={formData.university}
       onChange={handleSelectChange}
-        options={universities.map((university) => ({
-          value: university.title,
-          label: university.title,
-        }))}
+        options={schools}
         placeholder="Search for your School..."
         isClearable
       />

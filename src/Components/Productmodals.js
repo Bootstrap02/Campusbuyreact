@@ -81,6 +81,7 @@ export const Callbackmodals = ({ closeCallback, openCallbacksent, openCallbackno
           console.error('Error sending your Callback:', error);
         }
       }
+      setButtonloading(false); // Reset button loading state in case of error
     }
   };
 
@@ -112,25 +113,25 @@ export const Callbackmodals = ({ closeCallback, openCallbacksent, openCallbackno
             placeholder="Your Phone number"
           />
         </div>
-        <button type="submit" className="border-2 border-[#379B07] p-2 rounded-md text-black inline-block container m-2">
+        <button type="submit" className="border-2 border-[#379B07] p-2 rounded-md text-black inline-block container m-2" disabled={buttonloading}>
         {buttonloading ? (<div><Buttonloader/></div>) : ('Request Callback')}
         </button>
       </form>
     </div>
   );
 };
-export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsent, closeMessagesent , closeMessagenotsent, closeSeller }) => {
+export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsent, closeMessagesent, closeMessagenotsent, closeSeller }) => {
   const navigate = useNavigate();
   const [message, setMessage] = useState('');
   const ws = useRef(null);
-  const [buttonloading, setButtonloading] = useState(false)
+  const [buttonloading, setButtonloading] = useState(false);
 
   const MESSAGE_API_KEY = 'https://campusbuy.onrender.com/createmessage';
 
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', 
+    baseURL: 'https://campusbuy.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -144,40 +145,19 @@ export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsen
     }
   };
 
-  if (accessedToken && accessedToken.accessToken){
+  if (accessedToken && accessedToken.accessToken) {
     setAuthToken(accessedToken.accessToken);
-  }  
-
-  useEffect(() => {
-    ws.current = new WebSocket('ws://localhost:3000');
-
-    ws.current.onopen = () => {
-      console.log('WebSocket Client Connected');
-    };
-
-    ws.current.onmessage = (message) => {
-      console.log('Received:', message.data);
-    };
-
-    ws.current.onclose = () => {
-      console.log('WebSocket Client Disconnected');
-    };
-
-    return () => {
-      ws.current.close();
-    };
-  }, []);
+  }
 
   const productState = JSON.parse(localStorage.getItem('mainproduct'));
-  const receiver = productState.seller
 
-  const handleMessage = (e)=>{
+  const handleMessage = (e) => {
     setMessage(e.target.value);
-  }
+  };
 
-  const sendMessage = async(e)=> {
-    setButtonloading(true)
+  const sendMessage = async (e) => {
     e.preventDefault();
+    setButtonloading(true);
 
     if (!accessedToken) {
       setTimeout(() => {
@@ -187,65 +167,68 @@ export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsen
       try {
         const formData = new FormData();
         formData.append('message', message);
-        formData.append('receiver', receiver);
 
-          console.log(formData)
+        console.log(formData);
         const response = await axiosInstance.post(`${MESSAGE_API_KEY}/${productState._id}`, formData);
-        setButtonloading(false)
+        setButtonloading(false);
         closeMessage();
         openMessagesent();
         console.log(response.data);
-        setTimeout(()=>{
-        closeMessagesent()  
-        },4000)        
+        setTimeout(() => {
+          closeMessagesent();
+        }, 4000);
+
         // Send message through WebSocket
         ws.current.send(JSON.stringify({
           type: 'new_message',
           data: response.data
         }));
 
-      } catch (error){
-        if(error.response){
+      } catch (error) {
+        if (error.response) {
           if (error.response.status === 403) {
-            navigate('/signin')
-            }else {
-              openMessagenotsent()
-              setTimeout(()=>{
-        closeMessagenotsent()  
-        },4000) 
-              console.error('Error sending your message:', error);
-              }
-         }
+            navigate('/signin');
+          } else {
+            openMessagenotsent();
+            setTimeout(() => {
+              closeMessagenotsent();
+            }, 4000);
+            console.error('Error sending your message:', error);
+          }
         }
+        setButtonloading(false); // Reset button loading state in case of error
+      }
     }
-  }
+  };
 
   return (
     <div className="w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
       <form onSubmit={sendMessage} className="w-[100%] flex flex-col justify-center items-center">
-        <div className="flex  w-[100%]  flex justify-between items-center rounded-lg  text-md text-black text-bold bg-[#FEBD69] p-2">
+        <div className="flex w-[100%] justify-between items-center rounded-lg text-md text-black text-bold bg-[#FEBD69] p-2">
           <label htmlFor="message">Type your message:</label>
           <MdCancel onClick={closeMessage} className="ml-auto w-[30px] h-[30px]" />
         </div>
         <textarea onChange={handleMessage} id="message" name="message" placeholder="type your message" className="border border-gray-600 container p-4 text-black" />
-        <button type="submit" className="border-2 bg-[#379B07] p-2 container  m-2 ">{buttonloading ? (<div><Buttonloader/></div>) : ('Send Message')}</button>
+        <button type="submit" className="border-2 bg-[#379B07] p-2 container m-2" disabled={buttonloading}>
+          {buttonloading ? <Buttonloader /> : 'Send Message'}
+        </button>
       </form>
     </div>
   );
 };
 
-export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessagenotsent, closeMessagesent , closeMessagenotsent, closeSeller }) => {
+export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessagenotsent, closeMessagesent, closeMessagenotsent, closeSeller }) => {
   const navigate = useNavigate();
   const [message, setMessage] = useState('');
   const ws = useRef(null);
-  const [buttonloading, setButtonloading] = useState(false)
+  const [buttonloading, setButtonloading] = useState(false);
 
   const MESSAGE_API_KEY = 'https://campusbuy.onrender.com/createmessage';
 
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', 
+    baseURL: 'https://campusbuy.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -259,40 +242,19 @@ export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessa
     }
   };
 
-  if (accessedToken && accessedToken.accessToken){
+  if (accessedToken && accessedToken.accessToken) {
     setAuthToken(accessedToken.accessToken);
-  }  
-
-  useEffect(() => {
-    ws.current = new WebSocket('ws://localhost:3000');
-
-    ws.current.onopen = () => {
-      console.log('WebSocket Client Connected');
-    };
-
-    ws.current.onmessage = (message) => {
-      console.log('Received:', message.data);
-    };
-
-    ws.current.onclose = () => {
-      console.log('WebSocket Client Disconnected');
-    };
-
-    return () => {
-      ws.current.close();
-    };
-  }, []);
-
-  const productState = JSON.parse(localStorage.getItem('fullproduct'));
-  const receiver = productState.seller
-
-  const handleMessage = (e)=>{
-    setMessage(e.target.value);
   }
 
-  const sendMessage = async(e)=> {
-    setButtonloading(true)
+  const productState = JSON.parse(localStorage.getItem('fullproduct'));
+
+  const handleMessage = (e) => {
+    setMessage(e.target.value);
+  };
+
+  const sendMessage = async (e) => {
     e.preventDefault();
+    setButtonloading(true);
 
     if (!accessedToken) {
       setTimeout(() => {
@@ -302,53 +264,55 @@ export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessa
       try {
         const formData = new FormData();
         formData.append('message', message);
-        formData.append('receiver', receiver);
 
-          console.log(formData)
+        console.log(formData);
         const response = await axiosInstance.post(`${MESSAGE_API_KEY}/${productState._id}`, formData);
-        setButtonloading(false)
+        setButtonloading(false);
         closeMessage();
         openMessagesent();
         console.log(response.data);
-        setTimeout(()=>{
-        closeMessagesent()  
-        },4000)
+        setTimeout(() => {
+          closeMessagesent();
+        }, 4000);
+
         // Send message through WebSocket
         ws.current.send(JSON.stringify({
           type: 'new_message',
           data: response.data
         }));
 
-      } catch (error){
-        if(error.response){
+      } catch (error) {
+        if (error.response) {
           if (error.response.status === 403) {
-            navigate('/signin')
-            }else {
-              openMessagenotsent()
-              setTimeout(()=>{
-        closeMessagenotsent()  
-        },4000) 
-              console.error('Error sending your message:', error);
-              }
-         }
+            navigate('/signin');
+          } else {
+            openMessagenotsent();
+            setTimeout(() => {
+              closeMessagenotsent();
+            }, 4000);
+            console.error('Error sending your message:', error);
+          }
         }
+        setButtonloading(false); // Reset button loading state in case of error
+      }
     }
-  }
+  };
 
   return (
     <div className="w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
       <form onSubmit={sendMessage} className="w-[100%] flex flex-col justify-center items-center">
-        <div className="flex  w-[100%]  flex justify-between items-center rounded-lg  text-md text-black text-bold bg-[#FEBD69] p-2">
+        <div className="flex w-[100%] justify-between items-center rounded-lg text-md text-black text-bold bg-[#FEBD69] p-2">
           <label htmlFor="message">Type your message:</label>
           <MdCancel onClick={closeMessage} className="ml-auto w-[30px] h-[30px]" />
         </div>
         <textarea onChange={handleMessage} id="message" name="message" placeholder="type your message" className="border border-gray-600 container p-4 text-black" />
-        <button type="submit" className="border-2 bg-[#379B07] p-2 container  m-2 ">{buttonloading ? (<div><Buttonloader/></div>) : ('Send Message')}</button>
+        <button type="submit" className="border-2 bg-[#379B07] p-2 container m-2" disabled={buttonloading}>
+          {buttonloading ? <Buttonloader /> : 'Send Message'}
+        </button>
       </form>
     </div>
   );
 };
-
 export const Noticemodal = ()=> {
 
   const messageNotice = JSON.parse(localStorage.getItem('messagenotice'))

@@ -45,10 +45,10 @@ export const Trendingproducts = () => {
   
     return (
       <div>
-        <section className='product-listings max-lg:hidden'>
+        <section className='container product-listings max-lg:hidden'>
             <Trendingproductscards />
         </section>
-        <section className='product-listings flex-col justify-start items-center hidden max-lg:flex'>
+        <section className='product-listings flex-col justify-start items-center hidden max-lg:block'>
           <div className='w-[100%] justify-center max-lg:flex-col'>
             <Mobiletrendingproductscards />
           </div>

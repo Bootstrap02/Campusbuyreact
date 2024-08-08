@@ -98,7 +98,7 @@ const Mystore = () => {
       
       <div className='max-lg:hidden w-[100%]'>
         <div className=' trending-products flex items-center justify-start gap-[4rem]'>
-          <button onClick={handleStoreLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Copy Link')}</button>
+          <button onClick={handleStoreLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Store Link')}</button>
           <strong className='text-2xl'>Seller's Store</strong>
         </div>
         <div className='text-2xl text-bold my-4 text-center'>

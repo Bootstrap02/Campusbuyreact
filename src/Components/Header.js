@@ -27,7 +27,6 @@ const Header = () => {
 const [prevScrollPos, setPrevScrollPos] = useState(0);
 const [signin, setSignin] = useState(false);
 const [loading, setLoading] = useState(false);
-const [searchValue, setSearchValue] = useState('');
 const navigate = useNavigate();
 const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
@@ -57,9 +56,6 @@ let university = JSON.parse(localStorage.getItem("universities"));
       };
       localStorage.setItem("universities", JSON.stringify(university));
   }
-  
-  console.log(university);
-
 
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
@@ -160,7 +156,6 @@ const loggedinOrOut = async (API, store) => {
   try {
     if (accessedToken) {
       const response = await axiosInstance.get(API);
-      console.log(response.data);
       await localStorage.setItem(store, JSON.stringify(response.data));
       
       // Check if 'id' property exists in accessedToken before navigating
@@ -211,8 +206,6 @@ const accountNavigate = async () => {
 
 
  const [selectedOption, setSelectedOption] = useState(null);
- const GET_SEARCH_INPUTS_ARRAY_API_KEY = "https://campusbuy.onrender.com/getsearchinputs";
- const sendSearchInputs = (searchInputs) => dispatch({ type: 'GET_SEARCH_INPUTS', searchInputs });
 
 useEffect(() => {
   if (selectedOption) {
@@ -221,9 +214,10 @@ useEffect(() => {
 }, [selectedOption]);
 useEffect(() => {
   const Getsearchinputs= async()=> {
-    const response = await axios.get(GET_SEARCH_INPUTS_ARRAY_API_KEY);
-    sendSearchInputs(response.data)
+    const response = await axios.get("https://campusbuy.onrender.com/getsearchinputs");
+      localStorage.setItem('searchinputs', JSON.stringify(response.data));
   }
+  Getsearchinputs();
 }, []);
 
 const trendingProducts = async () => {
@@ -443,7 +437,7 @@ const customStyles = {
       </div>
       </header>
     
-   <header className='header-mobile w-[100%] hidden max-lg:block'>
+   <header className='header-mobile  hidden max-lg:block'>
     <Navbar/>
     </header>  
     {signin && <div className='  border p-4'><Tokenerrormodal/></div>}

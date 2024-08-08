@@ -13,13 +13,13 @@ import FAQs from './Pages/FAQs';
 import { Createproductpage, Uploadproductimage } from './Pages/Createproductpage'
 import {  Editproductpage } from './Pages/Editproductpage';
 import {  Yourproductspage } from './Pages/Yourproductspage';
-import {  Newconversationpage } from './Pages/Newconversationpage';
 import Newproduct from './Pages/Newproduct';
 import Search from './Pages/Search';
 import Mainpage from  './Pages/Accessories/Mainpage';
 import {Trendingproductpage, Productpage } from   './Pages/Productpage';
 import Store from './Pages/Links/Store';
 import { Signuplink } from './Pages/Links/Signuplink';
+// set PORT=3001 && npm start
 
 const Firstpage = lazy(() => import("./Pages/Firstpage"));
 
@@ -54,7 +54,6 @@ function App() {
 <Route path='/yourproductspage/:id/:title' element={<Yourproductspage />}/>
 <Route path='/newproduct/:id/:title' element={<Newproduct />}/>
 {/* <Route path='/mystore/:id' element= {<Mystore />}/> */}
-<Route path='/newconversationpage/:id' element={<Newconversationpage />}/>
         </Route>
         <Route path='/store/:id' element={<Store />}/>
         <Route path='/signuplink/:id' element={<Signuplink />}/>
