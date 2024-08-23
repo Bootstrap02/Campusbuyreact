@@ -12,6 +12,7 @@ import Home from './Home';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 import {Helmet} from "react-helmet";
 import { IoIosAdd } from "react-icons/io";
+import Nav from '../Modals/General/Nav';
 
 const Firstpage = () => {
 const navigate = useNavigate();
@@ -39,6 +40,7 @@ const navigate = useNavigate();
   const [selectedOption, setSelectedOption] = useState(null);
   const [randomModelImage, setRandomModelImage] = useState('');
   const [signin, setSignin] = useState(false);
+  const [nav, setNav] = useState(false);
   let university = JSON.parse(localStorage.getItem("universities"));
 
   if (!university) {
@@ -48,7 +50,12 @@ const navigate = useNavigate();
     };
     localStorage.setItem("universities", JSON.stringify(university));
   }
-
+    const openNav = ()=>{
+      setNav(true)
+    }
+    const closeNav = ()=>{
+      setNav(false)
+    }
   const openLoading = ()=>{
     setLoading(true);
   }
@@ -147,6 +154,9 @@ const navigate = useNavigate();
     getApis();
   }, []);
 
+ 
+ 
+
   useEffect(() => {
     const randomIndex = Math.floor(Math.random() * backgroundImages.length);
     setRandomImage(backgroundImages[randomIndex]);
@@ -165,7 +175,10 @@ const navigate = useNavigate();
     }
   };
     const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
-  const moveForward = async () => {
+  const moveForward = async (e) => {
+    if (e) {
+      e.preventDefault(); // Prevents the default form submission
+    }
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
     console.log(searchValue)
     try {
@@ -306,14 +319,14 @@ let tipComponent = null;
     </Helmet>
 
 <div style={mainBG} className=''>
-  <Header className='mb-[2rem] '/>
+  <Header className='mb-[2rem] ' openNav={openNav}/>
 
       <div className='flex  justify-between items-center  p-4 '>
-      <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[15%]  max-lg:w-[20%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
       </div>
-      <div className='flex justify-between items-start mt-4 max-lg:items-center'>
+      <div style={{zIndex: '3000'}} className='flex justify-between items-start mt-4 max-lg:items-center'>
       <div className='w-[40%] max-lg:w-[70%] mt-[2rem] max-lg:mt-[1rem]'>
       <div className='mx-4 mt-[-2rem] flex flex-col gap-4 max-lg:gap-1 max-lg:mt-[10px] '>
           <span style={{fontFamily:"Roobert"}} className='text-[48px] max-lg:text-[16px] text-bold text-white'>

@@ -4,24 +4,42 @@ import { useNavigate } from 'react-router-dom';
 import Select from 'react-select';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
-import { categories } from '../../../Constants/Universities';
+import { Createproductscategoriesmodal } from '../../../Modals/General/Categories';
 
 const Servicestatus = ({ setActiveComponent }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const serviceStore = JSON.parse(localStorage.getItem('editproduct'));
-    const storedUserData = JSON.parse(localStorage.getItem('userData'));  
-    const [category, setCategory] = useState(null);
+    const storedUserData = JSON.parse(localStorage.getItem('userData'));
+    const [category, setCategory] = useState(null);  
+    const [categories, setCategories] = useState(false);
     const [duration, setDuration] = useState(null);
     const [status, setStatus] = useState(null);
 
     useEffect(() => {
         if (serviceStore) {
-            setCategory(serviceStore.category ? { value: serviceStore.category, label: serviceStore.category } : null);
-            setDuration(serviceStore.duration ? { value: serviceStore.duration, label: serviceStore.duration } : null);
-            setStatus(serviceStore.status ? { value: serviceStore.status, label: serviceStore.status } : null);
+            setCategory(
+                serviceStore.category 
+                    ? { value: serviceStore.category, label: serviceStore.category } 
+                    : category
+            );
+            setDuration(serviceStore.duration 
+                    ? { value: serviceStore.duration, label: serviceStore.duration } 
+                    : duration
+            );
+            setStatus(serviceStore.status 
+                    ? { value: serviceStore.status, label: serviceStore.status } 
+                    : status
+            );
         }
-    }, [serviceStore]);
+    }, [serviceStore, category, duration, status]);
+
+    const openCategories = ()=>{
+        setCategories(true)
+    };
+    const closeCategories = ()=>{
+        setCategories(false)
+    };
 
     const validationSchema = Yup.object().shape({
         category: Yup.object().required('Category is required'),
@@ -49,42 +67,52 @@ const Servicestatus = ({ setActiveComponent }) => {
     ];
 
     return (
-        <div className=''>
+       <div>
+         <div className='max-lg:hidden'>
             <strong className='text-bold my-[1.5rem] text-xl text-white'>Input Business Status</strong>
             <div className='text-[13px] text-[#40EF14] my-4'>
                 <strong>Please Click<span className ='text-[#FEBD69]'> Next</span> when you fill the form to save your service details and proceed to the next page</strong>
             </div>
             <Formik
-                initialValues={{
-                    category: category,
-                    duration: duration,
-                    status: status,
-                }}
-                validationSchema={validationSchema}
-                onSubmit={handleSubmit}
-                enableReinitialize
-            >
-                {({ setFieldValue, values, isSubmitting }) => (
-                    <Form className='w[100%] m-4 text-white'>
-                        <div className="w-[100%] flex flex-col gap-2 my-2 max-lg:flex-col max-lg:gap-4 ">
-                            <div className='w-[100%] flex flex-col gap-2 my-2'>
-                                <div className="input-group-prepend">
-                                    <label className="mb-2" htmlFor="inputGroupSelect01"><strong>Category</strong></label>
-                                </div>
-                                <Select
-                                    name='category'
-                                    className="form-control p-2 m-2 max-lg:m-0 max-lg:p-0"
-                                    value={values.category}
-                                    onChange={(option) => setFieldValue('category', option)}
-                                    options={categories.map((category) => ({
-                                        value: category.title,
-                                        label: category.title,
-                                    }))}
-                                    placeholder="Select service category..."
-                                    isClearable
+    initialValues={{
+        category: category,
+        duration: duration,
+        status: status,
+    }}
+    validationSchema={validationSchema}
+    onSubmit={handleSubmit}
+    enableReinitialize
+>
+    {({ setFieldValue, values, isSubmitting }) => (
+        <Form className='w[100%] m-4 text-white'>
+            <div className="w-[100%] flex flex-col gap-2 my-2 max-lg:flex-col max-lg:gap-4 ">
+                <div className='w-[100%] flex flex-col gap-2 my-2'>
+                    <div className="input-group-prepend">
+                        <label className="mb-2" htmlFor="inputGroupSelect01"><strong>Category</strong></label>
+                    </div>
+                    <Field name="category">
+                        {({ field, form }) => (
+                            <div className='flex w-[100%]'>
+                                <input
+                                    type="text"
+                                    {...field}
+                                    className="rounded-sm text-black w-[80%] p-2"
+                                    value={field.value ? field.value.label : ''}
+                                    placeholder="Select Category"
+                                    disabled
                                 />
-                                <ErrorMessage name="category" component="div" className="text-red-500" />
+                                <button
+                                    type="button"
+                                    className='rounded-sm p-1 bg-[#FEBD69] border'
+                                    onClick={openCategories}
+                                >
+                                    Select
+                                </button>
                             </div>
+                        )}
+                    </Field>
+                    <ErrorMessage name="category" component="div" className="text-red-500" />
+                </div>
 
                             <div className="w-[100%] flex flex-col gap-2 my-4">
                 <label className="mb-2"><h3><strong>Service Duration</strong></h3></label>
@@ -112,8 +140,85 @@ const Servicestatus = ({ setActiveComponent }) => {
                         </button>
                     </Form>
                 )}
+          {categories && <div><Createproductscategoriesmodal setCategory={setCategory} closeModal={closeCategories}/></div>}
             </Formik>
         </div>
+        <div className='hidden max-lg:block pb-[12rem]'>
+            <strong className='text-bold my-[0.5rem] text-md text-white'>Input Business Status</strong>
+            <div className='text-[8px] text-[#40EF14] my-2'>
+                <strong>Please Click<span className ='text-[#FEBD69]'> Next</span> when you fill the form to save your service details and proceed to the next page</strong>
+            </div>
+            <Formik
+    initialValues={{
+        category: category,
+        duration: duration,
+        status: status,
+    }}
+    validationSchema={validationSchema}
+    onSubmit={handleSubmit}
+    enableReinitialize
+>
+    {({ setFieldValue, values, isSubmitting }) => (
+        <Form className='w[100%] m-4 text-white'>
+            <div className="w-[100%] flex flex-col gap-2 my-2 max-lg:flex-col max-lg:gap-4 ">
+                <div className='w-[100%] flex flex-col gap-2 my-2'>
+                    <div className="input-group-prepend">
+                        <label className="mb-2" htmlFor="inputGroupSelect01"><strong>Category</strong></label>
+                    </div>
+                    <Field name="category">
+                        {({ field, form }) => (
+                            <div className='flex w-[100%]'>
+                                <input
+                                    type="text"
+                                    {...field}
+                                    className="rounded-sm text-black w-[80%] p-2"
+                                    value={field.value ? field.value.label : ''}
+                                    placeholder="Select Category"
+                                    disabled
+                                />
+                                <button
+                                    type="button"
+                                    className='rounded-sm p-1 bg-[#FEBD69] border'
+                                    onClick={openCategories}
+                                >
+                                    Select
+                                </button>
+                            </div>
+                        )}
+                    </Field>
+                    <ErrorMessage name="category" component="div" className="text-red-500" />
+                </div>
+
+                            <div className="w-[100%] flex flex-col gap-2 my-2">
+                <label className="mb-2"><h3><strong>Service Duration</strong></h3></label>
+                <Field name="duration" className="rounded-lg text-black w-[90%] p-2" type="text" placeholder="How long does yous service take" />
+            </div>
+
+                            <div className='w-[100%] flex flex-col gap-2 my-2'>
+                                <div className="input-group-prepend">
+                                    <label className="mb-2" htmlFor="inputGroupSelect01"><strong>Status</strong></label>
+                                </div>
+                                <Select
+                                    name='status'
+                                    className="form-control border border-gray-400"
+                                    value={values.status}
+                                    onChange={(option) => setFieldValue('status', option)}
+                                    options={statusOptions}
+                                    placeholder='Business status'
+                                    isClearable
+                                />
+                                <ErrorMessage name="status" component="div" className="text-red-500" />
+                            </div>
+                        </div>
+                        <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>
+                            <strong>Next</strong>
+                        </button>
+                    </Form>
+                )}
+        {categories && <div><Createproductscategoriesmodal setCategory={setCategory} closeModal={closeCategories}/></div>}
+            </Formik>
+        </div>
+       </div>
     );
 };
 

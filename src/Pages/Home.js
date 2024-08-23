@@ -6,7 +6,7 @@ import PerfectScrollbar from 'react-perfect-scrollbar';
 import 'react-perfect-scrollbar/dist/css/styles.css';
 import { Mobilecategories } from '../Components/Mobilecategories.js';
 import Categories from '../Components/Categories.js';
-import { Trendingproducts } from '../Components/Trendingproducts.js';
+import { Trendingproducts, Latestproducts } from '../Components/Trendingproducts.js';
 
 const Home = () => {
   const backgroundImageStyle = {
@@ -51,11 +51,17 @@ const Home = () => {
       try {
         const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
         const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
-
+        const CLOTHES_API_KEY= `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Clothes`
+        const categoriesResponse = await axios.get(CLOTHES_API_KEY);
         if (response.data) {
           localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
           console.log(response.data.data);
         }
+        if (categoriesResponse.data) {
+          localStorage.setItem('categoriescard', JSON.stringify(categoriesResponse.data.data));
+          console.log(categoriesResponse.data.data);
+        }
+       
       } catch (error) {
         if (error.response && error.response.status === 404) {
           localStorage.removeItem('trendingproducts');
@@ -98,7 +104,7 @@ const Home = () => {
       <Trendingproducts className='mb-4'/>
       <br /> <br/>
       <h2 className=' header text-xl my-4 text-white'><strong>Latest Arrivals</strong></h2>
-      <Trendingproducts className='mb-4' />  
+      <Latestproducts className='mb-4' />  
       </div>
       <div className='container hidden max-lg:block '>
       <h2 className=' header text-xl my-4 text-white'><strong>Categories</strong></h2>
@@ -110,7 +116,7 @@ const Home = () => {
       <Trendingproducts className='mb-4'/>
       <br /> <br/>
       <h2 className=' header text-xl my-4 text-white'><strong>Latest Arrivals</strong></h2>
-      <Trendingproducts className='mb-4' />  
+      <Latestproducts className='mb-4' />  
       </div>
       
     </div>

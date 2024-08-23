@@ -14,6 +14,7 @@ import Select from 'react-select';
 import { universities } from "../Constants/Universities";
 import { Tokenerrormodal } from '../Modals/Forms';
 import { Noticemodal } from './Productmodals';
+import Nav from "../Modals/General/Nav";
 
 
 
@@ -22,6 +23,7 @@ const Navbar = () => {
   const [scrollDirection, setScrollDirection] = useState('up');
 const [prevScrollPos, setPrevScrollPos] = useState(0);
 const [signin, setSignin] = useState(false);
+const [nav, setNav] = useState(false);
 const [loading, setLoading] = useState(false);
 const navigate = useNavigate();
 const dispatch = useDispatch();
@@ -35,6 +37,12 @@ const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
   }
   const closeSignin = ()=>{
     setSignin(false)
+  }
+  const openNav = ()=>{
+    setNav(true)
+  }
+  const closeNav = ()=>{
+    setNav(false)
   }
   const openLoading = ()=>{
     setLoading(true)
@@ -268,14 +276,26 @@ const customStyles = {
   const sendMystore = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   return (
     <div className=" w-[100%] ">
-        <header className='upper-mobile-nav w-[100%] flex items-center justify-center text-[12px] gap-2 bg-black'>
+        <header className='upper-mobile-nav w-[100%] flex items-center justify-between text-[12px] gap-2 bg-black'>
         <div className='flex justify-between items-center justify-between  py-2 w-[100%]'>
           <div className='flex text-[8px] text-[#FEBD69] text-bold justify-between mx-[1rem] items-center w-[50%] '>
             <NavLink to= ""><span>Logistics</span></NavLink>
             <NavLink to='/'><span>  Excro Payment</span></NavLink>
             <NavLink to='/'><span>  Premium Services</span></NavLink>
             </div>
-          <div className=' w-[40%] search-for-schools '>
+            <div>
+      <a onClick={loginOrOut} className='dropdown-item p-2  rounded-[10px] bg-[#FEBD69] text-8px '>
+             {accessedToken ? 'Sign Out' : 'Sign In'}
+         </a>
+       </div>
+      </div>
+        </header>
+        <header className={`middle-mobile-nav w-[100%] text-[12px] ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
+      <div className='flex justify-between items-center px-4'>
+        <div>
+          <Link to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={40} alt='logo'/></Link>
+        </div>
+        <div className=' w-[60%] search-for-schools '>
           <div className="search-container flex w-[100%]">
           <Select
   className='w-[100%] rounded-md border-2 border-black'
@@ -291,19 +311,13 @@ const customStyles = {
 />
           </div>
         </div>
-      </div>
-        </header>
-        <header className={`middle-mobile-nav w-[100%] text-[12px] ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
-      <div className='flex justify-between items-center px-4'>
-        <div>
-          <Link to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={40} alt='logo'/></Link>
-        </div>
    <div className='flex justify-center items-center gap-[1.5rem]'>
-   <IoMenu  className='header-react-icons' />
+   <IoMenu  onClick={openNav} className='header-react-icons' />
       </div>
       </div>
       </header>
       <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
+      <div className='w-[40%] rounded-md ' style={{position:'fixed', top:'10%', left:'60%', zIndex:'4000'}}>{nav && <Nav closeModal={closeNav}/>}</div>
       <div  style={{position: "fixed", top: "40%", left:"40%"}}>
  {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={30} width={30} />
     <p style={{ color: 'white', marginTop: '8px' }}>Please wait...</p>

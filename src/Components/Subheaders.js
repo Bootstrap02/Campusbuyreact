@@ -11,6 +11,7 @@ import Select from 'react-select';
 import Navbar from './Navbar';
 import { Buttonloader } from '../Modals/Loaders';
 import { universities } from '../Constants/Universities';
+import Nav from "../Modals/General/Nav";
 import { Tokenerrormodal } from '../Modals/Forms';
 import { Noticemodal } from './Productmodals';
 import { IoIosAdd } from "react-icons/io";
@@ -19,6 +20,8 @@ import { MdAddIcCall } from "react-icons/md";
 import { BsFillQuestionCircleFill } from "react-icons/bs";
 import { TbWorld } from "react-icons/tb";
 import {BsSearch} from 'react-icons/bs';
+import { IoMenu } from "react-icons/io5";
+import Loading from 'react-loading';
 
 
 
@@ -518,14 +521,10 @@ const customStyles = {
        </div>
       </div>
       </div>
-      </header>
-    
-   <header className='header-mobile w-[100%] hidden max-lg:block'>
-    <Navbar/>
-    </header>  
+      </header>  
     {signin && <div className='  border p-4'><Tokenerrormodal/></div>}
     </div>
-    <div className='hidden max-lg:block'><Navbar/></div>
+    <div className='header-mobile w-[100%] hidden max-lg:block'><Mobileheader/></div>
     </div>
   )
 }
@@ -851,6 +850,7 @@ export const BlackSecondheader = () => {
     
   
   return (
+    <div className='w-[100%]'>
     <div className='w-[100%] subheader-top-strip max-lg:hidden'>
     <header>
       <div className='container-xxl'>
@@ -1021,12 +1021,10 @@ export const BlackSecondheader = () => {
        </div>
       </div>
       </div>
-      </header>
-    
-   <header className='header-mobile w-[100%] hidden max-lg:block'>
-    <Navbar/>
-    </header>  
+      </header> 
     {signin && <div className='  border p-4'><Tokenerrormodal/></div>}
+    </div>
+  <div className='header-mobile w-[100%] hidden max-lg:block'><Mobileheader/></div>
     </div>
   )
 }
@@ -1404,3 +1402,375 @@ const customStyles = {
     </header>
   )
 }
+
+
+
+export const Mobileheader = () => {
+  const [scrollDirection, setScrollDirection] = useState('up');
+const [prevScrollPos, setPrevScrollPos] = useState(0);
+const [signin, setSignin] = useState(false);
+const [nav, setNav] = useState(false);
+const [loading, setLoading] = useState(false);
+const [searchValue, setSearchValue] = useState('');
+const navigate = useNavigate();
+const dispatch = useDispatch();
+// Move the declaration of 'university' above its usage
+const accessedToken = JSON.parse(localStorage.getItem('userData'));
+const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
+
+ 
+  const openSignin = ()=>{
+    setSignin(true)
+  }
+  const closeSignin = ()=>{
+    setSignin(false)
+  }
+  const openNav = ()=>{
+    setNav(true)
+  }
+  const closeNav = ()=>{
+    setNav(false)
+  }
+  const openLoading = ()=>{
+    setLoading(true)
+  }
+  const closeLoading = ()=>{
+    setLoading(false)
+  }
+
+let university = JSON.parse(localStorage.getItem("universities"));
+
+  if (!university) {
+      university = {
+          label: "University of Benin, Benin-city",
+          value: "University of Benin, Benin-city"
+      };
+      localStorage.setItem("universities", JSON.stringify(university));
+  }
+
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
+    }
+  };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }  
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+  
+const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
+const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
+const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
+const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
+const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
+  
+  
+
+
+  const handleScroll = () => {
+    const currentScrollPos = document.documentElement.scrollTop;
+
+    if (currentScrollPos > prevScrollPos) {
+      setScrollDirection('down');
+    } else {
+      setScrollDirection('up');
+    }
+
+    setPrevScrollPos(currentScrollPos);
+  };
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [prevScrollPos]);
+
+
+  const postProduct =async ()=> {
+    if(accessedToken){
+      navigate('/createproductpage')
+    }else{
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }
+
+  }
+
+  
+ 
+ 
+
+   const Signout= async() => {
+    try{
+     await localStorage.removeItem('userData');
+     await localStorage.removeItem('wishlistcard');
+     await localStorage.removeItem('notificationscard');
+     await localStorage.removeItem('yourproductscard');
+     await localStorage.removeItem('conversationscard');
+     await localStorage.removeItem('newmessage');
+     await localStorage.removeItem('callbackcard');
+     await localStorage.removeItem('usercard');
+     
+      navigate('/');
+}catch (error){
+      console.error('Error signing out Account:', error);
+    }
+    
+  }
+
+  const loginOrOut = () =>{
+    if(accessedToken){
+      Signout();
+  }else{
+    navigate('/signin')
+  }
+}
+
+
+
+const loggedinOrOut = async (API, store) => {
+  try {
+    if (accessedToken) {
+      const response = await axiosInstance.get(API);
+      await localStorage.setItem(store, JSON.stringify(response.data));
+      
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }
+  } catch (error) {
+    console.error('Error navigating to Your Account:', error);
+    if (error.response && error.response.status === 403) {
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
+    }else{
+      alert('Connection error. Please refresh your network')
+    }
+  }
+};
+
+const [filteredInputs, setFilteredInputs] = useState([]);
+
+  const handleSearchChange = (newValue, actionMeta) => {
+    if (actionMeta.action === 'input-change') {
+      setSearchValue(newValue);
+    } else if (actionMeta.action === 'select-option') {
+      setSearchValue(newValue.label);
+      setSelectedOption(newValue);
+    }
+  };
+
+const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+  const moveForward = async (e) => {
+    if (e) {
+      e.preventDefault(); // Prevents the default form submission
+    }
+    const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    console.log(searchValue)
+    try {
+      if(!searchValue){
+        navigate("#")
+      }else{
+        openLoading()
+        const response = await axios.get(SEARCH_API_KEY);
+        setSearchValue('');
+        setSelectedOption(null);
+        if(response.data){
+          closeLoading()
+        }
+        await sendSearchKeyword(searchValue);
+        console.log(SEARCH_API_KEY)
+        console.log(response.data);
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+        navigate(`/search/${university.value}/${searchValue}`)
+      };
+      
+    } catch (error) {
+      closeLoading()
+      console.error('Error moving forward:', error);
+      alert("No product found!")
+    }
+  };
+ 
+
+const accountNavigate = async () => {
+  try {
+    if (accessedToken) {
+      // Check if 'id' property exists in accessedToken before navigating
+      if (accessedToken.id) {
+        navigate(`/mainpage/${accessedToken.id}`);
+      } else {
+        console.error('Error navigating to Your Account: Invalid accessedToken');
+      }
+    } else {
+      navigate('/signin');
+    }
+  } catch (error) {
+    console.error('Error navigating to Your Account:', error);
+  }
+};
+
+
+ const [selectedOption, setSelectedOption] = useState(null);
+
+useEffect(() => {
+  if (selectedOption) {
+    trendingProducts();
+  }
+}, [selectedOption]);
+useEffect(() => {
+  const Getsearchinputs= async()=> {
+    const response = await axios.get("https://campusbuy.onrender.com/getsearchinputs");
+      localStorage.setItem('searchinputs', JSON.stringify(response.data));
+  }
+  Getsearchinputs();
+}, []);
+
+const trendingProducts = async () => {
+  try {
+    const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+
+    const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+    
+    if (response.data) {
+      localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+       window.location.reload(); // Reload the page after updating localStorage
+    }
+  } catch (error) {
+    if (error.response && error.response.status === 404) {
+      localStorage.removeItem('trendingproducts');
+      console.log('Trending products not found. Local storage cleared.');
+    } else {
+      console.error('Error fetching trending products:', error);
+    }
+  }
+};
+
+const changeSchool = (selectedOption) => {
+  if (selectedOption) {
+    setSelectedOption(selectedOption);
+    localStorage.setItem("universities", JSON.stringify(selectedOption));
+  } else {
+    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+  }
+};
+
+const customStyles = {
+  placeholder: (provided) => ({
+    ...provided,
+    color: '#FEBD69',
+    fontWeight: 'bold',
+    fontSize: '8px',
+  }),
+  control: (provided) => ({
+    ...provided,
+    borderColor: 'black',
+    borderWidth: 2,
+    borderRadius: '0.375rem', // rounded-md equivalent
+  }),
+};
+  const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendMessages = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendMystore = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  return (
+    <div className=" w-[100%] ">
+        <header className='upper-mobile-nav w-[100%]  text-[12px] bg-black'>
+        <div className='flex justify-between items-center  py-2 w-[100%]'>
+        <button onClick={postProduct} className='text-[8px] text-[#FEBD69] py-2 rounded-sm sell-something-button text-bold text-[#FEBD69]'>Sell Something</button>
+<div className="search-container flex w-[55%] text-[8px] text-[#FEBD69]">
+          <Select
+  className='w-[100%] rounded-md border-2 border-black'
+  value={selectedOption? selectedOption : university.value}
+  onChange={changeSchool}
+  options={universities.map((university) => ({
+    value: university.title,
+    label: university.title,
+  }))}
+  placeholder={selectedOption? selectedOption : university.value}
+    isClearable 
+    styles={customStyles}
+/>
+            </div>
+            <div>
+      <a onClick={loginOrOut} className='dropdown-item p-2  rounded-[10px] bg-[#FEBD69] text-8px '>
+             {accessedToken ? 'Sign Out' : 'Sign In'}
+         </a>
+       </div>
+      </div>
+        </header>
+        <header className={`middle-mobile-nav w-[100%] text-[12px] ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
+      <div className='flex justify-between items-center px-1'>
+        <div>
+          <Link to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={40} alt='logo'/></Link>
+        </div>
+        <div className=' w-[70%] search-for-schools '>
+        <div>
+        <div className='text-bold  w-full'>
+  <div className='flex items-center justify-center w-full search-bar'>
+    <form onSubmit={moveForward} className='flex items-center w-[85%] max-lg:text-[12px]'>
+      <Select
+        className='search-input'
+        value={selectedOption}
+        options={filteredInputs}
+        onInputChange={handleSearchChange}
+        onChange={handleSearchChange}
+        placeholder="Search for Products or Services"
+        isClearable
+        openMenuOnClick={false}
+        openMenuOnFocus={false}
+      />
+    </form>
+    <button onClick={moveForward} type="submit" className='w-[15%] text-center px-[1rem] py-[0.6rem] sell-something-button bg-black' id='basic-addon2' disabled={!searchValue}>
+    {loading ? (<div><Buttonloader /></div>) : (<BsSearch className='header-react-icons-add' />)}
+    </button>
+  </div>
+</div>
+  </div>
+          
+        </div>
+   <div className='flex justify-center items-center gap-[1.5rem]'>
+   <IoMenu  onClick={openNav} className='header-react-icons' />
+      </div>
+      </div>
+      </header>
+      <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
+      <div className='w-[40%] rounded-md ' style={{position:'fixed', top:'10%', left:'60%', zIndex:'4000'}}>{nav && <Nav closeModal={closeNav}/>}</div>
+      <div  style={{position: "fixed", top: "40%", left:"40%"}}>
+ {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={30} width={30} />
+    <p style={{ color: 'white', marginTop: '8px' }}>Please wait...</p>
+  </div>}
+</div>
+    </div>
+  );
+};

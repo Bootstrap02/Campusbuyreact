@@ -2,15 +2,29 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import axios from 'axios';
-import { Categoriescards, Mobilecategoriescards } from './Productcards.js';
+import { FaHeart } from "react-icons/fa";
+import { TbCurrencyNaira } from 'react-icons/tb';
 import { IoChevronForwardOutline } from "react-icons/io5";
 import { IoChevronBack } from "react-icons/io5";
+import { Categoriesmodal } from '../Modals/General/Categories.js';
+import { Mediumloaders } from '../Modals/Loaders';
+import { Buttonloader } from '../Modals/Loaders';
 
 const Categories = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [activeButtonIndex, setActiveButtonIndex] = useState(null);
-  const [category, setCategory] = useState('Apartments');
+  const [activeButtonIndex, setActiveButtonIndex] = useState('1');
+  const [category, setCategory] = useState('Clothes');
+  const [loader, setLoader] = useState(false);
+  const [categories, setCategories] = useState(false);
+  const [noProducts, setNoProducts] = useState(false);
+  const [products, setProducts] = useState();
+  const [pageNumber, setPageNumber] = useState(false);
+  const [slicedProducts, setSlicedProducts] = useState(); // New state for sliced products
+  const [buttonloading, setButtonloading] = useState(false);
+  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+  
+  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
 
   const active = {
     backgroundColor: '#FEBD69',
@@ -25,12 +39,20 @@ const Categories = () => {
     color: "#646161",
   };
 
-  const handleCategories = (index) => {
-    setActiveButtonIndex(index);
-  }
-  const handleMobileCategories = (number) => {
-    setActiveButtonIndex(number);
-  }
+ 
+
+  const openCategories= ()=>{
+    setCategories(true)
+  };
+  const closeCategories= ()=>{
+    setCategories(false)
+  };
+  const openLoader= ()=>{
+    setLoader(true)
+  };
+  const closeLoader= ()=>{
+    setLoader(false)
+  };
 
   let universities = JSON.parse(localStorage.getItem("universities"));
 
@@ -41,53 +63,131 @@ const Categories = () => {
     };
     localStorage.setItem("universities", JSON.stringify(universities));
   }
-
-  const API_KEY = {
-    APARTMENTS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Apartments`,
-    PHONES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Phones`,
-    BEDS_AND_FURNITURES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Beds and Furnitures`,
-    LAPTOPS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Laptops`,
-    GENERATORS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Generators`,
-    POTS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Pots`,
-    DISHES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Dishes`,
-    WATCHES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Watches`,
-    PLAYSTATION_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Playstation`,
-    GAMES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Games`,
-    TV_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Tv`,
-    GOTV_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Gotv`,
-    DSTV_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Dstv`,
-    TRICYCLE_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Tricycle`,
-    CARS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Cars`,
-    TUTORIALS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Tutorials`,
-    HAIRS_AND_WIGS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Hairs and Wigs`,
-    CLOTHES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Clothes`,
-    ELECTRICAL_APPLIANCES_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Electrical Appliances`,
-    TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}&category=Textbooks, Handouts and Materials`,
-    ALL_PRODUCTS_API_KEY: `https://campusbuy.onrender.com/getproducts?university=${universities.value}`,
-  };
-
-  const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
-
-  const fetchCategories = async (category, categoryApi) => {
-    try {
-      const response = await axios.get(categoryApi);
-      await sendSearchKeyword(category);
-      setCategory(category)
-      console.log(response.data)
-      await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-      navigate(`/search/${universities.value}/${category}`);
-    } catch (error) {
-      console.error('Error fetching categories:', error);
-      alert("No Products in this category yet")
-      // Handle error as needed
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    headers: {
+      'Content-Type': 'application/json',
+      // Other default headers can be added here
+    },
+  });
+  
+  // Function to set JWT token in the headers
+  const setAuthToken = (token) => {
+    if (token) {
+      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    } else {
+      delete axiosInstance.defaults.headers.common['Authorization'];
     }
   };
+  
+  // Use this function to set the token when the user logs in or the token is available
+  if (accessedToken && accessedToken.accessToken){
+    setAuthToken(accessedToken.accessToken);
+  }
+  // Now, you can use axiosInstance for your requests with the token included in the headers
+
+  const API_KEY = {
+    APARTMENTS_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Apartments`,
+    PHONES_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Phones`,
+    BEDS_AND_FURNITURES_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Beds and Furnitures`,
+    LAPTOPS_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Laptops`,
+    GENERATORS_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Generators`,
+    POTS_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Pots`,
+    DISHES_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Dishes`,
+    WATCHES_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Watches`,
+    PLAYSTATION_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Playstation`,
+    GAMES_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Games`,
+    TV_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Tv`,
+    GOTV_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Gotv`,
+    DSTV_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Dstv`,
+    TRICYCLE_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Tricycle`,
+    CARS_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Cars`,
+    TUTORIALS_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Tutorials`,
+    HAIRS_AND_WIGS_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Hairs and Wigs`,
+    CLOTHES_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Clothes`,
+    ELECTRICAL_APPLIANCES_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Electrical Appliances`,
+    TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY: `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Textbooks, Handouts and Materials`,
+  };
+
+  if (!pageNumber){
+    setPageNumber(1);
+  }
+  const fetchCategories = async (category, categoryApi) => {
+    const end = pageNumber * 15;
+    const start = end - 15;
+    openLoader();
+    closeCategories();
+    try {
+      setCategory(category);
+      const response = await axios.get(categoryApi);
+      await localStorage.setItem('categoriescard', JSON.stringify(response.data.data));
+      const categories = await JSON.parse(localStorage.getItem('categoriescard'));
+      if(start.length > categories.length) {
+       await setNoProducts(true);
+      await console.log(noProducts)
+      }else{
+        await setSlicedProducts(categories.slice(start, end));
+      }
+      closeLoader();
+    } catch (error) {
+      console.error('Error fetching categories:', error);
+      alert("No Products in this category yet");
+    }
+  };  
+  const searchPage= async(e) => {
+    e.preventDefault();
+    const end = e.target.value * 15;
+    const start = end - 15;
+    await setActiveButtonIndex(null);
+    await setPageNumber(e.target.value);
+    const categories = await JSON.parse(localStorage.getItem('categoriescard'));
+    if(start.length > categories.length) {
+     await setNoProducts(true);
+    await console.log(noProducts)
+    }else{
+      await setSlicedProducts(categories.slice(start, end));
+    }
+  }
+  const handleCategories= async(index, num) => {
+    const end = num * 15;
+    const start = end - 15;
+    await setActiveButtonIndex(index);
+    await setPageNumber(num);
+    const categories = await JSON.parse(localStorage.getItem('categoriescard'));
+    if(start.length > categories.length) {
+     await setNoProducts(true);
+    await console.log(noProducts)
+    }else{
+      await setSlicedProducts(categories.slice(start, end));
+    }
+  }
+
+  useEffect(() => {
+    const getApis = async () => {
+      try {        
+          const getCategories = await axios.get(`https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Clothes`);
+          await localStorage.setItem('categoriescard', JSON.stringify(getCategories.data.data));
+          const categories = await JSON.parse(localStorage.getItem('categoriescard'));
+           if(!categories) {
+     await setNoProducts(true);
+    await console.log(noProducts)
+    }else{
+      await setSlicedProducts(categories.slice(0, 15));
+    }
+      } catch (error) {
+        console.error('Error getting APIs:', error);
+      }
+    };
+    getApis();
+  }, []);
 
   return (
     <div className='container'>
       <section className='container my-2 mx-4 p-2 flex justify-between gap-2 max-lg:hidden'>
         <div className='mt-[15px]'>
           <div className='flex flex-col gap-1 bg-white justify-center p-2 rounded-md'>
+          <p className='homepage-hot-categories'><NavLink onClick={() =>
+            { fetchCategories("Clothes", API_KEY.CLOTHES_API_KEY) }} className='text-sm'><strong>Clothes</strong></NavLink></p>
             <p className='homepage-hot-categories'><NavLink onClick={() =>
               { fetchCategories("Apartments", API_KEY.APARTMENTS_API_KEY) }} className='text-sm'><strong>Apartments</strong></NavLink></p>
             <p className='homepage-hot-categories'><NavLink onClick={() =>
@@ -97,15 +197,13 @@ const Categories = () => {
             <p className='homepage-hot-categories'><NavLink onClick={() =>
               { fetchCategories("Beds", API_KEY.BEDS_AND_FURNITURES_API_KEY) }} className='text-sm'><strong>Beds and Furnitures</strong></NavLink></p>
             <p className='homepage-hot-categories'><NavLink onClick={() =>
-              { fetchCategories("Clothes", API_KEY.CLOTHES_API_KEY) }} className='text-sm'><strong>Clothes</strong></NavLink></p>
-            <p className='homepage-hot-categories'><NavLink onClick={() =>
               { fetchCategories("Hairs", API_KEY.HAIRS_AND_WIGS_API_KEY) }} className='text-sm'><strong>Hairs and Wigs</strong></NavLink></p>
             <p className='homepage-hot-categories'><NavLink onClick={() =>
               { fetchCategories("Tutorials", API_KEY.TUTORIALS_API_KEY) }} className='text-sm'><strong>Tutorials</strong></NavLink></p>
             <p className='homepage-hot-categories'><NavLink onClick={() =>
               { fetchCategories("Generators", API_KEY.GENERATORS_API_KEY) }} className='text-sm'><strong>Generators</strong></NavLink></p>
             <p className='homepage-hot-categories'><NavLink onClick={() =>
-              { fetchCategories("Pot", API_KEY.POT_API_KEY) }} className='text-sm'><strong>Pot</strong></NavLink></p>
+              { fetchCategories("Pot", API_KEY.POTS_API_KEY) }} className='text-sm'><strong>Pot</strong></NavLink></p>
             <p className='homepage-hot-categories'><NavLink onClick={() =>
               { fetchCategories("Dishes", API_KEY.DISHES_API_KEY) }} className='text-sm'><strong>Dishes</strong></NavLink></p>
             <p className='homepage-hot-categories'><NavLink onClick={() =>
@@ -125,18 +223,97 @@ const Categories = () => {
             <p className='homepage-hot-categories'><NavLink onClick={() =>
               { fetchCategories("Cars", API_KEY.CARS_API_KEY) }} className='text-sm'><strong>Cars</strong></NavLink></p>
             <p className='homepage-hot-categories'><NavLink onClick={() =>
-              { fetchCategories("Electriacal Applsinces", API_KEY.ELECTRICAL_APPLIANCES_API_KEY) }} className='text-sm'><strong>Electrical Appliances</strong></NavLink></p>
+              { fetchCategories("Electrical Appliances", API_KEY.ELECTRICAL_APPLIANCES_API_KEY) }} className='text-sm'><strong>Electrical Appliances</strong></NavLink></p>
             <p className='homepage-hot-categories'><NavLink onClick={() =>
               { fetchCategories("Textbooks", API_KEY.TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY) }} className='text-sm'><strong>Textbooks, Handouts and Materials</strong></NavLink></p>
-            <p className='bg-black text-center text-[#C0C0C0]'><NavLink onClick={() =>
-              { fetchCategories("Textbooks", API_KEY.TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY) }} className=''><strong>See more...</strong></NavLink></p>
+            <p className='bg-black text-center text-[#C0C0C0]'><NavLink  onClick={openCategories } className=''><strong>See more...</strong></NavLink></p>
           </div>
-        </div>
+        </div>     
         <div className='w-[100%] flex-wrap flex justify-center'>
-          <Categoriescards />
+        {
+slicedProducts? slicedProducts.map((Product) => {
+      const moveForward = async () => {
+        await localStorage.setItem('product', JSON.stringify(Product._id));
+        const product = await JSON.parse(localStorage.getItem('product'));
+        const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
+        const response = await axios.get(GET_PRODUCT_API_KEY);
+        if (response.data) {
+          await localStorage.setItem('fullproduct', JSON.stringify(response.data));
+        }
+        await navigate(`/productpage/${Product?._id}/${Product?.title}`);
+      };
+      const addWishlist = async () => {
+        const accessedToken = JSON.parse(localStorage.getItem('userData'));
+        setButtonloading(true)
+        if (!accessedToken) {
+          setTimeout(() => {
+            navigate('/signin');
+          }, 3000);
+        } else {
+          try {
+            const formData = new FormData();
+            formData.append('productId', Product._id);
+            console.log(Product._id);
+
+            const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
+            setButtonloading(false)
+            alert('Added to wishlist!');
+            console.log(response.data);
+          } catch (error) {
+            console.error('Error adding to wishlist:', error);
+          }
+        }
+      };
+      if(noProducts){
+      return(
+      <div className='container text-center text-white'><p>No more available products in this category</p></div>
+      )}else{
+      return (
+         <div className='product-card max-lg:hidden flex m-3 w-[25%]  border-2 border-[#FFD700]' key={Product._id}>
+  <div className='card p-2 justify-center items-center bg-[#222121]'>
+    <div onClick={moveForward}>
+      <img src={Product.images? Product.images[0]: null} className='card-img-top' alt='...' width={70} />
+      <div className='card-body text-sm text-white bg-[#222121] text-center'>
+        <h5 className='card-title'>
+          <strong>{Product.title || Product.name}</strong>
+        </h5>
+        <div className='product-price d-flex gap-1 align-items-center justify-center'>
+          <TbCurrencyNaira className='naira' />
+          <h3 className='card-price-text text-lg'>{Product.price}</h3>
         </div>
+        <div className='flex my-1 justify-between items-center text-sm'>
+          <p className='card-location'>
+            <strong>{Product.location || Product.coverage}</strong> 
+          </p>
+          <p className=''>
+            <strong>{Product.person || Product.status}</strong> 
+          </p>
+        </div>
+        <div className='flex my-1 justify-between items-center text-sm'>
+          <p className='card-brand'>
+            <strong>{Product.brand}</strong> 
+          </p>
+          <p className='card-brand text-[#98FB98]'>
+            <strong>{Product.condition}</strong> 
+          </p>
+        </div>
+      </div>
+    </div>
+    <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
+      <p>{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</p> <FaHeart className='wishlist-react-icons' />
+    </NavLink>
+  </div>
+</div>
+      );
+    }})
+  : null
+  }
+  </div>
+
+        {categories &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000', height: '500px', width: '100%'}}> <Categoriesmodal closeModal={closeCategories} fetchCategories={fetchCategories}/></div>}
+        {loader &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'60%', left:'50%', zIndex:'5000'}}> <Mediumloaders /></div>}
       </section>
-      <section className='w-[100%] hidden max-lg:flex flex-col m-2 p-2  justify-center items-center gap-2'>
+      <section className='w-[100%] hidden max-lg:flex flex-col  justify-center items-center gap-2'>
         <div className='mt-[15px]'>
         <div className= 'dropdown mt-[-0.38rem]'>
         <button
@@ -151,6 +328,8 @@ const Categories = () => {
           </div>
         </button>
         <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
+         <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
+          { fetchCategories("Clothes", API_KEY.CLOTHES_API_KEY) }} className='text-sm'><strong>Clothes</strong></NavLink></li>
           <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
               { fetchCategories("Apartments", API_KEY.APARTMENTS_API_KEY) }} className='text-sm'><strong>Apartments</strong></NavLink></li>
             <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
@@ -160,136 +339,246 @@ const Categories = () => {
             <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
               { fetchCategories("Beds", API_KEY.BEDS_AND_FURNITURES_API_KEY) }} className='text-sm'><strong>Beds and Furnitures</strong></NavLink></li>
             <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
-              { fetchCategories("Clothes", API_KEY.CLOTHES_API_KEY) }} className='text-sm'><strong>Clothes</strong></NavLink></li>
-            <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
               { fetchCategories("Hairs", API_KEY.HAIRS_AND_WIGS_API_KEY) }} className='text-sm'><strong>Hairs and Wigs</strong></NavLink></li>
             <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
               { fetchCategories("Tutorials", API_KEY.TUTORIALS_API_KEY) }} className='text-sm'><strong>Tutorials</strong></NavLink></li>
             <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
               { fetchCategories("Generators", API_KEY.GENERATORS_API_KEY) }} className='text-sm'><strong>Generators</strong></NavLink></li>
             <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
-              { fetchCategories("Pot", API_KEY.POT_API_KEY) }} className='text-sm'><strong>Pot</strong></NavLink></li>
+              { fetchCategories("Pot", API_KEY.POTS_API_KEY) }} className='text-sm'><strong>Pot</strong></NavLink></li>
             <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
               { fetchCategories("Dishes", API_KEY.DISHES_API_KEY) }} className='text-sm'><strong>Dishes</strong></NavLink></li>
             <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
               { fetchCategories("Watches", API_KEY.WATCHES_API_KEY) }} className='text-sm'><strong>Watches</strong></NavLink></li>
             <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
               { fetchCategories("Playstation", API_KEY.PLAYSTATION_API_KEY) }} className='text-sm'><strong>Playstation</strong></NavLink></li>
-            <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
-              { fetchCategories("Games", API_KEY.GAMES_API_KEY) }} className='text-sm'><strong>Games</strong></NavLink></li>
-            <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
-              { fetchCategories("Tv", API_KEY.TV_API_KEY) }} className='text-sm'><strong>Tv</strong></NavLink></li>
-            <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
-              { fetchCategories("Gotv", API_KEY.GOTV_API_KEY) }} className='text-sm'><strong>Gotv</strong></NavLink></li>
-            <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
-              { fetchCategories("Dstv", API_KEY.DSTV_API_KEY) }} className='text-sm'><strong>Dstv</strong></NavLink></li>
-            <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
-              { fetchCategories("Tricycle", API_KEY.TRICYCLE_API_KEY) }} className='text-sm'><strong>Tricycle</strong></NavLink></li>
-            <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
-              { fetchCategories("Cars", API_KEY.CARS_API_KEY) }} className='text-sm'><strong>Cars</strong></NavLink></li>
-            <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
-              { fetchCategories("Electriacal Applsinces", API_KEY.ELECTRICAL_APPLIANCES_API_KEY) }} className='text-sm'><strong>Electrical Appliances</strong></NavLink></li>
-            <li className='homepage-hot-categories text-white'><NavLink onClick={() =>
-              { fetchCategories("Textbooks", API_KEY.TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY) }} className='text-sm'><strong>Textbooks, Handouts and Materials</strong></NavLink></li>
-            <li className='bg-white text-center text-[#C0C0C0]'><NavLink onClick={() =>
-              { fetchCategories("Textbooks", API_KEY.TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY) }} className=''><strong>See more...</strong></NavLink></li>
+            <li className='bg-white text-center text-[#C0C0C0]'><NavLink onClick={openCategories } className=''><strong>See more...</strong></NavLink></li>
           
         </ul>
       </div>
 
         </div>
         <div className='w-[100%] flex-wrap flex justify-center items-center'>
-          <Mobilecategoriescards />
+          {
+          slicedProducts? slicedProducts.map((Product) => {
+      const moveForward = async () => {
+        await localStorage.setItem('product', JSON.stringify(Product._id));
+        const product = await JSON.parse(localStorage.getItem('product'));
+        const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
+
+        const response = await axios.get(GET_PRODUCT_API_KEY);
+        if (response.data) {
+          await localStorage.setItem('fullproduct', JSON.stringify(response.data));
+        }
+        await navigate(`/productpage/${Product?._id}/${Product?.title}`);
+      };
+      const addWishlist = async () => {
+        const accessedToken = JSON.parse(localStorage.getItem('userData'));
+        setButtonloading(true)
+        if (!accessedToken) {
+          setTimeout(() => {
+            navigate('/signin');
+          }, 3000);
+        } else {
+          try {
+            const formData = new FormData();
+            formData.append('productId', Product._id);
+            const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
+            setButtonloading(false)
+            alert('Added to wishlist!');
+            console.log(response.data);
+          } catch (error) {
+            console.error('Error adding to wishlist:', error);
+          }
+        }
+      };
+
+  if(noProducts){
+      return(
+      <div className='container text-center text-white'><p>No more available products in this category</p></div>
+      )}else{
+      return (
+        <div className='mobile-product-card w-[100%]  w-[30%] border-2   border-[#FFD700]' key={Product._id}>
+  <div onClick={moveForward} className='card  bg-[#222121] '>
+      <img src={Product.images? Product.images[0]: null} className='card-img-top' alt='...' width={12} />
+      <div className='card-body w-[100%] text-[9px] text-white bg-[#222121] text-center'>
+        <h5 className='card-title'>
+          <strong>{Product.title || Product.name}</strong>
+        </h5>
+        <div className='product-price d-flex gap-1 align-items-center justify-center w-full'>
+          <TbCurrencyNaira className='naira' />
+          <h3 className='card-price-text '>{Product.price}</h3>
         </div>
+        <div className='my-1 justify-between items-center '>
+          <p className='card-location'>
+            <strong>{Product.location || Product.coverage}</strong> 
+          </p>
+          <p className=''>
+            <strong>{Product.person || Product.status}</strong> 
+          </p>
+        </div>
+        <div className='flex my-1 justify-between items-center '>
+          <p className='card-brand'>
+            <strong>{Product.brand}</strong> 
+          </p>
+          <p className='card-brand text-[#98FB98]'>
+            <strong>{Product.condition}</strong> 
+          </p>
+        </div>
+      </div>
+    </div>
+    <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
+      <p>{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</p> <FaHeart className='wishlist-react-icons' />
+    </NavLink>
+  </div>
+      );
+    }})
+  : null
+          }
+ </div>
+ {categories &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000', height: '500px', width: '100%'}}> <Categoriesmodal closeModal={closeCategories} fetchCategories={fetchCategories}/></div>}
+        {loader &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'30%', left:'0', zIndex:'5000'}}> <Mediumloaders /></div>}
       </section>
       <div className='flex justify-end max-lg:hidden items-center gap-4 m-4'>
         <div className='flex justify-center items-center gap-4 '>
           <button><IoChevronBack className='categories-react-icons-arrow' /></button>
-          {[...Array(9).keys()].map(index => (
-            <button
-              key={index}
-              onClick={() => handleCategories(index)}
-              style={activeButtonIndex === index ? active : inactive}
+          <button
+              onClick={() =>handleCategories('1', 1)}
+              style={activeButtonIndex === '1' ? active : inactive}
             >
               1
             </button>
-          ))}
+          <button
+              onClick={() =>handleCategories('2', 2)}
+              style={activeButtonIndex === '2' ? active : inactive}
+            >
+              2
+            </button>
+          <button
+              onClick={() =>handleCategories('3', 3)}
+              style={activeButtonIndex === '3' ? active : inactive}
+            >
+              3
+            </button>
+          <button
+              onClick={() =>handleCategories('4', 4)}
+              style={activeButtonIndex === '4' ? active : inactive}
+            >
+              4
+            </button>
+          <button
+              onClick={() =>handleCategories('5', 5)}
+              style={activeButtonIndex === '5' ? active : inactive}
+            >
+              5
+            </button>
+          <button
+              onClick={() =>handleCategories('6', 6)}
+              style={activeButtonIndex === '6' ? active : inactive}
+            >
+              6
+            </button>
+          <button
+              onClick={() =>handleCategories('7', 7)}
+              style={activeButtonIndex === '7' ? active : inactive}
+            >
+              7
+            </button>
+          <button
+              onClick={() =>handleCategories('8', 8)}
+              style={activeButtonIndex === '8' ? active : inactive}
+            >
+              8
+            </button>
+          <button
+              onClick={() =>handleCategories('9', 9)}
+              style={activeButtonIndex === '9' ? active : inactive}
+            >
+              9
+            </button>
+          <button><IoChevronForwardOutline className='categories-react-icons-arrow' /></button>
           <button><IoChevronForwardOutline className='categories-react-icons-arrow' /></button>
         </div>
-        <div className='flex justify-center items-center gap-4 '>
+        <form onSubmit={searchPage} className='flex justify-center items-center gap-4 '>
           <p className='text-[8px] text-[#FEBD69]'>Go to page</p>
-          <input className='p-2 rounded-md w-[12%] ' />
+          <input className='p-2 rounded-md w-[12%] ' type='num' />
           <button className='bg-white p-2 rounded-md '>Go</button>
-        </div>
+        </form>
       </div>
       
       <div className='hidden justify-end max-lg:flex items-center gap-2 m-2'>
         <div className='flex justify-start items-center gap-2 text-[8px] '>
           <button><IoChevronBack className='categories-react-icons-arrow' /></button>
           <button
-              onClick={() => handleMobileCategories('1')}
+              onClick={() => handleCategories('1', 1)}
               style={activeButtonIndex === '1' ? active : inactive}
             >
               1
             </button>
           <button
-              onClick={() => handleMobileCategories('2')}
+              onClick={() => handleCategories('2', 2)}
               style={activeButtonIndex === '2' ? active : inactive}
             >
               2
             </button>
           <button
-              onClick={() => handleMobileCategories('3')}
+              onClick={() => handleCategories('3', 3)}
               style={activeButtonIndex === '3' ? active : inactive}
             >
               3
             </button>
           <button
-              onClick={() => handleMobileCategories('4')}
+              onClick={() => handleCategories('4', 4)}
               style={activeButtonIndex === '4' ? active : inactive}
             >
               4
             </button>
           <button
-              onClick={() => handleMobileCategories('5')}
+              onClick={() => handleCategories('5', 5)}
               style={activeButtonIndex === '5' ? active : inactive}
             >
               5
             </button>
           <button
-              onClick={() => handleMobileCategories('6')}
+              onClick={() => handleCategories('6', 6)}
               style={activeButtonIndex === '6' ? active : inactive}
             >
               6
             </button>
           <button
-              onClick={() => handleMobileCategories('7')}
+              onClick={() => handleCategories('7', 7)}
               style={activeButtonIndex === '7' ? active : inactive}
             >
               7
             </button>
           <button
-              onClick={() => handleMobileCategories('8')}
+              onClick={() => handleCategories('8', 8)}
               style={activeButtonIndex === '8' ? active : inactive}
             >
               8
             </button>
           <button
-              onClick={() => handleMobileCategories('9')}
+              onClick={() => handleCategories('9', 9)}
               style={activeButtonIndex === '9' ? active : inactive}
             >
               9
             </button>
           <button><IoChevronForwardOutline className='categories-react-icons-arrow' /></button>
         </div>
-        <div className='flex justify-center items-center gap-2 '>
+        <form onSubmit={searchPage} className='flex justify-center items-center gap-2 '>
           <p className='text-[8px] text-[#FEBD69]'>Go to page</p>
-          <input className='p-2 rounded-md w-[25%] ' />
+          <input className='p-2 rounded-md w-[25%] ' type='num' />
           <button className='bg-white p-1 rounded-md '>Go</button>
-        </div>
+        </form>
+        
       </div>
     </div>
   )
 }
 
 export default Categories;
+
+
+
+
+

@@ -140,7 +140,6 @@ console.log(title)
         <div className='bg-[#f5f5f5] shadow-sm my-2'>
           <div className=' text-white text-xl p-1 text-center bg-black'><h2>Categories</h2></div>
           <div className='container'><Searchcategories/></div>
-          <NavLink className='ml-[2rem]'><strong className='underline text-blue-500 text-center'>see more...</strong></NavLink>
         </div>
         {/* <div className='bg-[#f5f5f5] shadow-sm my-2'> 
           <div className='bg-black text-white text-2xl p-1 m-2 text-center gap-2 flex'><h2>Price </h2> <TbCurrencyNaira className='naira' /></div>
@@ -223,7 +222,7 @@ console.log(title)
       <Footer/>
     </div>
     <div className='hidden max-lg:block'>
-    <div style={{zIndex:"4000"}} className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+    <div style={{zIndex:"4000"}} className='w-[25%]  max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
   <Mobilesearch />

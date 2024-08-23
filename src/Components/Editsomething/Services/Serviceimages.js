@@ -136,7 +136,8 @@ const Serviceimages = ({ setActiveComponent }) => {
     });
 
     return (
-        <div className=''>
+        <div>
+ <div className='max-lg:hidden'>
             <strong className='text-bold my-[1.5rem] text-xl text-white'>Add Images</strong>
             <div className='text-md text-[#40EF14] text-center my-4'>
                 <strong>Add Your service images. Note: Only *jpg, jpeg, png and svg* images allowed</strong>
@@ -200,6 +201,72 @@ const Serviceimages = ({ setActiveComponent }) => {
                 )}
             </Formik>
         </div>
+        <div className='hidden max-lg:block pb-[12rem]'>
+            <strong className='text-bold my-[0.5rem] text-md text-white'>Add Images</strong>
+            <div className='text-[8px] text-[#40EF14] text-center my-2'>
+                <strong>Add Your service images. Note: Only *jpg, jpeg, png and svg* images allowed</strong>
+            </div>
+
+            {errorMessage && <div className="text-red-500 my-2">{errorMessage}</div>}
+
+            <Formik
+                initialValues={{ images: [] }}
+                validationSchema={validationSchema}
+                onSubmit={moveForward}
+            >
+                {({ setFieldValue }) => (
+                    <Form className='w[100%] m-2 text-white'>
+                        <div className="w-[100%] flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>1st</strong></h3></label>
+                            <input
+                                type="file"
+                                name="images"
+                                accept="image/*"
+                                className="rounded-lg w-[90%] p-2"
+                                onChange={(e) => handleChange(e, setFieldValue)}
+                            />
+                            <ErrorMessage name="images" component="div" className="text-red-500" />
+                        </div>
+                        <div className="w-[100%] flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>2nd</strong></h3></label>
+                            <input
+                                type="file"
+                                name="images"
+                                accept="image/*"
+                                className="rounded-lg w-[90%] p-2"
+                                onChange={(e) => handleChange(e, setFieldValue)}
+                            />
+                            <ErrorMessage name="images" component="div" className="text-red-500" />
+                        </div>
+                        <div className="w-[100%] flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>3rd</strong></h3></label>
+                            <input
+                                type="file"
+                                name="images"
+                                accept="image/*"
+                                className="rounded-lg w-[90%] p-2"
+                                onChange={(e) => handleChange(e, setFieldValue)}
+                            />
+                            <ErrorMessage name="images" component="div" className="text-red-500" />
+                        </div>
+                        <div className="w-[100%] flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>4th</strong></h3></label>
+                            <input
+                                type="file"
+                                name="images"
+                                accept="image/*"
+                                className="rounded-lg w-[90%] p-2"
+                                onChange={(e) => handleChange(e, setFieldValue)}
+                            />
+                            <ErrorMessage name="images" component="div" className="text-red-500" />
+                        </div>
+                        <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black'><strong>finish</strong></button>
+                    </Form>
+                )}
+            </Formik>
+        </div>
+        </div>
+       
     );
 };
 

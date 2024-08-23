@@ -84,7 +84,7 @@ Campusify.Inc, launched this month, is a pioneering business-to-business platfor
                  <div><strong>3. </strong>Fill the form.</div>
                  <div><strong>4. </strong>Click Submit button.</div>
             </div>
-                <div className='w-[40%] max-lg:hidden'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png' alt='sell_on_campusify'/></div>
+                <div className='w-[40%]'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png' alt='sell_on_campusify'/></div>
     
             </div>
         </div>
@@ -92,7 +92,7 @@ Campusify.Inc, launched this month, is a pioneering business-to-business platfor
         <div  className='my-2 '>
             <div className='text-xl text-[#FF9000] '><strong>Buy on Campusify</strong></div>
             <div className='flex justify-between p-4'>
-            <div className='w-[40%] max-lg:hidden'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png' alt='buy on_campusify'/></div>
+            <div className='w-[40%]'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png' alt='buy on_campusify'/></div>
             <div className='flex flex-col gap-3 '>
             <div className='bg-[#FDDFB9] p-3 rounded-lg'><strong>1. </strong>Type in your school and choose it on the homepage</div>
                 <div><strong>1. </strong>Search for your Product on the search bar</div>

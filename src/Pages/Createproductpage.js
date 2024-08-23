@@ -89,13 +89,14 @@ let tipComponent = null;
   };  
   
     return (
-      <div className="w-[100%]  flex flex-col justify-center bg-[#0C0908]">
+      <div className='w-[100%]'>
+         <div className="w-[100%] max-lg:hidden flex flex-col justify-center bg-[#0C0908]">
         <div className='w-[20%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 <div className=''><Secondheader/></div>
 
- <div className='flex mt-[8rem] border-2 border-white w-[fit-content] rounded-[6px] mx-4'>
+ <div className='flex mt-[12rem] border-2 border-white w-[fit-content] rounded-[6px] mx-4'>
   <button className='' style={activeComponent === 'ProductsNav' ? activeButton : inActiveButton} 
   onClick={() => handleButtonClick('ProductsNav')}>Products</button>
   <button className='' style={activeComponent === 'ServicesNav' ? activeButton : inActiveButton} 
@@ -104,6 +105,24 @@ let tipComponent = null;
           <div className= 'w-[100%]'>{renderComponent()}</div>
           <Footer/>
         </div>
+
+        <div className="w-[100%] hidden max-lg:flex flex-col justify-center bg-[#0C0908]">
+        <div className='w-[20%]  max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+  {tipComponent}
+</div>
+<div className=''><Secondheader/></div>
+
+ <div className='flex mt-[6rem] border-2 border-white w-[fit-content] rounded-[4px] mx-2'>
+  <button className='' style={activeComponent === 'ProductsNav' ? activeButton : inActiveButton} 
+  onClick={() => handleButtonClick('ProductsNav')}>Products</button>
+  <button className='' style={activeComponent === 'ServicesNav' ? activeButton : inActiveButton} 
+  onClick={() => handleButtonClick('ServicesNav')}>Services</button>
+ </div>
+          <div className= 'w-[100%]'>{renderComponent()}</div>
+          <Footer/>
+        </div>
+      </div>
+     
     );
   
 };

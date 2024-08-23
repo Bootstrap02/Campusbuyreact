@@ -26,7 +26,7 @@ export const Pageloader = ()=> {
         </div>
 
 
-        <div className='hidden max-lg:flex flex-col items-center justify-center w-[100%]'>
+        <div className='hidden max-lg:flex flex-col items-center justify-center w-[100%] pb-[12rem]'>
        <img  className='mb-[-10px] rounded-lg' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712307486/Campusbuy/Rectangle_322_xnb1so.png' width={500} height={60} alt='ball'/>
        <div className='flex loader'>
       <img className=' front' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250377/Campusbuy/Group_221_imejvm.png' width={30} height={30} alt='front'/>
@@ -69,6 +69,25 @@ export const Pageloader = ()=> {
       return (
         <div className='bigloader-container bg-black rounded-lg p-4 w-[100%] border-2 border-[#FFD700]'>
           <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
+              <div className='w-[70%]'>
+                <ColorRing 
+                  visible={true}
+                  height="100"
+                  width="100"
+                  ariaLabel="blocks-loading"
+                  wrapperStyle={{}}
+                  wrapperClass="blocks-wrapper"
+                  colors={['#FFB04A', '#FFB04A', '#FFB04A', '#FFB04A', '#FFB04A']}
+                />
+              </div>
+          <strong className='text-lg text-white my-4'>Please wait ...</strong>
+        </div>
+      )
+    }
+    export const Mediumloaders = () => {
+      return (
+        <div className='bigloader-container bg-black rounded-lg p-4 w-[100%] border-2 border-[#FFD700]'>
+          <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
               <div className='w-[70%]'>
                 <ColorRing 
                   visible={true}

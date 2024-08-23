@@ -5,7 +5,7 @@ const Customersupport = () => {
     <div className='container'>
         <div className='text-xl'><strong>Email</strong></div>
         <div className='mt-4'>
-        For non-urgent matters, we recommend reaching out via email to support@campusbuy.com.
+        For non-urgent matters, we recommend reaching out via email to campusify2@gmail.com.
 
 To enhance the efficiency of your email and expedite assistance based on the nature of your issue, please consider the following guidelines:
 

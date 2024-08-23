@@ -144,6 +144,7 @@ const Contact = () => {
         </div>
         
       </div>
+      <div className='max-lg:hidden'>
       <div className='bg-black p-4 flex justify-between'>
         <form onSubmit={sendMessage} className='p-1  w-[30%] flex flex-col gap-[1.5rem] mt-[1rem]'>
           <div className='flex flex-col gap-1 text-[12px]'>
@@ -216,6 +217,85 @@ const Contact = () => {
             </form>
           </div>
         </div>
+      </div>
+      </div>
+
+
+
+      <div className=' hidden max-lg:block'>
+      <div className='bg-black p-4 flex flex-col '>
+        <form onSubmit={sendMessage} className='p-1 container flex flex-col gap-[1.5rem] m-[1rem] items-start'>
+          <div className='flex flex-col gap-1 text-[12px] w-full'>
+            <input type='text' name='firstname' className='p-2 rounded-[4px] contact-border' required placeholder='Your Name'/>
+          </div>
+          <div className='flex flex-col gap-1 text-[12px] w-full'>
+            <input type='text' name='email' className='p-2 rounded-[4px] contact-border' required placeholder='Email Address'/>
+          </div>
+          <div className='flex flex-col gap-1 text-[12px] w-full'>
+            <textarea name='message' className='p-2 w-[100%] rounded-[6px] contact-border' required placeholder='Please enter your message'/>
+          </div>
+          <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black contact-button text-[#FFB04A]'>
+            {buttonLoading ? (
+              <div>
+                <Buttonloader/>
+              </div>
+            ) : (
+              'Submit'
+            )}
+          </button>
+        </form>
+        <div className='container'>
+          <div className='flex items-center justify-between m-4'>
+            <Link>
+              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455019/Isioma_project/work/facebook_egls0e.png' alt='facebook' width={20}/>
+            </Link>
+            <Link>
+              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455239/Isioma_project/work/twitter_njn3rw.png' alt='twitter' width={20}/>
+            </Link>
+            <Link>
+              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/linkedin_zxht6a.png' alt='linkedIn' width={20}/>
+            </Link>
+            <Link>
+              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/instagram_gt63ic.png' alt='instagram' width={20}/>
+            </Link>
+            <Link>
+              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455241/Isioma_project/work/wow_s7fgmt.png' alt='anything' width={20}/>
+            </Link>
+          </div>
+          <div>
+            <div className=' flex flex-col gap-6'>
+              <p className='text-sm text-white'>37b Aku street, Inside Red gate, Abule-ado, Satellite-town, Lagos, Nigeria. </p>
+              <p className='text-sm text-white'>+2348164910957, +2347042380116, +2349069412463, +2348188317279</p>
+              <p className='text-sm text-white'>campusify2@gmail.com.com, louisjoseph131@gmail.com, udegbueconfidence@gmail.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className='container flex gap-4 items-center justify-center mt-4'>
+        <div>
+          <Link to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={40} alt='logo'/></Link>
+        </div>
+        <div>
+          <NavLink to='/about'><span className='text-white'>About</span></NavLink>
+        </div>
+        |
+        <div>
+          <NavLink to='/contact'><span className='text-white'>Contact</span></NavLink>
+        </div>
+        <div className='flex p-4 m-4 w-[60%] gap-2 items-center justify-center'>
+          <div className=''>
+            <div className='footer-top-data d-flex align-items-center justify-content-center'>
+              <p className='text-white'>Sign Up for Newsletter</p>
+            </div>
+          </div>
+          <div className='w-[60%]'>
+            <form className='bg-white footer-top-newsletter d-flex align-items-center'>
+              <input className='input' placeholder='Enter Your Email' type='text' />
+              <button className='bg-[#FFD700]'><strong>Subscribe</strong></button>
+            </form>
+          </div>
+        </div>
+      </div>
       </div>
       <div><Footer/></div>
     </div>

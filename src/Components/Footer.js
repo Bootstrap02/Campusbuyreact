@@ -8,6 +8,9 @@ import { MdLocalShipping } from "react-icons/md";
 import { MdPayments } from "react-icons/md";
 import { TbPremiumRights } from "react-icons/tb";
 import { MdAddIcCall } from "react-icons/md";
+import { TbWorldCheck } from "react-icons/tb";
+import { FaQuestionCircle } from "react-icons/fa";
+
 
 const Footer = () => {
 
@@ -175,11 +178,10 @@ const Footer = () => {
           scrollDirection === "down" ? "scrolled-down" : "scrolled-up"
         }`}>
     <div className="upper-mobile-links flex gap-2 m-2 py-2 py-4 justify-between items-center">
-            <div><NavLink to="/home" className='flex  flex-col gap-1 justify-center items-center'><MdHome className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Home</span></NavLink></div>           
-            <div><NavLink to= "/about" className='flex  flex-col gap-1 justify-center items-center'><MdLocalShipping className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  About</span></NavLink></div>
-            <div><NavLink to="faqs" className='flex  flex-col gap-1 justify-center items-center'><MdPayments className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'> Faqs</span></NavLink></div>
+            <div><NavLink to="/" className='flex  flex-col gap-1 justify-center items-center'><MdHome className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Home</span></NavLink></div>           
+            <div><NavLink to= "/about" className='flex  flex-col gap-1 justify-center items-center'><TbWorldCheck className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  About</span></NavLink></div>
+            <div><NavLink to="faqs" className='flex  flex-col gap-1 justify-center items-center'><FaQuestionCircle className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'> Faqs</span></NavLink></div>
             <div><NavLink to='/contact' className='flex  flex-col gap-1 justify-center items-center'><MdAddIcCall  className='mobile-footer-react-icons'/>  <span  className='text-white text-[10px]'>  Contact</span></NavLink></div>
-
 
             </div>
     </footer>

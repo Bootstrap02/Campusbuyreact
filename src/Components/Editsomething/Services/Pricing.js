@@ -61,7 +61,8 @@ const Pricing = ({ setActiveComponent }) => {
     };
 
     return (
-        <div className=''>
+        <div>
+ <div className='max-lg:hidden'>
             <strong className='text-bold my-[1.5rem] text-xl text-white'>Input Price Details</strong>
             <div className='text-[13px] text-[#40EF14] my-4'>
                 <strong>Please Click<span className ='text-[#FEBD69]'> Next</span> when you fill the form to save your service details and proceed to the next page</strong>
@@ -139,6 +140,86 @@ const Pricing = ({ setActiveComponent }) => {
                 )}
             </Formik>
         </div>
+        <div className='hidden max-lg:block pb-[12rem]'>
+            <strong className='text-bold my-[0.5rem] text-md text-white'>Input Price Details</strong>
+            <div className='text-[8px] text-[#40EF14] my-2'>
+                <strong>Please Click<span className ='text-[#FEBD69]'> Next</span> when you fill the form to save your service details and proceed to the next page</strong>
+            </div>
+            <Formik
+                initialValues={{
+                    price1: price1,
+                    price2: price2,
+                    price3: price3,
+                    price4: price4,
+                    service1: service1,
+                    service2: service2,
+                    service3: service3,
+                    service4: service4,
+                }}
+                validationSchema={validationSchema}
+                onSubmit={handleSubmit}
+                enableReinitialize
+            >
+                {({ values, isSubmitting }) => (
+                    <Form className='w[100%] m-2 text-white'>
+                        <div className=' w-[100%] flex items-center justify-between'>
+                        <div className=" flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>Price 1</strong></h3></label>
+                            <Field name="price1" className="rounded-lg text-black w-[90%] p-2" placeholder="Name a service Price " />
+                            <ErrorMessage name="price1" component="div" className="text-red-500" />
+                        </div>
+                        <div className=" flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>Service 1</strong></h3></label>
+                            <Field name="service1" className="rounded-lg text-black w-[90%] p-2" placeholder="Name the Service" />
+                            <ErrorMessage name="service1" component="div" className="text-red-500" />
+                        </div>
+                        </div>
+                        <div className=' w-[100%] flex items-center justify-between'>
+                        <div className=" flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>Price 2</strong></h3></label>
+                            <Field name="price2" className="rounded-lg text-black w-[90%] p-2" placeholder="Name a service Price " />
+                            <ErrorMessage name="price2" component="div" className="text-red-500" />
+                        </div>
+                        <div className=" flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>Service 2</strong></h3></label>
+                            <Field name="service2" className="rounded-lg text-black w-[90%] p-2" placeholder="Name the Service" />
+                            <ErrorMessage name="service2" component="div" className="text-red-500" />
+                        </div>
+                        </div>
+                        <div className=' w-[100%] flex items-center justify-between'>
+                        <div className=" flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>Price 3</strong></h3></label>
+                            <Field name="price3" className="rounded-lg text-black w-[90%] p-2" placeholder="Name a service Price " />
+                            <ErrorMessage name="price3" component="div" className="text-red-500" />
+                        </div>
+                        <div className=" flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>Service 3</strong></h3></label>
+                            <Field name="service3" className="rounded-lg text-black w-[90%] p-2" placeholder="Name the Service" />
+                            <ErrorMessage name="service3" component="div" className="text-red-500" />
+                        </div>
+                        </div>
+                        <div className=' w-[100%] flex items-center justify-between'>
+                        <div className=" flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>Price 4</strong></h3></label>
+                            <Field name="price4" className="rounded-lg text-black w-[90%] p-2" placeholder="Name a service Price " />
+                            <ErrorMessage name="price4" component="div" className="text-red-500" />
+                        </div>
+                        <div className=" flex flex-col gap-2 my-2">
+                            <label className="mb-2"><h3><strong>Service 4</strong></h3></label>
+                            <Field name="service4" className="rounded-lg text-black w-[90%] p-2" placeholder="Name the Service" />
+                            <ErrorMessage name="service4" component="div" className="text-red-500" />
+                        </div>
+                        </div>
+                        
+                        <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>
+                            <strong>Next</strong>
+                        </button>
+                    </Form>
+                )}
+            </Formik>
+        </div>
+        </div>
+       
     );
 };
 
