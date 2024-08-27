@@ -108,7 +108,7 @@ const Home = () => {
       </div>
       <div className='container hidden max-lg:block '>
       <h2 className=' header text-xl my-4 text-white'><strong>Categories</strong></h2>
-      <div className='w-[100%] mb-4 flex justify-center items-center'>
+      <div className='w-[100%] mb-4 '>
           <Categories className="" />
       </div>
       <br />

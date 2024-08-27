@@ -213,7 +213,7 @@ a:hover, .nav-link:hover {
 
 .middle-mobile-nav {
   position: fixed;
-  top: 6%;
+  top: 8%;
   z-index: 1000;
 }
 .mobile-footer {
@@ -224,7 +224,7 @@ a:hover, .nav-link:hover {
 
 /* Hide middle mobile nav on scroll down */
 .middle-mobile-nav.scrolled-down {
-  transform: translateY(-140%);
+  transform: translateY(-170%);
   transition: transform 0.3s ease-in-out;
 }
 
@@ -686,7 +686,7 @@ padding: 5px;
 
 /* Homepage ends here */
 
-@media screen and (min-width: 768px) and (max-width: 820px) {
+/* @media screen and (min-width: 768px) and (max-width: 820px) {
   .middle-mobile-nav {
     top: 8%;
   }
@@ -760,4 +760,4 @@ padding: 5px;
   .middle-mobile-nav {
     top: 10%;
   }
-}
+} */

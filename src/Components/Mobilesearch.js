@@ -6,9 +6,10 @@ import { IoChevronForwardOutline } from "react-icons/io5";
 import { IoChevronBack } from "react-icons/io5";
 import {Mobileproductcard} from './Productcards.js';
 import { RiArrowUpDownLine } from "react-icons/ri";
-import { useSelector } from 'react-redux';
 import { Mobileheader } from './Subheaders.js';
 import Footer from './Footer';
+import { Loginmodal } from '../Modals/Pages/Signin.js';
+import { Tokenerrormodal, Signedinmodal } from '../Modals/Forms.js';
 
 
 
@@ -20,8 +21,11 @@ const Mobilesearch = ()=> {
   const [pageNumber, setPageNumber] = useState(1);
   const [search, setSearch] = useState(false);
   const [noProducts, setNoProducts] = useState(false);
+  const [loginModal, setLoginModal] = useState(false);
+  const [loginSuccessModal, setLoginSuccessModal] = useState(false);
+  const [loginError, setLoginError] = useState(false);
   const universities = JSON.parse(localStorage.getItem('universities'));
-  const searchKeyword = useSelector(state => state.searchKeyword.searchKeyword);
+  const searchKeyword = JSON.parse(localStorage.getItem('searchkeyword'));
   const searchedProducts = JSON.parse(localStorage.getItem('searchedproducts'));
   const [slicedProducts, setSlicedProducts] = useState(); // New state for sliced products
 
@@ -42,6 +46,25 @@ const Mobilesearch = ()=> {
       setSlicedProducts(searchedProducts.slice(0, 15));
   }, []);
   
+  const openLoginModal= ()=>{
+    setLoginModal(true)
+  };
+  const closeLoginModal= ()=>{
+    setLoginModal(false)
+  };
+  const openLoginError= ()=>{
+    setLoginError(true)
+  };
+  const closeLoginError= ()=>{
+    setLoginError(false)
+  };
+  const openLoginSuccessModal= ()=>{
+    setLoginSuccessModal(true)
+  };
+  const closeLoginSuccessModal= ()=>{
+    setLoginSuccessModal(false)
+  };
+
   const searchPage= async(e) => {
     e.preventDefault();
     const end = e.target.value * 15;
@@ -73,8 +96,8 @@ const Mobilesearch = ()=> {
   const USED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=used`;
   const NEWEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=createdAt`;
   const OLDEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-createdAt`;
-  const MOST_EXPENSIVE_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=price`;
-  const CHEAPEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-price`;
+  const CHEAPEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=price`;
+  const MOST_EXPENSIVE_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-price`;
   const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university}&search=${title}`;
 
   useEffect(() => {
@@ -94,7 +117,7 @@ const Mobilesearch = ()=> {
         const response = await axios.get(Apikey);
         console.log(response.data);
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-        navigate(`/search/${universities.value}/${searchKeyword}`);
+        window.location.reload(); // Reload the page after updating localStorage
       
     } catch (error) {
       console.error('Error moving forward:', error);
@@ -127,7 +150,7 @@ const Mobilesearch = ()=> {
         </div>
         <section className=' product-listings mb-[7rem]'>
     <div className=' w-[100%] flex flex-wrap justify-between'>
-    <Mobileproductcard slicedProducts={slicedProducts}/>
+    <Mobileproductcard slicedProducts={slicedProducts} openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/>
     </div>
     <div className=' justify-end flex items-center gap-2 m-2'>
         <div className='flex justify-start items-center gap-2 text-[8px] '>
@@ -197,6 +220,10 @@ const Mobilesearch = ()=> {
       </div>
     </section>
     <Footer/>
+    {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+  {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
+      
         </div>
     )
 }

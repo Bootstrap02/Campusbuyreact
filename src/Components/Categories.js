@@ -9,6 +9,10 @@ import { IoChevronBack } from "react-icons/io5";
 import { Categoriesmodal } from '../Modals/General/Categories.js';
 import { Mediumloaders } from '../Modals/Loaders';
 import { Buttonloader } from '../Modals/Loaders';
+import { IoMdArrowDropdown } from "react-icons/io";
+import { Loginmodal } from '../Modals/Pages/Signin.js';
+import { Tokenerrormodal, Signedinmodal } from '../Modals/Forms.js';
+
 
 const Categories = () => {
   const dispatch = useDispatch();
@@ -16,15 +20,16 @@ const Categories = () => {
   const [activeButtonIndex, setActiveButtonIndex] = useState('1');
   const [category, setCategory] = useState('Clothes');
   const [loader, setLoader] = useState(false);
+  const [loginModal, setLoginModal] = useState(false);
+  const [loginSuccessModal, setLoginSuccessModal] = useState(false);
+  const [loginError, setLoginError] = useState(false);
   const [categories, setCategories] = useState(false);
   const [noProducts, setNoProducts] = useState(false);
-  const [products, setProducts] = useState();
   const [pageNumber, setPageNumber] = useState(false);
   const [slicedProducts, setSlicedProducts] = useState(); // New state for sliced products
-  const [buttonloading, setButtonloading] = useState(false);
+  const [buttonloading, setButtonloading] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
 
   const active = {
     backgroundColor: '#FEBD69',
@@ -53,7 +58,25 @@ const Categories = () => {
   const closeLoader= ()=>{
     setLoader(false)
   };
-
+  const openLoginModal= ()=>{
+    setLoginModal(true)
+  };
+  const closeLoginModal= ()=>{
+    setLoginModal(false)
+  };
+  const openLoginError= ()=>{
+    setLoginError(true)
+  };
+  const closeLoginError= ()=>{
+    setLoginError(false)
+  };
+  const openLoginSuccessModal= ()=>{
+    setLoginSuccessModal(true)
+  };
+  const closeLoginSuccessModal= ()=>{
+    setLoginSuccessModal(false)
+  };
+  
   let universities = JSON.parse(localStorage.getItem("universities"));
 
   if (!universities) {
@@ -132,6 +155,7 @@ const Categories = () => {
     } catch (error) {
       console.error('Error fetching categories:', error);
       alert("No Products in this category yet");
+      closeLoader();
     }
   };  
   const searchPage= async(e) => {
@@ -143,7 +167,6 @@ const Categories = () => {
     const categories = await JSON.parse(localStorage.getItem('categoriescard'));
     if(start.length > categories.length) {
      await setNoProducts(true);
-    await console.log(noProducts)
     }else{
       await setSlicedProducts(categories.slice(start, end));
     }
@@ -156,7 +179,6 @@ const Categories = () => {
     const categories = await JSON.parse(localStorage.getItem('categoriescard'));
     if(start.length > categories.length) {
      await setNoProducts(true);
-    await console.log(noProducts)
     }else{
       await setSlicedProducts(categories.slice(start, end));
     }
@@ -170,7 +192,6 @@ const Categories = () => {
           const categories = await JSON.parse(localStorage.getItem('categoriescard'));
            if(!categories) {
      await setNoProducts(true);
-    await console.log(noProducts)
     }else{
       await setSlicedProducts(categories.slice(0, 15));
     }
@@ -182,8 +203,8 @@ const Categories = () => {
   }, []);
 
   return (
-    <div className='container'>
-      <section className='container my-2 mx-4 p-2 flex justify-between gap-2 max-lg:hidden'>
+    <div className=''>
+      <section className='container my-2  flex justify-between gap-2 max-lg:hidden'>
         <div className='mt-[15px]'>
           <div className='flex flex-col gap-1 bg-white justify-center p-2 rounded-md'>
           <p className='homepage-hot-categories'><NavLink onClick={() =>
@@ -242,23 +263,25 @@ slicedProducts? slicedProducts.map((Product) => {
         }
         await navigate(`/productpage/${Product?._id}/${Product?.title}`);
       };
-      const addWishlist = async () => {
+      const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        setButtonloading(true)
+        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
         if (!accessedToken) {
-          setTimeout(() => {
-            navigate('/signin');
-          }, 3000);
+         openLoginError()
+        setTimeout(()=>{
+            closeLoginError();
+            openLoginModal();
+          }, 3000)
         } else {
+          setButtonloading(id);
+          console.log(axiosInstance)
+          
           try {
             const formData = new FormData();
             formData.append('productId', Product._id);
-            console.log(Product._id);
-
             const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
             setButtonloading(false)
             alert('Added to wishlist!');
-            console.log(response.data);
           } catch (error) {
             console.error('Error adding to wishlist:', error);
           }
@@ -299,32 +322,36 @@ slicedProducts? slicedProducts.map((Product) => {
         </div>
       </div>
     </div>
-    <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
-      <p>{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</p> <FaHeart className='wishlist-react-icons' />
+    <NavLink onClick={()=>{addWishlist(Product._id)}} className='btn btn-secondary text-[10px] flex gap-1'>
+      <p>{buttonloading===Product._id ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</p> <FaHeart className='wishlist-react-icons' />
     </NavLink>
   </div>
+  {loginModal &&  <div className='w-[25%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
 </div>
       );
     }})
+    
   : null
   }
   </div>
 
-        {categories &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000', height: '500px', width: '100%'}}> <Categoriesmodal closeModal={closeCategories} fetchCategories={fetchCategories}/></div>}
+        {categories &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'10%', right:'0', zIndex:'4000'}}> <Categoriesmodal closeModal={closeCategories} fetchCategories={fetchCategories}/></div>}
+        {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
         {loader &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'60%', left:'50%', zIndex:'5000'}}> <Mediumloaders /></div>}
       </section>
       <section className='w-[100%] hidden max-lg:flex flex-col  justify-center items-center gap-2'>
         <div className='mt-[15px]'>
         <div className= 'dropdown mt-[-0.38rem]'>
         <button
-          className=' btn btn-secondary dropdown-toggle  dropdown-toggle-no-caret border-none'
+          className=' btn btn-secondary dropdown-toggle   dropdown-toggle-no-caret border-none'
           type='button'
           id='dropdownMenuButton1'
           data-bs-toggle='dropdown'
           aria-expanded='false'
         >
-            <div className='flex  flex-col gap-1 justify-start items-start text-[#FFD700] p-2  bg-gray-500 shadow-lg'>
-            <strong>{category} v</strong>
+            <div style={{border:'2px solid #FFD700'}}className='flex  rounded-md  gap-1 justify-start items-start text-[#FFD700] py-2 px-4 text-sm bg-gray-500 shadow-lg'>
+            <strong>{category}</strong> <IoMdArrowDropdown />
           </div>
         </button>
         <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
@@ -358,7 +385,7 @@ slicedProducts? slicedProducts.map((Product) => {
       </div>
 
         </div>
-        <div className='w-[100%] flex-wrap flex justify-center items-center'>
+        <div className='w-[100%] flex-wrap flex justify-between items-center '>
           {
           slicedProducts? slicedProducts.map((Product) => {
       const moveForward = async () => {
@@ -372,21 +399,23 @@ slicedProducts? slicedProducts.map((Product) => {
         }
         await navigate(`/productpage/${Product?._id}/${Product?.title}`);
       };
-      const addWishlist = async () => {
-        const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        setButtonloading(true)
+      const addWishlist = async (id) => {
+        const accessedToken=  await JSON.parse(localStorage.getItem('userData'));
+        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
         if (!accessedToken) {
-          setTimeout(() => {
-            navigate('/signin');
-          }, 3000);
+         openLoginError()
+        setTimeout(()=>{
+            closeLoginError();
+            openLoginModal();
+          }, 3000)
         } else {
+          setButtonloading(id);
           try {
             const formData = new FormData();
-            formData.append('productId', Product._id);
+            formData.append('productId', Product._id)
             const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
             setButtonloading(false)
             alert('Added to wishlist!');
-            console.log(response.data);
           } catch (error) {
             console.error('Error adding to wishlist:', error);
           }
@@ -398,7 +427,7 @@ slicedProducts? slicedProducts.map((Product) => {
       <div className='container text-center text-white'><p>No more available products in this category</p></div>
       )}else{
       return (
-        <div className='mobile-product-card w-[100%]  w-[30%] border-2   border-[#FFD700]' key={Product._id}>
+        <div className='mobile-product-card w-[100%] border w-[30%]' key={Product._id}>
   <div onClick={moveForward} className='card  bg-[#222121] '>
       <img src={Product.images? Product.images[0]: null} className='card-img-top' alt='...' width={12} />
       <div className='card-body w-[100%] text-[9px] text-white bg-[#222121] text-center'>
@@ -427,9 +456,11 @@ slicedProducts? slicedProducts.map((Product) => {
         </div>
       </div>
     </div>
-    <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
-      <p>{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</p> <FaHeart className='wishlist-react-icons' />
+    <NavLink onClick={()=>{addWishlist(Product._id)}} className='btn btn-secondary text-[10px] flex gap-1'>
+      <p>{buttonloading===Product._id ? <Buttonloader/> : 'Add Wishlist'}</p> <FaHeart className='wishlist-react-icons' />
     </NavLink>
+    {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000'}}> <Loginmodal closeModal={closeLoginModal} closeSuccessModal={closeLoginSuccessModal} setLoginSuccessModal={setLoginSuccessModal} set/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
   </div>
       );
     }})
@@ -437,6 +468,7 @@ slicedProducts? slicedProducts.map((Product) => {
           }
  </div>
  {categories &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000', height: '500px', width: '100%'}}> <Categoriesmodal closeModal={closeCategories} fetchCategories={fetchCategories}/></div>}
+ {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', left:'5', zIndex:'4000'}}> <Tokenerrormodal /></div>}
         {loader &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'30%', left:'0', zIndex:'5000'}}> <Mediumloaders /></div>}
       </section>
       <div className='flex justify-end max-lg:hidden items-center gap-4 m-4'>
@@ -506,7 +538,7 @@ slicedProducts? slicedProducts.map((Product) => {
         </form>
       </div>
       
-      <div className='hidden justify-end max-lg:flex items-center gap-2 m-2'>
+      <div className='hidden justify-between max-lg:flex items-center gap-1 my-2'>
         <div className='flex justify-start items-center gap-2 text-[8px] '>
           <button><IoChevronBack className='categories-react-icons-arrow' /></button>
           <button
@@ -565,9 +597,9 @@ slicedProducts? slicedProducts.map((Product) => {
             </button>
           <button><IoChevronForwardOutline className='categories-react-icons-arrow' /></button>
         </div>
-        <form onSubmit={searchPage} className='flex justify-center items-center gap-2 '>
-          <p className='text-[8px] text-[#FEBD69]'>Go to page</p>
-          <input className='p-2 rounded-md w-[25%] ' type='num' />
+        <form onSubmit={searchPage} className='flex justify-between items-center gap-1  '>
+          <p className='text-[8px] text-[#FEBD69] w-[40%]'>Go to page</p>
+          <input className='px-2 py-1 rounded-md w-[30%] ' type='num' />
           <button className='bg-white p-1 rounded-md '>Go</button>
         </form>
         

@@ -530,7 +530,7 @@ export const Signup = () => {
  <div  style={{position: "fixed", top: "50%", left:"50%"}}>
   {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
   <p style={{ color: 'white', marginTop: '10px' }}>Creating account. Please wait...</p>
- <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader /></div>
+ <div className='w-[70%] my-[6rem]'><Bigloader /></div>
    </div>}
  </div>
    {createAccountModals && <div style={modal}><Createaccountsuccessful  closeModal={closeCreateAccountModal}/></div>}
@@ -861,8 +861,8 @@ const handleLogin= async (values, { resetForm }) => {
  <div  style={{position: "fixed", top: "50%", left:"50%"}}>
   {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
   <p style={{ color: 'white', marginTop: '10px' }}>Logging in. Please wait...</p>
- <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader /></div>
-   </div>}
+  <div className='w-[70%] my-[6rem]'><Bigloader /></div>
+  </div>}
  </div>
  {loginModals && <div style={modal}><Loginsuccessful closeModal={closeLoginModal}/></div>}
    {unauthorizedModals && <div style={modal}><Incorrectpassword closeModal={closeUnauthorizedModal}/></div>}
@@ -1127,8 +1127,9 @@ const closeUnexistingUserModal = () => {
  <div  style={{position: "fixed", top: "50%", left:"50%"}}>
   {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
   <p style={{ color: 'white', marginTop: '10px' }}>Sending email. Please wait...</p>
- <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader 
+ <div className='w-[70%] my-[6rem]'><Bigloader 
    /></div>
+   
    </div>}
  </div>
   {forgotPasswordModal && <div  style={modal}><Resetpasswordemail closeModal={closeForgotPasswordModal}/></div>}
@@ -1476,7 +1477,7 @@ const LoginSchema = Yup.object().shape({
  <div  style={{position: "fixed", top: "50%", left:"50%"}}>
   {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
   <p style={{ color: 'white', marginTop: '10px' }}>Resetting password. Please wait...</p>
- <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader 
+ <div className='w-[70%] my-[6rem]'><Bigloader 
    /></div>
    </div>}
  </div>

@@ -49,7 +49,7 @@ export const Pageloader = ()=> {
     
     export const Bigloader = () => {
       return (
-        <div className='bigloader-container bg-black rounded-lg p-4 w-[50%]'>
+        <div className='bigloader-container bg-black rounded-lg p-4 w-[50%] max-lg:w-[100%]'>
           <div className='spinner-container'>
             <div className='spinner'>
               <div className='spinner-dot'></div>

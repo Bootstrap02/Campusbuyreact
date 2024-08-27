@@ -3,11 +3,16 @@ import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux'; 
 import axios from 'axios';
 import { Trendingproductscards, Mobiletrendingproductscards, Latestproductscards, Mobilelatestproductscards, Sellerproductcard, Otherproductcard } from './Productcards.js';
+import { Tokenerrormodal, Signedinmodal } from '../Modals/Forms.js';
+import { Loginmodal } from '../Modals/Pages/Signin.js';
 
 
 
 export const Trendingproducts = () => {
     const navigate = useNavigate();
+    const [loginModal, setLoginModal] = useState(false);
+    const [loginSuccessModal, setLoginSuccessModal] = useState(false);
+    const [loginError, setLoginError] = useState(false);
   
     let universities = JSON.parse(localStorage.getItem("universities"));
   
@@ -19,6 +24,25 @@ export const Trendingproducts = () => {
       localStorage.setItem("universities", JSON.stringify(universities));
     }
   
+    const openLoginModal= ()=>{
+    setLoginModal(true)
+  };
+  const closeLoginModal= ()=>{
+    setLoginModal(false)
+  };
+  const openLoginError= ()=>{
+    setLoginError(true)
+  };
+  const closeLoginError= ()=>{
+    setLoginError(false)
+  };
+  const openLoginSuccessModal= ()=>{
+    setLoginSuccessModal(true)
+  };
+  const closeLoginSuccessModal= ()=>{
+    setLoginSuccessModal(false)
+  };
+
     useEffect(() => {
       const fetchTrendingProducts = async () => {
         try {
@@ -46,19 +70,24 @@ export const Trendingproducts = () => {
     return (
       <div>
         <section className='container product-listings max-lg:hidden'>
-            <Trendingproductscards />
+            <Trendingproductscards openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} />
         </section>
         <section className='product-listings flex-col justify-start items-center hidden max-lg:block'>
           <div className='w-[100%] justify-center max-lg:flex-col'>
-            <Mobiletrendingproductscards />
+            <Mobiletrendingproductscards openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} />
           </div>
         </section>
+      {loginModal &&  <div className='w-[25%] max-lg:w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+    {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
       </div>
     );
   };
 export const Latestproducts = () => {
     const navigate = useNavigate();
-  
+    const [loginModal, setLoginModal] = useState(false);
+    const [loginSuccessModal, setLoginSuccessModal] = useState(false);
+    const [loginError, setLoginError] = useState(false);
     let universities = JSON.parse(localStorage.getItem("universities"));
   
     if (!universities) {
@@ -69,6 +98,25 @@ export const Latestproducts = () => {
       localStorage.setItem("universities", JSON.stringify(universities));
     }
   
+    const openLoginModal= ()=>{
+    setLoginModal(true)
+  };
+  const closeLoginModal= ()=>{
+    setLoginModal(false)
+  };
+  const openLoginError= ()=>{
+    setLoginError(true)
+  };
+  const closeLoginError= ()=>{
+    setLoginError(false)
+  };
+  const openLoginSuccessModal= ()=>{
+    setLoginSuccessModal(true)
+  };
+  const closeLoginSuccessModal= ()=>{
+    setLoginSuccessModal(false)
+  };
+
     useEffect(() => {
       const fetchLatestProducts = async () => {
         try {
@@ -96,20 +144,25 @@ export const Latestproducts = () => {
     return (
       <div>
         <section className='container product-listings max-lg:hidden'>
-            <Latestproductscards />
+            <Latestproductscards openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} />
         </section>
         <section className='product-listings flex-col justify-start items-center hidden max-lg:block'>
           <div className='w-[100%] justify-center max-lg:flex-col'>
-            <Mobilelatestproductscards />
+            <Mobilelatestproductscards openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} />
           </div>
         </section>
+      {loginModal &&  <div className='w-[25%] max-lg:w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+    {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
       </div>
     );
   };
 
 export const Sellerproducts = () => {
     const navigate = useNavigate();
-  
+    const [loginModal, setLoginModal] = useState(false);
+    const [loginSuccessModal, setLoginSuccessModal] = useState(false);
+    const [loginError, setLoginError] = useState(false);
     let universities = JSON.parse(localStorage.getItem("universities"));
   
     if (!universities) {
@@ -120,6 +173,25 @@ export const Sellerproducts = () => {
       localStorage.setItem("universities", JSON.stringify(universities));
     }
   
+    const openLoginModal= ()=>{
+    setLoginModal(true)
+  };
+  const closeLoginModal= ()=>{
+    setLoginModal(false)
+  };
+  const openLoginError= ()=>{
+    setLoginError(true)
+  };
+  const closeLoginError= ()=>{
+    setLoginError(false)
+  };
+  const openLoginSuccessModal= ()=>{
+    setLoginSuccessModal(true)
+  };
+  const closeLoginSuccessModal= ()=>{
+    setLoginSuccessModal(false)
+  };
+
     useEffect(() => {
       const fetchTrendingProducts = async () => {
         try {
@@ -147,13 +219,16 @@ export const Sellerproducts = () => {
     return (
       <div>
         <section className='product-listings max-lg:hidden'>
-            <Sellerproductcard />
+            <Sellerproductcard closeLoginError={closeLoginError} openLoginModal={openLoginModal}/>
         </section>
         <section className='product-listings flex-col justify-start items-center hidden max-lg:flex'>
           <div className='w-[100%] justify-center max-lg:flex-col'>
-            <Mobiletrendingproductscards />
+            <Mobiletrendingproductscards openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} />
           </div>
         </section>
+      {loginModal &&  <div className='w-[25%] max-lg:w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+    {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
       </div>
     );
   };
@@ -161,6 +236,9 @@ export const Sellerproducts = () => {
   
 export const Otherproducts = () => {
     const navigate = useNavigate();
+    const [loginModal, setLoginModal] = useState(false);
+    const [loginSuccessModal, setLoginSuccessModal] = useState(false);
+    const [loginError, setLoginError] = useState(false);
   
     let universities = JSON.parse(localStorage.getItem("universities"));
   
@@ -172,6 +250,25 @@ export const Otherproducts = () => {
       localStorage.setItem("universities", JSON.stringify(universities));
     }
   
+    const openLoginModal= ()=>{
+    setLoginModal(true)
+  };
+  const closeLoginModal= ()=>{
+    setLoginModal(false)
+  };
+  const openLoginError= ()=>{
+    setLoginError(true)
+  };
+  const closeLoginError= ()=>{
+    setLoginError(false)
+  };
+  const openLoginSuccessModal= ()=>{
+    setLoginSuccessModal(true)
+  };
+  const closeLoginSuccessModal= ()=>{
+    setLoginSuccessModal(false)
+  };
+
     useEffect(() => {
       const fetchTrendingProducts = async () => {
         try {
@@ -199,13 +296,16 @@ export const Otherproducts = () => {
     return (
       <div>
         <section className='product-listings max-lg:hidden'>
-            <Otherproductcard />
+            <Otherproductcard closeLoginError={closeLoginError} openLoginModal={openLoginModal}/>
         </section>
         <section className='product-listings flex-col justify-start items-center hidden max-lg:flex'>
           <div className='w-[100%] justify-center max-lg:flex-col'>
-            <Mobiletrendingproductscards />
+            <Mobiletrendingproductscards openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} />
           </div>
         </section>
+      {loginModal &&  <div className='w-[25%] max-lg:w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+    {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
       </div>
     );
   };

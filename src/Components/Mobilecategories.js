@@ -50,8 +50,6 @@ export const Mobilecategories = () => {
 
   const fetchCategories = async (category, categoryApi) => {
     try {
-        console.log(categoryApi)
-        console.log(universities.value)
       const response = await axios.get(categoryApi);
       await sendSearchKeyword(category);
       console.log(response.data)
@@ -88,17 +86,14 @@ export const Searchmobilecategories = () => {
   const navigate = useNavigate();
     
 
-const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
 
 const fetchCategories = async (category, categoryApi) => {
   try {
-      console.log(categoryApi)
-      console.log(universities.value)
     const response = await axios.get(categoryApi);
-    await sendSearchKeyword(category);
+    await localStorage.setItem('searchkeyword', JSON.stringify(category));
     console.log(response.data)
     await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-    navigate(`/search/${universities.value}/${category}`);
+    window.location.reload(); // Reload the page after updating localStorage
   } catch (error) {
     console.error('Error fetching categories:', error);
     alert("No Products in this category yet")
@@ -168,21 +163,19 @@ export const Searchcategories = () => {
   };
 
 
-const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
 
 const fetchCategories = async (category, categoryApi) => {
   openLoader();
   closeCategories();
   try {
-      console.log(categoryApi)
-      console.log(universities.value)
     const response = await axios.get(categoryApi);
-    await sendSearchKeyword(category);
+    await localStorage.setItem('searchkeyword', JSON.stringify(category));
     console.log(response.data)
     closeLoader();
     await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-    navigate(`/search/${universities.value}/${category}`);
+    window.location.reload(); // Reload the page after updating localStorage
   } catch (error) {
+    closeLoader();
     console.error('Error fetching categories:', error);
     alert("No Products in this category yet")
     // Handle error as needed
@@ -227,7 +220,7 @@ return (
             <p className='bg-black text-center text-[#C0C0C0]'><NavLink  onClick={openCategories } className=''><strong>See more...</strong></NavLink></p>
           </div>
           {categories &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000', height: '500px', width: '100%'}}> <Categoriesmodal closeModal={closeCategories} fetchCategories={fetchCategories}/></div>}
-        {loader &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'60%', left:'50%', zIndex:'5000'}}> <Mediumloaders /></div>}
+        {loader &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'30%', left:'20%', width:'50%', zIndex:'5000'}}> <Mediumloaders /></div>}
         </div>
 );
 };

@@ -8,33 +8,13 @@ import { IoMdCloudDone } from "react-icons/io";
 
 
 export const About= ()=> {
-
     const navigate = useNavigate();
-    const [modals, setModals] = useState(false);
-    const [successMessage, setSuccessMessage] = useState(false);
-  
-    const openSuccessMessage = () => {
-      setSuccessMessage('Product posted !');
-    };
-  
-    const closeSuccessMessage = () => {
-      setSuccessMessage(false);
-    };
-  
-    const openModals = () => {
-      setModals(true);
-    };
-  
-    const closeModals = () => {
-      setModals(false);
-    };
-  
     const accessedToken =   JSON.parse(localStorage.getItem('userData'));
 
 
     const postProduct = ()=> {
       if(accessedToken){
-        openModals();
+        navigate('/createproductpage');
       }else{
         navigate('/signin')
       }
@@ -77,12 +57,10 @@ Campusify.Inc, launched this month, is a pioneering business-to-business platfor
             <div className='flex flex-col gap-3 '>
                 <div className='bg-[#FDDFB9] p-3 rounded-lg'><strong>1. </strong>Type in your school and choose it on the homepage</div>
                 <div><strong>2. </strong>Click on  
-                 <NavLink to=''>
-          <NavLink className='p-2   text-[#FF9000]' onClick={postProduct}>Sell Something</NavLink>
-        </NavLink>
+          <button className='p-2 text-[#FF9000]' onClick={postProduct}>Sell Something</button>
                  </div>
                  <div><strong>3. </strong>Fill the form.</div>
-                 <div><strong>4. </strong>Click Submit button.</div>
+                 <div><strong>4. </strong>Click Next and continue.</div>
             </div>
                 <div className='w-[40%]'><img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png' alt='sell_on_campusify'/></div>
     
@@ -106,24 +84,6 @@ Campusify.Inc, launched this month, is a pioneering business-to-business platfor
     </div>
     </div>
    </div>
-   <div className='w-[100%] flex justify-center'>
-              {modals && <Postproduct closeModals={closeModals} openSuccessMessage={openSuccessMessage}/>}
-
-              {successMessage && (
-                        <div className=" max-lg:w-[300px] mt-3 sell-product-response">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] max-lg:p-4">
-                              <button className="bg-white ml-auto" onClick={closeSuccessMessage}>
-                              <MdCancel className="ml-auto w-[30px] h-[30px] bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">{successMessage}</p>
-                              <div><IoMdCloudDone className='sent-message-done' /></div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-            </div>
     <div><Footer/></div>
 
 </div>

@@ -4,10 +4,11 @@ import axios from 'axios';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { NavLink, useNavigate } from 'react-router-dom';
-import success from '../../assets/success.png'
-import failed from '../../assets/failed.png'
+import success from '../../assets/success.png';
+import failed from '../../assets/failed.png';
+import { Buttonloader } from "../Loaders";
 
-export const Loginmodal = ({ closeModal }) => {
+export const Loginmodal = ({ closeModal, openLoginSuccessModal, closeLoginSuccessModal}) => {
   const navigate = useNavigate();
   const [passwordVisibility, setPasswordVisibility] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -52,41 +53,47 @@ export const Loginmodal = ({ closeModal }) => {
       openLoading();
       const response = await axios.post(LOGIN_API_KEY, values);
       if (response.data) {
-        localStorage.setItem('userData', JSON.stringify(response.data));
-        setTimeout(() => localStorage.removeItem('userData'), 24 * 60 * 60 * 1000);
-        openLoginModal();
+        await localStorage.setItem('userData', JSON.stringify(response.data));
+        setTimeout(() => localStorage.removeItem('userData'), 24 * 60 * 60 * 1000);      closeLoading();
+        closeLoading();
+        openLoginSuccessModal();
         resetForm();
         setTimeout(() => {
-          closeLoginModal();
+          closeLoginSuccessModal();
         }, 3000);
+       await closeModal();
       }
     } catch (error) {
       if (error.response) {
         if (error.response.status === 403) {
           openUnexistingUserModal();
+          closeLoading();
+          alert('User does not exist. please sign up');
           setTimeout(() => {
             closeUnexistingUserModal();
             navigate('/signup');
           }, 4000);
         } else if (error.response.status === 401) {
           openUnauthorizedModal();
+          closeLoading();
+          alert('Incorrect Password. Try Again!');
           setTimeout(() => {
             closeUnauthorizedModal();
           }, 9000);
         } else {
           alert('Connection error. Please refresh your network');
+          closeLoading();
         }
       } else {
         alert('Connection error. Please refresh your network');
         console.error('Unexpected error:', error);
       }
     } finally {
-      closeLoading();
     }
   };
 
   return (
-    <div className="w-[100%]  flex flex-col justify-center items-center bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+    <div className="w-[100%]  flex flex-col justify-center items-center bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
       <div className='w-[100%] flex justify-between items-center rounded-lg text-center text-xl text-bold bg-[#FEBD69] px-4 py-2'>
       <h1 className=" text-md mt-2 text-[#379B07]">Sign in!</h1>
       <MdCancel onClick={closeModal} className='w-[25px] h-[25px]  text-black' />
@@ -110,8 +117,9 @@ export const Loginmodal = ({ closeModal }) => {
                 </div>
                 <ErrorMessage name='password' component='div' className='text-red-500' />
               </div>
-              <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
-              <button type="submit" className='p-2 inline-block w-full rounded-[6px]  bg-[#379B07] text-white'>Submit</button>
+              <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px] text-blue-500'>Forgot Password ?</NavLink>
+              <button type="submit" className='p-2 inline-block w-full rounded-[6px]  bg-[#379B07] text-white'>{loading ? (<div><Buttonloader/></div>) : ('Submit')}</button>
+            
             </Form>
           )}
         </Formik>
@@ -122,11 +130,11 @@ export const Loginmodal = ({ closeModal }) => {
 
 export const Sessionexpired = ({closeModal})=> {
     return(   
-     <div className=" w-[100%]   flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
-     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
+     <div className=" w-[100%]   flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
+     <div  className='w-[100%] rounded-lg text-center text-xl max-lg:text-md max-lg:px-2 max-lg:py-1 text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Timeout! Your Session has expired!
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <h1 className=" text-md mt-2 text-[#8B0000]">Please sign in again.</h1>
      <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
      </div>
@@ -137,11 +145,11 @@ export const Sessionexpired = ({closeModal})=> {
 
 export const Useralreadyexists = ({closeModal})=> {
     return(   
-     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Whoops! User already exists!
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <h1 className=" text-md mt-2 text-[#8B0000]">Please sign in.</h1>
      <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
      </div>
@@ -151,11 +159,11 @@ export const Useralreadyexists = ({closeModal})=> {
  }
 export const Userdoesnotexist = ({closeModal})=> {
     return(   
-     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Whoops! User does not exist!
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <h1 className=" text-md mt-2 text-[#8B0000]">Please create an account.</h1>
      <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
      </div>
@@ -165,11 +173,11 @@ export const Userdoesnotexist = ({closeModal})=> {
  }
 export const Createaccountmobileerror = ({closeModal})=> {
     return(   
-     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Whoops! Mobile Number 1 already used!
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <h1 className=" text-md mt-2 text-[#8B0000]">Your phone number 1 has already been registered with a user. please change it.</h1>
      <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
      </div>
@@ -179,11 +187,11 @@ export const Createaccountmobileerror = ({closeModal})=> {
  }
 export const Createaccountmobile2error = ({closeModal})=> {
     return(   
-     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Whoops! Mobile Number 2 already used!
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <h1 className=" text-md mt-2 text-[#8B0000]">Your phone number 2 has already been registered with a user. please change it.</h1>
      <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
      </div>
@@ -193,11 +201,11 @@ export const Createaccountmobile2error = ({closeModal})=> {
  }
 export const Resetpasswordlinkexpired = ({closeModal})=> {
     return(   
-     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Whoops! Password Link Expired!
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <h1 className=" text-md mt-2 text-[#8B0000]">Your reset password link has expired. Please try again later</h1>
      <div><img src={failed} alt='failed' className='w-[40px] h-[40px] ' /></div>
      </div>
@@ -208,11 +216,11 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
 
  export const Incorrectpassword = ({closeModal})=> {
     return(   
-     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <strong className=" text-md mb-2 text-[#8B0000] text-bold">Incorrect Password! Please try again.</strong>
      </div>
  </div>
@@ -221,11 +229,11 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
 
  export const Loginsuccessful = ({closeModal})=> {
     return(   
-     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <strong className=" text-md mb-2 text-[#379B07] text-bold">You have successfully signed in to your account.</strong>
      </div>
  </div>
@@ -234,11 +242,11 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
 
  export const Createaccountsuccessful = ({closeModal})=> {
     return(   
-     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <strong className=" text-md mb-2 text-[#379B07] text-bold">Your account has been successfully created.</strong>
      </div>
  </div>
@@ -247,11 +255,11 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
 
  export const Updateaccountsuccessful = ({closeSigninAgain})=> {
     return(   
-     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Account updated successfully!
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <h1 className=" text-md mt-2 text-black">Your account has been updated successfully. Please sign in again.</h1>
      </div>
      <button className="p-2 mb-2 bg-[#FEBD69] text-black text-bold rounded-lg" onClick={closeSigninAgain}>Close</button>
@@ -260,11 +268,11 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
  }
  export const Resetpasswordemail = ({closeModal})=> {
     return(   
-     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Email sent successfully!
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <h1 className=" text-md mt-2 text-black">A reset password link has been sent to your email. please check your email.</h1>
      </div>
      <button className="p-2 mb-2 bg-[#FEBD69] text-black text-bold rounded-lg" onClick={closeModal}>Close</button>
@@ -274,11 +282,11 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
 
  export const Resetpasswordsuccessful = ({closeModal})=> {
     return(   
-     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >
      Password reset successful!
      </div>
-     <div className='flex flex-col justify-center items-center p-[1rem]'>
+     <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <h1 className=" text-md mt-2 text-[#379B07]">Your password has been successfully updated. Please sign in</h1>
      <div><img src={success} alt='success' className='w-[40px] h-[40px] ' /></div>
      </div>
