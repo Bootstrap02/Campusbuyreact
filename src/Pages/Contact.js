@@ -222,9 +222,9 @@ const Contact = () => {
 
 
 
-      <div className=' hidden max-lg:block'>
+      <div className='container hidden max-lg:block'>
       <div className='bg-black p-4 flex flex-col '>
-        <form onSubmit={sendMessage} className='p-1 container flex flex-col gap-[1.5rem] m-[1rem] items-start'>
+        <form onSubmit={sendMessage} className='p-1  flex flex-col gap-[1.5rem] m-[1rem] items-start'>
           <div className='flex flex-col gap-1 text-[12px] w-full'>
             <input type='text' name='firstname' className='p-2 rounded-[4px] contact-border' required placeholder='Your Name'/>
           </div>

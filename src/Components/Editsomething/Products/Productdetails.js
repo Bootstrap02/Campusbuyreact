@@ -26,32 +26,32 @@ export const ProductDetailsForm = ({ productStore }) => {
         <>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2 ">
                 <label className="mb-2"><h3><strong>Product Title</strong></h3></label>
-                <Field name="title" className="rounded-lg text-black w-[90%] p-2" type="text" placeholder="Your Product Name" />
+                <Field name="title" className="rounded-lg text-black w-[100%] p-2" type="text" placeholder="Your Product Name" />
                 <ErrorMessage name="title" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
                 <label className="mb-2"><h3><strong>Product Brand</strong></h3></label>
-                <Field name="brand" className="rounded-lg text-black w-[90%] p-2" type="text" placeholder="Your Product Brand" />
+                <Field name="brand" className="rounded-lg text-black w-[100%] p-2" type="text" placeholder="Your Product Brand" />
                 <ErrorMessage name="brand" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
                 <label className="mb-2"><h3><strong>Color</strong></h3></label>
-                <Field name="color" className="rounded-lg text-black w-[90%] p-2" type="text" placeholder="Your Product Color" />
+                <Field name="color" className="rounded-lg text-black w-[100%] p-2" type="text" placeholder="Your Product Color" />
                 <ErrorMessage name="color" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
                 <label className="mb-2"><h3><strong>Location</strong></h3></label>
-                <Field name="location" className="rounded-lg text-black w-[90%] p-2" type="text" placeholder="Your Product Location" />
+                <Field name="location" className="rounded-lg text-black w-[100%] p-2" type="text" placeholder="Your Product Location" />
                 <ErrorMessage name="location" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
                 <label className="mb-2"><h3><strong>Product Description</strong></h3></label>
-                <Field as="textarea" name="description" className="rounded-lg text-black w-[90%] p-2" placeholder="Describe Your Product" />
+                <Field as="textarea" name="description" className="rounded-lg text-black w-[100%] p-2" placeholder="Describe Your Product" />
                 <ErrorMessage name="description" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
                 <label className="mb-2"><h3><strong>Product Additional Details</strong></h3></label>
-                <Field as="textarea" name="details" className="rounded-lg text-black w-[90%] p-2" placeholder="Any Additional Details" />
+                <Field as="textarea" name="details" className="rounded-lg text-black w-[100%] p-2" placeholder="Any Additional Details" />
                 <ErrorMessage name="details" component="div" className="text-red-500" />
             </div>
         </>
@@ -115,7 +115,7 @@ export const Productdetails = ({ setActiveComponent }) => {
                 onSubmit={handleSubmit}
             >
                 {({ isSubmitting }) => (
-                    <Form className='w[100%] m-4 max-lg:m-2 text-white'>
+                    <Form className='text-white'>
                         <ProductDetailsForm productStore={productStore} />
                         <button type="submit" className='py-2 px-4 border-2 border-black bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>
                             <strong>Next</strong>

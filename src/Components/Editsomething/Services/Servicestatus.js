@@ -215,7 +215,7 @@ const Servicestatus = ({ setActiveComponent }) => {
                         </button>
                     </Form>
                 )}
-        {categories && <div><Createproductscategoriesmodal setCategory={setCategory} closeModal={closeCategories}/></div>}
+        {categories && <div style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}><Createproductscategoriesmodal setCategory={setCategory} closeModal={closeCategories}/></div>}
             </Formik>
         </div>
        </div>

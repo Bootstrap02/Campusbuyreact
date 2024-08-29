@@ -117,7 +117,7 @@ const Contactinformation = ({ setActiveComponent }) => {
                 )}
             </Formik>
         </div>
-        <div className='hidden max-lg:block pb-[12rem]'>
+        <div className='container hidden max-lg:block pb-[12rem]'>
             <strong className='text-bold my-[0.5rem] text-md text-white'>Contact Information</strong>
             <div className='text-[8px] text-[#40EF14] my-2'>
                 <strong>Please Click<span className ='text-[#FEBD69]'> Next</span> when you fill the form to save your contact details and proceed to the next page</strong>

@@ -242,7 +242,7 @@ const Productstatus = ({ setActiveComponent }) => {
                     </Form>
                 )}
             </Formik>
-            {categories && <div><Createproductscategoriesmodal setCategory={setCategory} closeModal={closeCategories}/></div>}
+            {categories && <div  style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}><Createproductscategoriesmodal setCategory={setCategory} closeModal={closeCategories}/></div>}
         </div>
         </div>
     );

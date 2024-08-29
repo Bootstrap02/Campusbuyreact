@@ -451,12 +451,16 @@ export const Trendingproductpage = () => {
           </div>
           
          </div>
-      <div className='container'>
+         <div className='container'>
         <div className='w-[100%] my-4 text-2xl text-[#FFD700] text-center max-lg:m-0 max-lg:text-xl '>
         <h2 className='my-2'>Other products you might like</h2>
-        <div className=''><Trendingproductscards/></div>
+        <div className='max-lg:hidden flex-wrap flex justify-center '><Otherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
+        <div className='hidden max-lg:flex flex-wrap  justify-center'><Mobileotherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
       </div>     
       </div>
+      {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+  {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
       {wishlist && <div style={modals}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
   {wishlistfailed && <div style={modals}><Notaddedtowishlist closeWishlistfailed={closeWishlistfailed}/></div>}
   {message && <div style={modals}><Trendingmessagemodals 
@@ -902,7 +906,8 @@ export const Productpage = () => {
         <h2 className='my-2'>Other products you might like</h2>
         <div className='max-lg:hidden flex-wrap flex justify-center '><Otherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
         <div className='hidden max-lg:flex flex-wrap  justify-center'><Mobileotherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
-      </div>     
+      </div>   
+        
       </div>
       {wishlist && <div style={modals}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
   {wishlistfailed && <div style={modals}><Notaddedtowishlist closeWishlistfailed={closeWishlistfailed}/></div>}

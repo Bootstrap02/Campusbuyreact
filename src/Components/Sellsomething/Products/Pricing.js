@@ -103,7 +103,7 @@ const Pricing = ({ setActiveComponent }) => {
                             <label className="mb-2"><h3><strong>Price</strong></h3></label>
                             <Field name="price" className="rounded-lg text-black w-[90%] p-2" placeholder="Your Product Price" />
                             <ErrorMessage name="price" component="div" className="text-red-500" />
-                            <strong className='text-[10px] max-lg:text-[4px] text-red-700 mt-[8px]'>No symbol, comma or letters allowed just numbers</strong>
+                            <strong className='text-[10px] max-lg:text-[6px] text-red-700 mt-[8px]'>No symbol, comma or letters allowed just numbers</strong>
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-2">
                             <label className="mb-2"><h3><strong>Promo Price</strong></h3></label>

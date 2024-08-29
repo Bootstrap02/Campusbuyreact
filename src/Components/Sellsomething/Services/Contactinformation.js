@@ -78,17 +78,17 @@ const Contactinformation = ({ setActiveComponent }) => {
                     <Form className='w[100%] m-4 text-white'>
                         <div className="w-[100%] flex flex-col gap-2 my-4">
                             <label className="mb-2"><h3><strong>Your Names</strong></h3></label>
-                            <Field name="seller" className="rounded-lg text-black w-[90%] p-2" placeholder="Your First and Last Name" />
+                            <Field name="seller" className="rounded-lg text-black w-[100%] p-2" placeholder="Your First and Last Name" />
                             <ErrorMessage name="seller" component="div" className="text-red-500" />
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-4">
                             <label className="mb-2"><h3><strong>Business Location</strong></h3></label>
-                            <Field name="sellerLocation" className="rounded-lg text-black w-[90%] p-2" placeholder="Your Business Location" />
+                            <Field name="sellerLocation" className="rounded-lg text-black w-[100%] p-2" placeholder="Your Business Location" />
                             <ErrorMessage name="sellerLocation" component="div" className="text-red-500" />
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-4">
                             <label className="mb-2"><h3><strong>Business Territory</strong></h3></label>
-                            <Field name="sellerLocation" className="rounded-lg text-black w-[90%] p-2" placeholder="eg. Nigeria, eg. Lagos only" />
+                            <Field name="sellerLocation" className="rounded-lg text-black w-[100%] p-2" placeholder="eg. Nigeria, eg. Lagos only" />
                             <ErrorMessage name="sellerLocation" component="div" className="text-red-500" />
                         </div>
                         <div className='w-[100%] flex flex-col gap-2 my-2'>
@@ -111,12 +111,12 @@ const Contactinformation = ({ setActiveComponent }) => {
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-4">
                             <label className="mb-2"><h3><strong>Phone Number 1</strong></h3></label>
-                            <Field name="mobile" className="rounded-lg text-black w-[90%] p-2" placeholder="Your Phone Number 1" />
+                            <Field name="mobile" className="rounded-lg text-black w-[100%] p-2" placeholder="Your Phone Number 1" />
                             <ErrorMessage name="mobile" component="div" className="text-red-500" />
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-4">
                             <label className="mb-2"><h3><strong>Phone Number 2</strong></h3></label>
-                            <Field name="mobile2" className="rounded-lg text-black w-[90%] p-2" placeholder="Your Phone Number 2" />
+                            <Field name="mobile2" className="rounded-lg text-black w-[100%] p-2" placeholder="Your Phone Number 2" />
                         </div>
 
                         <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>
@@ -126,7 +126,7 @@ const Contactinformation = ({ setActiveComponent }) => {
                 )}
             </Formik>
         </div>
-        <div className='hidden max-lg:block pb-[12rem]'>
+        <div className='container hidden max-lg:block pb-[12rem]'>
             <strong className='text-bold my-[0.5rem] text-md text-white'>Contact Information</strong>
             <div className='text-[8px] text-[#40EF14] my-2'>
                 <strong>Please Click<span className ='text-[#FEBD69]'> Next</span> when you fill the form to save your contact details and proceed to the next page</strong>
@@ -148,17 +148,17 @@ const Contactinformation = ({ setActiveComponent }) => {
                     <Form className='w[100%] m-2 text-white'>
                         <div className="w-[100%] flex flex-col gap-2 my-2">
                             <label className="mb-2"><h3><strong>Your Names</strong></h3></label>
-                            <Field name="seller" className="rounded-lg text-black w-[90%] p-2" placeholder="Your First and Last Name" />
+                            <Field name="seller" className="rounded-lg text-black w-[100%] p-2" placeholder="Your First and Last Name" />
                             <ErrorMessage name="seller" component="div" className="text-red-500" />
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-2">
                             <label className="mb-2"><h3><strong>Business Location</strong></h3></label>
-                            <Field name="sellerLocation" className="rounded-lg text-black w-[90%] p-2" placeholder="Your Business Location" />
+                            <Field name="sellerLocation" className="rounded-lg text-black w-[100%] p-2" placeholder="Your Business Location" />
                             <ErrorMessage name="sellerLocation" component="div" className="text-red-500" />
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-2">
                             <label className="mb-2"><h3><strong>Business Territory</strong></h3></label>
-                            <Field name="sellerLocation" className="rounded-lg text-black w-[90%] p-2" placeholder="eg. Nigeria, eg. Lagos only" />
+                            <Field name="sellerLocation" className="rounded-lg text-black w-[100%] p-2" placeholder="eg. Nigeria, eg. Lagos only" />
                             <ErrorMessage name="sellerLocation" component="div" className="text-red-500" />
                         </div>
                         <div className='w-[100%] flex flex-col gap-2 my-2'>
@@ -181,12 +181,12 @@ const Contactinformation = ({ setActiveComponent }) => {
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-2">
                             <label className="mb-2"><h3><strong>Phone Number 1</strong></h3></label>
-                            <Field name="mobile" className="rounded-lg text-black w-[90%] p-2" placeholder="Your Phone Number 1" />
+                            <Field name="mobile" className="rounded-lg text-black w-[100%] p-2" placeholder="Your Phone Number 1" />
                             <ErrorMessage name="mobile" component="div" className="text-red-500" />
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-2">
                             <label className="mb-2"><h3><strong>Phone Number 2</strong></h3></label>
-                            <Field name="mobile2" className="rounded-lg text-black w-[90%] p-2" placeholder="Your Phone Number 2" />
+                            <Field name="mobile2" className="rounded-lg text-black w-[100%] p-2" placeholder="Your Phone Number 2" />
                         </div>
 
                         <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>

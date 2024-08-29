@@ -25,27 +25,27 @@ export const ServiceDetailsForm = ({ serviceStore }) => {
         <>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
                 <label className="mb-2"><h3><strong>Service Name</strong></h3></label>
-                <Field name="name" className="rounded-lg text-black w-[90%] p-2" type="text" placeholder="Your Business Name" />
+                <Field name="name" className="rounded-lg text-black w-[100%] p-2" type="text" placeholder="Your Business Name" />
                 <ErrorMessage name="name" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4  max-lg:my-2">
                 <label className="mb-2"><h3><strong>Service Description</strong></h3></label>
-                <Field as="textarea" name="description" className="rounded-lg text-black w-[90%] p-2" placeholder="Describe Your Service" />
+                <Field as="textarea" name="description" className="rounded-lg text-black w-[100%] p-2" placeholder="Describe Your Service" />
                 <ErrorMessage name="description" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4  max-lg:my-2">
                 <label className="mb-2"><h3><strong>Terms And Conditions</strong></h3></label>
-                <Field as="textarea" name="terms" className="rounded-lg text-black w-[90%] p-2" placeholder="Terms And Conditions" />
+                <Field as="textarea" name="terms" className="rounded-lg text-black w-[100%] p-2" placeholder="Terms And Conditions" />
                 <ErrorMessage name="terms" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4  max-lg:my-2">
                 <label className="mb-2"><h3><strong>Availability</strong></h3></label>
-                <Field name="availability" className="rounded-lg text-black w-[90%] p-2" type="text" placeholder="Days And Time Available" />
+                <Field name="availability" className="rounded-lg text-black w-[100%] p-2" type="text" placeholder="Days And Time Available" />
                 <ErrorMessage name="availability" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4  max-lg:my-2">
                 <label className="mb-2"><h3><strong>Address</strong></h3></label>
-                <Field name="address" className="rounded-lg text-black w-[90%] p-2" type="text" placeholder="Your Business Address" />
+                <Field name="address" className="rounded-lg text-black w-[100%] p-2" type="text" placeholder="Your Business Address" />
                 <ErrorMessage name="address" component="div" className="text-red-500" />
             </div>
             
@@ -106,7 +106,7 @@ export const Servicedetails = ({ setActiveComponent }) => {
                 onSubmit={handleSubmit}
             >
                 {({ isSubmitting }) => (
-                    <Form className='w[100%] m-4  max-lg:m-2 text-white'>
+                    <Form className=' text-white'>
                         <ServiceDetailsForm serviceStore={serviceStore} />
                         <button type="submit" className='py-2 px-4 border-2 border-black bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>
                             <strong>Next</strong>

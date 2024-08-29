@@ -2099,7 +2099,7 @@ return Productcard;
     );
   };
 
-  export const Otherproductcard = ({slicedProducts,openLoginError, closeLoginError, openLoginModal}) => {
+  export const Otherproductcard = ({openLoginError, closeLoginError, openLoginModal}) => {
 
     const navigate= useNavigate();
     const [buttonloading, setButtonloading] = useState('');
