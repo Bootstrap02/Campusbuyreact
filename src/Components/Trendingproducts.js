@@ -223,7 +223,7 @@ export const Sellerproducts = () => {
         </section>
         <section className='product-listings flex-col justify-start items-center hidden max-lg:flex'>
           <div className='w-[100%] justify-center max-lg:flex-col'>
-            <Mobiletrendingproductscards openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} />
+          <Sellerproductcard closeLoginError={closeLoginError} openLoginModal={openLoginModal}/>
           </div>
         </section>
       {loginModal &&  <div className='w-[25%] max-lg:w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}

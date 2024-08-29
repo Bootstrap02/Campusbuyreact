@@ -858,7 +858,291 @@ const Productcard = slicedProducts ? (
 
 return Productcard;
 };
+export const Productcardreuseable = ({openLoginError, closeLoginError, openLoginModal}) => {
+  const navigate = useNavigate();
+  const [buttonloading, setButtonloading]= useState('');
+  const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 4000,
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 576,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 1,
+        },
+      },
+    ],
+  };
+
+  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+
+  if (accessedToken && accessedToken.accessToken) {
+    axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
+  }
+
+  const trendingProducts = JSON.parse(localStorage.getItem('searchedproducts'));
+
+  if (!trendingProducts) {
+    return null;
+  }
+
+  return (
+    <div className="slider-wrapper">
+      <Slider {...settings} className='w-[100%]'>
+        {trendingProducts.map((Product) => {
+          const truncatedDescription = truncateDescription(Product.description, 25);
+
+          const moveForward = async () => {
+            await localStorage.setItem('product', JSON.stringify(Product._id));
+            const product = await JSON.parse(localStorage.getItem('product'));
+            const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
+
+            const response = await axios.get(GET_PRODUCT_API_KEY);
+            if (response.data) {
+              await localStorage.setItem('fullproduct', JSON.stringify(response.data));
+            }
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+          };
+
+          const addWishlist = async (id) => {
+        const accessedToken = JSON.parse(localStorage.getItem('userData'));
+        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+        if (!accessedToken) {
+         openLoginError();
+        setTimeout(()=>{
+            closeLoginError();
+            openLoginModal();
+          }, 3000)
+        } else {
+          setButtonloading(id);
+          console.log(axiosInstance)
+          
+          try {
+            const formData = new FormData();
+            formData.append('productId', Product._id);
+            const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
+            setButtonloading(false)
+            alert('Added to wishlist!');
+          } catch (error) {
+            console.error('Error adding to wishlist:', error);
+          }
+        }
+      };
+
+          return (
+            <div className='product-card flex m-3 w-[25%] border-2 border-[#FFD700]' key={Product._id}>
+              <div className='card p-2 justify-center items-center bg-[#222121]'>
+                <div onClick={moveForward}>
+                  <img src={Product.images[0]} className='card-img-top' alt='...' width={70} />
+                  <div className='card-body text-sm text-white bg-[#222121] text-center'>
+                    <h5 className='card-title'>
+                      <strong>{Product.title || Product.name}</strong>
+                    </h5>
+                    {Product.title ? (
+                      <div className='product-price d-flex gap-1 align-items-center justify-center'>
+                        <TbCurrencyNaira className='naira' />
+                        <h3 className='card-price-text text-lg'>{Product.price}</h3>
+                      </div>
+                    ) : null}
+                    <div className='flex my-1 justify-between items-center text-sm'>
+                      <p className='card-location'>
+                        <strong>{Product.location || Product.coverage}</strong>
+                      </p>
+                      <p>
+                        <strong>{Product.person || Product.status}</strong>
+                      </p>
+                    </div>
+                    {Product.title ? (
+                      <div className='flex my-1 justify-between items-center text-sm'>
+                        <p className='card-brand'>
+                          <strong>{Product.brand}</strong>
+                        </p>
+                        <p className='card-brand text-[#98FB98]'>
+                          <strong>{Product.condition}</strong>
+                        </p>
+                      </div>
+                    ) : (
+                      <div className='flex my-1 justify-between items-center text-sm'>
+                        <div className='text-[8px] flex flex-col gap-1'>
+                          {Product.price1} {Product.service1}
+                        </div>
+                        <div className='text-[8px] flex flex-col gap-1'>
+                          {Product.price2} {Product.service2}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
+                {buttonloading===Product._id ? (<div><Buttonloader/></div>) : ('Add to Wishlist')}
+                 <FaHeart className='wishlist-react-icons' />
+                </NavLink>
+              </div>
+            </div>
+          );
+        })}
+      </Slider>
+    </div>
+  );
+};
+
+
+export const Mobileproductcardreuseable = ({openLoginError, closeLoginError, openLoginModal}) => {
+  const navigate = useNavigate();
+  const [buttonloading, setButtonloading]= useState('');
+  const accessedToken = JSON.parse(localStorage.getItem('userData'));
+
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 4000,
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 576,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 1,
+        },
+      },
+    ],
+  };
+
+  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const axiosInstance = axios.create({
+    baseURL: 'https://campusbuy.onrender.com',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+
+  if (accessedToken && accessedToken.accessToken) {
+    axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
+  }
+
+  const trendingProducts = JSON.parse(localStorage.getItem('searchedproducts'));
+
+  if (!trendingProducts) {
+    return null;
+  }
+
+  return (
+    <div className="slider-wrapper">
+      <Slider {...settings} className='w-[100%]'>
+        {trendingProducts.map((Product) => {
+          const truncatedDescription = truncateDescription(Product.description, 25);
+
+          const moveForward = async () => {
+            await localStorage.setItem('product', JSON.stringify(Product._id));
+            const product = await JSON.parse(localStorage.getItem('product'));
+            const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
+
+            const response = await axios.get(GET_PRODUCT_API_KEY);
+            if (response.data) {
+              await localStorage.setItem('fullproduct', JSON.stringify(response.data));
+            }
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+          };
+
+          const addWishlist = async (id) => {
+        const accessedToken = JSON.parse(localStorage.getItem('userData'));
+        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+        if (!accessedToken) {
+         openLoginError()
+        setTimeout(()=>{
+            closeLoginError();
+            openLoginModal();
+          }, 3000)
+        } else {
+          setButtonloading(id);
+          console.log(axiosInstance)
+          
+          try {
+            const formData = new FormData();
+            formData.append('productId', Product._id);
+            const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
+            setButtonloading(false)
+            alert('Added to wishlist!');
+          } catch (error) {
+            console.error('Error adding to wishlist:', error);
+          }
+        }
+      };
+
+          return (
+            <div className='product-card flex m-2 w-[25%] border border-[#FFD700]' key={Product._id}>
+              <div className='card p-2 justify-center items-center bg-[#222121]'>
+    <div onClick={moveForward} className='card  bg-[#222121] '>
+      <img src={Product.images[0]} className='card-img-top' alt='...' width={12} />
+      <div className='card-body w-[100%] text-[9px] text-white bg-[#222121] text-center'>
+        <h5 className='card-title'>
+          <strong>{Product.title || Product.name}</strong>
+        </h5>
+        <div className='product-price d-flex gap-1 align-items-center justify-center w-full'>
+          <TbCurrencyNaira className='mobile-naira' />
+          <h3 className='card-price-text '>{Product.price}</h3>
+        </div>
+        <div className='my-1 justify-between items-center '>
+          <p className='card-location'>
+            <strong>{Product.location || Product.coverage}</strong> 
+          </p>
+          <p className=''>
+            <strong>{Product.person || Product.status}</strong> 
+          </p>
+        </div>
+        <div className='flex my-1 justify-between items-center '>
+          <p className='card-brand'>
+            <strong>{Product.brand}</strong> 
+          </p>
+          <p className='card-brand text-[#98FB98]'>
+            <strong>{Product.condition}</strong> 
+          </p>
+        </div>
+      </div>
+    </div>
+                <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
+                {buttonloading===Product._id ? (<div><Buttonloader/></div>) : ('Add to Wishlist')}
+                 <FaHeart className='wishlist-react-icons' />
+                </NavLink>
+              </div>
+            </div>
+          );
+        })}
+      </Slider>
+    </div>
+  );
+};
 
 export const Wishlistcards = () => {
   const wishlistCard = JSON.parse(localStorage.getItem('wishlistcard'));
@@ -1593,61 +1877,10 @@ export const Mobilemystorecard = () => {
   }
   
   
-  // Now, you can use axiosInstance for your requests with the token included in the headers
-  
-  
+  // Now, you can use axiosInstance for your requests with the token included in the headers  
   
    const searchedProducts = JSON.parse(localStorage.getItem('yourproductscard'));
 
-
-
-//   const Productcard =  searchedProducts.map((Product) => {
-//     const truncatedDescription = truncateDescription(Product.description,25);
-
-//     const moveForward = async()=>{
-//       await localStorage.setItem('product', JSON.stringify(Product._id));
-//       const product = await JSON.parse(localStorage.getItem('product'));
-//       console.log(product);
-//       const GET_PRODUCT_API_KEY= `https://campusbuy.onrender.com/getproduct/${product}`;
-
-//         const response = await axios.get(GET_PRODUCT_API_KEY);
-//       if (response.data){
-//        await  localStorage.setItem('mainproduct', JSON.stringify(response.data));
-//         console.log(response.data)      
-//       }
-//      await navigate(`/productpage/${Product?._id}/${Product?.title}`);
-//     }
-
-
-//     return (
-//       <div className='product-card  m-1 p-1' key={Product._id}>
-//         <div className="card mb-3">
-//           <div className='card-person'>{Product.person || Product.status}</div>
-//          <div className='flex gap-2'>
-//          <div><img src={Product.images[0]} className="card-img-top" alt="..." /></div>
-//           <div><h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
-//             <p className="card-text">{truncatedDescription}</p>
-//             <div className='product-price d-flex gap-2 align-items-center'>
-//               <TbCurrencyNaira className='naira' />
-//               <h3 className="card-price-text text-2xl">{Product.price}</h3>
-//             </div>
-//             <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
-//             <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
-//             <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p></div>
-//          </div>
-//           <div className="card-body">
-            
-// <div className='flex justify-between'>
-//               <button onClick={moveForward} className="btn bg-bg-[#FEBD69]">View Product</button>
-//             <NavLink onClick={addWishlist} className="btn btn-secondary">Add to Wishlist</NavLink>
-// </div>          </div>
-//         </div>
-//       </div>
-//     );
-//   });
-
-//   return Productcard;
-// };
 const Productcard = searchedProducts ? (
   searchedProducts.map((Product) => {
     const truncatedDescription = truncateDescription(Product.description, 25);
@@ -1729,259 +1962,7 @@ const Productcard = searchedProducts ? (
 return Productcard;
 };
 
-
-
-
-
-
-//   export const Mobilecategoriescards = () => {
-//     const navigate = useNavigate();
-//     const [buttonloading, setButtonloading]= useState('');
-//     const accessedToken = JSON.parse(localStorage.getItem('userData'));
-  
-//     const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
-//     const axiosInstance = axios.create({
-//       baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
-//       headers: {
-//         'Content-Type': 'application/json',
-//         // Other default headers can be added here
-//       },
-//     });
-  
-//     // Function to set JWT token in the headers
-//     const setAuthToken = (token) => {
-//       if (token) {
-//         axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-//       } else {
-//         delete axiosInstance.defaults.headers.common['Authorization'];
-//       }
-//     };
-  
-//     // Use this function to set the token when the user logs in or the token is available
-//     if (accessedToken && accessedToken.accessToken) {
-//       setAuthToken(accessedToken.accessToken);
-//     }
-  
-//     // Now, you can use axiosInstance for your requests with the token included in the headers
-  
-//     const trendingProducts = JSON.parse(localStorage.getItem('trendingproducts'));
-  
-//     const Productcard = trendingProducts
-//       ? trendingProducts.map((Product) => {
-//           const truncatedDescription = truncateDescription(Product.description, 25);
-  
-//           const moveForward = async () => {
-//             await localStorage.setItem('product', JSON.stringify(Product._id));
-//             const product = await JSON.parse(localStorage.getItem('product'));
-//             console.log(product);
-//             const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-  
-//             const response = await axios.get(GET_PRODUCT_API_KEY);
-//             if (response.data) {
-//               await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-//               console.log(response.data);
-//             }
-//             await navigate(`/trendingproductpage/${Product?._id}/${Product?.title}`);
-//           };
-  
-//           const addWishlist = async () => {
-//             const accessedToken = JSON.parse(localStorage.getItem('userData'));
-//             setButtonloading(true)
-//             if (!accessedToken) {
-//               setTimeout(() => {
-//                 navigate('/signin');
-//               }, 3000);
-//             } else {
-//               try {
-//                 const formData = new FormData();
-//                 formData.append('productId', Product._id);
-//                 console.log(Product._id);
-  
-//                 const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-//                 setButtonloading(false)
-//                 alert('Added to wishlist!');
-//                 console.log(response.data);
-//               } catch (error) {
-//                 console.error('Error adding to wishlist:', error);
-//               }
-//             }
-//           };
-  
-//           return (
-//            <div className='product-card m-1 p-1' key={Product._id}>
-//   <div className='card mb-3'>
-//     <div className='card-person'>{Product.person || Product.status}</div>
-//     <div onClick={moveForward} className='flex gap-2'>
-//       <div>
-//         <img src={Product.images[0]} className='card-img-top' alt='...' />
-//       </div>
-//       <div>
-//         <h5 className='card-title'>
-//           <strong>{Product.title || Product.name}</strong>
-//         </h5>
-//         <p className='card-text'>{truncatedDescription}</p>
-//         <div className='product-price d-flex gap-2 align-items-center'>
-//           <TbCurrencyNaira className='naira' />
-//           <h3 className='card-price-text text-2xl'>{Product.price}</h3>
-//         </div>
-//         <p className='card-location'>
-//           <strong>Location:</strong> {Product.location || Product.coverage}
-//         </p>
-//         <p className='card-brand'>
-//           <strong>Brand:</strong> {Product.brand}
-//         </p>
-//         <p className='card-brand'>
-//           <strong>Condition:</strong> {Product.condition}
-//         </p>
-//       </div>
-//     </div>
-//     <div className='card-body'>
-//       <div className='flex justify-between'>
-//         <button onClick={moveForward} className='btn bg-bg-[#FEBD69]'>
-//           View Product
-//         </button>
-//         <NavLink onClick={addWishlist} className='btn btn-secondary'>
-//         {buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}
-//         </NavLink>
-//       </div>
-//     </div>
-//   </div>
-// </div>
-
-//           );
-//         })
-//       : null;
-  
-//     return Productcard;
-//   };
-  
-
-
-  // export const Sellerproductcard = () => {
-
-  //   const navigate= useNavigate();
-  // const [buttonloading, setButtonloading] = useState(false);
-  //   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-    
-  //   const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
-  //   const axiosInstance = axios.create({
-  //     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
-  //     headers: {
-  //       'Content-Type': 'application/json',
-  //       // Other default headers can be added here
-  //     },
-  //   });
-    
-  //   // Function to set JWT token in the headers
-  //   const setAuthToken = (token) => {
-  //     if (token) {
-  //       axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-  //     } else {
-  //       delete axiosInstance.defaults.headers.common['Authorization'];
-  //     }
-  //   };
-    
-  //   // Use this function to set the token when the user logs in or the token is available
-  //   if (accessedToken && accessedToken.accessToken){
-  //     setAuthToken(accessedToken.accessToken);
-  //   }  
-  //   // Now, you can use axiosInstance for your requests with the token included in the headers
-    
-  //   const trendingProducts = JSON.parse(localStorage.getItem('trendingproducts'));
-  
-  
-  
-  //   if (trendingProducts && trendingProducts.length > 0) {
-  
-  //     const Productcard = trendingProducts.map((Product) => {
-  //       const truncatedDescription = truncateDescription(Product.description,25);
-  
-  //       const moveForward = async()=>{
-  //         await localStorage.setItem('product', JSON.stringify(Product._id));
-  //         const product = await JSON.parse(localStorage.getItem('product'));
-  //         console.log(product);
-  //         const GET_PRODUCT_API_KEY= `https://campusbuy.onrender.com/getproduct/${product}`;
-  
-  //           const response = await axios.get(GET_PRODUCT_API_KEY);
-  //         if (response.data){
-  //          await  localStorage.setItem('mainproduct', JSON.stringify(response.data));
-  //           console.log(response.data)      
-  //         }
-  //        await navigate(`/productpage/${Product?._id}/${Product?.title}`);
-  //       }
-  
-  //      const addWishlist = async () => {
-  //     const accessedToken = JSON.parse(localStorage.getItem('userData'));
-    // setButtonloading(true)
-  //     if (!accessedToken) {
-  //       setTimeout(() => {
-  //         navigate('/signin');
-  //       }, 3000);
-  //     } else {
-  //       try {
-  //         const formData = new FormData();
-  //         formData.append('productId', Product._id);
-  //         console.log(Product._id)
-  
-  //         const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-  
-  //         alert("Added to wishlist!");
-  //         console.log(response.data);
-  //       } catch (error) {
-  //         console.error('Error adding to wishlist:', error);
-  //       }
-  //     }
-  //   };
-  
-  //       return (
-  //         <div className='product-card  flex m-3 w-[25%] max-lg:w-[95%] max-lg:flex-col border-2 border-[#FFD700] ' key={Product._id}>
-  //           <div  className='card p-2 justify-center items-center bg-[#222121] '>
-  //             <div onClick={moveForward}>
-  //             <img src={Product.images[0]} className='card-img-top' alt='...' width={70} />
-  //             <div className='card-body text-sm text-white bg-[#222121] text-center'>
-  //               <h5 className='card-title'>
-  //                 <strong>{Product.title || Product.name}</strong>
-  //               </h5>
-  //               <div className='product-price d-flex gap-1 align-items-center justify-center'>
-  //                 <TbCurrencyNaira className='naira' />
-  //                 <h3 className='card-price-text text-lg'>{Product.price}</h3>
-  //               </div>
-  //               <div className='flex my-1 justify-between items-center text-sm '>
-  //               <p className='card-location'>
-  //                 <strong>{Product.location || Product.coverage}</strong> 
-  //               </p>
-  //               <p className=''>
-  //                 <strong>{Product.person || Product.status}</strong> 
-  //               </p>
-  //               </div>
-  //               <div className='flex my-1 justify-between items-center text-sm'>
-  //               <p className='card-brand'>
-  //                 <strong>{Product.brand}</strong> 
-  //               </p>
-  //               <p className='card-brand text-[#98FB98]'>
-  //                 <strong>{Product.condition}</strong> 
-  //               </p>
-  //               </div>
-  //               </div>
-  //               </div>
-  //                 <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
-  //                   <p>Add to Wishlist</p> <FaHeart className='wishlist-react-icons' />
-  
-  //                 </NavLink>
-  //           </div>
-  //         </div>
-  //       );
-  //     });
-  
-  //     return Productcard;
-  //   } else {
-  //     return (
-  //       <div className="text-center">No Products found</div>
-  //     );
-  //   }
-  // };
-
-  export const Sellerproductcard = () => {
+  export const Sellerproductcard = ({openLoginError, closeLoginError, openLoginModal}) => {
     const navigate = useNavigate();
     const [buttonloading, setButtonloading]= useState('');
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -2024,7 +2005,7 @@ return Productcard;
       axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
     }
   
-    const trendingProducts = JSON.parse(localStorage.getItem('trendingproducts'));
+    const trendingProducts = JSON.parse(localStorage.getItem('sellerstore'));
   
     if (!trendingProducts) {
       return null;
@@ -2048,26 +2029,30 @@ return Productcard;
         await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
       };
 
-      const addWishlist = async () => {
-        const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        setButtonloading(true)
-        if (!accessedToken) {
-          setTimeout(() => {
-            navigate('/signin');
-          }, 3000);
-        } else {
-          try {
-            const formData = new FormData();
-            formData.append('productId', Product._id);
-
-            const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-            setButtonloading(false)
-            alert('Added to wishlist!');
-          } catch (error) {
-            console.error('Error adding to wishlist:', error);
-          }
+      const addWishlist = async (id) => {
+      const accessedToken = JSON.parse(localStorage.getItem('userData'));
+      const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+      if (!accessedToken) {
+       openLoginError()
+      setTimeout(()=>{
+          closeLoginError();
+          openLoginModal();
+        }, 3000)
+      } else {
+        setButtonloading(id);
+        console.log(axiosInstance)
+        
+        try {
+          const formData = new FormData();
+          formData.append('productId', Product._id);
+          const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
+          setButtonloading(false)
+          alert('Added to wishlist!');
+        } catch (error) {
+          console.error('Error adding to wishlist:', error);
         }
-      };
+      }
+    };
 
       return (
         <div className='product-card flex gap-2 w-[25%] max-lg:w-[95%] max-lg:flex-col border-2 border-[#FFD700]' key={Product._id}>
@@ -2114,90 +2099,77 @@ return Productcard;
     );
   };
 
+  export const Otherproductcard = ({slicedProducts,openLoginError, closeLoginError, openLoginModal}) => {
 
-  export const Otherproductcard = () => {
-    const navigate = useNavigate();
-    const [buttonloading, setButtonloading]= useState('');
-    const accessedToken = JSON.parse(localStorage.getItem('userData'));
-  
-    const settings = {
-      dots: true,
-      infinite: true,
-      speed: 500,
-      slidesToShow: 8, // Number of slides to show at a time
-      slidesToScroll: 1, // Number of slides to scroll
-      autoplay: true, // Add this line
-      autoplaySpeed: 4000,
-      responsive: [
-        {
-          breakpoint: 768,
-          settings: {
-            slidesToShow: 1,
-            slidesToScroll: 1,
-          },
-        },
-        {
-          breakpoint: 576,
-          settings: {
-            slidesToShow: 1,
-            slidesToScroll: 1,
-          },
-        },
-      ],
-    };
-  
+    const navigate= useNavigate();
+    const [buttonloading, setButtonloading] = useState('');
+    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+    
     const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
     const axiosInstance = axios.create({
-      baseURL: 'https://campusbuy.onrender.com',
+      baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
       headers: {
         'Content-Type': 'application/json',
+        // Other default headers can be added here
       },
     });
-  
-    if (accessedToken && accessedToken.accessToken) {
-      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
+    
+    // Function to set JWT token in the headers
+    const setAuthToken = (token) => {
+      if (token) {
+        axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+      } else {
+        delete axiosInstance.defaults.headers.common['Authorization'];
+      }
+    };
+    
+    // Use this function to set the token when the user logs in or the token is available
+    if (accessedToken && accessedToken.accessToken){
+      setAuthToken(accessedToken.accessToken);
     }
+    
+    
+    // Now, you can use axiosInstance for your requests with the token included in the headers
+    
+    
   
     const trendingProducts = JSON.parse(localStorage.getItem('trendingproducts'));
   
-    if (!trendingProducts) {
-      return null;
-    }
-  
-    return (
-      <div className="slider-wrapper">
-  <Slider {...settings} className='w-[100%]'>
-    {trendingProducts.map((Product) => {
+  const Productcard = trendingProducts ? (
+    trendingProducts.map((Product) => {
       const truncatedDescription = truncateDescription(Product.description, 25);
-
+  
       const moveForward = async () => {
         await localStorage.setItem('product', JSON.stringify(Product._id));
         const product = await JSON.parse(localStorage.getItem('product'));
+        console.log(product);
         const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-        try {
-          const response = await axios.get(GET_PRODUCT_API_KEY);
-          if (response.data) {
-            await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-          }
-          await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
-        } catch (error) {
-          console.error('Error fetching product data:', error);
+  
+        const response = await axios.get(GET_PRODUCT_API_KEY);
+        if (response.data) {
+          await localStorage.setItem('fullproduct', JSON.stringify(response.data));
+          console.log(response.data);
         }
+        await navigate(`/trendingproductpage/${Product?._id}/${Product?.title}`);
       };
-
-      const addWishlist = async () => {
+  
+  
+      const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        setButtonloading(true)
+        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
         if (!accessedToken) {
-          setTimeout(() => {
-            navigate('/signin');
-          }, 3000);
+         openLoginError()
+        setTimeout(()=>{
+            closeLoginError();
+            openLoginModal();
+          }, 3000)
         } else {
+          setButtonloading(id);
+          console.log(axiosInstance)
+          
           try {
             const formData = new FormData();
             formData.append('productId', Product._id);
-
             const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
             setButtonloading(false)
             alert('Added to wishlist!');
@@ -2206,48 +2178,189 @@ return Productcard;
           }
         }
       };
-
+  
+      
       return (
-        <div className='product-card flex gap-2 w-[25%] max-lg:w-[95%] max-lg:flex-col border-2 border-[#FFD700]' key={Product._id}>
-          <div className='card p-2 justify-center items-center bg-[#222121]'>
-            <div onClick={moveForward}>
-              <img src={Product.images[0]} className='card-img-top' alt='...' width={40} />
-              <div className='text-[8px] text-white bg-[#222121] text-center'>
-                <p className='card-title text-[8px]'>
-                  <strong>{Product.title || Product.name}</strong>
-                </p>
-                <div className='product-price d-flex gap-1 align-items-center justify-center'>
-                  <TbCurrencyNaira className='naira' />
-                  <p className='card-price-text text-sm'>{Product.price}</p>
+        <div className='product-card  flex m-3 w-[25%] max-lg:w-[95%] max-lg:flex-col border-2 border-[#FFD700] ' key={Product._id}>
+          <div  className='card p-2 justify-center items-center bg-[#222121] '>
+          <div onClick={moveForward}>
+                  <img src={Product.images[0]} className='card-img-top' alt='...' width={70} />
+                  <div className='card-body text-sm text-white bg-[#222121] text-center'>
+                    <h5 className='card-title'>
+                      <strong>{Product.title || Product.name}</strong>
+                    </h5>
+                    {Product.title ? (
+                      <div className='product-price d-flex gap-1 align-items-center justify-center'>
+                        <TbCurrencyNaira className='naira' />
+                        <h3 className='card-price-text text-lg'>{Product.price}</h3>
+                      </div>
+                    ) : null}
+                    <div className='flex my-1 justify-between items-center text-sm'>
+                      <p className='card-location'>
+                        <strong>{Product.location || Product.coverage}</strong>
+                      </p>
+                      <p>
+                        <strong>{Product.person || Product.status}</strong>
+                      </p>
+                    </div>
+                    {Product.title ? (
+                      <div className='flex my-1 justify-between items-center text-sm'>
+                        <p className='card-brand'>
+                          <strong>{Product.brand}</strong>
+                        </p>
+                        <p className='card-brand text-[#98FB98]'>
+                          <strong>{Product.condition}</strong>
+                        </p>
+                      </div>
+                    ) : (
+                      <div className='flex my-1 justify-between items-center text-sm'>
+                        <div className='text-[8px] flex flex-col gap-1'>
+                          {Product.price1} {Product.service1}
+                        </div>
+                        <div className='text-[8px] flex flex-col gap-1'>
+                          {Product.price2} {Product.service2}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
-                <div className='flex justify-between items-center text-[8px]'>
-                  <p className='card-location'>
-                    <strong>{Product.location || Product.coverage}</strong> 
-                  </p>
-                  <p>
-                    <strong>{Product.person || Product.status}</strong> 
-                  </p>
-                </div>
-                <div className='flex justify-between items-center text-[8px]'>
-                  <p className='card-brand'>
-                    <strong>{Product.brand}</strong> 
-                  </p>
-                  <p className='card-brand text-[#98FB98]'>
-                    <strong>{Product.condition}</strong> 
-                  </p>
-                </div>
-              </div>
-            </div>
-            <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
-              <p>{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}
-              </p> <FaHeart className='wishlist-react-icons' />
-            </NavLink>
+                <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
+                {buttonloading===Product._id ? (<div><Buttonloader/></div>) : ('Add to Wishlist')}
+                 <FaHeart className='wishlist-react-icons' />
+                </NavLink>
           </div>
         </div>
       );
-    })}
-  </Slider>
-</div>
-
-    );
+    })
+  ) : (
+    <p>No trending products available.</p>
+  );
+  
+  return Productcard;
+  };
+  export const Mobileotherproductcard = ({openLoginError, closeLoginError, openLoginModal}) => {
+  
+    const navigate= useNavigate();
+    const [buttonloading, setButtonloading] = useState('');
+    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
+    
+    const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+    const axiosInstance = axios.create({
+      baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+      headers: {
+        'Content-Type': 'application/json',
+        // Other default headers can be added here
+      },
+    });
+    
+    // Function to set JWT token in the headers
+    const setAuthToken = (token) => {
+      if (token) {
+        axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+      } else {
+        delete axiosInstance.defaults.headers.common['Authorization'];
+      }
+    };
+    
+    // Use this function to set the token when the user logs in or the token is available
+    if (accessedToken && accessedToken.accessToken){
+      setAuthToken(accessedToken.accessToken);
+    }
+    
+    
+    // Now, you can use axiosInstance for your requests with the token included in the headers
+    
+   
+    const trendingProducts = JSON.parse(localStorage.getItem('trendingproducts'));
+  
+  const Productcard = trendingProducts ? (
+    trendingProducts.map((Product) => {
+      const truncatedDescription = truncateDescription(Product.description, 25);
+  
+      const moveForward = async () => {
+        await localStorage.setItem('product', JSON.stringify(Product._id));
+        const product = await JSON.parse(localStorage.getItem('product'));
+        console.log(product);
+        const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
+  
+        const response = await axios.get(GET_PRODUCT_API_KEY);
+        if (response.data) {
+          await localStorage.setItem('fullproduct', JSON.stringify(response.data));
+          console.log(response.data);
+        }
+        await navigate(`/trendingproductpage/${Product?._id}/${Product?.title}`);
+      };
+  
+  
+      const addWishlist = async (id) => {
+        const accessedToken = JSON.parse(localStorage.getItem('userData'));
+        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+        if (!accessedToken) {
+         openLoginError()
+        setTimeout(()=>{
+            closeLoginError();
+            openLoginModal();
+          }, 3000)
+        } else {
+          setButtonloading(id);
+          console.log(axiosInstance)
+          
+          try {
+            const formData = new FormData();
+            formData.append('productId', Product._id);
+            const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
+            setButtonloading(false)
+            alert('Added to wishlist!');
+          } catch (error) {
+            console.error('Error adding to wishlist:', error);
+          }
+        }
+      };
+  
+      
+      return (
+        <div className='product-card flex m-1 w-[40%] border-2 border-[#FFD700]' key={Product._id}>
+        <div className='card p-2 justify-center items-center bg-[#222121]'>
+  <div onClick={moveForward} className='card  bg-[#222121] '>
+  <img src={Product.images[0]} className='card-img-top' alt='...' width={12} />
+  <div className='card-body w-[100%] text-[9px] text-white bg-[#222121] text-center'>
+  <h5 className='card-title'>
+    <strong>{Product.title || Product.name}</strong>
+  </h5>
+  <div className='product-price d-flex gap-1 align-items-center justify-center w-full'>
+    <TbCurrencyNaira className='naira' />
+    <h3 className='card-price-text '>{Product.price}</h3>
+  </div>
+  <div className='my-1 justify-between items-center '>
+    <p className='card-location'>
+      <strong>{Product.location || Product.coverage}</strong> 
+    </p>
+    <p className=''>
+      <strong>{Product.person || Product.status}</strong> 
+    </p>
+  </div>
+  <div className='flex my-1 justify-between items-center '>
+    <p className='card-brand'>
+      <strong>{Product.brand}</strong> 
+    </p>
+    <p className='card-brand text-[#98FB98]'>
+      <strong>{Product.condition}</strong> 
+    </p>
+  </div>
+  </div>
+  </div>
+          <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
+          {buttonloading===Product._id ? (<div><Buttonloader/></div>) : ('Add to Wishlist')}
+           <FaHeart className='wishlist-react-icons' />
+          </NavLink>
+        </div>
+      </div>
+  
+      );
+    })
+  ) : (
+    <p>No trending products available.</p>
+  );
+  
+  return Productcard;
   };

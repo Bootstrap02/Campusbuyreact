@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {  useSelector } from 'react-redux';
 import { NavLink, Link, useNavigate, useParams } from 'react-router-dom';
-import images from '../Constants/images';
+import { Loginmodal } from '../Modals/Pages/Signin.js';
+import { Tokenerrormodal, Signedinmodal } from '../Modals/Forms.js';
 import axios from 'axios';
 import { Callbackmodals, Messagemodals, Trendingmessagemodals } from '../Components/Productmodals';
 import { ContactSeller, Messagesent, Messagenotsent } from '../Modals/Pages/Message.js';
@@ -9,13 +10,12 @@ import { Safetytips } from '../Modals/General/Safetytips.js';
 import { Addedtowishlist, Notaddedtowishlist } from '../Modals/Pages/Products.js'; 
 import { Callbacksent, Callbacknotsent } from '../Modals/Pages/Callback.js';
 import { Buttonloader } from '../Modals/Loaders.js';
-import { Mobileproductpage, Mobiletrendingproductpage } from '../Components/Mobileproductpage';
 import {Helmet} from 'react-helmet';
-import { Trendingproductscards, Productcard } from '../Components/Productcards';
+import { Trendingproductscards, Productcardreuseable, Mobileproductcardreuseable, Otherproductcard, Mobileotherproductcard } from '../Components/Productcards';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import { MdCancel } from 'react-icons/md';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
-import{ Sellerproducts, Otherproducts } from '../Components/Trendingproducts.js';
+import{ Trendingproducts, Sellerproducts } from '../Components/Trendingproducts.js';
 
 
 export const Trendingproductpage = () => {
@@ -32,6 +32,9 @@ export const Trendingproductpage = () => {
   const [messagenotsent, setMessagenotsent] = useState(false);
   const [callbacksent, setCallbacksent] = useState(false);
   const [callbacknotsent, setCallbacknotsent] = useState(false);
+  const [loginModal, setLoginModal] = useState(false);
+  const [loginSuccessModal, setLoginSuccessModal] = useState(false);
+  const [loginError, setLoginError] = useState(false);
   const modals = {
     position: 'fixed',
     top: '10%',
@@ -39,7 +42,28 @@ export const Trendingproductpage = () => {
     zIndex: '4000',
     width: '40%'
   }
+
+  const openLoginModal= ()=>{
+    setLoginModal(true)
+  };
+  const closeLoginModal= ()=>{
+    setLoginModal(false)
+  };
+  const openLoginError= ()=>{
+    setLoginError(true)
+  };
+  const closeLoginError= ()=>{
+    setLoginError(false)
+  };
+  const openLoginSuccessModal= ()=>{
+    setLoginSuccessModal(true)
+  };
+  const closeLoginSuccessModal= ()=>{
+    setLoginSuccessModal(false)
+  };
+
   const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
+  const GET_MYSTORE_API_KEY = 'https://campusbuy.onrender.com/getmystore';
 
   const openButtonloading = () => {
     setButtonloading(true);
@@ -121,7 +145,9 @@ export const Trendingproductpage = () => {
       const response = await axios.get(GET_PRODUCT_API_KEY);
       console.log(response.data);
          await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-        await localStorage.setItem('sellerproduct', JSON.stringify(response.data));   
+        await localStorage.setItem('sellerproduct', JSON.stringify(response.data)); 
+        const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${id}`);  
+        await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
        navigate(`/trendingproductpage/${id}/${title}`)
     }
     Reload()
@@ -323,8 +349,8 @@ export const Trendingproductpage = () => {
         </div>
         <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
            <div> More Products/services like this</div>
-        <div  className='m-2 border-2'>
-       <Otherproducts className='mb-4'/>
+        <div  className='m-2'>
+       <Trendingproducts className='mb-4'/>
 
       </div>
           </div>
@@ -418,14 +444,15 @@ export const Trendingproductpage = () => {
           </div>
           <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
            <div> More Products/services like this</div>
-        <div  className='m-2 border-2'>
-       <Otherproducts className='mb-4'/>
+        <div  className='m-2'>
+       <Trendingproducts className='mb-4'/>
 
       </div>
           </div>
+          
          </div>
       <div className='container'>
-        <div className='w-[100%] my-4 text-2xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
+        <div className='w-[100%] my-4 text-2xl text-[#FFD700] text-center max-lg:m-0 max-lg:text-xl '>
         <h2 className='my-2'>Other products you might like</h2>
         <div className=''><Trendingproductscards/></div>
       </div>     
@@ -469,6 +496,9 @@ export const Productpage = () => {
   const [messagenotsent, setMessagenotsent] = useState(false);
   const [callbacksent, setCallbacksent] = useState(false);
   const [callbacknotsent, setCallbacknotsent] = useState(false);
+  const [loginModal, setLoginModal] = useState(false);
+  const [loginSuccessModal, setLoginSuccessModal] = useState(false);
+  const [loginError, setLoginError] = useState(false);
   const [productState, setProductState] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
   
@@ -482,7 +512,28 @@ export const Productpage = () => {
     zIndex: '4000',
     width: '40%'
   }
+
+  const openLoginModal= ()=>{
+    setLoginModal(true)
+  };
+  const closeLoginModal= ()=>{
+    setLoginModal(false)
+  };
+  const openLoginError= ()=>{
+    setLoginError(true)
+  };
+  const closeLoginError= ()=>{
+    setLoginError(false)
+  };
+  const openLoginSuccessModal= ()=>{
+    setLoginSuccessModal(true)
+  };
+  const closeLoginSuccessModal= ()=>{
+    setLoginSuccessModal(false)
+  };
+
   const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
+  const GET_MYSTORE_API_KEY = 'https://campusbuy.onrender.com/getmystore';
 
   const openButtonloading = () => {
     setButtonloading(true);
@@ -563,6 +614,8 @@ export const Productpage = () => {
         setSelectedImage(productData.images ? productData.images[0] : null);
         localStorage.setItem('mainproduct', JSON.stringify(productData));
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
+        const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${id}`);  
+        await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
         navigate(`/productpage/${id}/${title}`);
       } catch (error) {
         console.error('Error fetching product data:', error);
@@ -739,11 +792,14 @@ export const Productpage = () => {
         </div>
         <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
            <div> More Products/services like this</div>
-        <div  className='m-2 border-2'>
-       <Otherproducts className='mb-4'/>
+        <div  className='m-2 '>
+       <Productcardreuseable openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} className='mb-4'/>
 
       </div>
           </div>
+          {loginModal &&  <div className='w-[25%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+  {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
       </div>
       <div className="hidden max-lg:block text-[8px]">
         <div className='flex gap 2 justify-center items-start'>
@@ -832,16 +888,20 @@ export const Productpage = () => {
           </div>
           <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
            <div> More Products/services like this</div>
-        <div  className='m-2 border-2'>
-       <Otherproducts className='mb-4'/>
+        <div  className='m-2'>
+       <Mobileproductcardreuseable openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} className='mb-4'/>
 
       </div>
+      {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+  {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
           </div>
          </div>
       <div className='container'>
-        <div className='w-[100%] my-4 text-2xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
+        <div className='w-[100%] my-4 text-2xl text-[#FFD700] text-center max-lg:m-0 max-lg:text-xl '>
         <h2 className='my-2'>Other products you might like</h2>
-        <div className='flex-wrap flex justify-center'><Productcard/></div>
+        <div className='max-lg:hidden flex-wrap flex justify-center '><Otherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
+        <div className='hidden max-lg:flex flex-wrap  justify-center'><Mobileotherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
       </div>     
       </div>
       {wishlist && <div style={modals}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
@@ -859,6 +919,9 @@ export const Productpage = () => {
   <ContactSeller closeSeller={closeSeller} openMessage={openMessage} 
   openCallback={openCallback}   
   />
+  {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+  {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
   </div>}
   {messagesent && <div style={modals}><Messagesent closeMessagesent={closeMessagesent}/></div>}
   {messagenotsent && <div style={modals}><Messagenotsent closeMessagenotsent={closeMessagenotsent}/></div>}
