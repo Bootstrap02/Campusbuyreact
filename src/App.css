@@ -540,6 +540,12 @@ padding: 5px;
   color: #007bff;
   text-decoration: underline;
 }
+.mobile-file-label {
+  display: inline-block;
+  cursor: pointer;
+  color: #00ff0d;
+  text-decoration: underline;
+}
 
 .contact-button{
   border: 1px solid #FFD700

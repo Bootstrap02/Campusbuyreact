@@ -19,6 +19,7 @@ import { MdModeEdit } from "react-icons/md";
 import { Mediumloader } from '../../Modals/Loaders';
 import { Sessiontimeout } from '../../Modals/General/Failed'
 import { Accountdeleted, Accountdeleteverifcation, Accountnotdeleted } from '../../Modals/Pages/Account';
+import { Buttoncopy } from '../../Modals/Loaders';
 
 
 
@@ -30,9 +31,48 @@ const Mainpage = () => {
   const [accountDelete, setAccountDelete] = useState(false);
   const [accountDeleted, setAccountDeleted] = useState(false);
   const [accountNotDeleted, setAccountNotDeleted] = useState(false);
-  const storedUserData = JSON.parse(localStorage.getItem('userData'));  
+  const [link, setLink] = useState('');
+const [showModal, setShowModal] = useState(false);
+const [storeLink, setStoreLink] = useState('');
+  const [showStoreModal, setShowStoreModal] = useState(false);
   
   const updateProduct = useSelector(state => state.editProduct.editProduct);
+   const storedUserData = JSON.parse(localStorage.getItem('userData'));  
+
+  useEffect(() => {
+    const Setlinks= async()=>{
+      const storedUserData = await JSON.parse(localStorage.getItem('userData'));  
+      if (storedUserData) {
+        
+       await setLink(`https://campusify.net/signuplink/${storedUserData.id? storedUserData.id : storedUserData._id}`);
+       await setStoreLink(`https://campusify.net/store/${storedUserData.id? storedUserData.id : storedUserData._id}`);
+      }
+    }
+    Setlinks()
+   
+  }, [storedUserData?.id]);
+
+  const AccountreferralLink = () => {
+    navigator.clipboard.writeText(link).then(() => {
+      setShowModal(true);
+      setTimeout(() => {
+        setShowModal(false);
+      }, 2000); // Hide modal after 2 seconds
+    }).catch((err) => {
+      console.error('Failed to copy: ', err);
+    });
+  };
+
+  const handleStoreLink = () => {
+    navigator.clipboard.writeText(storeLink).then(() => {
+      setShowStoreModal(true);
+      setTimeout(() => {
+        setShowStoreModal(false);
+      }, 2000); // Hide modal after 4 seconds
+    }).catch((err) => {
+      console.error('Failed to copy: ', err);
+    });
+  };
 
   const openModal = () => {
     if (updateProduct === 'Editproduct') {
@@ -79,6 +119,11 @@ const avatar= {
   borderRadius: '50%',
   border: "5px solid #5D1523",
   width: "25%",
+}
+const mobileAvatar= {
+  borderRadius: '50%',
+  border: "5px solid #FFD700",
+  width: "60%",
 }
 const activepage = {
   font: '16px',
@@ -153,9 +198,9 @@ const loadPage = async (API, store) => {
             const formData = new FormData();
             formData.append('images', file);
         
-            const response = await axiosInstance.put(`${UPDATE_AVATAR_API_KEY}/${storedUserData.id}`,  formData)
+            const response = await axiosInstance.put(`${UPDATE_AVATAR_API_KEY}/${storedUserData.id? storedUserData.id : storedUserData._id}`,  formData)
             localStorage.setItem('userData', JSON.stringify(response.data));
-            navigate(`/mainpage/${storedUserData.id}`)
+            navigate(`/mainpage/${storedUserData.id? storedUserData.id : storedUserData._id}`)
         
             // Log the parsed user data    
       
@@ -206,7 +251,7 @@ const loadPage = async (API, store) => {
 
     if (storedUserData && storedUserData.id) {
       // Use the stored user data id as a parameter for the route
-      navigate(`/mainpage/${storedUserData.id}`);
+      navigate(`/mainpage/${storedUserData.id? storedUserData.id : storedUserData._id}`);
     }
   }, [navigate]);
   
@@ -231,7 +276,7 @@ const loadPage = async (API, store) => {
     try {
       closeAccountDelete();
         openLoading();
-        const response = await axiosInstance.delete(`${DELETE_USER_API_KEY}/${storedUserData.id}`)
+        const response = await axiosInstance.delete(`${DELETE_USER_API_KEY}/${storedUserData.id? storedUserData.id : storedUserData._id}`)
         setTimeout(() => {
           closeLoading();
           openAccountDeleted();
@@ -307,8 +352,8 @@ let tipComponent = null;
 
   if(storedUserData){
   return (
-    <div className='w-[100%]'>
-      <div className='max-lg:hidden mb-[8rem]'><BlackSecondheader /></div>
+    <div className='w-[100%] max-lg:bg-black'>
+      <div className='max-lg:mb-[4rem] mb-[8rem]'><BlackSecondheader /></div>
       <div className='container'>
         <div className='row max-lg:hidden '>
         <div className='w-[20%] flex justify-center items-center  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
@@ -441,57 +486,91 @@ let tipComponent = null;
         </div>
         
       </div>
-      <div className='w-[100%] hidden max-lg:block my-4'>
-        <div className='row '>
-        <div style={{zIndex:"4000"}} className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className=' hidden max-lg:block p-2 container text-white'>
+        <div className=''>
+        <div style={{zIndex:"4000"}} className='w-[25%]  max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-          <div className='w-[20%]  flex flex-col gap-2 justify-start items-center text-sm '>
-            <NavLink
-              className=' border border-gray-400 text-center p-2 '
-              onClick={() => handleNavLinkClick('Account')}
-              activeclassname='active-link'
-            >
-              Account
-            </NavLink>
-            <NavLink
-              className=' border border-gray-400 text-center p-2  '
-              onClick={() => handleNavLinkClick('Wishlist')}
-              activeclassname='active-link'
-            >
-              Wishlist
-            </NavLink>
-            <NavLink
-              className=' border border-gray-400 text-center p-2  '
-              onClick={() => handleNavLinkClick('Notifications')}
-              activeclassname='active-link'
-            >
-              Notifications
-            </NavLink>
-            <NavLink
-              className=' border border-gray-400 text-center p-2  '
-              onClick={() => handleNavLinkClick('Messages')}
-              activeclassname='active-link'
-            >
-              Messages
-            </NavLink>
-            <NavLink
-              className=' border border-gray-400 text-center p-2  '
-              onClick={() => handleNavLinkClick('Yourproducts')}
-              activeclassname='active-link'
-            >
-              My Products
-            </NavLink>
-            <NavLink
-              className=' border border-gray-400 text-center p-2  '
-              onClick={() => handleNavLinkClick('Callbacks')}
-              activeclassname='active-link'
-            >
-              Callbacks
-            </NavLink>
-          </div>
-          <div className='w-[80%] shadow-md border border-gray-400'>{renderComponent()}</div>
+<div className='flex justify-between items-center my-4 '>
+<div className="w-[30%] flex justify-center items-center relative">
+  {storedUserData && storedUserData.image && storedUserData.image[0] ? (
+    <div className='flex flex-col gap-1 justify-center items-center'>
+      <img src={storedUserData.image[0]} alt="Avatar" style={mobileAvatar} />
+      <div className='flex flex-col gap-1 justify-center px-4 items-center m-2'>
+        <div className='flex flex-col gap-1 '>
+          <strong className='text-[8px]'>{storedUserData.firstname}  {storedUserData.lastname}</strong>
+          <strong className='text-[7px]'>{storedUserData.email}</strong>
         </div>
+        <input
+          id="file-input"
+          type="file"
+          name="image"
+          accept="image/*"
+          onChange={handleAvatarChange}
+          className="hidden-input"
+        />
+        <label htmlFor="file-input" className="mobile-file-label text-[8px]">Change Image</label>
+      </div>
+    </div>
+  ) : (
+    <div className='flex flex-col gap-1 items-center justify-center'>
+      <MdAccountCircle className="w-[100%] text-[3rem] text-[#FEBD69]" />
+      <div className='flex flex-col gap-1 justify-center px-1 items-center m-2'>
+        <div className='flex flex-col gap-1 '>
+          <strong className='text-[8px]'>{storedUserData.firstname}  {storedUserData.lastname}</strong>
+          <strong className='text-[7px]'>{storedUserData.email}</strong>
+        </div>
+        <input
+          id="file-input"
+          type="file"
+          name="image"
+          accept="image/*"
+          onChange={handleAvatarChange}
+          className="hidden-input"
+        />
+        <label htmlFor="file-input" className="mobile-file-label text-[8px]">Change Image</label>
+      </div>
+    </div>
+  )}
+</div>
+<div className='flex gap-1 text-[10px]'>
+<button onClick={AccountreferralLink}  className="p-2 bg-[#0d6efd] rounded-md ">{showModal ? (<div><Buttoncopy /></div>) : ('Referral Link')}</button>
+<button onClick={handleStoreLink}  className="p-2 bg-[#0d6efd] rounded-md ">{showStoreModal ? (<div><Buttoncopy /></div>) : ('Store Link')}</button>
+<button className='bg-[#c61a09] text-white border border-[#FDD700] rounded-md'
+        onClick={openAccountDelete} activeClassName='active-link'>Delete Account</button>   
+        <button className='bg-[#FF6701] text-white border rounded-md'
+        onClick={Signout} activeClassName='active-link'>Signout</button>   
+</div>
+        </div>
+
+        <div className='flex my-2 justify-between items-center text-white text-bold text-[10px] '>
+        <NavLink   style={{borderBottom: activeComponent === 'Account' ? '2px solid #40EF14' : 'none'}} 
+        onClick={() => handleNavLinkClick('Account')}activeClassName='active-link'>Account</NavLink>
+
+  <NavLink style= {{borderBottom: activeComponent === 'Wishlist'? '2px solid #40EF14' : 'none'}}
+  onClick={() => handleNavLinkClick('Wishlist' )}activeClassName='active-link'>Wishlist</NavLink>
+
+  <NavLink style= {{borderBottom: activeComponent === 'Notifications'? '2px solid #40EF14' : 'none'}}
+  onClick={() => handleNavLinkClick('Notifications' )}activeClassName='active-link'>Notifications</NavLink>
+            
+            <NavLink style= {{borderBottom: activeComponent === 'Messages'? '2px solid #40EF14' : 'none'}}
+  onClick={() => handleNavLinkClick('Messages')}activeClassName='active-link'>Messages</NavLink>
+  
+  <NavLink style= {{borderBottom: activeComponent === 'Yourproducts'? '2px solid #40EF14' : 'none'}}
+  onClick={() => handleNavLinkClick('Yourproducts')}activeClassName='active-link'>My Products</NavLink>
+  <NavLink style= {{borderBottom: activeComponent === 'Mystore'? '2px solid #40EF14' : 'none'}}
+  onClick={() => handleNavLinkClick('Mystore')}activeClassName='active-link'>My Store</NavLink>
+  <NavLink style= {{borderBottom: activeComponent === 'Callbacks'? '2px solid #40EF14' : 'none'}}
+  onClick={() => handleNavLinkClick('Callbacks')}activeClassName='active-link'>Callbacks</NavLink>
+        </div>
+          <div className='w-[100%] shadow-md border border-gray-400'>{renderComponent()}</div>
+        </div>
+        {modal && <Editproduct  />}
+          {loading && <div style={modals}><Mediumloader /></div>}
+          {signin && <Sessiontimeout />}
+          {accountDelete && <div style={modals}><Accountdeleteverifcation deleteAccount={deleteAccount} closeAccountDelete={closeAccountDelete}/></div>}
+          {accountDeleted && <div style={modals}><Accountdeleted closeAccountDeleted={closeAccountDeleted}/></div>}
+          {accountNotDeleted && <div style={modals}><Accountnotdeleted closeAccountNotDeleted={closeAccountNotDeleted}/></div>}
       </div>
       <div>
           {modal && <Editproduct  />}
@@ -509,3 +588,4 @@ let tipComponent = null;
 };
 
 export default Mainpage;
+

@@ -30,7 +30,7 @@ const [showModal, setShowModal] = useState(false);
 
 
   useEffect(() => {
-    setLink(`https://campusify.net/signuplink/${storedUserData.id}`);
+    setLink(`https://campusify.net/signuplink/${storedUserData.id? storedUserData.id : storedUserData._id}`);
   }, [storedUserData._id]);
 
   const AccountreferralLink = () => {
@@ -436,7 +436,148 @@ const avatar= {
 
 <div className='flex justify-center'><button onClick={openSaveVerification} className='p-2 m-2 btn-success border rounded-md  max-lg:m-0 max-lg:p-0'>Save Changes</button></div>
       </div>
-<div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
+{signin && <div className='  border p-4'><Tokenerrormodal/></div>}
+{loading && <div style={modal}><Mediumloader /></div>}
+{signinAgain && <div style={modal}><Updateaccountsuccessful closeSigninAgain={closeSigninAgain}/></div>}
+{saveVerification && <div style={modal}><Accountupdateverifcation closeSaveVerification={closeSaveVerification} updateUser={updateUser}/></div>}
+      </div>
+      <div className='hidden max-lg:block text-white '>
+    <div className='flex flex-col gap-2 '>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Firstname</label>
+      <input onChange={handleChange} type='text' placeholder='Firstname' value={formData.firstname} name='firstname' className='p-2 m-2  border border-gray-400 bg-[#FEBD69] text-black rounded-lg'/>
+      </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Lastname</label>
+      <input onChange={handleChange} type='text' placeholder='Lastname' value={formData.lastname} name='lastname' className='p-2 m-2  border border-gray-400 bg-[#FEBD69] text-black rounded-lg'/>
+      </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+  <label>Email Address</label>
+  <input
+    type='text'
+    placeholder='Email Address'
+    value={formData.email}
+    name='email'
+    className='p-2 m-2 border border-gray-400 bg-[#FEBD69] text-black rounded-lg'
+    onChange={(e) => {
+      const value = e.target.value;
+      const { name } = e.target;
+      setFormData({ ...formData, [name]: value });
+
+      if (!value.includes('@')) {
+        handleEmailValidation();
+      } else {
+        closeEmailValidation();
+      }
+    }}
+  />   
+  {emailValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Invalid email address!</strong>}
+</div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Phone Number 1</label>
+      <input
+   type='text'
+  placeholder='Phone Number'
+  value={formData.mobile}
+  name='mobile'
+  className='p-2 m-2 border border-gray-400 bg-[#FEBD69] text-black rounded-lg'
+  pattern="\d{11}" // Ensures only digits are allowed and exactly 11 digits
+  minLength={11}   // Minimum length of 11 digits
+  maxLength={11}   // Maximum length of 11 digits
+  onChange={(e) => {
+    const value = e.target.value;
+    const { name } = e.target;
+  setFormData({ ...formData, [name]: value });
+    if (!/^\d*$/.test(value)) {
+      // Update state or perform other actions with the valid input
+      handleMobileValidation()
+    } else if (value.length < 11){
+      handleMobileValidation()
+    }else{
+      closeMobileValidation()
+    }
+  }}
+/>       
+{mobileValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Phone Number must be 11 digits </strong>}
+   </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Phone Number 2</label>
+<input
+   type='text'
+  placeholder='Second Phone Number'
+  value={formData.mobile2}
+  name='mobile2'
+  className='p-2 m-2 border border-gray-400 bg-[#FEBD69] text-black rounded-lg'
+  pattern="\d{11}" // Ensures only digits are allowed and exactly 11 digits
+  minLength={11}   // Minimum length of 11 digits
+  maxLength={11}   // Maximum length of 11 digits
+  onChange={(e) => {
+    const value = e.target.value;
+    const { name } = e.target;
+  setFormData({ ...formData, [name]: value });
+    if (!/^\d*$/.test(value)) {
+      // Update state or perform other actions with the valid input
+      handleMobileValidation()
+    } else if (value.length < 11){
+      handleMobileValidation()
+    }else{
+      closeMobileValidation()
+    }
+  }}
+/>   
+{mobileValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Phone Number must be 11 digits </strong>}
+   </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Password</label>
+      <input
+   type='text'
+  placeholder='Password'
+  value={formData.password}
+  name='password'
+  className='p-2 m-2 border border-gray-400 bg-[#FEBD69] text-black rounded-lg'
+  minLength={8}   // Minimum length of 11 digits
+  onChange={(e) => {
+    const value = e.target.value;
+    const { name } = e.target;
+  setFormData({ ...formData, [name]: value });
+    if (value.length < 8) {
+      // Update state or perform other actions with the valid input
+      handlePasswordValidation()
+    } else{
+      closePasswordValidation()
+    }
+  }}
+/>   
+{passwordValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Password must be more than 8 digits</strong>}
+       </div>
+      <div className='flex justify-between'>
+      <div className="w-[100%]">
+      <Select           
+      name='university' 
+      className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 bg-[#FEBD69] text-black"
+      value={formData.university}
+      onChange={handleSelectChange}
+        options={schools}
+        placeholder="Search for your School..."
+        isClearable
+      />
+</div>
+<div className="input-group mb-3">
+        <Select
+        name='sex' 
+        value={formData.sex}
+          className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 bg-[#FEBD69] text-black"
+          onChange={handleSelectChange}
+          options={sexOptions}
+          placeholder='Select Gender'
+          isClearable
+        />
+      </div>
+</div>
+
+<div className='flex justify-center'><button onClick={openSaveVerification} className='p-2 m-2 btn-success border rounded-md  max-lg:m-0 max-lg:p-0'>Save Changes</button></div>
+      </div>
+{signin && <div className='  border p-4'><Tokenerrormodal/></div>}
 {loading && <div style={modal}><Mediumloader /></div>}
 {signinAgain && <div style={modal}><Updateaccountsuccessful closeSigninAgain={closeSigninAgain}/></div>}
 {saveVerification && <div style={modal}><Accountupdateverifcation closeSaveVerification={closeSaveVerification} updateUser={updateUser}/></div>}
