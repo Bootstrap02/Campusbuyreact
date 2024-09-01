@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import axios from "axios";
 import { useDispatch } from 'react-redux';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
-import {BsSearch} from 'react-icons/bs';
 import { MdLocalShipping } from "react-icons/md";
 import { MdPayments } from "react-icons/md";
 import { TbPremiumRights } from "react-icons/tb";
@@ -17,6 +16,7 @@ import Loading from 'react-loading';
 import { universities } from '../Constants/Universities';
 import { Tokenerrormodal } from '../Modals/Forms';
 import { Noticemodal } from './Productmodals';
+import { IoIosAdd } from "react-icons/io";
 
 
 
@@ -27,7 +27,6 @@ const Header = () => {
 const [prevScrollPos, setPrevScrollPos] = useState(0);
 const [signin, setSignin] = useState(false);
 const [loading, setLoading] = useState(false);
-const [searchValue, setSearchValue] = useState('');
 const navigate = useNavigate();
 const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
@@ -57,16 +56,6 @@ let university = JSON.parse(localStorage.getItem("universities"));
       };
       localStorage.setItem("universities", JSON.stringify(university));
   }
-  
-  console.log(university);
-
-
-  
-
-  const handleSearchChange = (e) => {
-    setSearchValue(e.target.value);
-  };
-
 
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
@@ -118,32 +107,18 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
   }, [prevScrollPos]);
 
 
-  const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
-  const moveForward = async (e) => {
-    e.preventDefault();
-    const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    try {
-      if(!searchValue){
-        navigate("#")
-      }else{
-        openLoading()
-        const response = await axios.get(SEARCH_API_KEY);
-        if(response.data){
-          closeLoading()
-        }
-        await sendSearchKeyword(searchValue);
-        console.log(SEARCH_API_KEY)
-        console.log(response.data);
-        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-        navigate(`/search/${university.value}/${searchValue}`)
-      };
-      
-    } catch (error) {
-      closeLoading()
-      console.error('Error moving forward:', error);
-      alert("No product found!")
+  const postProduct =async ()=> {
+    if(accessedToken){
+      navigate('/createproductpage')
+    }else{
+      await openSignin();
+      setTimeout(() => {
+      navigate('/signin')
+      closeSignin();
+      }, 3000);
     }
-  };
+
+  }
 
   
  
@@ -181,12 +156,11 @@ const loggedinOrOut = async (API, store) => {
   try {
     if (accessedToken) {
       const response = await axiosInstance.get(API);
-      console.log(response.data);
       await localStorage.setItem(store, JSON.stringify(response.data));
       
       // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id) {
-        navigate(`/mainpage/${accessedToken.id}`);
+      if (accessedToken.id ? accessedToken.id : accessedToken._id) {
+        navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
       } else {
         console.error('Error navigating to Your Account: Invalid accessedToken');
       }
@@ -211,47 +185,14 @@ const loggedinOrOut = async (API, store) => {
   }
 };
 
-const myStoreFunction = async (API, store) => {
-  try {
-    if (accessedToken) {
-      const response = await axiosInstance.get(API);
-      console.log(response.data);
-      await localStorage.setItem(store, JSON.stringify(response.data));
-      
-      // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id) {
-        navigate(`/mystore/${accessedToken.id}`);
-      } else {
-        console.error('Error navigating to Your Account: Invalid accessedToken');
-      }
-    } else {
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }
-  } catch (error) {
-    console.error('Error navigating to Your Account:', error);
-    if (error.response && error.response.status === 403) {
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }{
-      alert('Connection error. Please refresh your network')
-    }
-  }
-};
 
 
 const accountNavigate = async () => {
   try {
     if (accessedToken) {
       // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id) {
-        navigate(`/mainpage/${accessedToken.id}`);
+      if (accessedToken.id ? accessedToken.id : accessedToken._id) {
+        navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
       } else {
         console.error('Error navigating to Your Account: Invalid accessedToken');
       }
@@ -271,6 +212,13 @@ useEffect(() => {
     trendingProducts();
   }
 }, [selectedOption]);
+useEffect(() => {
+  const Getsearchinputs= async()=> {
+    const response = await axios.get("https://campusbuy.onrender.com/getsearchinputs");
+      localStorage.setItem('searchinputs', JSON.stringify(response.data));
+  }
+  Getsearchinputs();
+}, []);
 
 const trendingProducts = async () => {
   try {
@@ -301,48 +249,51 @@ const changeSchool = (selectedOption) => {
   }
 };
 
-
+const customStyles = {
+  placeholder: (provided) => ({
+    ...provided,
+    color: '#FEBD69',
+    fontWeight: 'bold',
+  }),
+  control: (provided) => ({
+    ...provided,
+    borderColor: 'black',
+    borderWidth: 2,
+    borderRadius: '0.375rem', // rounded-md equivalent
+  }),
+};
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendMessages = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  const sendMystore = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
-  const postProduct =async ()=> {
-    if(accessedToken){
-      navigate('/createproductpage')
-    }else{
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }
-
-  }
+  
   
   return (
     <>
-    <header className='w-[100%] header-top-strip py-3 max-lg:hidden'>
+    <header className='w-[100%] header-top-strip  max-lg:hidden'>
       <div className='container-xxl'>
-        <div className='row'>
-          <div className='col-3 text-center'>
-            <NavLink to= "" className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'>
-            <MdLocalShipping className='header-react-icons'/><span  className=' text-white'>  Logistics</span></NavLink>
-            <p className='text-secondary mb-0'>Let's bring your order to your doorpost</p>
+        <div className='flex justify-between items-center py-2'>
+          <div className='flex text-[10px] text-[#FEBD69] text-bold gap-[2rem] mx-[1.5rem] items-center '>
+            <button onClick={postProduct} className ='flex gap-1 justify-center items-center bg-black p-1.5 rounded-md sell-something-button'>
+            <span>Sell on Campus</span> <IoIosAdd className='header-react-icons-add' /></button>
+            <div className=' text-center'>
+            <NavLink to= "">
+            <span>Logistics</span></NavLink>
           </div>
-          <div className='col-3 text-center'>
-            <NavLink to='/' className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'>
-            <MdPayments className='header-react-icons'/>  <span  className=' text-white'>  Excro Payment</span></NavLink>
-            <p className='text-secondary mb-0'>Pay for your order with ease</p>
+          <div className=' text-center'>
+            <NavLink to='/'>
+              <span>  Excro Payment</span></NavLink>
           </div>
-          <div className='col-3 text-center'>
-            <NavLink to='/' className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'>
-            <TbPremiumRights className='header-react-icons' />  <span  className=' text-white'>  Premium Services</span></NavLink>
-            <p className='text-secondary mb-0'>Show your Products to more Customers</p>
+          <div className=' text-center'>
+            <NavLink to='/'>
+             <span>  Premium Services</span></NavLink>
           </div>
-          <div className='col-md-3 search-for-schools'>
+          </div>
+          <div className='col-md-3 search-for-schools '>
           <div className="search-container flex w-[100%]">
           <Select
   className='w-[100%] rounded-md border-2 border-black'
@@ -353,60 +304,63 @@ const changeSchool = (selectedOption) => {
     label: university.title,
   }))}
   placeholder={selectedOption? selectedOption : university.value}
-    isClearable
+    isClearable 
+    styles={customStyles}
 />
 
 </div>
-      <p className='text-white text-center mb-0'>Search for new School</p>
           </div>
         </div>
       </div>
     </header>
-    <header className={`header-upper w-[100%] pt-6 pb-3 max-lg:hidden ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
-    <div className='container-xxl'>
-      <div className='row justify-between'>
-        <div className='col-2'>
-          <Link to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></Link>
+    <header className={`header-upper w-[100%] pt-2 pb-1 text-[12px] max-lg:hidden ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
+      <div className='flex justify-between items-center px-4'>
+        <div>
+          <Link to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={40} alt='logo'/></Link>
         </div>
-        <div className='col-4'>
-        <form onSubmit={moveForward} className='input-group mb-3'>
-          <input
-            type='text'
-            className='form-control py-2'
-            placeholder='Search for Product here...'
-            aria-label='Search for Product here...'
-            aria-describedby='basic-addon2'
-            value={searchValue}
-            onChange={handleSearchChange}
-          />
-          <button type="submit" className='input-group-text p-3' id='basic-addon2' disabled={!searchValue}>
-            <BsSearch className='fs-6' />
-          </button>
-        </form>
-</div>
-
-        <div className='col-6'>
-          <div className='row '>
-
-          <div className='col-3 dropdown '>
-          <button
-    className='btn btn-secondary dropdown-toggle p-1 relative'
-    type='button'
-    id='dropdownMenuButton1'
-    data-bs-toggle='dropdown'
-    aria-expanded='false'
-  >
-    <div className='flex gap-2 justify-center items-center'>
-      <RiAccountPinBoxFill className='header-react-icons' />
-      <span className='text-white'> Account</span>
+        <div className='flex justify-center gap-[1.5rem]'>
+      <div>
+        <NavLink to='/'><span  className=' text-white'>Home</span></NavLink>
+      </div>
+      <div>
+        <NavLink to='/about'><span  className=' text-white'>About us</span></NavLink>
+      </div>
+      <div>
+        <NavLink to='/contact'><span  className=' text-white'>Contact</span></NavLink>
+      </div>
+      <div>
+        <NavLink to='/faqs'><span  className=' text-white'>FAQs</span></NavLink>
+      </div>
     </div>
-    {Messagenotice ? <div style={{ position: 'absolute', top: '50%', right: '5%' }}>
+   <div className='flex justify-center items-center gap-[1.5rem]'>
+   <div className='col-3'>
+       <a
+           className=' flex justify-center items-center'
+            onClick={() =>{ loggedinOrOut(GET_NOTIFICATIONS_API_KEY, "notificationscard")
+             sendNotifications('Notifications')
+            }}
+            >
+           <IoMdNotifications className='header-react-icons' />
+         </a>
+       </div>
+       <div className= 'dropdown mt-[-0.38rem]'>
+        <button
+          className=' btn btn-secondary dropdown-toggle  dropdown-toggle-no-caret border-none'
+          type='button'
+          id='dropdownMenuButton1'
+          data-bs-toggle='dropdown'
+          aria-expanded='false'
+        >
+          <div className='flex  flex-col gap-1 justify-center items-center'>
+            <RiAccountPinBoxFill className='mobile-header-react-icons' />
+          </div>
+          {Messagenotice ? <div style={{ position: 'absolute', bottom: '50%', right: '5%' }}>
       <Noticemodal/></div> : null}
-  </button>
-  <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1 relative'>
+        </button>
+        <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
           <li>
             <a
-              className='dropdown-item'
+              className='dropdown-item text-[12px]'
               
               onClick={() => {
                 accountNavigate();
@@ -417,115 +371,76 @@ const changeSchool = (selectedOption) => {
               Account
             </a>
           </li>
-          <li className='relative'>
+          <li>
             <a
-              className='dropdown-item'
+              className='dropdown-item text-[12px]'
               
               onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, "conversationscard") 
-                sendMessages('Messages')}}
+              sendMessages('Messages')}}
             >
               Messages
             </a>
-            {Messagenotice ? <div style={{ position: 'absolute', top: '25%', right: '5%' }}>
+            {Messagenotice ? <div style={{ position: 'absolute', top: '20%', right: '15%' }}>
       <Noticemodal/></div> : null}
           </li>
           <li>
             <a
-              className='dropdown-item'
+              className='dropdown-item text-[12px]'
               
               onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
-                sendYourproducts('Yourproducts')}}
+              sendYourproducts('Yourproducts')}}
             >
-              Your Products
+              My Products
             </a>
           </li>
           <li>
             <a
-              className='dropdown-item'
+              className='dropdown-item text-[12px]'
               
               onClick={() => {  loggedinOrOut(GET_CALLBACK_API_KEY, "callbackcard") 
-                sendCallbacks('Callbacks')}}
+              sendCallbacks('Callbacks')}}
             >
               Callbacks
             </a>
           </li>
           <li>
-            <a onClick={loginOrOut} className='dropdown-item'>
-             {accessedToken ? 'Sign Out' : 'Sign Up/Sign In'}
+            <a
+              className='dropdown-item text-[12px]'
+              
+              onClick={() => {  loggedinOrOut(GET_WISHLIST_API_KEY, "wishlistcard") 
+            sendWishlist('Wishlist')}}
+            >
+            Wishlist
             </a>
           </li>
           
           <li>
             <a
-              className='dropdown-item'
+              className='dropdown-item text-[12px]'
               
-              onClick={() => { myStoreFunction(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
-                sendYourproducts('Yourproducts')}}
+              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+                sendMystore   ('Mystore')}}
             >
               My Store
             </a>
           </li>
-
+          
         </ul>
       </div>
-      <div className='col-3'>
-        <a
-          
-          className='bg-secondary p-1 flex gap-2 justify-center items-center mx-4'
-          onClick={() => {  loggedinOrOut(GET_WISHLIST_API_KEY, "wishlistcard") 
-            sendWishlist('Wishlist')}}
-        >
-          <FaHeart className='header-react-icons' />
-          <span className=' text-white'> Wishlist</span>
-        </a>
-      </div>
-      <div className='col-3'>
-        <a
-          
-          className='bg-secondary p-1 flex gap-2 justify-center items-center'
-           onClick={() =>{ loggedinOrOut(GET_NOTIFICATIONS_API_KEY, "notificationscard")
-            sendNotifications('Notifications')
-           }}
-         
-        >
-          <IoMdNotifications className='header-react-icons' />
-          <span className=' text-white'> Notification</span>
-        </a>
-      </div>
-      <div className='col-3'>
-        <a>
-          <button className='p-2 sell-product-btn btn-warning text-black' onClick={postProduct}>Sell Something</button>
-        </a>
-      </div>
             
-      
-          </div>
-        </div>
+      <div>
+      <a onClick={loginOrOut} className='dropdown-item py-2 p-3 rounded-[40px] bg-[#FEBD69] text-bold '>
+             {accessedToken ? 'Sign Out' : 'Sign In'}
+         </a>
+       </div>
       </div>
-    </div>
-    </header>
-    <header className={`header-bottom py-3 w-[100%] mb-[6rem] max-lg:hidden ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
-   <div className='container-xxl'>
-    <div className='row justify-content-center'>
-      <div className='col-2'>
-        <NavLink to='/home'><span  className=' text-white'>Home</span></NavLink>
       </div>
-      <div className='col-2'>
-        <NavLink to='/about'><span  className=' text-white'>About us</span></NavLink>
-      </div>
-      <div className='col-2'>
-        <NavLink to='/contact'><span  className=' text-white'>Contact</span></NavLink>
-      </div>
-      <div className='col-2'>
-        <NavLink to='/faqs'><span  className=' text-white'>FAQs</span></NavLink>
-      </div>
-    </div>
-   </div>
-   </header> 
-   <header className='header-mobile w-[100%] hidden max-lg:block'>
+      </header>
+    
+   <header className='header-mobile  hidden max-lg:block'>
     <Navbar/>
     </header>  
-    <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
+    {signin && <div className='  border p-4'><Tokenerrormodal/></div>}
     <div  style={{position: "fixed", top: "50%", left:"50%"}}>
  {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={40} width={40} />
     <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
@@ -537,3 +452,10 @@ const changeSchool = (selectedOption) => {
 }
 
 export default Header
+
+
+
+ 
+
+        
+

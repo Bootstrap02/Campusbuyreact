@@ -5,7 +5,7 @@ const Customersupport = () => {
     <div className='container'>
         <div className='text-xl'><strong>Email</strong></div>
         <div className='mt-4'>
-        For non-urgent matters, we recommend reaching out via email to support@campusbuy.com.
+        For non-urgent matters, we recommend reaching out via email to campusify2@gmail.com.
 
 To enhance the efficiency of your email and expedite assistance based on the nature of your issue, please consider the following guidelines:
 
@@ -29,7 +29,7 @@ For urgent matters or immediate assistance, you can contact us via phone at the 
 
 +23481649100957
 +2347042380116
-Your cooperation in providing detailed information will enable us to address your concerns more effectively. Thank you for choosing Campus Buy.
+Your cooperation in providing detailed information will enable us to address your concerns more effectively. Thank you for choosing Campusify.
         </div>
     </div>
   )

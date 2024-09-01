@@ -1,31 +1,89 @@
 import React, { useState, useEffect } from 'react';
-import { universities, states } from '../../Constants/Universities'; 
+import { schools,  } from '../../Constants/Universities'; 
 import { useNavigate, useParams } from 'react-router-dom'; 
 import Select from 'react-select';
 import { ColorRing  } from 'react-loader-spinner'
 import axios from 'axios';
 import { Tokenerrormodal } from '../../Modals/Forms';
 import { MdAccountCircle } from "react-icons/md";
-import { MdModeEdit } from "react-icons/md";
+import { Mediumloader } from '../../Modals/Loaders';
+import { Buttoncopy } from '../../Modals/Loaders';
+import { Updateaccountsuccessful } from '../../Modals/Pages/Signin';
+import { Accountupdateverifcation } from '../../Modals/Pages/Account';
 
 
-
-const Account = () => {
+const Account = ({setActiveComponent}) => {
 const navigate = useNavigate();
 
 const [signin, setSignin] = useState(false);
+const [signinAgain, setSigninAgain] = useState(false);
 const [loading, setLoading] = useState(false);
+const [buttonLoading, setButtonLoading]= useState(false);
+const [mobileValidation, setMobileValidation] = useState(false);
+const [emailValidation, setEmailValidation] = useState(false);
+const [passwordValidation, setPasswordValidation] = useState(false);
+const [saveVerification, setSaveVerification] = useState(false);
 const [selectedOption, setSelectedOption] = useState(null);
-const storedUserData = JSON.parse(localStorage.getItem('userData'));  
-const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));  
+const storedUserData = JSON.parse(localStorage.getItem('userData')); 
+const [link, setLink] = useState('');
+const [showModal, setShowModal] = useState(false);
 
 
+  useEffect(() => {
+    setLink(`https://campusify.net/signuplink/${storedUserData.id? storedUserData.id : storedUserData._id}`);
+  }, [storedUserData._id]);
 
-
-  const handleChange = (selectedOption) => {
-    setSelectedOption(selectedOption);
+  const AccountreferralLink = () => {
+    navigator.clipboard.writeText(link).then(() => {
+      setShowModal(true);
+      setTimeout(() => {
+        setShowModal(false);
+      }, 2000); // Hide modal after 2 seconds
+    }).catch((err) => {
+      console.error('Failed to copy: ', err);
+    });
   };
+
+
+const [formData, setFormData] = useState({
+  firstname: '',
+  lastname: '',
+  email: '',
+  mobile: '',
+  mobile2: '',
+  password: '',
+  university: '',
+  sex: ''
+});
+
+const handleChange = (e) => {
+  const { name, value } = e.target;
+  setFormData({ ...formData, [name]: value });
+};
+
+const handleSelectChange = (selectedOption, name) => {
+  setFormData({ ...formData, [name]: selectedOption ? selectedOption.value : '' });
+};
+
+const modal = {
+  position: 'fixed',
+  top: '30%',
+  right: '30%',
+  zIndex: '4000',
+  width: '50%,'
+}
+const avatar= {
+  borderRadius: '50%',
+  border: "5px solid #5D1523",
+  width: "50%",
+}
   
+  const openSigninAgain = ()=>{
+    setSigninAgain(true)
+  }
+  const closeSigninAgain = ()=>{
+    setSigninAgain(false)
+  }
   const openSignin = ()=>{
     setSignin(true)
   }
@@ -38,17 +96,40 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
   const closeLoading = ()=>{
     setLoading(false)
   }
+  const handleMobileValidation = ()=>{
+    setMobileValidation(true)
+  }
+  const handleEmailValidation = ()=>{
+    setEmailValidation(true)
+  }
+  const handlePasswordValidation = ()=>{
+    setPasswordValidation(true)
+  }
+  const closeMobileValidation = ()=>{
+    setMobileValidation(false)
+  }
+  const closeEmailValidation = ()=>{
+    setEmailValidation(false)
+  }
+  const closePasswordValidation = ()=>{
+    setPasswordValidation(false)
+  }
+  const openSaveVerification = ()=>{
+    setSaveVerification(true)
+  }
+  const closeSaveVerification = ()=>{
+    setSaveVerification(false)
+  }
 
 
-  const GET_ACCOUNT_API_KEY= `https://campusbuy.onrender.com/getuser/${storedUserData.id}`;  
-  const UPDATE_ACCOUNT_API_KEY = `https://campusbuy.onrender.com/updateuser/${storedUserData.id}`
-  const UPDATE_AVATAR_API_KEY = `https://campusbuy.onrender.com/uploaduserimage/${storedUserData.id}`
-  const DELETE_USER_API_KEY = `https://campusbuy.onrender.com/deleteuser/${storedUserData.id}`
+  const GET_ACCOUNT_API_KEY= 'https://campusbuy.onrender.com/getuser';  
+  const UPDATE_ACCOUNT_API_KEY = 'https://campusbuy.onrender.com/updateuser'
+  const UPDATE_AVATAR_API_KEY = 'https://campusbuy.onrender.com/uploaduserimage'
 
   useEffect(() => {
     const getAccount = async () => {
       try {
-        const response = await axiosInstance.get(GET_ACCOUNT_API_KEY);
+        const response = await axiosInstance.get(`${GET_ACCOUNT_API_KEY}/${storedUserData.id}}`);
         console.log(response.data);
         await localStorage.setItem("usercard", JSON.stringify(response.data));
       } catch (error) {
@@ -62,21 +143,7 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
   
   
 
-   const Signout= async() => {
-    try{
-     await localStorage.removeItem('userData');
-     await localStorage.removeItem('wishlistcard');
-     await localStorage.removeItem('notificationscard');
-     await localStorage.removeItem('yourproductscard');
-     await localStorage.removeItem('callbackcard');
-     await localStorage.removeItem('usercard');
-     
-      navigate('/');
-}catch (error){
-      console.error('Error signing out Account:', error);
-    }
-    
-  }
+   
 
   const { id } = useParams();
 
@@ -111,11 +178,12 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
         const formData = new FormData();
         formData.append('images', file);
     
-        const response = await axiosInstance.put(UPDATE_AVATAR_API_KEY,  formData)
-    
+        const response = await axiosInstance.put(`${UPDATE_AVATAR_API_KEY}/${storedUserData.id}`,  formData)
+        localStorage.setItem('userData', JSON.stringify(response.data));
+        navigate(`/mainpage/${storedUserData.id}`)
+        setActiveComponent('Account')
         // Log the parsed user data
         console.log(response.data);
-        await localStorage.setItem("updateUserData", JSON.stringify(response.data));
 
   
       } catch (error) {
@@ -129,72 +197,52 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
 
 
 
-
-  const updateUser = async (e) => {
-    e.preventDefault();
+  const updateUser = async () => {
+    closeSaveVerification();
+    setButtonLoading(true);
     try {
       openLoading();
-      const formData = new FormData(e.target);
-      const userData = {};
-      formData.forEach((value, key) => {
-        userData[key] = value;
-      });
-  
-      const response = await axiosInstance.put(UPDATE_ACCOUNT_API_KEY, userData);
-  
-      // Log the parsed user data
+      
+      const response = await axiosInstance.put(`${UPDATE_ACCOUNT_API_KEY}/${storedUserData.id}`, formData);
+      
+      await localStorage.setItem("userData", JSON.stringify(response.data));
+      openSigninAgain();
+      setButtonLoading(false);
+      setTimeout(() => {
+        closeSigninAgain();
+        navigate('/signin');
+      }, 4000);
+      
       console.log(response.data);
-  
-    } catch (error){
-      if(error.response){
+    } catch (error) {
+      if (error.response) {
         if (error.response.status === 403) {
-            openSignin(true);
-            setTimeout(() => {
-              closeSignin();
-              navigate('/signin')
-            }, 3000);
-          }else if(error.response.status === 404) {
-            alert('User not found. please signin');
-          }
-          else {
-            alert('Connection error. Please refresh your network');
-          }
+          openSignin(true);
+          setTimeout(() => {
+            closeSignin();
+            navigate('/signin');
+          }, 3000);
+        } else if (error.response.status === 404) {
+          alert('User not found. Please sign in.');
+        }else if (error.response.status === 400) {
+          alert('Email address already used. Please use another.');
+        }else if (error.response.status === 401) {
+          alert('Phone Number 1 already used. Please use another.');
+        }else if (error.response.status === 402) {
+          alert('Phone Number 2 already used. Please use another.');
         } else {
-          alert('Connection error. Please refresh your network');
-          console.error('Unexpected error:', error);
+          alert('Connection error. Please refresh your network.');
         }
-    }finally {
-      closeLoading(); // Set loading to false after the request (whether success or failure)
+      } else {
+        alert('Connection error. Please refresh your network.');
+        console.error('Unexpected error:', error);
+      }
+    } finally {
+      closeLoading(); 
     }
-        };
+  };
   
-  const deleteAccount = async()=> {
-    try {
-        openLoading();
-        const response = await axiosInstance.delete(DELETE_USER_API_KEY)
-        console.log(response)
-        navigate("/");
-        localStorage.removeItem('userData');
-        
-    } catch (error){
-      if(error.response){
-        if (error.response.status === 403) {
-            openSignin(true);
-            setTimeout(() => {
-              closeSignin();
-              navigate('/signin')
-            }, 3000);
-          }else if(error.response.status === 404) {
-            alert('User not found. please signin');
-          }else {
-      console.error('Error creating your product:', error);
-    // Handle error as needed
-          }
-     }
-    }finally {
-      closeLoading(); // Set loading to false after the request (whether success or failure)
-    }
-        };
+  
 
     const sexOptions = [
       { value: 'male', label: 'Male' },
@@ -207,78 +255,178 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
   return (
     <div className=' w-full '>
       <div className='max-lg:hidden '>
-     <div>
-    <div className="flex justify-center relative">
-  {updateUserData && updateUserData.image && updateUserData.image[0] ? (
-    <>
-      <img src={updateUserData.image[0]} alt="Avatar" className="w-[20%] h-[15%]" />
-      
-    </>
-  ) :storedUserData && storedUserData.image && storedUserData.image[0] ? (
-    <>
-      <img src={storedUserData.image[0]} alt="Avatar" className="w-[20%] h-[15%]" />
-      
-    </>
+     <div className='flex justify-between ites-center w-[60%]'>
+      <div><button onClick={AccountreferralLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Referral Link')}</button>
+      </div>
+     <div className="flex justify-center items-center relative">
+  {storedUserData && storedUserData.image && storedUserData.image[0] ? (
+    <div className='flex flex-col gap-1 justify-center items-center'>
+      <img src={storedUserData.image[0]} alt="Avatar" style={avatar} />
+      <div className='flex flex-col gap-1 justify-center px-4 items-center m-1'>
+        <div className='flex flex-col gap-1 justify-center items-center '>
+          <strong >{storedUserData.firstname}  {storedUserData.lastname}</strong>
+          <strong className='text-[12px]'>{storedUserData.email}</strong>
+        </div>
+        <input
+          id="file-input"
+          type="file"
+          name="image"
+          accept="image/*"
+          onChange={handleAvatarChange}
+          className="hidden-input"
+        />
+        <label htmlFor="file-input" className="file-label">Change Image</label>
+</div>
+</div>
   ) : (
-    <>
-      <MdAccountCircle className="w-[20%] h-[15%]" />
-      <MdModeEdit
-        className="mb-2 mr-2 w-[20%] h-[20%]"
-        style={{ color: 'orange', zIndex: 500, position: 'absolute', bottom: '3%', right: '35%' }}
-      />
-    </>
+    <div className='flex flex-col gap-1 items-center justify-center'>
+      <MdAccountCircle className="w-[100%] text-[6rem] text-[#FEBD69]" />
+      <div className='flex flex-col gap-1 justify-center px-4 items-center m-2'>
+        <div className='flex flex-col gap-1 '>
+          <strong >{storedUserData.firstname}  {storedUserData.lastname}</strong>
+          <strong className='text-[12px]'>{storedUserData.email}</strong>
+        </div>
+        <input
+          id="file-input"
+          type="file"
+          name="image"
+          accept="image/*"
+          onChange={handleAvatarChange}
+          className="hidden-input text-[12px]"
+        />
+        <label htmlFor="file-input" className="file-label">Change Image</label>
+</div>    </div>
   )}
 </div>
 
-     
-      <input
-  type="file"
-  name="image"
-  accept="image/*"
-  onChange={handleAvatarChange}
-/>
-
 </div>
 
-    <div><form onSubmit={updateUser} className='flex flex-col gap-4 m-2 p-2 border border-gray-400 rounded-[10px]  max-lg:m-0 max-lg:p-0'>
-      <input type='text' placeholder='Firstname' name='firstname' className='p-2 m-2  border border-gray-400'/>
-      <input type='text' placeholder='Lastname' name='lastname' className='p-2 m-2  border border-gray-400'/>
-      <input type='text' placeholder='Email address' name='email' className='p-2 m-2  border border-gray-400'/>
-      <input type='text' placeholder='Main Phone Number' name='mobile' className='p-2 m-2  border border-gray-400'/>
-      <input type='text' placeholder='Second Phone Number' name='mobile2' className='p-2 m-2  border border-gray-400'/>
-      <input type='text' name='password' placeholder='Password' className='p-2 m-2  w-full inline-block border border-gray-400'/>
+    <div className='flex flex-col gap-2 m-2 p-2   max-lg:m-0 max-lg:p-0'>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Firstname</label>
+      <input onChange={handleChange} type='text' placeholder='Firstname' value={formData.firstname} name='firstname' className='p-2 m-2  border border-gray-400 bg-[#D9D9D9] rounded-lg'/>
+      </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Lastname</label>
+      <input onChange={handleChange} type='text' placeholder='Lastname' value={formData.lastname} name='lastname' className='p-2 m-2  border border-gray-400 bg-[#D9D9D9] rounded-lg'/>
+      </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+  <label>Email Address</label>
+  <input
+    type='text'
+    placeholder='Email Address'
+    value={formData.email}
+    name='email'
+    className='p-2 m-2 border border-gray-400 bg-[#D9D9D9] rounded-lg'
+    onChange={(e) => {
+      const value = e.target.value;
+      const { name } = e.target;
+      setFormData({ ...formData, [name]: value });
+
+      if (!value.includes('@')) {
+        handleEmailValidation();
+      } else {
+        closeEmailValidation();
+      }
+    }}
+  />   
+  {emailValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Invalid email address!</strong>}
+</div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Phone Number 1</label>
+      <input
+   type='text'
+  placeholder='Phone Number'
+  value={formData.mobile}
+  name='mobile'
+  className='p-2 m-2 border border-gray-400 bg-[#D9D9D9] rounded-lg'
+  pattern="\d{11}" // Ensures only digits are allowed and exactly 11 digits
+  minLength={11}   // Minimum length of 11 digits
+  maxLength={11}   // Maximum length of 11 digits
+  onChange={(e) => {
+    const value = e.target.value;
+    const { name } = e.target;
+  setFormData({ ...formData, [name]: value });
+    if (!/^\d*$/.test(value)) {
+      // Update state or perform other actions with the valid input
+      handleMobileValidation()
+    } else if (value.length < 11){
+      handleMobileValidation()
+    }else{
+      closeMobileValidation()
+    }
+  }}
+/>       
+{mobileValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Phone Number must be 11 digits </strong>}
+   </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Phone Number 2</label>
+<input
+   type='text'
+  placeholder='Second Phone Number'
+  value={formData.mobile2}
+  name='mobile2'
+  className='p-2 m-2 border border-gray-400 bg-[#D9D9D9] rounded-lg'
+  pattern="\d{11}" // Ensures only digits are allowed and exactly 11 digits
+  minLength={11}   // Minimum length of 11 digits
+  maxLength={11}   // Maximum length of 11 digits
+  onChange={(e) => {
+    const value = e.target.value;
+    const { name } = e.target;
+  setFormData({ ...formData, [name]: value });
+    if (!/^\d*$/.test(value)) {
+      // Update state or perform other actions with the valid input
+      handleMobileValidation()
+    } else if (value.length < 11){
+      handleMobileValidation()
+    }else{
+      closeMobileValidation()
+    }
+  }}
+/>   
+{mobileValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Phone Number must be 11 digits </strong>}
+   </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Password</label>
+      <input
+   type='text'
+  placeholder='Password'
+  value={formData.password}
+  name='password'
+  className='p-2 m-2 border border-gray-400 bg-[#D9D9D9] rounded-lg'
+  minLength={8}   // Minimum length of 11 digits
+  onChange={(e) => {
+    const value = e.target.value;
+    const { name } = e.target;
+  setFormData({ ...formData, [name]: value });
+    if (value.length < 8) {
+      // Update state or perform other actions with the valid input
+      handlePasswordValidation()
+    } else{
+      closePasswordValidation()
+    }
+  }}
+/>   
+{passwordValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Password must be more than 8 digits</strong>}
+       </div>
       <div className='flex justify-between'>
       <div className="w-[100%]">
       <Select           
       name='university' 
-      className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-        value={selectedOption}
-        onChange={handleChange}
-        options={universities.map((university) => ({
-          value: university.title,
-          label: university.title,
-        }))}
+      className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 bg-[#D9D9D9]"
+      value={formData.university}
+      onChange={handleSelectChange}
+        options={schools}
         placeholder="Search for your School..."
         isClearable
       />
 </div>
-<div className="w-[100%]">
-      <Select
-        name='state'
-        className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-        options={states.map((state) => ({
-          value: state.title,
-          label: state.title,
-        }))}
-        required
-        placeholder="What state is your School"
-        isClearable
-      />
-    </div>
 <div className="input-group mb-3">
         <Select
         name='sex' 
-          className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
+        value={formData.sex}
+          className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 bg-[#D9D9D9]"
+          onChange={handleSelectChange}
           options={sexOptions}
           placeholder='Select Gender'
           isClearable
@@ -286,78 +434,130 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
       </div>
 </div>
 
-<div><button className='p-2 m-2 btn-success border rounded-md  max-lg:m-0 max-lg:p-0'>Save Changes</button></div>
-      </form></div>
-      <div className='flex justify-between m-2 p-2  max-lg:m-0 max-lg:p-0'><button onClick={Signout} className='p-2 m-2 btn-danger rounded-md'>Logout</button>
-      <button onClick={deleteAccount} className='p-2 m-2  max-lg:m-0 max-lg:p-0 btn-danger rounded-md border'>Delete Account</button></div>
-      <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
-      <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
-  visible={true}
-  height="80"
-  width="80"
-  ariaLabel="loading..."
-  wrapperStyle={{}}
-  wrapperClass="color-ring-wrapper"
-  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
-  />
-    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
-  </div>}
-</div>
+<div className='flex justify-center'><button onClick={openSaveVerification} className='p-2 m-2 btn-success border rounded-md  max-lg:m-0 max-lg:p-0'>Save Changes</button></div>
       </div>
+{signin && <div className='  border p-4'><Tokenerrormodal/></div>}
+{loading && <div style={modal}><Mediumloader /></div>}
+{signinAgain && <div style={modal}><Updateaccountsuccessful closeSigninAgain={closeSigninAgain}/></div>}
+{saveVerification && <div style={modal}><Accountupdateverifcation closeSaveVerification={closeSaveVerification} updateUser={updateUser}/></div>}
+      </div>
+      <div className='hidden max-lg:block text-white '>
+    <div className='flex flex-col gap-2 '>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Firstname</label>
+      <input onChange={handleChange} type='text' placeholder='Firstname' value={formData.firstname} name='firstname' className='p-2 m-2  border border-gray-400 bg-[#FEBD69] text-black rounded-lg'/>
+      </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Lastname</label>
+      <input onChange={handleChange} type='text' placeholder='Lastname' value={formData.lastname} name='lastname' className='p-2 m-2  border border-gray-400 bg-[#FEBD69] text-black rounded-lg'/>
+      </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+  <label>Email Address</label>
+  <input
+    type='text'
+    placeholder='Email Address'
+    value={formData.email}
+    name='email'
+    className='p-2 m-2 border border-gray-400 bg-[#FEBD69] text-black rounded-lg'
+    onChange={(e) => {
+      const value = e.target.value;
+      const { name } = e.target;
+      setFormData({ ...formData, [name]: value });
 
-
-
-      <div className='hidden max-lg:block w-[100%] text-[10px] my-2'>
-      <div>
-      <div className="flex justify-center relative">
-  {updateUserData && updateUserData.image && updateUserData.image[0] ? (
-    <>
-      <img src={updateUserData.image[0]} alt="Avatar" className="w-[20%] h-[15%]" />
-      
-    </>
-  ) :storedUserData && storedUserData.image && storedUserData.image[0] ? (
-    <>
-      <img src={storedUserData.image[0]} alt="Avatar" className="w-[20%] h-[15%]" />
-      
-    </>
-  ) : (
-    <>
-      <MdAccountCircle className="w-[20%] h-[15%]" />
-      <MdModeEdit
-        className="mb-2 mr-2 w-[20%] h-[20%]"
-        style={{ color: 'orange', zIndex: 500, position: 'absolute', bottom: '3%', right: '35%' }}
-      />
-    </>
-  )}
+      if (!value.includes('@')) {
+        handleEmailValidation();
+      } else {
+        closeEmailValidation();
+      }
+    }}
+  />   
+  {emailValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Invalid email address!</strong>}
 </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Phone Number 1</label>
       <input
-  type="file"
-  name="image"
-  accept="image/*"
-  onChange={handleAvatarChange}
-/>
-
-</div>
-
-    <div className='w-full'><form onSubmit={updateUser} className='flex flex-col gap-4 m-2 p-2 border border-gray-400 rounded-[10px]  max-lg:m-0 max-lg:p-0'>
-      <input type='text' placeholder='Firstname' name='firstname' className='p-2   border border-gray-400'/>
-      <input type='text' placeholder='Lastname' name='lastname' className='p-2   border border-gray-400'/>
-      <input type='text' placeholder='Email address' name='email' className='p-2   border border-gray-400'/>
-      <input type='text' placeholder='Main Phone Number' name='mobile' className='p-2   border border-gray-400'/>
-      <input type='text' placeholder='Second Phone Number' name='mobile2' className='p-2   border border-gray-400'/>
-      <input type='text' name='password' placeholder='Password' className='p-2   w-full inline-block border border-gray-400'/>
-      <div>
+   type='text'
+  placeholder='Phone Number'
+  value={formData.mobile}
+  name='mobile'
+  className='p-2 m-2 border border-gray-400 bg-[#FEBD69] text-black rounded-lg'
+  pattern="\d{11}" // Ensures only digits are allowed and exactly 11 digits
+  minLength={11}   // Minimum length of 11 digits
+  maxLength={11}   // Maximum length of 11 digits
+  onChange={(e) => {
+    const value = e.target.value;
+    const { name } = e.target;
+  setFormData({ ...formData, [name]: value });
+    if (!/^\d*$/.test(value)) {
+      // Update state or perform other actions with the valid input
+      handleMobileValidation()
+    } else if (value.length < 11){
+      handleMobileValidation()
+    }else{
+      closeMobileValidation()
+    }
+  }}
+/>       
+{mobileValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Phone Number must be 11 digits </strong>}
+   </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Phone Number 2</label>
+<input
+   type='text'
+  placeholder='Second Phone Number'
+  value={formData.mobile2}
+  name='mobile2'
+  className='p-2 m-2 border border-gray-400 bg-[#FEBD69] text-black rounded-lg'
+  pattern="\d{11}" // Ensures only digits are allowed and exactly 11 digits
+  minLength={11}   // Minimum length of 11 digits
+  maxLength={11}   // Maximum length of 11 digits
+  onChange={(e) => {
+    const value = e.target.value;
+    const { name } = e.target;
+  setFormData({ ...formData, [name]: value });
+    if (!/^\d*$/.test(value)) {
+      // Update state or perform other actions with the valid input
+      handleMobileValidation()
+    } else if (value.length < 11){
+      handleMobileValidation()
+    }else{
+      closeMobileValidation()
+    }
+  }}
+/>   
+{mobileValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Phone Number must be 11 digits </strong>}
+   </div>
+      <div className='flex flex-col gap-2 m-2 p-2'>
+      <label>Password</label>
+      <input
+   type='text'
+  placeholder='Password'
+  value={formData.password}
+  name='password'
+  className='p-2 m-2 border border-gray-400 bg-[#FEBD69] text-black rounded-lg'
+  minLength={8}   // Minimum length of 11 digits
+  onChange={(e) => {
+    const value = e.target.value;
+    const { name } = e.target;
+  setFormData({ ...formData, [name]: value });
+    if (value.length < 8) {
+      // Update state or perform other actions with the valid input
+      handlePasswordValidation()
+    } else{
+      closePasswordValidation()
+    }
+  }}
+/>   
+{passwordValidation && <strong className='text-[9px] mx-2 text-[#8B0000]'>Password must be more than 8 digits</strong>}
+       </div>
+      <div className='flex justify-between'>
       <div className="w-[100%]">
       <Select           
       name='university' 
-      className="form-control   border  border-gray-400"
-        value={selectedOption}
-        onChange={handleChange}
-        options={universities.map((university) => ({
-          value: university.title,
-          label: university.title,
-        }))}
+      className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 bg-[#FEBD69] text-black"
+      value={formData.university}
+      onChange={handleSelectChange}
+        options={schools}
         placeholder="Search for your School..."
         isClearable
       />
@@ -365,7 +565,9 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
 <div className="input-group mb-3">
         <Select
         name='sex' 
-          className="form-control  border  border-gray-400"
+        value={formData.sex}
+          className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 bg-[#FEBD69] text-black"
+          onChange={handleSelectChange}
           options={sexOptions}
           placeholder='Select Gender'
           isClearable
@@ -373,32 +575,15 @@ const updateUserData = JSON.parse(localStorage.getItem('updateUserData'));
       </div>
 </div>
 
-<div><button className='p-1  btn-success border rounded-md  '>Save Changes</button></div>
-      </form></div>
-      <div className='flex justify-between  p-2  '><button  onClick={Signout} className='p-1 text-[10px] btn-danger rounded-md'>Logout</button>
-      <button onClick={deleteAccount}  className='p-1   btn-danger rounded-md border text-[10px]'>Delete Account</button></div>
+<div className='flex justify-center'><button onClick={openSaveVerification} className='p-2 m-2 btn-success border rounded-md  max-lg:m-0 max-lg:p-0'>Save Changes</button></div>
       </div>
-      <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
-      <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'><ColorRing 
-  visible={true}
-  height="80"
-  width="80"
-  ariaLabel="loading..."
-  wrapperStyle={{}}
-  wrapperClass="color-ring-wrapper"
-  colors={['#e15b64', '#f47e60', '#f8b26a', '#abbd81', '#849b87']}
-  />
-    <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
-  </div>}
-</div>
+{signin && <div className='  border p-4'><Tokenerrormodal/></div>}
+{loading && <div style={modal}><Mediumloader /></div>}
+{signinAgain && <div style={modal}><Updateaccountsuccessful closeSigninAgain={closeSigninAgain}/></div>}
+{saveVerification && <div style={modal}><Accountupdateverifcation closeSaveVerification={closeSaveVerification} updateUser={updateUser}/></div>}
+      </div>
     </div>
   )
 }
 
 export default Account
-
-
-
-
-

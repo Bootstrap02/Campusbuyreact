@@ -1,3 +1,4 @@
+
 export const universities = [
     { title: "University of Benin, Benin-city"},
     { title: "Abia State University, Uturu"},
@@ -659,9 +660,2643 @@ export const universities = [
     { title: "Wavecrest College of Catering and Hospitality Management, Lagos"},   	  	 	  	 	  	 	  	
 ]
 
+export const schools = [
+    {
+     label: "University of Benin, Benin-city",
+     value: "University of Benin, Benin-city",
+    },
+    {
+     label: "Abia State University, Uturu",
+     value: "Abia State University, Uturu",
+    },
+    {
+     label: "Adamawa State University, Mubi",
+     value: "Adamawa State University, Mubi",
+    },
+    {
+     label: "Akwa-Ibom State University, Ikot Akpaden",
+     value: "Akwa-Ibom State University, Ikot Akpaden",
+    },
+    {
+     label: "Bauchi State University, Gadau",
+     value: "Bauchi State University, Gadau",
+    },
+    {
+     label: "Benue State University, Makurdi",
+     value: "Benue State University, Makurdi",
+    },
+    {
+     label: "Delta State University, Abraka",
+     value: "Delta State University, Abraka",
+    },
+    {
+     label: "Ebonyi State University, Abakiliki",
+     value: "Ebonyi State University, Abakiliki",
+    },
+    {
+     label: "Rivers State University, Rivers",
+     value: "Rivers State University, Rivers",
+    },
+    {
+     label: "Ekiti State University, Ekiti",
+     value: "Ekiti State University, Ekiti",
+    },
+    {
+     label: "Gombe State University, Gombe",
+     value: "Gombe State University, Gombe",
+    },
+    {
+     label: "Imo State University, Owerri",
+     value: "Imo State University, Owerri",
+    },
+    {
+     label: "Yobe State University, Damaturu",
+     value: "Yobe State University, Damaturu",
+    },
+    {
+     label: "Lagos State University, Ojo",
+     value: "Lagos State University, Ojo",
+    },
+    {
+     label: "Kaduna State University, Kaduna",
+     value: "Kaduna State University, Kaduna",
+    },
+    {
+     label: "Nasarawa State University, Keffi",
+     value: "Nasarawa State University, Keffi",
+    },
+    {
+     label: "Plateau State University, Bokkos",
+     value: "Plateau State University, Bokkos",
+    },
+    {
+     label: "Kwara State University, Illorin",
+     value: "Kwara State University, Illorin",
+    },
+    {
+     label: "Taraba State University, Jalingo",
+     value: "Taraba State University, Jalingo",
+    },
+    {
+     label: "Osun State University, Osogbo",
+     value: "Osun State University, Osogbo",
+    },
+    {
+     label: "Sokoto State University, Sokoto",
+     value: "Sokoto State University, Sokoto",
+    },
+    {
+     label: "Kogi State University, Kabba",
+     value: "Kogi State University, Kabba",
+    },
+    {
+     label: "Borno State University, Maiduguri",
+     value: "Borno State University, Maiduguri",
+    },
+    {
+     label: "Zamfara State University, Zamfara",
+     value: "Zamfara State University, Zamfara",
+    },
+    {
+     label: "Edo State University, Uzairue",
+     value: "Edo State University, Uzairue",
+    },
+    {
+     label: "Niger Delta University, Yenagoa",
+     value: "Niger Delta University, Yenagoa",
+    },
+    {
+     label: "Cross-River State University of Technology, Calabar",
+     value: "Cross-River State University of Technology, Calabar",
+    },
+    {
+     label: "Ladoke Akintola University of Technology, Ogbomoso",
+     value: "Ladoke Akintola University of Technology, Ogbomoso",
+    },
+    {
+     label: "Kano State University of Science and Technology, Wudil",
+     value: "Kano State University of Science and Technology, Wudil",
+    },
+    {
+     label: "Moshood Abiola University of Science and Technology, Abeokuta",
+     value: "Moshood Abiola University of Science and Technology, Abeokuta",
+    },
+    {
+     label: "Gombe State University of Science and Technology, Gombe",
+     value: "Gombe State University of Science and Technology, Gombe",
+    },
+    {
+     label: "Confluence University of Science and Technology, Osara, kogi",
+     value: "Confluence University of Science and Technology, Osara, kogi",
+    },
+    {
+     label: "Ondo State University of Science and Technology, Okitipupa",
+     value: "Ondo State University of Science and Technology, Okitipupa",
+    },
+    {
+     label: "Delta State University of Science and Technology, Ozoro",
+     value: "Delta State University of Science and Technology, Ozoro",
+    },
+    {
+     label: "Lagos State University of Science and Technology, Ikorodu",
+     value: "Lagos State University of Science and Technology, Ikorodu",
+    },
+    {
+     label: "Ondo State University of Medical Sciences, Ondo",
+     value: "Ondo State University of Medical Sciences, Ondo",
+    },
+    {
+     label: "Lagos State University of Education, Ijanikin",
+     value: "Lagos State University of Education, Ijanikin",
+    },
+    {
+     label: "Bayelsa Medical University, Bayelsa",
+     value: "Bayelsa Medical University, Bayelsa",
+    },
+    {
+     label: "Kebbi State University of Science and Technology, Aliero",
+     value: "Kebbi State University of Science and Technology, Aliero",
+    },
+    {
+     label: "Oyo State Technical University , Ibadan",
+     value: "Oyo State Technical University , Ibadan",
+    },
+    {
+     label: "Enugu State University of Technology, Enugu",
+     value: "Enugu State University of Technology, Enugu",
+    },
+    {
+     label: "Adekunle Ajasin University, Akungba",
+     value: "Adekunle Ajasin University, Akungba",
+    },
+    {
+     label: "Olabisi Onabanjo University, Ago Iwoye",
+     value: "Olabisi Onabanjo University, Ago Iwoye",
+    },
+    {
+     label: "Kingsley Ozumba Mbadiwe University, Ogboko, Imo State",
+     value: "Kingsley Ozumba Mbadiwe University, Ogboko, Imo State",
+    },
+    {
+     label: "Ibrahim Badamasi Babangida University, Lapai",
+     value: "Ibrahim Badamasi Babangida University, Lapai",
+    },
+    {
+     label: "Yusuf Maitama Sule University, Kano",
+     value: "Yusuf Maitama Sule University, Kano",
+    },
+    {
+     label: "Usumanu Danfodiyo University",
+     value: "Usumanu Danfodiyo University",
+    },
+    {
+     label: "Prince Abubakar Audu University, Anyigba",
+     value: "Prince Abubakar Audu University, Anyigba",
+    },
+    {
+     label: "Ambrose Alli University, Ekpoma",
+     value: "Ambrose Alli University, Ekpoma",
+    },
+    {
+     label: "Chukwuemeka Odumegwu Ojukwu University, Uli",
+     value: "Chukwuemeka Odumegwu Ojukwu University, Uli",
+    },
+    {
+     label: "Ahmadu Bello University, Zaria",
+     value: "Ahmadu Bello University, Zaria",
+    },
+    {
+     label: "Obafemi Awolowo University, Ile-Ife",
+     value: "Obafemi Awolowo University, Ile-Ife",
+    },
+    {
+     label: "Nnamdi Azikiwe University, Awka",
+     value: "Nnamdi Azikiwe University, Awka",
+    },
+    {
+     label: "Abubakar Tafawa Balewa University, Bauchi",
+     value: "Abubakar Tafawa Balewa University, Bauchi",
+    },
+    {
+     label: "Alex Ekueme University, Ndufu-Alike, Ebonyi",
+     value: "Alex Ekueme University, Ndufu-Alike, Ebonyi",
+    },
+    {
+     label: "Admiralty University, Ibusa, Delta State",
+     value: "Admiralty University, Ibusa, Delta State",
+    },
+    {
+     label: "David Nweze Umahi Federal University of Medical Sciences, Uburu",
+     value: "David Nweze Umahi Federal University of Medical Sciences, Uburu",
+    },
+    {
+     label: "Umar Musa Yar' Adua University, Katsina",
+     value: "Umar Musa Yar' Adua University, Katsina",
+    },
+    {
+     label: "Bayero University, Kano",
+     value: "Bayero University, Kano",
+    },
+    {
+     label: "Federal University Gashau, Yobe",
+     value: "Federal University Gashau, Yobe",
+    },
+    {
+     label: "Federal University Dutse, Jigawa",
+     value: "Federal University Dutse, Jigawa",
+    },
+    {
+     label: "Federal University Oye-Ekiti, Ekiti",
+     value: "Federal University Oye-Ekiti, Ekiti",
+    },
+    {
+     label: "Federal University of Agriculture, Abeokuta",
+     value: "Federal University of Agriculture, Abeokuta",
+    },
+    {
+     label: "Federal University of Transportation, Daura, Katsina",
+     value: "Federal University of Transportation, Daura, Katsina",
+    },
+    {
+     label: "Federal University of Agriculture, Zuru, Kebbi State",
+     value: "Federal University of Agriculture, Zuru, Kebbi State",
+    },
+    {
+     label: "Federal University Birnin-Kebbi, Kebbi",
+     value: "Federal University Birnin-Kebbi, Kebbi",
+    },
+    {
+     label: "Federal University Gusau, Zamfara",
+     value: "Federal University Gusau, Zamfara",
+    },
+    {
+     label: "Federal University Wukari, Taraba",
+     value: "Federal University Wukari, Taraba",
+    },
+    {
+     label: "Federal University Dutsin-Ma, Katsina",
+     value: "Federal University Dutsin-Ma, Katsina",
+    },
+    {
+     label: "Federal University Kashere, Gombe",
+     value: "Federal University Kashere, Gombe",
+    },
+    {
+     label: "Federal University Lafia, Nasarawa",
+     value: "Federal University Lafia, Nasarawa",
+    },
+    {
+     label: "Federal University Lokoja, Kogi",
+     value: "Federal University Lokoja, Kogi",
+    },
+    {
+     label: "Federal University Otuoke, Bayelsa",
+     value: "Federal University Otuoke, Bayelsa",
+    },
+    {
+     label: "Federal University of Petroleum Resources, Effurun",
+     value: "Federal University of Petroleum Resources, Effurun",
+    },
+    {
+     label: "Federal University of Technology, Akure",
+     value: "Federal University of Technology, Akure",
+    },
+    {
+     label: "Federal University of Technology, Babura, Jigawa",
+     value: "Federal University of Technology, Babura, Jigawa",
+    },
+    {
+     label: "Federal University of Technology, Ikot-Abasi, Akwa-Ibom",
+     value: "Federal University of Technology, Ikot-Abasi, Akwa-Ibom",
+    },
+    {
+     label: "Federal University of Health Technology, Otukpo, Benue State",
+     value: "Federal University of Health Technology, Otukpo, Benue State",
+    },
+    {
+     label: "Federal University of Health Sciences, Ila Orangun, Osun State",
+     value: "Federal University of Health Sciences, Ila Orangun, Osun State",
+    },
+    {
+     label: "Federal University of Technology, Minna",
+     value: "Federal University of Technology, Minna",
+    },
+    {
+     label: "Federal University of Technology, Owerri",
+     value: "Federal University of Technology, Owerri",
+    },
+    {
+     label: "Dennis Osadebe University, Asaba",
+     value: "Dennis Osadebe University, Asaba",
+    },
+    {
+     label: "Bamidele Olumilua University of Science and Technology, Ikere, Ekiti State",
+     value: "Bamidele Olumilua University of Science and Technology, Ikere, Ekiti State",
+    },
+    {
+     label: "Modibbo Adama University of Technology, Yola",
+     value: "Modibbo Adama University of Technology, Yola",
+    },
+    {
+     label: "Michael Okpara University of Agriculture, Umudike",
+     value: "Michael Okpara University of Agriculture, Umudike",
+    },
+    {
+     label: "National Open University of Nigeria, Lagos",
+     value: "National Open University of Nigeria, Lagos",
+    },
+    {
+     label: "Ignatius Ajuru University of Education, Rumuolumeni",
+     value: "Ignatius Ajuru University of Education, Rumuolumeni",
+    },
+    {
+     label: "Tai Solarin University of Education, Ijebu-Ode",
+     value: "Tai Solarin University of Education, Ijebu-Ode",
+    },
+    {
+     label: "Sa'adatu Rimi University of Education",
+     value: "Sa'adatu Rimi University of Education",
+    },
+    {
+     label: "Emmanuel Alayande University of Education, Oyo, Oyo State",
+     value: "Emmanuel Alayande University of Education, Oyo, Oyo State",
+    },
+    {
+     label: "Niger State University of Education, Minna",
+     value: "Niger State University of Education, Minna",
+    },
+    {
+     label: "Shehu Shagari University of Education, Sokoto",
+     value: "Shehu Shagari University of Education, Sokoto",
+    },
+    {
+     label: "Sule Lamido University, Kafin Hausa, Jigawa",
+     value: "Sule Lamido University, Kafin Hausa, Jigawa",
+    },
+    {
+     label: "University of Africa. Toru Orua Bayelsa State",
+     value: "University of Africa. Toru Orua Bayelsa State",
+    },
+    {
+     label: "Enugu State University of Medical and Applied Sciences. Igbo-Eno",
+     value: "Enugu State University of Medical and Applied Sciences. Igbo-Eno",
+    },
+    {
+     label: "University of Delta. Agbor",
+     value: "University of Delta. Agbor",
+    },
+    {
+     label: "University of Illesa. Osun State",
+     value: "University of Illesa. Osun State",
+    },
+    {
+     label: "University of Calabar",
+     value: "University of Calabar",
+    },
+    {
+     label: "University of Ibadan",
+     value: "University of Ibadan",
+    },
+    {
+     label: "University of Illorin",
+     value: "University of Illorin",
+    },
+    {
+     label: "University of Jos",
+     value: "University of Jos",
+    },
+    {
+     label: "University of Lagos",
+     value: "University of Lagos",
+    },
+    {
+     label: "University of Maiduguri",
+     value: "University of Maiduguri",
+    },
+    {
+     label: "University of Nigeria, Nsukka",
+     value: "University of Nigeria, Nsukka",
+    },
+    {
+     label: "University of Port-Harcourt",
+     value: "University of Port-Harcourt",
+    },
+    {
+     label: "University of Uyo",
+     value: "University of Uyo",
+    },
+    {
+     label: "University of Agriculture, Makurdi",
+     value: "University of Agriculture, Makurdi",
+    },
+    {
+     label: "Nigeria Police Academy. Wudil",
+     value: "Nigeria Police Academy. Wudil",
+    },
+    {
+     label: "Nigeria Defence Academy. Kaduna",
+     value: "Nigeria Defence Academy. Kaduna",
+    },
+    {
+     label: "University of Abuja. Gwagwalada",
+     value: "University of Abuja. Gwagwalada",
+    },
+    {
+     label: "Nigerian Maritime University, Okerenkoko, Delta State",
+     value: "Nigerian Maritime University, Okerenkoko, Delta State",
+    },
+    {
+     label: "Nigerian Army University, BIU",
+     value: "Nigerian Army University, BIU",
+    },
+    {
+     label: "Airforce Institute of Technology. Kaduna",
+     value: "Airforce Institute of Technology. Kaduna",
+    },
+    {
+     label: "Achievers University, Owo",
+     value: "Achievers University, Owo",
+    },
+    {
+     label: "Adeleke University, Ede",
+     value: "Adeleke University, Ede",
+    },
+    {
+     label: "Afe Babalola University, Ado-Ekiti, Ekiti State",
+     value: "Afe Babalola University, Ado-Ekiti, Ekiti State",
+    },
+    {
+     label: "African University of Science & Technology, Abuja",
+     value: "African University of Science & Technology, Abuja",
+    },
+    {
+     label: "Ajayi Crowther University, Ibadan",
+     value: "Ajayi Crowther University, Ibadan",
+    },
+    {
+     label: "Al-Hikmah University, Ilorin",
+     value: "Al-Hikmah University, Ilorin",
+    },
+    {
+     label: "Al-Qalam University, Katsina",
+     value: "Al-Qalam University, Katsina",
+    },
+    {
+     label: "American University of Nigeria, Yola",
+     value: "American University of Nigeria, Yola",
+    },
+    {
+     label: "Augustine University",
+     value: "Augustine University",
+    },
+    {
+     label: "Babcock University,Ilishan-Remo",
+     value: "Babcock University,Ilishan-Remo",
+    },
+    {
+     label: "Baze University",
+     value: "Baze University",
+    },
+    {
+     label: "Bells University of Technology, Otta",
+     value: "Bells University of Technology, Otta",
+    },
+    {
+     label: "Benson Idahosa University, Benin City",
+     value: "Benson Idahosa University, Benin City",
+    },
+    {
+     label: "Bingham University, New Karu",
+     value: "Bingham University, New Karu",
+    },
+    {
+     label: "Bowen University, Iwo",
+     value: "Bowen University, Iwo",
+    },
+    {
+     label: "Caleb University, Lagos",
+     value: "Caleb University, Lagos",
+    },
+    {
+     label: "Caritas University, Enugu",
+     value: "Caritas University, Enugu",
+    },
+    {
+     label: "Covenant University Ota",
+     value: "Covenant University Ota",
+    },
+    {
+     label: "Crawford University Igbesa",
+     value: "Crawford University Igbesa",
+    },
+    {
+     label: "Crescent University",
+     value: "Crescent University",
+    },
+    {
+     label: "Edwin Clark University, Kaigbodo",
+     value: "Edwin Clark University, Kaigbodo",
+    },
+    {
+     label: "Elizade University, Ilara-Mokin",
+     value: "Elizade University, Ilara-Mokin",
+    },
+    {
+     label: "Evangel University, Akaeze",
+     value: "Evangel University, Akaeze",
+    },
+    {
+     label: "Fountain Unveristy, Oshogbo",
+     value: "Fountain Unveristy, Oshogbo",
+    },
+    {
+     label: "Godfrey Okoye University, Ugwuomu-Nike – Enugu State",
+     value: "Godfrey Okoye University, Ugwuomu-Nike – Enugu State",
+    },
+    {
+     label: "Gregory University, Uturu",
+     value: "Gregory University, Uturu",
+    },
+    {
+     label: "Joseph Ayo Babalola University, Ikeji-Arakeji",
+     value: "Joseph Ayo Babalola University, Ikeji-Arakeji",
+    },
+    {
+     label: "Hallmark University, Ijebi Itele, Ogun",
+     value: "Hallmark University, Ijebi Itele, Ogun",
+    },
+    {
+     label: "Hezekiah University, Umudi",
+     value: "Hezekiah University, Umudi",
+    },
+    {
+     label: "Igbinedion University Okada",
+     value: "Igbinedion University Okada",
+    },
+    {
+     label: "Kings University, Ode Omu",
+     value: "Kings University, Ode Omu",
+    },
+    {
+     label: "Kwararafa University, Wukari",
+     value: "Kwararafa University, Wukari",
+    },
+    {
+     label: "Landmark University, Omu-Aran",
+     value: "Landmark University, Omu-Aran",
+    },
+    {
+     label: "Lead City University, Ibadan",
+     value: "Lead City University, Ibadan",
+    },
+    {
+     label: "Madonna University, Okija",
+     value: "Madonna University, Okija",
+    },
+    {
+     label: "Mcpherson University, Seriki Sotayo, Ajebo",
+     value: "Mcpherson University, Seriki Sotayo, Ajebo",
+    },
+    {
+     label: "Micheal & Cecilia Ibru University",
+     value: "Micheal & Cecilia Ibru University",
+    },
+    {
+     label: "Mountain Top University",
+     value: "Mountain Top University",
+    },
+    {
+     label: "Nile University of Nigeria, Abuja",
+     value: "Nile University of Nigeria, Abuja",
+    },
+    {
+     label: "Novena University, Ogume",
+     value: "Novena University, Ogume",
+    },
+    {
+     label: "Obong University, Obong Ntak",
+     value: "Obong University, Obong Ntak",
+    },
+    {
+     label: "Oduduwa University, Ipetumodu, Osun State",
+     value: "Oduduwa University, Ipetumodu, Osun State",
+    },
+    {
+     label: "Pan-Atlantic University, Lagos",
+     value: "Pan-Atlantic University, Lagos",
+    },
+    {
+     label: "Paul University, Awka, Anambra State",
+     value: "Paul University, Awka, Anambra State",
+    },
+    {
+     label: "Redeemers University, Ede",
+     value: "Redeemers University, Ede",
+    },
+    {
+     label: "Renaissance University, Enugu",
+     value: "Renaissance University, Enugu",
+    },
+    {
+     label: "Rhema University, Obeama-Asa, Rivers State",
+     value: "Rhema University, Obeama-Asa, Rivers State",
+    },
+    {
+     label: "Ritman University, Ikot Ekpene, Akwa Ibom",
+     value: "Ritman University, Ikot Ekpene, Akwa Ibom",
+    },
+    {
+     label: "Salem University, Lokoja",
+     value: "Salem University, Lokoja",
+    },
+    {
+     label: "Samuel Adegboyega University, Ogwa",
+     value: "Samuel Adegboyega University, Ogwa",
+    },
+    {
+     label: "Southwestern University, Oku Owa",
+     value: "Southwestern University, Oku Owa",
+    },
+    {
+     label: "Summit University, Offa",
+     value: "Summit University, Offa",
+    },
+    {
+     label: "Tansian University, Umunya",
+     value: "Tansian University, Umunya",
+    },
+    {
+     label: "University of Mkar, Mkar",
+     value: "University of Mkar, Mkar",
+    },
+    {
+     label: "Veritas University, Abuja",
+     value: "Veritas University, Abuja",
+    },
+    {
+     label: "Wellspring University, Evbuobanosa, Edo State",
+     value: "Wellspring University, Evbuobanosa, Edo State",
+    },
+    {
+     label: "Wesley University Ondo",
+     value: "Wesley University Ondo",
+    },
+    {
+     label: "Western Delta University, Oghara Delta State",
+     value: "Western Delta University, Oghara Delta State",
+    },
+    {
+     label: "Christopher University Mowe",
+     value: "Christopher University Mowe",
+    },
+    {
+     label: "Kola Daisi University Ibadan, Oyo State",
+     value: "Kola Daisi University Ibadan, Oyo State",
+    },
+    {
+     label: "Anchor University Ayobo Lagos State",
+     value: "Anchor University Ayobo Lagos State",
+    },
+    {
+     label: "Dominican University Ibadan Oyo State",
+     value: "Dominican University Ibadan Oyo State",
+    },
+    {
+     label: "Dominion University Ibadan, Oyo State",
+     value: "Dominion University Ibadan, Oyo State",
+    },
+    {
+     label: "Trinity University Ogun State",
+     value: "Trinity University Ogun State",
+    },
+    {
+     label: "Huda University, Gusau, Zamafara State",
+     value: "Huda University, Gusau, Zamafara State",
+    },
+    {
+     label: "Westland University Iwo, Osun State",
+     value: "Westland University Iwo, Osun State",
+    },
+    {
+     label: "Greenfield University, Kaduna",
+     value: "Greenfield University, Kaduna",
+    },
+    {
+     label: "Skyline University, Kano",
+     value: "Skyline University, Kano",
+    },
+    {
+     label: "Eko University of Medical and Health Sciences Ijanikin, Lagos",
+     value: "Eko University of Medical and Health Sciences Ijanikin, Lagos",
+    },
+    {
+     label: "Atiba University Oyo",
+     value: "Atiba University Oyo",
+    },
+    {
+     label: "PAMO University of Medical Sciences, Portharcourt",
+     value: "PAMO University of Medical Sciences, Portharcourt",
+    },
+    {
+     label: "Precious Cornerstone University, Oyo",
+     value: "Precious Cornerstone University, Oyo",
+    },
+    {
+     label: "Spiritan University, Nneochi Abia State",
+     value: "Spiritan University, Nneochi Abia State",
+    },
+    {
+     label: "Clifford University Owerrinta Abia State",
+     value: "Clifford University Owerrinta Abia State",
+    },
+    {
+     label: "Coal City University Enugu State",
+     value: "Coal City University Enugu State",
+    },
+    {
+     label: "Crown Hill University Eiyenkorin, Kwara State",
+     value: "Crown Hill University Eiyenkorin, Kwara State",
+    },
+    {
+     label: "Arthur Javis University Akpoyubo Cross river State",
+     value: "Arthur Javis University Akpoyubo Cross river State",
+    },
+    {
+     label: "Legacy University, Okija Anambra State",
+     value: "Legacy University, Okija Anambra State",
+    },
+    {
+     label: "Topfaith University, Mkpatak, Akwa Ibom State",   	
+     value: "Topfaith University, Mkpatak, Akwa Ibom State",   	
+    },
+    {
+     label: "Thomas Adewumi University, Oko-Irese, Kwara State",   	
+     value: "Thomas Adewumi University, Oko-Irese, Kwara State",   	
+    },
+    {
+     label: "Maranathan University, Mgbidi, Imo State",   	
+     value: "Maranathan University, Mgbidi, Imo State",   	
+    },
+    {
+     label: "Ave Maria University, Piyanko, Nasarawa State",   	
+     value: "Ave Maria University, Piyanko, Nasarawa State",   	
+    },
+    {
+     label: "Al-Istiqama University, Sumaila, Kano State",   	
+     value: "Al-Istiqama University, Sumaila, Kano State",   	
+    },
+    {
+     label: "Mudiame University, Irrua, Edo State",   	
+     value: "Mudiame University, Irrua, Edo State",   	
+    },
+    {
+     label: "Havilla University, Nde-Ikom, Cross River State",   	
+     value: "Havilla University, Nde-Ikom, Cross River State",   	
+    },
+    {
+     label: "Claretian University of Nigeria, Nekede, Imo State",   	
+     value: "Claretian University of Nigeria, Nekede, Imo State",   	
+    },
+    {
+     label: "NOK University, Kachia, Kaduna State",   	
+     value: "NOK University, Kachia, Kaduna State",   	
+    },
+    {
+     label: "Karl-Kumm University, Vom, Plateau State",   	
+     value: "Karl-Kumm University, Vom, Plateau State",   	
+    },
+    {
+     label: "James Hope University, Lagos, Lagos State",   	
+     value: "James Hope University, Lagos, Lagos State",   	
+    },
+    {
+     label: "Maryam Abacha American University of Nigeria, Kano State",   	
+     value: "Maryam Abacha American University of Nigeria, Kano State",   	
+    },
+    {
+     label: "Capital City University, Kano State",   	
+     value: "Capital City University, Kano State",   	
+    },
+    {
+     label: "Ahman Pategi University, Kwara State",   	
+     value: "Ahman Pategi University, Kwara State",   	
+    },
+    {
+     label: "University of Offa, Kwara State",   	
+     value: "University of Offa, Kwara State",   	
+    },
+    {
+     label: "Mewar International University, Masaka, Nasarawa State",   	
+     value: "Mewar International University, Masaka, Nasarawa State",   	
+    },
+    {
+     label: "Edusoko University, Bida, Niger State",   	
+     value: "Edusoko University, Bida, Niger State",   	
+    },
+    {
+     label: "Philomath University, Kuje, Abuja",   	
+     value: "Philomath University, Kuje, Abuja",   	
+    },
+    {
+     label: "Khadija University, Majia, Jigawa State",   	
+     value: "Khadija University, Majia, Jigawa State",   	
+    },
+    {
+     label: "Anan University, Kwall, Plateau State",   	
+     value: "Anan University, Kwall, Plateau State",   	
+    },
+    {
+     label: "PEN Resource University, Gombe",   	
+     value: "PEN Resource University, Gombe",   	
+    },
+    {
+     label: "Al-Ansar University, Maiduguri, Borno",   	
+     value: "Al-Ansar University, Maiduguri, Borno",   	
+    },
+    {
+     label: "Margaret Lawrence University, Umunede, Delta State",   	
+     value: "Margaret Lawrence University, Umunede, Delta State",   	
+    },
+    {
+     label: "Khalifa Isiyaku Rabiu University, Kano",   	
+     value: "Khalifa Isiyaku Rabiu University, Kano",   	
+    },
+    {
+     label: "Sports University, Idumuje, Ugboko, Delta State",   	
+     value: "Sports University, Idumuje, Ugboko, Delta State",   	
+    },
+    {
+     label: "Baba Ahmed University, Kano State",   	
+     value: "Baba Ahmed University, Kano State",   	
+    },
+    {
+     label: "Saisa University of Medical Sciences and Technology, Sokoto State",   	
+     value: "Saisa University of Medical Sciences and Technology, Sokoto State",   	
+    },
+    {
+     label: "Nigerian British University, Asa, Abia State",   	
+     value: "Nigerian British University, Asa, Abia State",   	
+    },
+    {
+     label: "Peter University, Achina-Onneh Anambra State",   	
+     value: "Peter University, Achina-Onneh Anambra State",   	
+    },
+    {
+     label: "Newgate University, MInna, Niger State",   	
+     value: "Newgate University, MInna, Niger State",   	
+    },
+    {
+     label: "European University of Nigeria, Duboyi, FCT",   	
+     value: "European University of Nigeria, Duboyi, FCT",   	
+    },
+    {
+     label: "NorthWest University Sokoto State",   	
+     value: "NorthWest University Sokoto State",   	
+    },
+    {
+     label: "Rayhaan University, Kebbi",   	
+     value: "Rayhaan University, Kebbi",   	
+    },
+    {
+     label: "Muhammad Kamalud University Kwara",   	
+     value: "Muhammad Kamalud University Kwara",   	
+    },
+    {
+     label: "Sam Maris University, Ondo",   	
+     value: "Sam Maris University, Ondo",   	
+    },
+    {
+     label: "Augustine University",   	
+     value: "Augustine University",   	
+    },
+    {
+     label: "Augustine University",   	
+     value: "Augustine University",   	
+    },
+    {
+     label: "Augustine University",   	
+     value: "Augustine University",   	
+    },
+    {
+     label: "Augustine University",   	
+     value: "Augustine University",   	
+    },
+    {
+     label: "Augustine University",   	
+     value: "Augustine University",   	
+    },
+    {
+     label: "Augustine University",   	
+     value: "Augustine University",   	
+    },
+    {
+     label: "Augustine University",   	
+     value: "Augustine University",   	
+    },
+    {
+     label: "Augustine University",   	
+     value: "Augustine University",   	
+    },
+    {
+     label: "Aletheia University, Ago-Iwoye Ogun State",   	
+     value: "Aletheia University, Ago-Iwoye Ogun State",   	
+    },
+    {
+     label: "Lux Mundi University Umuahia, Abia State",   	
+     value: "Lux Mundi University Umuahia, Abia State",   	
+    },
+    {
+     label: "Maduka University, Ekwegbe, Enugu State",   	
+     value: "Maduka University, Ekwegbe, Enugu State",   	
+    },
+    {
+     label: "PeaceLand University, Enugu State",   	
+     value: "PeaceLand University, Enugu State",   	
+    },
+    {
+     label: "Amadeus University, Amizi, Abia State",   	
+     value: "Amadeus University, Amizi, Abia State",   	
+    },
+    {
+     label: "Vision University, Ikogbo, Ogun State",   	
+     value: "Vision University, Ikogbo, Ogun State",   	
+    },
+    {
+     label: "Azman University, Kano State",   	
+     value: "Azman University, Kano State",   	
+    },
+    {
+     label: "Franco British International University, Kaduna State",   	
+     value: "Franco British International University, Kaduna State",   	
+    },
+    {
+     label: "Gerar University of Medical Science Imope Ijebu, Ogun State",   	
+     value: "Gerar University of Medical Science Imope Ijebu, Ogun State",   	
+    },
+    {
+     label: "Canadian University of Nigeria, Abuja",   	
+     value: "Canadian University of Nigeria, Abuja",   	
+    },
+    {
+     label: "British Canadian University, Obufu Cross River State",   	
+     value: "British Canadian University, Obufu Cross River State",   	
+    },
+    {
+     label: "Hensard University, Toru-Orua, Sagbama, Bayelsa State",   	
+     value: "Hensard University, Toru-Orua, Sagbama, Bayelsa State",   	
+    },
+    {
+     label: "Amaj University, Kwali, Abuja",   	
+     value: "Amaj University, Kwali, Abuja",   	
+    },
+    {
+     label: "Phoenix University, Agwada, Nasarawa State",   	
+     value: "Phoenix University, Agwada, Nasarawa State",   	
+    },
+    {
+     label: "Wigwe University, Isiokpo Rivers State",   	
+     value: "Wigwe University, Isiokpo Rivers State",   	
+    },
+    {
+     label: "Hillside University of Science and Technology, Okemisi, Ekiti State",   	
+     value: "Hillside University of Science and Technology, Okemisi, Ekiti State",   	
+    },
+    {
+     label: "University on the Niger, Umunya, Anambra state",   	
+     value: "University on the Niger, Umunya, Anambra state",   	
+    },
+    {
+     label: "Elrazi Medical University Yargaya University, Kano State",   	
+     value: "Elrazi Medical University Yargaya University, Kano State",   	
+    },
+    {
+     label: "Venite University, Iloro-Ekiti, Ekiti State",   	
+     value: "Venite University, Iloro-Ekiti, Ekiti State",   	
+    },
+    {
+     label: "Shanahan University Onitsha, Anambra State",   	
+     value: "Shanahan University Onitsha, Anambra State",   	
+    },
+    {
+     label: "The Duke Medical University, Calabar, Cross River State",   	
+     value: "The Duke Medical University, Calabar, Cross River State",   	
+    },
+    {
+     label: "Mercy Medical University, Iwo, Ogun State",   	
+     value: "Mercy Medical University, Iwo, Ogun State",   	
+    },
+    {
+     label: "Cosmopolitan University Abuja",   	
+     value: "Cosmopolitan University Abuja",   	
+    },
+    {
+     label: "Miva Open University, Abuja FCT",   	
+     value: "Miva Open University, Abuja FCT",   	
+    },
+    {
+     label: "Iconic Open University, Sokoto State",   	
+     value: "Iconic Open University, Sokoto State",   	
+    },
+    {
+     label: "West Midlands Open University, Ibadan, Oyo State",   	  	
+     value: "West Midlands Open University, Ibadan, Oyo State",   	  	
+    },
+    {
+     label: "Nigerian University of Technology and Management, Apapa, Lagos State",   	
+     value: "Nigerian University of Technology and Management, Apapa, Lagos State",   	
+    },
+    {
+     label: "Prime University, Kuje, FCT Abuja",   	
+     value: "Prime University, Kuje, FCT Abuja",   	
+    },
+    {
+     label: "Jewel University, Gombe state",   	
+     value: "Jewel University, Gombe state",   	
+    },
+    {
+     label: "College of Petroleum and Energy Studies, Kaduna State",   	
+     value: "College of Petroleum and Energy Studies, Kaduna State",   	
+    },
+    {
+     label: "El-Amin University, Minna, Niger State",   	
+     value: "El-Amin University, Minna, Niger State",   	
+    },
+    {
+     label: "Al-Muhibbah Open University, Abuja",   	
+     value: "Al-Muhibbah Open University, Abuja",   	
+    },
+    {
+     label: "Al-Bayan University, Ankpa, Kogi State",   	
+     value: "Al-Bayan University, Ankpa, Kogi State",   	
+    },
+    {
+     label: "Akanu Ibiam Federal Polytechnic Unwana",   	
+     value: "Akanu Ibiam Federal Polytechnic Unwana",   	
+    },
+    {
+     label: "Auchi Polytechnic, Auchi, Edo State",   	
+     value: "Auchi Polytechnic, Auchi, Edo State",   	
+    },
+    {
+     label: "Federal Polytechnic Ado Ekiti, Ekiti State",   	
+     value: "Federal Polytechnic Ado Ekiti, Ekiti State",   	
+    },
+    {
+     label: "Federal Polytechnic Bali, Taraba State",   	
+     value: "Federal Polytechnic Bali, Taraba State",   	
+    },
+    {
+     label: "Federal Polytechnic Bauchi, P.M. B 231, Bauchi State",   	
+     value: "Federal Polytechnic Bauchi, P.M. B 231, Bauchi State",   	
+    },
+    {
+     label: "Federal Polytechnic Bida, P.M.B 55, Niger State",   	
+     value: "Federal Polytechnic Bida, P.M.B 55, Niger State",   	
+    },
+    {
+     label: "Federal Polytechnic Damaturu, P.M.B 1006, Yobe State",   	
+     value: "Federal Polytechnic Damaturu, P.M.B 1006, Yobe State",   	
+    },
+    {
+     label: "Federal Polytechnic, Daura, Katsina State",   	
+     value: "Federal Polytechnic, Daura, Katsina State",   	
+    },
+    {
+     label: "Federal Polytechnic Ede, Osun State",   	
+     value: "Federal Polytechnic Ede, Osun State",   	
+    },
+    {
+     label: "Federal Polytechnic Ekowe, Bayelsa State",   	
+     value: "Federal Polytechnic Ekowe, Bayelsa State",   	
+    },
+    {
+     label: "Federal Polytechnic Idah P.M.B 1035, Kogi State",   	
+     value: "Federal Polytechnic Idah P.M.B 1035, Kogi State",   	
+    },
+    {
+     label: "Federal Polytechnic Ilaro, P.M.B 50, Ogun State",   	
+     value: "Federal Polytechnic Ilaro, P.M.B 50, Ogun State",   	
+    },
+    {
+     label: "Federal Polytechnic Ile-Oluji, Ondo State",   	
+     value: "Federal Polytechnic Ile-Oluji, Ondo State",   	
+    },
+    {
+     label: "Federal Polytechnic Kaura Namoda, P.M.B, 1012, Zamfara State",   	
+     value: "Federal Polytechnic Kaura Namoda, P.M.B, 1012, Zamfara State",   	
+    },
+    {
+     label: "Federal Polytechnic Kaltungo, Gombe State",   	
+     value: "Federal Polytechnic Kaltungo, Gombe State",   	
+    },
+    {
+     label: "Federal Polytechnic Mubi, PMB 35 Mubi, Adamawa State",   	
+     value: "Federal Polytechnic Mubi, PMB 35 Mubi, Adamawa State",   	
+    },
+    {
+     label: "Federal Polytechnic Nasarawa, P.M.B. 01 Nasarawa State",   	
+     value: "Federal Polytechnic Nasarawa, P.M.B. 01 Nasarawa State",   	
+    },
+    {
+     label: "Federal Polytechnic Nekede, P.M.B 1036, Owerri, Imo State",   	
+     value: "Federal Polytechnic Nekede, P.M.B 1036, Owerri, Imo State",   	
+    },
+    {
+     label: "Federal Polytechnic Offa, P.M.B 420, Kwara State",   	
+     value: "Federal Polytechnic Offa, P.M.B 420, Kwara State",   	
+    },
+    {
+     label: "Federal Polytechnic Oko, Anambra State",   	
+     value: "Federal Polytechnic Oko, Anambra State",   	
+    },
+    {
+     label: "Federal Polytechnic of Oil and Gas Bonny, Rivers State",   	
+     value: "Federal Polytechnic of Oil and Gas Bonny, Rivers State",   	
+    },
+    {
+     label: "Federal Polytechnic Ukana,P.M.B 2014Akwa Ibom State",   	
+     value: "Federal Polytechnic Ukana,P.M.B 2014Akwa Ibom State",   	
+    },
+    {
+     label: "Hussaini Adamu Federal Polytechnic, P.M.B 5004, Kazaure Jigawa State",   	
+     value: "Hussaini Adamu Federal Polytechnic, P.M.B 5004, Kazaure Jigawa State",   	
+    },
+    {
+     label: "Kaduna Polytechnic, Kaduna",   	
+     value: "Kaduna Polytechnic, Kaduna",   	
+    },
+    {
+     label: "National Institute of Construction Technology Uromi",   	
+     value: "National Institute of Construction Technology Uromi",   	
+    },
+    {
+     label: "Waziri Umaru Federal Polytechnic, P.M.B. 1034, Birnin Kebbi",   	
+     value: "Waziri Umaru Federal Polytechnic, P.M.B. 1034, Birnin Kebbi",   	
+    },
+    {
+     label: "Yaba College of Technology, P.M.B. 2011, Yaba, Lagos State",   	
+     value: "Yaba College of Technology, P.M.B. 2011, Yaba, Lagos State",   	
+    },
+    {
+     label: "Federal Polytechnic Ayede, Oyo State",   	
+     value: "Federal Polytechnic Ayede, Oyo State",   	
+    },
+    {
+     label: "Federal Polytechnic Munguno, Borno State",   	
+     value: "Federal Polytechnic Munguno, Borno State",   	
+    },
+    {
+     label: "Federal Polytechnic Nyak, Shendam, Plateau State",   	
+     value: "Federal Polytechnic Nyak, Shendam, Plateau State",   	
+    },
+    {
+     label: "Federal Polytechnic Ohodo, Enugu State",   	
+     value: "Federal Polytechnic Ohodo, Enugu State",   	
+    },
+    {
+     label: "Federal Polytechnic Ugep, Cross Rivers State",   	
+     value: "Federal Polytechnic Ugep, Cross Rivers State",   	
+    },
+    {
+     label: "Federal Polytechnic Wannune, Benue State",   	
+     value: "Federal Polytechnic Wannune, Benue State",   	
+    },
+    {
+     label: "Airforce Institute of Technology (AFIT),NAF Base Kaduna",   	
+     value: "Airforce Institute of Technology (AFIT),NAF Base Kaduna",   	
+    },
+    {
+     label: "Petroleum Training Institute Effurun. Delta State",   	
+     value: "Petroleum Training Institute Effurun. Delta State",   	
+    },
+    {
+     label: "Nigerian Army Institute of Technology and Environmental Science (NAITES) Makurdi",   	
+     value: "Nigerian Army Institute of Technology and Environmental Science (NAITES) Makurdi",   	
+    },
+    {
+     label: "Nigerian College of Aviation Technology (NCAT), Sokoto Road, Zaria, Kaduna",   	
+     value: "Nigerian College of Aviation Technology (NCAT), Sokoto Road, Zaria, Kaduna",   	
+    },
+    {
+     label: "Abdu Gusau Polytechnic, Talata Mafara P.M.B. 1021, Talata Mafara, Zamfara State",   	
+     value: "Abdu Gusau Polytechnic, Talata Mafara P.M.B. 1021, Talata Mafara, Zamfara State",   	
+    },
+    {
+     label: "Abia State Polytechnic, Aba,P.M.B. 7166, Aba, Abia State",   	
+     value: "Abia State Polytechnic, Aba,P.M.B. 7166, Aba, Abia State",   	
+    },
+    {
+     label: "Abraham Adesanya Polytechnic, Dogbolu/Akanran Ibadan Road, Atikori, Ijebu Igbo",   	
+     value: "Abraham Adesanya Polytechnic, Dogbolu/Akanran Ibadan Road, Atikori, Ijebu Igbo",   	
+    },
+    {
+     label: "Abubakar Tatari Ali Polytechnic, Bauchi,Jos Rd, Bauchi, Bauchi State",   	
+     value: "Abubakar Tatari Ali Polytechnic, Bauchi,Jos Rd, Bauchi, Bauchi State",   	
+    },
+    {
+     label: "Adamawa State Polytechnic, Yola,P.M.B. 2146, Yola,Adamawa State",   	
+     value: "Adamawa State Polytechnic, Yola,P.M.B. 2146, Yola,Adamawa State",   	
+    },
+    {
+     label: "Adeseun Ogundoyin Polytechnic, Eruwa(Formerly Ibarapa Polytechnic Eruwa), Oyo State",   	
+     value: "Adeseun Ogundoyin Polytechnic, Eruwa(Formerly Ibarapa Polytechnic Eruwa), Oyo State",   	
+    },
+    {
+     label: "Akwa Ibom State College of Art & Science, Nung Ukim,P.M.B. 1044, Akwa Ibom State",   	
+     value: "Akwa Ibom State College of Art & Science, Nung Ukim,P.M.B. 1044, Akwa Ibom State",   	
+    },
+    {
+     label: "Akwa Ibom State Polytechnic,Ikot Osurua, Ikot -Ekpene,Akwa Ibom State",   	
+     value: "Akwa Ibom State Polytechnic,Ikot Osurua, Ikot -Ekpene,Akwa Ibom State",   	
+    },
+    {
+     label: "Anambra State Polytechnic, PMB 002, Mgbakwu,  Anambra State",   	
+     value: "Anambra State Polytechnic, PMB 002, Mgbakwu,  Anambra State",   	
+    },
+    {
+     label: "Bayelsa State Polytechnic, Aleibiri, P.M.B 168 Ekeremor",   	
+     value: "Bayelsa State Polytechnic, Aleibiri, P.M.B 168 Ekeremor",   	
+    },
+    {
+     label: "Benue State Polytechnic, Ugbokolo,P.M.B. 01 Ugbokolo, Benue State",   	
+     value: "Benue State Polytechnic, Ugbokolo,P.M.B. 01 Ugbokolo, Benue State",   	
+    },
+    {
+     label: "Binyaminu Usman Polytechnic, Hadejia,Jigawa State",   	
+     value: "Binyaminu Usman Polytechnic, Hadejia,Jigawa State",   	
+    },
+    {
+     label: "Cross River State Institute of Technology And Management (CRITM) Km 95, Ikom-Calabar Highway",   	
+     value: "Cross River State Institute of Technology And Management (CRITM) Km 95, Ikom-Calabar Highway",   	
+    },
+    {
+     label: "D.S. Adegbenro ICT Polytechnic, Itori-Ewekoro,P.M.B. 5026, Ifo, Ogun State",   	
+     value: "D.S. Adegbenro ICT Polytechnic, Itori-Ewekoro,P.M.B. 5026, Ifo, Ogun State",   	
+    },
+    {
+     label: "Delta State Polytechnic, Ogwashi-Uku,P.M.B. 1030, Ogwashi-Uku,Delta State",   	
+     value: "Delta State Polytechnic, Ogwashi-Uku,P.M.B. 1030, Ogwashi-Uku,Delta State",   	
+    },
+    {
+     label: "Delta State Polytechnic, Otefe-Oghara, P.M.B. 03, Otefe-Oghara, Delta State",   	
+     value: "Delta State Polytechnic, Otefe-Oghara, P.M.B. 03, Otefe-Oghara, Delta State",   	
+    },
+    {
+     label: "Delta State Polytechnic, Ozoro,P.M.B. 05, Ozoro, Delta State",   	
+     value: "Delta State Polytechnic, Ozoro,P.M.B. 05, Ozoro, Delta State",   	
+    },
+    {
+     label: "Delta State School of Marine Technology, Burutu,P.M.B. 1060, Warri, Delta",   	
+     value: "Delta State School of Marine Technology, Burutu,P.M.B. 1060, Warri, Delta",   	
+    },
+    {
+     label: "Edo State Polytechnic, Usen.P.M.B. 1104, Benin City, Edo State",   	
+     value: "Edo State Polytechnic, Usen.P.M.B. 1104, Benin City, Edo State",   	
+    },
+    {
+     label: "Ekiti State College of Agriculture and Technology, Isan Ekiti, Ekiti State",   	
+     value: "Ekiti State College of Agriculture and Technology, Isan Ekiti, Ekiti State",   	
+    },
+    {
+     label: "Enugu State Polytechnic, Iwollo",   	
+     value: "Enugu State Polytechnic, Iwollo",   	
+    },
+    {
+     label: "Hassan Usman Katsina Polytechnic (HUK),P.M.B. 2052, Katsina, Nigeria",   	
+     value: "Hassan Usman Katsina Polytechnic (HUK),P.M.B. 2052, Katsina, Nigeria",   	
+    },
+    {
+     label: "Gateway Polytechnic, SaapadeProf. Wole Soyinka Way, Ogun State",   	
+     value: "Gateway Polytechnic, SaapadeProf. Wole Soyinka Way, Ogun State",   	
+    },
+    {
+     label: "Imo State Polytechnic, Umuagwo, Ohaji, P.M.B. 1472, Umuagwo, Ohaji Owerri,Imo State",   	
+     value: "Imo State Polytechnic, Umuagwo, Ohaji, P.M.B. 1472, Umuagwo, Ohaji Owerri,Imo State",   	
+    },
+    {
+     label: "Institute of Management and Technology, Enugu,P.M.B 01079, Enugu, Enugu State",   	
+     value: "Institute of Management and Technology, Enugu,P.M.B 01079, Enugu, Enugu State",   	
+    },
+    {
+     label: "Isa Mustapha Agwai Polytechnic Lafia",   	
+     value: "Isa Mustapha Agwai Polytechnic Lafia",   	
+    },
+    {
+     label: "Jigawa State Polytechnic, Dutse, Jigawa State",   	
+     value: "Jigawa State Polytechnic, Dutse, Jigawa State",   	
+    },
+    {
+     label: "Kano State Polytechnic, Kano",   	
+     value: "Kano State Polytechnic, Kano",   	
+    },
+    {
+     label: "Ken Sarowiwa Polytechnic, Bori, Rivers State",   	
+     value: "Ken Sarowiwa Polytechnic, Bori, Rivers State",   	
+    },
+    {
+     label: "Kogi State Polytechnic, Lokoja, Kogi State",   	
+     value: "Kogi State Polytechnic, Lokoja, Kogi State",   	
+    },
+    {
+     label: "Kwara State Polytechnic, Ilorin, Kwara State",   	
+     value: "Kwara State Polytechnic, Ilorin, Kwara State",   	
+    },
+    {
+     label: "Lagos State Polytechnic, Ikorodu",   	
+     value: "Lagos State Polytechnic, Ikorodu",   	
+    },
+    {
+     label: "	Mai-Idris Alooma Polytechnic, Geidam, Yobe State",   	
+     value: "	Mai-Idris Alooma Polytechnic, Geidam, Yobe State",   	
+    },
+    {
+     label: "Moshood Abiola Polytechnic, Abeokuta",   	
+     value: "Moshood Abiola Polytechnic, Abeokuta",   	
+    },
+    {
+     label: "Nasarawa State College of Agriculture and Technology, Lafia",   	
+     value: "Nasarawa State College of Agriculture and Technology, Lafia",   	
+    },
+    {
+     label: "Niger State Polytechnic, Zungeru",   	
+     value: "Niger State Polytechnic, Zungeru",   	
+    },
+    {
+     label: "Nuhu Bamalli Polytechnic, Zaria,",   	
+     value: "Nuhu Bamalli Polytechnic, Zaria,",   	
+    },
+    {
+     label: "Ogun State Institute of Technology, Igbesa",   	
+     value: "Ogun State Institute of Technology, Igbesa",   	
+    },
+    {
+     label: "Ogun State Polytechnic, Ipokia",   	
+     value: "Ogun State Polytechnic, Ipokia",   	
+    },
+    {
+     label: "Oke-Ogun Polytechnic, Shaki,Oyo State",   	
+     value: "Oke-Ogun Polytechnic, Shaki,Oyo State",   	
+    },
+    {
+     label: "Osun State College of Technology,P.M.B. 1011, Esa  Oke, Osun State",   	
+     value: "Osun State College of Technology,P.M.B. 1011, Esa  Oke, Osun State",   	
+    },
+    {
+     label: "Osun State Polytechnic, Iree,P.M.B. 301, Iree, Osun State",   	
+     value: "Osun State Polytechnic, Iree,P.M.B. 301, Iree, Osun State",   	
+    },
+    {
+     label: "Oyo State College of Agriculture and Technology, Igbo Ora",   	
+     value: "Oyo State College of Agriculture and Technology, Igbo Ora",   	
+    },
+    {
+     label: "Plateau State Polytechnic, Barkin-Ladi,P.M.B. 02023, Jos, Plateau State",   	
+     value: "Plateau State Polytechnic, Barkin-Ladi,P.M.B. 02023, Jos, Plateau State",   	
+    },
+    {
+     label: "Port-Harcourt PolytechnicP.M.B. 5936, Port-Harcourt,Rivers State",   	
+     value: "Port-Harcourt PolytechnicP.M.B. 5936, Port-Harcourt,Rivers State",   	
+    },
+    {
+     label: "Ramat Polytechnic, Maiduguri",   	
+     value: "Ramat Polytechnic, Maiduguri",   	
+    },
+    {
+     label: "Rufus Giwa Polytechnic, Owo,P.M.B. 1019 Owo Ondo State",   	
+     value: "Rufus Giwa Polytechnic, Owo,P.M.B. 1019 Owo Ondo State",   	
+    },
+    {
+     label: "Taraba State Polytechnic, Suntai",   	   	
+     value: "Taraba State Polytechnic, Suntai",   	   	
+    },
+    {
+     label: "The Polytechnic Ibadan,P.M.B. 22, Ibadan, Oyo State",   	
+     value: "The Polytechnic Ibadan,P.M.B. 22, Ibadan, Oyo State",   	
+    },
+    {
+     label: "Umaru Ali Shinkafi Polytechnic, Sokoto",   	
+     value: "Umaru Ali Shinkafi Polytechnic, Sokoto",   	
+    },
+    {
+     label: "Zamfara State College of Arts and Science, Sani Abacha Way, Sokoto Road, Gusau",   	
+     value: "Zamfara State College of Arts and Science, Sani Abacha Way, Sokoto Road, Gusau",   	
+    },
+    {
+     label: "Al-Hikma Polytechnic Karu Mararaba Gurku, Karu, Nasarawa State",   	
+     value: "Al-Hikma Polytechnic Karu Mararaba Gurku, Karu, Nasarawa State",   	
+    },
+    {
+     label: "Allover Central Polytechnic, Sango Ota,Sango Ota, Ogun State",   	
+     value: "Allover Central Polytechnic, Sango Ota,Sango Ota, Ogun State",   	
+    },
+    {
+     label: "Ajayi Polytechnic, Ikere Ekiti, Ekiti State",   	
+     value: "Ajayi Polytechnic, Ikere Ekiti, Ekiti State",   	
+    },
+    {
+     label: "Ashi Polytechnic, Benue State",   	
+     value: "Ashi Polytechnic, Benue State",   	
+    },
+    {
+     label: "Best Solution Polytechnic, Akure",   	
+     value: "Best Solution Polytechnic, Akure",   	
+    },
+    {
+     label: "Bellarks Polytechnic, Kwale, Delta State",   	
+     value: "Bellarks Polytechnic, Kwale, Delta State",   	
+    },
+    {
+     label: "Bolmor Polytechnic, Oyo State",   	
+     value: "Bolmor Polytechnic, Oyo State",   	
+    },
+    {
+     label: "Citi Polytechnic, Dutse Alhaji, FCT Abuja",   	
+     value: "Citi Polytechnic, Dutse Alhaji, FCT Abuja",   	
+    },
+    {
+     label: "Coastal Polytechnic Apapa, Apapa Lagos",   	
+     value: "Coastal Polytechnic Apapa, Apapa Lagos",   	
+    },
+    {
+     label: "Covenant Polytechnic, Aba, Abia State",   	
+     value: "Covenant Polytechnic, Aba, Abia State",   	
+    },
+    {
+     label: "Crown Polytechnic, Ado-Ekiti, Ekiti State",   	
+     value: "Crown Polytechnic, Ado-Ekiti, Ekiti State",   	
+    },
+    {
+     label: "Dorben Polytechnic, Abuja, Garki, Bwari, Abuja",   	
+     value: "Dorben Polytechnic, Abuja, Garki, Bwari, Abuja",   	
+    },
+    {
+     label: "Eastern Polytechnic, Rumuokwurusi, Port Harcourt, Rivers State",   	
+     value: "Eastern Polytechnic, Rumuokwurusi, Port Harcourt, Rivers State",   	
+    },
+    {
+     label: "Enville Institute of Management and Technology, Ikeja, Lagos",   	
+     value: "Enville Institute of Management and Technology, Ikeja, Lagos",   	
+    },
+    {
+     label: "Fidei Polytechnic, Gboko, Benue State",   	
+     value: "Fidei Polytechnic, Gboko, Benue State",   	
+    },
+    {
+     label: "Gboko Polytechnic, Gboko, Benue State",   	
+     value: "Gboko Polytechnic, Gboko, Benue State",   	
+    },
+    {
+     label: "Global Polytechnic, Akure, Ondo State",   	
+     value: "Global Polytechnic, Akure, Ondo State",   	
+    },
+    {
+     label: "Grace Polytechnic, Surulere, Lagos State",   	
+     value: "Grace Polytechnic, Surulere, Lagos State",   	
+    },
+    {
+     label: "Graceland Polytechnic, Offa, Kwara State",   	
+     value: "Graceland Polytechnic, Offa, Kwara State",   	
+    },
+    {
+     label: "Grundtvig Polytechnic, Oba Anambra State",   	
+     value: "Grundtvig Polytechnic, Oba Anambra State",   	
+    },
+    {
+     label: "Harry Pass Polytechnic, Benue State",   	
+     value: "Harry Pass Polytechnic, Benue State",   	
+    },
+    {
+     label: "Heritage Polytechnic, Ikot Udota, Eket, Akwa Ibom State",   	
+     value: "Heritage Polytechnic, Ikot Udota, Eket, Akwa Ibom State",   	
+    },
+    {
+     label: "Ibadan City Polytechnic, Ibadan, Oyo State",   	
+     value: "Ibadan City Polytechnic, Ibadan, Oyo State",   	
+    },
+    {
+     label: "I-CON Universal Polytechnic Osogbo, Osun State",   	
+     value: "I-CON Universal Polytechnic Osogbo, Osun State",   	
+    },
+    {
+     label: "Igbajo Polytechnic, Igbajo, Osun State",   	
+     value: "Igbajo Polytechnic, Igbajo, Osun State",   	
+    },
+    {
+     label: "Interlink Polytechnic, Ijebu-Jesa, Osun State",   	
+     value: "Interlink Polytechnic, Ijebu-Jesa, Osun State",   	
+    },
+    {
+     label: "Iwo City Polytechnic, Iwo, Osun State",   	
+     value: "Iwo City Polytechnic, Iwo, Osun State",   	
+    },
+    {
+     label: "Kings Polytechnic, Ubiaja, Edo State",   	
+     value: "Kings Polytechnic, Ubiaja, Edo State",   	
+    },
+    {
+     label: "Ihechukwu Madubuike Institute of Technology,Isuochi, Abia State",   	
+     value: "Ihechukwu Madubuike Institute of Technology,Isuochi, Abia State",   	
+    },
+    {
+     label: "Kalac Christal Polytechnic, Sangotedo, Lekki, Lagos State",   	
+     value: "Kalac Christal Polytechnic, Sangotedo, Lekki, Lagos State",   	
+    },
+    {
+     label: "Landmark Polytechnic, Ogun State",   	
+     value: "Landmark Polytechnic, Ogun State",   	
+    },
+    {
+     label: "Lagos City Polytechnic, Ikeja, Lagos State",   	
+     value: "Lagos City Polytechnic, Ikeja, Lagos State",   	
+    },
+    {
+     label: "Lens Polytechnic, Offa, Kwara State",   	
+     value: "Lens Polytechnic, Offa, Kwara State",   	
+    },
+    {
+     label: "Lighthouse Polytechnic, Benin City, Edo State",   	
+     value: "Lighthouse Polytechnic, Benin City, Edo State",   	
+    },
+    {
+     label: "Marist Polytechnic, Umuchigbo, Iji-Nike, Enugu State",   	
+     value: "Marist Polytechnic, Umuchigbo, Iji-Nike, Enugu State",   	
+    },
+    {
+     label: "Mater Dei Polytechnic,  Enugu State",   	
+     value: "Mater Dei Polytechnic,  Enugu State",   	
+    },
+    {
+     label: "Nacabs Polytechnic, Akwanga, Nasarawa State",   	
+     value: "Nacabs Polytechnic, Akwanga, Nasarawa State",   	
+    },
+    {
+     label: "Nogak Polytechnic, Ikom, Cross Rivers State",   	
+     value: "Nogak Polytechnic, Ikom, Cross Rivers State",   	
+    },
+    {
+     label: "Novelty Polytechnic Kishi, Oyo State",   	
+     value: "Novelty Polytechnic Kishi, Oyo State",   	
+    },
+    {
+     label: "Our Saviour Institute of Science, Agriculture & Technology, Enugu State",   	
+     value: "Our Saviour Institute of Science, Agriculture & Technology, Enugu State",   	
+    },
+    {
+     label: "Redeemers College of Technology and Management (RECTEM), Ogun State",   	
+     value: "Redeemers College of Technology and Management (RECTEM), Ogun State",   	
+    },
+    {
+     label: "Ronik Polytechnic, Ikeja, Lagos State",   	
+     value: "Ronik Polytechnic, Ikeja, Lagos State",   	
+    },
+    {
+     label: "Saf Polytechnic, Oyo State",   	
+     value: "Saf Polytechnic, Oyo State",   	
+    },
+    {
+     label: "Savanah Institute of Technology, Abakaliki, Ebonyi State",   	
+     value: "Savanah Institute of Technology, Abakaliki, Ebonyi State",   	
+    },
+    {
+     label: "Shaka Polytechnic, Benin City, Edo State",   	
+     value: "Shaka Polytechnic, Benin City, Edo State",   	
+    },
+    {
+     label: "Speedway Polytechnic, Osoba Ojudu, Ogun State",   	
+     value: "Speedway Polytechnic, Osoba Ojudu, Ogun State",   	
+    },
+    {
+     label: "St. Mary Polytechnic, Suleja, Niger State",   	
+     value: "St. Mary Polytechnic, Suleja, Niger State",   	
+    },
+    {
+     label: "Stars Polytechnic, Ogun State",   	
+     value: "Stars Polytechnic, Ogun State",   	
+    },
+    {
+     label: "Southern Atlantic Polytechnic, Uyo, Akwa Ibom State",   	
+     value: "Southern Atlantic Polytechnic, Uyo, Akwa Ibom State",   	
+    },
+    {
+     label: "Sure Foundation Polytechnic, Ikot Akai, Akwa Ibom State",   	
+     value: "Sure Foundation Polytechnic, Ikot Akai, Akwa Ibom State",   	
+    },
+    {
+     label: "Temple Gate Polytechnic, Aba, Abia State",   	
+     value: "Temple Gate Polytechnic, Aba, Abia State",   	
+    },
+    {
+     label: "The Polytechnic, Igbo-Owu, Kwara State",   	
+     value: "The Polytechnic, Igbo-Owu, Kwara State",   	
+    },
+    {
+     label: "The Polytechnic, Ile Ife, Osun State",   	
+     value: "The Polytechnic, Ile Ife, Osun State",   	
+    },
+    {
+     label: "The Polytechnic Iresi, Osun State",   	
+     value: "The Polytechnic Iresi, Osun State",   	
+    },
+    {
+     label: "Timeon Kairos Polytechnic Lagos, Abule Egba Lagos",   	
+     value: "Timeon Kairos Polytechnic Lagos, Abule Egba Lagos",   	
+    },
+    {
+     label: "Tower Polytechnic, Ibadan, Oyo State",   	
+     value: "Tower Polytechnic, Ibadan, Oyo State",   	
+    },
+    {
+     label: "Trinity Polytechnic Uyo, Akwa Ibom State",   	
+     value: "Trinity Polytechnic Uyo, Akwa Ibom State",   	
+    },
+    {
+     label: "Uma Ukpai Polytechnic, Asaga Ohafia, Abia State",   	
+     value: "Uma Ukpai Polytechnic, Asaga Ohafia, Abia State",   	
+    },
+    {
+     label: "Uyo City Polytechnic, Uyo, Akwa Ibom State",   	
+     value: "Uyo City Polytechnic, Uyo, Akwa Ibom State",   	
+    },
+    {
+     label: "The Polytechnic Otada Adoka, Benue State",   	
+     value: "The Polytechnic Otada Adoka, Benue State",   	
+    },
+    {
+     label: "Valley View Polytechnic, Ohafia, Abia State",   	
+     value: "Valley View Polytechnic, Ohafia, Abia State",   	
+    },
+    {
+     label: "Villanova Polytechnic, Osun State",   	
+     value: "Villanova Polytechnic, Osun State",   	
+    },
+    {
+     label: "Wolex Polytechnic, Iwo, Osun State",   	  	
+     value: "Wolex Polytechnic, Iwo, Osun State",   	  	
+    },
+    {
+     label: "College of Education (Technical), Lafiagi",   	  	
+     value: "College of Education (Technical), Lafiagi",   	  	
+    },
+    {
+     label: "Federal College of Education, Asaba",   	  	
+     value: "Federal College of Education, Asaba",   	  	
+    },
+    {
+     label: "Federal College of Education, Kano",   	  	
+     value: "Federal College of Education, Kano",   	  	
+    },
+    {
+     label: "Federal College of Education, Oyo",   	  	
+     value: "Federal College of Education, Oyo",   	  	
+    },
+    {
+     label: "College of Education, Gindiri",   	  	
+     value: "College of Education, Gindiri",   	  	
+    },
+    {
+     label: "College of Education, Hong",   	  	
+     value: "College of Education, Hong",   	  	
+    },
+    {
+     label: "Tai Solarin College of Education, Ijebu-Ode",   	  	
+     value: "Tai Solarin College of Education, Ijebu-Ode",   	  	
+    },
+    {
+     label: "College of Education, Ikere-Ekiti",   	  	
+     value: "College of Education, Ikere-Ekiti",   	  	
+    },
+    {
+     label: "Ebonyi State College of Education",   	  	
+     value: "Ebonyi State College of Education",   	  	
+    },
+    {
+     label: "College of Education, Warri",   	  	
+     value: "College of Education, Warri",   	  	
+    },
+    {
+     label: "FCT College of Education, Zuba",   	  	
+     value: "FCT College of Education, Zuba",   	  	
+    },
+    {
+     label: "Delar College of Education",   	  	
+     value: "Delar College of Education",   	  	
+    },
+    {
+     label: "Federal College of Education, Abeokuta",   	  	
+     value: "Federal College of Education, Abeokuta",   	  	
+    },
+    {
+     label: "Federal College of Education, Eha-Amufu",   	  	
+     value: "Federal College of Education, Eha-Amufu",   	  	
+    },
+    {
+     label: "Federal College of Education, Gombe",   	  	
+     value: "Federal College of Education, Gombe",   	  	
+    },
+    {
+     label: "Federal College of Education, Kontagora",   	  	
+     value: "Federal College of Education, Kontagora",   	  	
+    },
+    {
+     label: "Federal College of Education, Okene",   	  	
+     value: "Federal College of Education, Okene",   	  	
+    },
+    {
+     label: "Federal College of Education , Omoku",   	  	
+     value: "Federal College of Education , Omoku",   	  	
+    },
+    {
+     label: "Federal College of Education , Potiskum",   	  	
+     value: "Federal College of Education , Potiskum",   	  	
+    },
+    {
+     label: "Nasarrawa State College of Education, Akwanga",   	  	
+     value: "Nasarrawa State College of Education, Akwanga",   	  	
+    },
+    {
+     label: "Isa Kaita College of Education, Dutsin-Ma",   	  	
+     value: "Isa Kaita College of Education, Dutsin-Ma",   	  	
+    },
+    {
+     label: "College of Education, Ekiadolor-Benin",   	  	
+     value: "College of Education, Ekiadolor-Benin",   	  	
+    },
+    {
+     label: "College of Education, Gashua, Damaturu",   	  	
+     value: "College of Education, Gashua, Damaturu",   	  	
+    },
+    {
+     label: "Kaduna State College of Education, Gidan-Waya, Kafanchan",   	  	
+     value: "Kaduna State College of Education, Gidan-Waya, Kafanchan",   	  	
+    },
+    {
+     label: "Osun State College of Education, Ilesa",   	  	
+     value: "Osun State College of Education, Ilesa",   	  	
+    },
+    {
+     label: "College of Education Oro",   	  	
+     value: "College of Education Oro",   	  	
+    },
+    {
+     label: "College of Education, katsina-Ala",   	  	
+     value: "College of Education, katsina-Ala",   	  	
+    },
+    {
+     label: "Saadatu Rimi College of Education, Kumbotso, Kano",   	  	
+     value: "Saadatu Rimi College of Education, Kumbotso, Kano",   	  	
+    },
+    {
+     label: "Nwafor Orizu College of Education, Nsugbe",   	  	
+     value: "Nwafor Orizu College of Education, Nsugbe",   	  	
+    },
+    {
+     label: "Adeniran Ogunsanya College of Education, Otto/Ijanikin",   	  	
+     value: "Adeniran Ogunsanya College of Education, Otto/Ijanikin",   	  	
+    },
+    {
+     label: "Alvan Ikoku College of Education, Owerri",   	  	
+     value: "Alvan Ikoku College of Education, Owerri",   	  	
+    },
+    {
+     label: "Emmanuel Alayande College of Education (EACOED), Oyo",   	  	
+     value: "Emmanuel Alayande College of Education (EACOED), Oyo",   	  	
+    },
+    {
+     label: "College of Education, Waka BIU",   	  	
+     value: "College of Education, Waka BIU",   	  	
+    },
+    {
+     label: "City College of Education, Mararaba",   	  	
+     value: "City College of Education, Mararaba",   	  	
+    },
+    {
+     label: "Federal College of Education, Akoka",   	  	
+     value: "Federal College of Education, Akoka",   	  	
+    },
+    {
+     label: "Federal College of Education, Bichi",   	  	
+     value: "Federal College of Education, Bichi",   	  	
+    },
+    {
+     label: "Federal College of Education, Gusau",   	  	
+     value: "Federal College of Education, Gusau",   	  	
+    },
+    {
+     label: "Federal College of Education, Katsina",   	  	
+     value: "Federal College of Education, Katsina",   	  	
+    },
+    {
+     label: "Federal College of Education, Obudu",   	  	
+     value: "Federal College of Education, Obudu",   	  	
+    },
+    {
+     label: "Adeyemi College of Education, Ondo",   	  	
+     value: "Adeyemi College of Education, Ondo",   	  	
+    },
+    {
+     label: "Federal College of Education, Pankshin",   	  	
+     value: "Federal College of Education, Pankshin",   	  	
+    },
+    {
+     label: "Federal College of Education, Yola",   	  	
+     value: "Federal College of Education, Yola",   	  	
+    },
+    {
+     label: "Delta State College of Education, Agbor",   	  	
+     value: "Delta State College of Education, Agbor",   	  	
+    },
+    {
+     label: "Federal College of Education, Zaria",   	  	
+     value: "Federal College of Education, Zaria",   	  	
+    },
+    {
+     label: "Akwa Ibom State College of Education, Afahansit",   	  	
+     value: "Akwa Ibom State College of Education, Afahansit",   	  	
+    },
+    {
+     label: "Kogi State College of Education, Ankpa",   	  	
+     value: "Kogi State College of Education, Ankpa",   	  	
+    },
+    {
+     label: "Adamu Augie College of Education, Argungu",   	  	
+     value: "Adamu Augie College of Education, Argungu",   	  	
+    },
+    {
+     label: "Aminu Sale College of Education, Azare",   	  	
+     value: "Aminu Sale College of Education, Azare",   	  	
+    },
+    {
+     label: "Umar Ibn Ibrahim El-Kanemi College of Education, Science and Technology, Bama",   	  	
+     value: "Umar Ibn Ibrahim El-Kanemi College of Education, Science and Technology, Bama",   	  	
+    },
+    {
+     label: "Nigerian Army School of Education (NASE), Ilorin",   	  	
+     value: "Nigerian Army School of Education (NASE), Ilorin",   	  	
+    },
+    {
+     label: "Zamfara State College of Education, Maru",   	  	
+     value: "Zamfara State College of Education, Maru",   	  	
+    },
+    {
+     label: "Jigawa State College of Education, Gumel",   	  	
+     value: "Jigawa State College of Education, Gumel",   	  	
+    },
+    {
+     label: "Niger State College of Education, Minna",   	  	
+     value: "Niger State College of Education, Minna",   	  	
+    },
+    {
+     label: "Shehu Shagari College of Education, Sokoto",   	  	
+     value: "Shehu Shagari College of Education, Sokoto",   	  	
+    },
+    {
+     label: "Ansar-Ud-Deen College of Education, Isolo",   	  	
+     value: "Ansar-Ud-Deen College of Education, Isolo",   	  	
+    },
+    {
+     label: "Yewa Central College of Education, Ayetoro, Abeokuta",   	  	
+     value: "Yewa Central College of Education, Ayetoro, Abeokuta",   	  	
+    },
+    {
+     label: "Federal College of Education (T), Umunze",   	  	
+     value: "Federal College of Education (T), Umunze",   	  	
+    },
+    {
+     label: "Upland College of Education, Badagry",   	  	
+     value: "Upland College of Education, Badagry",   	  	
+    },
+    {
+     label: "College of Education, Arochukwu, Abia",   	  	
+     value: "College of Education, Arochukwu, Abia",   	  	
+    },
+    {
+     label: "College of Education, Ila-Orangun, Osun State",   	  	
+     value: "College of Education, Ila-Orangun, Osun State",   	  	
+    },
+    {
+     label: "Michael Otedola College of Prim. Education, Lagos",   	  	
+     value: "Michael Otedola College of Prim. Education, Lagos",   	  	
+    },
+    {
+     label: "Kashim Ibrahim College of Education",   	  	
+     value: "Kashim Ibrahim College of Education",   	  	
+    },
+    {
+     label: "Delta State College of Physical Education, Mosogar",   	  	
+     value: "Delta State College of Physical Education, Mosogar",   	  	
+    },
+    {
+     label: "Enugu State College of Education (T), Enugu",   	  	
+     value: "Enugu State College of Education (T), Enugu",   	  	
+    },
+    {
+     label: "Cross River State College of Education, Akampa",   	  	
+     value: "Cross River State College of Education, Akampa",   	  	
+    },
+    {
+     label: "Edo State College of Education, Igueben",   	  	
+     value: "Edo State College of Education, Igueben",   	  	
+    },
+    {
+     label: "Isaac Jasper Boro College of Education, Sagbama",   	  	
+     value: "Isaac Jasper Boro College of Education, Sagbama",   	  	
+    },
+    {
+     label: "Kogi State College of Education, Kabba",   	  	
+     value: "Kogi State College of Education, Kabba",   	  	
+    },
+    {
+     label: "Osisa Tech. College of Education",   	  	
+     value: "Osisa Tech. College of Education",   	  	
+    },
+    {
+     label: "St. Augustine College of Education Akoka, Lagos",   	  	
+     value: "St. Augustine College of Education Akoka, Lagos",   	  	
+    },
+    {
+     label: "African Thinkers Community of Inquiry College of Education, Enugu",   	  	
+     value: "African Thinkers Community of Inquiry College of Education, Enugu",   	  	
+    },
+    {
+     label: "Muftau Olanihun College of Education, Ibadan",   	  	
+     value: "Muftau Olanihun College of Education, Ibadan",   	  	
+    },
+    {
+     label: "Havard Wilson College of Education, Aba",   	  	
+     value: "Havard Wilson College of Education, Aba",   	  	
+    },
+    {
+     label: "Muhyideen College of Education, Ilorin",   	  	
+     value: "Muhyideen College of Education, Ilorin",   	  	
+    },
+    {
+     label: "Corner Stone College of Education, Ikeja",   	  	
+     value: "Corner Stone College of Education, Ikeja",   	  	
+    },
+    {
+     label: "Peaceland College of Education, Enugu",   	  	
+     value: "Peaceland College of Education, Enugu",   	  	
+    },
+    {
+     label: "The College of Education, Nsukka",   	  	
+     value: "The College of Education, Nsukka",   	  	
+    },
+    {
+     label: "Unity College of Education, Aukpa Adoka, Benue",   	  	
+     value: "Unity College of Education, Aukpa Adoka, Benue",   	  	
+    },
+    {
+     label: "DIAMOND COLLEGE OF EDUCATION, ABA",   	  	
+     value: "DIAMOND COLLEGE OF EDUCATION, ABA",   	  	
+    },
+    {
+     label: "National Teachers Institute(NTI)",   	  	
+     value: "National Teachers Institute(NTI)",   	  	
+    },
+    {
+     label: "Kingsey College of Education, Ilorin, Kwara State",   	  	
+     value: "Kingsey College of Education, Ilorin, Kwara State",   	  	
+    },
+    {
+     label: "ECWA College of Education, Jos (ECollege of EducationJ)",   	  	
+     value: "ECWA College of Education, Jos (ECollege of EducationJ)",   	  	
+    },
+    {
+     label: "FESTMED COLLEGE OF EDUCATION, ONDO STATE",   	  	
+     value: "FESTMED COLLEGE OF EDUCATION, ONDO STATE",   	  	
+    },
+    {
+     label: "BETHEL College of Education IJARE, ONDO",   	  	
+     value: "BETHEL College of Education IJARE, ONDO",   	  	
+    },
+    {
+     label: "STEADY FLOW College of Education, IKOM",   	  	
+     value: "STEADY FLOW College of Education, IKOM",   	  	
+    },
+    {
+     label: "AL HIKMA COLLEGE OF EDUCATION, ANKPA",   	  	
+     value: "AL HIKMA COLLEGE OF EDUCATION, ANKPA",   	  	
+    },
+    {
+     label: "Global College of Education, Bukuru",   	  	
+     value: "Global College of Education, Bukuru",   	  	
+    },
+    {
+     label: "Kwararafa College of Education, Otukpo",   	  	
+     value: "Kwararafa College of Education, Otukpo",   	  	
+    },
+    {
+     label: "College of Education, Billiri",   	  	
+     value: "College of Education, Billiri",   	  	
+    },
+    {
+     label: "Lessel College of Education Gboko",   	  	
+     value: "Lessel College of Education Gboko",   	  	
+    },
+    {
+     label: "College of Education, Zing",   	  	
+     value: "College of Education, Zing",   	  	
+    },
+    {
+     label: "ECWA College of Education Igbaja",   	  	
+     value: "ECWA College of Education Igbaja",   	  	
+    },
+    {
+     label: "PAN African College of Education Offa",   	  	
+     value: "PAN African College of Education Offa",   	  	
+    },
+    {
+     label: "Corona College of Education Lekki",   	  	
+     value: "Corona College of Education Lekki",   	  	
+    },
+    {
+     label: "College of Education Oju",   	  	
+     value: "College of Education Oju",   	  	
+    },
+    {
+     label: "EEI College of Education Otukpo",   	  	
+     value: "EEI College of Education Otukpo",   	  	
+    },
+    {
+     label: "Sinai College of Education & Ent. Studies Gboko, Benue",   	  	
+     value: "Sinai College of Education & Ent. Studies Gboko, Benue",   	  	
+    },
+    {
+     label: "MCF College of Education Agbarha-Otor, Delta",   	  	
+     value: "MCF College of Education Agbarha-Otor, Delta",   	  	
+    },
+    {
+     label: "Assanusiya College of Education, Odeomu, Osun",   	  	
+     value: "Assanusiya College of Education, Odeomu, Osun",   	  	
+    },
+    {
+     label: "College of Education, Ero, Akure",   	  	
+     value: "College of Education, Ero, Akure",   	  	
+    },
+    {
+     label: "Calvin Foundation College of Education",   	  	
+     value: "Calvin Foundation College of Education",   	  	
+    },
+    {
+     label: "Best Legacy College of Education Ogbomoso",   	  	
+     value: "Best Legacy College of Education Ogbomoso",   	  	
+    },
+    {
+     label: "Angel Crown College of Education",   	  	
+     value: "Angel Crown College of Education",   	  	
+    },
+    {
+     label: "Elder Oyama Memorial College of Education, Ofat",   	  	
+     value: "Elder Oyama Memorial College of Education, Ofat",   	  	
+    },
+    {
+     label: "College of Education, Moro, Ife-North",   	  	
+     value: "College of Education, Moro, Ife-North",   	  	
+    },
+    {
+     label: "Royal City College of Education, Iyesi-Ota",   	  	
+     value: "Royal City College of Education, Iyesi-Ota",   	  	
+    },
+    {
+     label: "ONIT College of Education, Abagana",   	  	
+     value: "ONIT College of Education, Abagana",   	  	
+    },
+    {
+     label: "Nana Aishat Memorial College of Education",   	  	
+     value: "Nana Aishat Memorial College of Education",   	  	
+    },
+    {
+     label: "Top-Most College of Education, Ipaja-Agbado",   	  	
+     value: "Top-Most College of Education, Ipaja-Agbado",   	  	
+    },
+    {
+     label: "Apa College of Education, Aido",   	  	
+     value: "Apa College of Education, Aido",   	  	
+    },
+    {
+     label: "Awori District College of Education",   	  	
+     value: "Awori District College of Education",   	  	
+    },
+    {
+     label: "Hill College of Education, Gwanje, Akwanga",   	  	
+     value: "Hill College of Education, Gwanje, Akwanga",   	  	
+    },
+    {
+     label: "Aminu Kano College of Education",   	  	
+     value: "Aminu Kano College of Education",   	  	
+    },
+    {
+     label: "Murtadha College of Education, Olodo",   	  	
+     value: "Murtadha College of Education, Olodo",   	  	
+    },
+    {
+     label: "Islamic College of Education, Potiskum",   	  	
+     value: "Islamic College of Education, Potiskum",   	  	
+    },
+    {
+     label: "Royal College of Education, Ikeja, Lagos State",   	  	
+     value: "Royal College of Education, Ikeja, Lagos State",   	  	
+    },
+    {
+     label: "Hassan Usman Katsina Polytechnic",   	  	
+     value: "Hassan Usman Katsina Polytechnic",   	  	
+    },
+    {
+     label: "Plateau State Polytechnic",  
+     value: "Plateau State Polytechnic",  
+    },
+    {
+     label: "Bayo Tijani College of Education, Lagos",   	  	 	  	
+     value: "Bayo Tijani College of Education, Lagos",   	  	 	  	
+    },
+    {
+     label: "Kano State Polytechnic, Kano",   	  	 	  	
+     value: "Kano State Polytechnic, Kano",   	  	 	  	
+    },
+    {
+     label: "Waziri Umaru Federal Polytechnic",   	  	 	  	
+     value: "Waziri Umaru Federal Polytechnic",   	  	 	  	
+    },
+    {
+     label: "Ramat Polytechnic",   	  	 	  	
+     value: "Ramat Polytechnic",   	  	 	  	
+    },
+    {
+     label: "Kaduna Polytechnics",   	  	 	  	
+     value: "Kaduna Polytechnics",   	  	 	  	
+    },
+    {
+     label: "Abubakar Tatari Polytechnic",   	  	 	  	
+     value: "Abubakar Tatari Polytechnic",   	  	 	  	
+    },
+    {
+     label: "Nuhu Bamalli Polytechnic",   	  	 	  	
+     value: "Nuhu Bamalli Polytechnic",   	  	 	  	
+    },
+    {
+     label: "Ipere College of Education, Agyaragu",   	  	 	  	
+     value: "Ipere College of Education, Agyaragu",   	  	 	  	
+    },
+    {
+     label: "Piaget College of Education",   	  	 	  	
+     value: "Piaget College of Education",   	  	 	  	
+    },
+    {
+     label: "Biga College of Education",   	  	 	  	
+     value: "Biga College of Education",   	  	 	  	
+    },
+    {
+     label: "Al-Ibadan College of Education",   	  	 	  	
+     value: "Al-Ibadan College of Education",   	  	 	  	
+    },
+    {
+     label: "College of Education Kura",   	  	 	  	
+     value: "College of Education Kura",   	  	 	  	
+    },
+    {
+     label: "Sunnah College of Education",   	  	 	  	
+     value: "Sunnah College of Education",   	  	 	  	
+    },
+    {
+     label: "Oswald Waller College of Education Shendam",   	  	 	  	
+     value: "Oswald Waller College of Education Shendam",   	  	 	  	
+    },
+    {
+     label: "Imam Saidu College of Education, Funtua",   	  	 	  	
+     value: "Imam Saidu College of Education, Funtua",   	  	 	  	
+    },
+    {
+     label: "Bilyaminu Othman College of Education Dass",   	  	 	  	
+     value: "Bilyaminu Othman College of Education Dass",   	  	 	  	
+    },
+    {
+     label: "The Polytechnic Iree, Osun State",   	  	 	  	
+     value: "The Polytechnic Iree, Osun State",   	  	 	  	
+    },
+    {
+     label: "Bogoro College of Education",   	  	 	  	
+     value: "Bogoro College of Education",   	  	 	  	
+    },
+    {
+     label: "Adesina College of Education, Share, Kwara State",   	  	 	  	
+     value: "Adesina College of Education, Share, Kwara State",   	  	 	  	
+    },
+    {
+     label: "Covenant College of Education (CCOE)",   	  	 	  	
+     value: "Covenant College of Education (CCOE)",   	  	 	  	
+    },
+    {
+     label: "JIGAWA STATE COLLEGE OF EDUCATION AND LEGAL STUDIES, RINGIM",   	  	 	  	
+     value: "JIGAWA STATE COLLEGE OF EDUCATION AND LEGAL STUDIES, RINGIM",   	  	 	  	
+    },
+    {
+     label: "CRESTFIELD COLLEGE OF EDUCATION",   	  	 	  	
+     value: "CRESTFIELD COLLEGE OF EDUCATION",   	  	 	  	
+    },
+    {
+     label: "GRACE COLLEGE OF EDUCATION",   	  	 	  	
+     value: "GRACE COLLEGE OF EDUCATION",   	  	 	  	
+    },
+    {
+     label: "AFRICAN CHURCH COLLEGE OF EDUCATION",   	  	 	  	
+     value: "AFRICAN CHURCH COLLEGE OF EDUCATION",   	  	 	  	
+    },
+    {
+     label: "Kano State College of Education and Remedial Studies, Kano",   	  	 	  	
+     value: "Kano State College of Education and Remedial Studies, Kano",   	  	 	  	
+    },
+    {
+     label: "College of Education, Lanlate, Oyo State",   	  	 	  	
+     value: "College of Education, Lanlate, Oyo State",   	  	 	  	
+    },
+    {
+     label: "Climax College of Education, Bauchi",   	  	 	  	
+     value: "Climax College of Education, Bauchi",   	  	 	  	
+    },
+    {
+     label: "College of Education and Legal Studies",   	  	 	  	
+     value: "College of Education and Legal Studies",   	  	 	  	
+    },
+    {
+     label: "Federal College of Education Sokoto",   	  	 	  	
+     value: "Federal College of Education Sokoto",   	  	 	  	
+    },
+    {
+     label: "Federal College of Education Bauchi",   	  	 	  	
+     value: "Federal College of Education Bauchi",   	  	 	  	
+    },
+    {
+     label: "Federal College of Education (T), ISU Ebonyi State",   	  	 	  	
+     value: "Federal College of Education (T), ISU Ebonyi State",   	  	 	  	
+    },
+    {
+     label: "Annur College of Education Kano	",   	  	 	  	
+     value: "Annur College of Education Kano	",   	  	 	  	
+    },
+    {
+     label: "College of Education Ilemona",   	  	 	  	
+     value: "College of Education Ilemona",   	  	 	  	
+    },
+    {
+     label: "Ebenezer College of Education Amangwu",   	  	 	  	
+     value: "Ebenezer College of Education Amangwu",   	  	 	  	
+    },
+    {
+     label: "JIBWIS College of Education Gombe",   	  	 	  	
+     value: "JIBWIS College of Education Gombe",   	  	 	  	
+    },
+    {
+     label: "Kogi East College of Education",   	  	 	  	
+     value: "Kogi East College of Education",   	  	 	  	
+    },
+    {
+     label: "Gboko College of Education Benue State",   	  	 	  	
+     value: "Gboko College of Education Benue State",   	  	 	  	
+    },
+    {
+     label: "Hope and Anchor College of Education",   	  	 	  	
+     value: "Hope and Anchor College of Education",   	  	 	  	
+    },
+    {
+     label: "Elizabeth Memorial College of Education Nsukka",   	  	 	  	
+     value: "Elizabeth Memorial College of Education Nsukka",   	  	 	  	
+    },
+    {
+     label: "Ilori College of Education , Ede",   	  	 	  	
+     value: "Ilori College of Education , Ede",   	  	 	  	
+    },
+    {
+     label: "Sarkin Yama Community College of Education",   	  	 	  	
+     value: "Sarkin Yama Community College of Education",   	  	 	  	
+    },
+    {
+     label: "Umar Bun Khatab College of Education, Tudun Nupawa, Kaduna",   	  	 	  	
+     value: "Umar Bun Khatab College of Education, Tudun Nupawa, Kaduna",   	  	 	  	
+    },
+    {
+     label: "Peacock College of Education Jalingo",   	  	 	  	
+     value: "Peacock College of Education Jalingo",   	  	 	  	
+    },
+    {
+     label: "Peace College Of Education Ankpa",   	  	 	  	
+     value: "Peace College Of Education Ankpa",   	  	 	  	
+    },
+    {
+     label: "Moje College of Education, Erin-Ile",   	  	 	  	
+     value: "Moje College of Education, Erin-Ile",   	  	 	  	
+    },
+    {
+     label: "Uli College of Education, Uli",   	  	 	  	
+     value: "Uli College of Education, Uli",   	  	 	  	
+    },
+    {
+     label: "Lifegate College of Education, Asa",   	  	 	  	
+     value: "Lifegate College of Education, Asa",   	  	 	  	
+    },
+    {
+     label: "JIBWIS College of Education, Jama are",   	  	 	  	
+     value: "JIBWIS College of Education, Jama are",   	  	 	  	
+    },
+    {
+     label: "Dala College of Education, Kano",   	  	 	  	
+     value: "Dala College of Education, Kano",   	  	 	  	
+    },
+    {
+     label: "Hamzainab College of Education, Oshogbo",   	  	 	  	
+     value: "Hamzainab College of Education, Oshogbo",   	  	 	  	
+    },
+    {
+     label: "College of Education, Darazo",   	  	 	  	
+     value: "College of Education, Darazo",   	  	 	  	
+    },
+    {
+     label: "Abubakar Garba Zagada- Zagada College of Education, Bajoga",   	  	 	  	
+     value: "Abubakar Garba Zagada- Zagada College of Education, Bajoga",   	  	 	  	
+    },
+    {
+     label: "Federal College of Education Osun",   	  	 	  	
+     value: "Federal College of Education Osun",   	  	 	  	
+    },
+    {
+     label: "Federal College of Education Edo",   	  	 	  	
+     value: "Federal College of Education Edo",   	  	 	  	
+    },
+    {
+     label: "Kashim Ibrahim College of Education",   	  	 	  	
+     value: "Kashim Ibrahim College of Education",   	  	 	  	
+    },
+    {
+     label: "Federal College of Education, Odugbo, Benue State",   	  	 	  	
+     value: "Federal College of Education, Odugbo, Benue State",   	  	 	  	
+    },
+    {
+     label: "College of Education Oro",   	  	 	  	
+     value: "College of Education Oro",   	  	 	  	
+    },
+    {
+     label: "Imo State College of Education, Ihitte/Uboma",   	  	 	  	
+     value: "Imo State College of Education, Ihitte/Uboma",   	  	 	  	
+    },
+    {
+     label: "Imam Hamzat College of Education, Ilorin",   	  	 	  	
+     value: "Imam Hamzat College of Education, Ilorin",   	  	 	  	
+    },
+    {
+     label: "Metro College of Education, Adogi-Lafia",   	  	 	  	
+     value: "Metro College of Education, Adogi-Lafia",   	  	 	  	
+    },
+    {
+     label: "College of Sharia and Arabic Studies",   	  	 	  	
+     value: "College of Sharia and Arabic Studies",   	  	 	  	
+    },
+    {
+     label: "Abdullahi Maikano College of Education, Wase",   	  	 	  	
+     value: "Abdullahi Maikano College of Education, Wase",   	  	 	  	
+    },
+    {
+     label: "Nosakhare College of Education, Benin City",   	  	 	  	
+     value: "Nosakhare College of Education, Benin City",   	  	 	  	
+    },
+    {
+     label: "Good Shepperd College of Education",   	  	 	  	
+     value: "Good Shepperd College of Education",   	  	 	  	
+    },
+    {
+     label: "Turath College of Education, Kano",   	  	 	  	
+     value: "Turath College of Education, Kano",   	  	 	  	
+    },
+    {
+     label: "Meadow Hall College of Education",   	  	 	  	
+     value: "Meadow Hall College of Education",   	  	 	  	
+    },
+    {
+     label: "Raphat College of Education",   	  	 	  	
+     value: "Raphat College of Education",   	  	 	  	
+    },
+    {
+     label: "Kazaure College of Education",   	  	 	  	
+     value: "Kazaure College of Education",   	  	 	  	
+    },
+    {
+     label: "JIBWIS College of Education",   	  	 	  	
+     value: "JIBWIS College of Education",   	  	 	  	
+    },
+    {
+     label: "Adamu Garkuwa College of Education, Toro",   	  	 	  	
+     value: "Adamu Garkuwa College of Education, Toro",   	  	 	  	
+    },
+    {
+     label: "Folrac Fortified College of Education, Ondo",   	  	 	  	
+     value: "Folrac Fortified College of Education, Ondo",   	  	 	  	
+    },
+    {
+     label: "Al-Iman College of Education",   	  	 	  	
+     value: "Al-Iman College of Education",   	  	 	  	
+    },
+    {
+     label: "Danyaya College of Education, Ningi",   	  	 	  	
+     value: "Danyaya College of Education, Ningi",   	  	 	  	
+    },
+    {
+     label: "Innovative College of Education, Karu",   	  	 	  	
+     value: "Innovative College of Education, Karu",   	  	 	  	
+    },
+    {
+     label: "Sam Ale College of Education",   	  	 	  	
+     value: "Sam Ale College of Education",   	  	 	  	
+    },
+    {
+     label: "Gombe State College of Education, NAFADA",   	  	 	  	
+     value: "Gombe State College of Education, NAFADA",   	  	 	  	
+    },
+    {
+     label: "Gand-Plus College of Education",   	  	 	  	
+     value: "Gand-Plus College of Education",   	  	 	  	
+    },
+    {
+     label: "Olekamba College of Education",   	  	 	  	
+     value: "Olekamba College of Education",   	  	 	  	
+    },
+    {
+     label: "Emamo College of Education",   	  	 	  	
+     value: "Emamo College of Education",   	  	 	  	
+    },
+    {
+     label: "Aminu Kano College of Islamic and Legal Studies",   	  	 	  	
+     value: "Aminu Kano College of Islamic and Legal Studies",   	  	 	  	
+    },
+    {
+     label: "Muhammad Goni College of Legal and Islamic Studies (MOGOLIS)",   	  	 	  	
+     value: "Muhammad Goni College of Legal and Islamic Studies (MOGOLIS)",   	  	 	  	
+    },
+    {
+     label: "A.D. Rufa�i College for Islamic and Legal Studies",   	  	 	  	
+     value: "A.D. Rufa�i College for Islamic and Legal Studies",   	  	 	  	
+    },
+    {
+     label: "Yusuf Bala Usman College of Legal and General Studies, Daura",   	  	 	  	
+     value: "Yusuf Bala Usman College of Legal and General Studies, Daura",   	  	 	  	
+    },
+    {
+     label: "Bauchi Institute for Arabic and Islamic Studies",   	  	 	  	
+     value: "Bauchi Institute for Arabic and Islamic Studies",   	  	 	  	
+    },
+    {
+     label: "Institute of Ecumenical Education (Thinkers Corner)",   	  	 	  	
+     value: "Institute of Ecumenical Education (Thinkers Corner)",   	  	 	  	
+    },
+    {
+     label: "Ameer Shehu Idris College of Advanced Studies, Zaria",   	  	 	  	
+     value: "Ameer Shehu Idris College of Advanced Studies, Zaria",   	  	 	  	
+    },
+    {
+     label: "Abuja School of Pension and Retirement Planning, APS Campus",   	  	 	  	
+     value: "Abuja School of Pension and Retirement Planning, APS Campus",   	  	 	  	
+    },
+    {
+     label: "Adecom College of Business Administration and Management Studies, Ibadan",   	  	 	  	
+     value: "Adecom College of Business Administration and Management Studies, Ibadan",   	  	 	  	
+    },
+    {
+     label: "Charkin Maritime Academy, Port Harcourt, Rivers State",   	  	 	  	
+     value: "Charkin Maritime Academy, Port Harcourt, Rivers State",   	  	 	  	
+    },
+    {
+     label: "College of Administration and Business Studies(CABSP),P.M.B. 1001, Potiskum, Yobe State",   	  	 	  	
+     value: "College of Administration and Business Studies(CABSP),P.M.B. 1001, Potiskum, Yobe State",   	  	 	  	
+    },
+    {
+     label: "College of Business and Management Studies,P. M. B. 003, Konduga, Borno State",   	  	 	  	
+     value: "College of Business and Management Studies,P. M. B. 003, Konduga, Borno State",   	  	 	  	
+    },
+    {
+     label: "College of Management and Business Studies, Abeokuta, Ogun State",   	  	 	  	
+     value: "College of Management and Business Studies, Abeokuta, Ogun State",   	  	 	  	
+    },
+    {
+     label: "Ed-John School of Management, Ikorodu, Lagos",   	  	 	  	
+     value: "Ed-John School of Management, Ikorodu, Lagos",   	  	 	  	
+    },
+    {
+     label: "Institute of Administration, ABU. Zaria",   	  	 	  	
+     value: "Institute of Administration, ABU. Zaria",   	  	 	  	
+    },
+    {
+     label: "Federal Cooperative College,Abuja Road.P.M.B. 2425, Kaduna",   	  	 	  	
+     value: "Federal Cooperative College,Abuja Road.P.M.B. 2425, Kaduna",   	  	 	  	
+    },
+    {
+     label: "Federal Cooperative College,P.M.B. 5033, Eleyele, Ibadan",   	  	 	  	
+     value: "Federal Cooperative College,P.M.B. 5033, Eleyele, Ibadan",   	  	 	  	
+    },
+    {
+     label: "Federal Cooperative College,Oji  River,P.M.B. 017, Enugu State",   	  	 	  	
+     value: "Federal Cooperative College,Oji  River,P.M.B. 017, Enugu State",   	  	 	  	
+    },
+    {
+     label: "Federal School of Social Works, Emene, Enugu",   	  	 	  	
+     value: "Federal School of Social Works, Emene, Enugu",   	  	 	  	
+    },
+    {
+     label: "Federal School of Statistics,P.O. Box 20753 U.I. Post Office, Ibadan",   	  	 	  	
+     value: "Federal School of Statistics,P.O. Box 20753 U.I. Post Office, Ibadan",   	  	 	  	
+    },
+    {
+     label: "Federal School of Statistics,Manchok,P.M.B 2043, Kaduna State",   	  	 	  	
+     value: "Federal School of Statistics,Manchok,P.M.B 2043, Kaduna State",   	  	 	  	
+    },
+    {
+     label: "Federal School of Surveying,Ogbomosho Road,P.M.B. 1024, Oyo",   	  	 	  	
+     value: "Federal School of Surveying,Ogbomosho Road,P.M.B. 1024, Oyo",   	  	 	  	
+    },
+    {
+     label: "Federal Training Centre,17 Marian Road, Calabar",   	  	 	  	
+     value: "Federal Training Centre,17 Marian Road, Calabar",   	  	 	  	
+    },
+    {
+     label: "Federal Training Centre,Emene, Industrial LayoutP.M.B. 01483, Enugu",   	  	 	  	
+     value: "Federal Training Centre,Emene, Industrial LayoutP.M.B. 01483, Enugu",   	  	 	  	
+    },
+    {
+     label: "Federal Training Centre,Ikoyi Road, Obalande, P.M.B. 12599, Marina-Lagos",   	  	 	  	
+     value: "Federal Training Centre,Ikoyi Road, Obalande, P.M.B. 12599, Marina-Lagos",   	  	 	  	
+    },
+    {
+     label: "Federal Training Centre,Kulende Housing Estate, Ilorin, Kwara State",   	  	 	  	
+     value: "Federal Training Centre,Kulende Housing Estate, Ilorin, Kwara State",   	  	 	  	
+    },
+    {
+     label: "Federal Training Centre,70 Isa Kaita Road, P.M.B. 2070, Kaduna",   	  	 	  	
+     value: "Federal Training Centre,70 Isa Kaita Road, P.M.B. 2070, Kaduna",   	  	 	  	
+    },
+    {
+     label: "Federal Training Centre,Custom Area, Bama Road, P.M.B 1594, Maiduguri, Borno State",   	  	 	  	
+     value: "Federal Training Centre,Custom Area, Bama Road, P.M.B 1594, Maiduguri, Borno State",   	  	 	  	
+    },
+    {
+     label: "Harvarde College of Management and Business Studies, Abeokuta, Ogun State",   	  	 	  	
+     value: "Harvarde College of Management and Business Studies, Abeokuta, Ogun State",   	  	 	  	
+    },
+    {
+     label: "Jigawa State Institute of Information Technology, Kazaure",   	  	 	  	
+     value: "Jigawa State Institute of Information Technology, Kazaure",   	  	 	  	
+    },
+    {
+     label: "Lapo Institute for Microfinance and Enterprise Development, Uselu, Benin City, Edo",   	  	 	  	
+     value: "Lapo Institute for Microfinance and Enterprise Development, Uselu, Benin City, Edo",   	  	 	  	
+    },
+    {
+     label: "Michael Imodu National Institute for Labour Studies,Ilorin, Kwara State",   	  	 	  	
+     value: "Michael Imodu National Institute for Labour Studies,Ilorin, Kwara State",   	  	 	  	
+    },
+    {
+     label: "Metallurgical Training Institute,KM. 6/7 Onitsha-Owerri Road,P.M.B. 1555, Onitsha",   	  	 	  	
+     value: "Metallurgical Training Institute,KM. 6/7 Onitsha-Owerri Road,P.M.B. 1555, Onitsha",   	  	 	  	
+    },
+    {
+     label: "National Water Resources Institute,Mando Road, P.M.B. 2309, Kaduna",   	  	 	  	
+     value: "National Water Resources Institute,Mando Road, P.M.B. 2309, Kaduna",   	  	 	  	
+    },
+    {
+     label: "Nigerian Army School of Finance and Administration,Apapa, Lagos",   	  	 	  	
+     value: "Nigerian Army School of Finance and Administration,Apapa, Lagos",   	  	 	  	
+    },
+    {
+     label: "Nigerian Army School of Signals,H/Q Arakan Barrack, Apapa-Lagos", 
+     value: "Nigerian Army School of Signals,H/Q Arakan Barrack, Apapa-Lagos", 
+    },
+    {
+     label: "National Institute for Nigerian Languages (NINLAN)",   	  	 	  	
+     value: "National Institute for Nigerian Languages (NINLAN)",   	  	 	  	
+    },
+    {
+     label: "Nigerian Institute of Journalism,Ikeja, Lagos",   	  	 	  	
+     value: "Nigerian Institute of Journalism,Ikeja, Lagos",   	  	 	  	
+    },
+    {
+     label: "Nigerian Institute of Leather and Chemical Technology, Zaria, Kaduna",   	  	 	  	
+     value: "Nigerian Institute of Leather and Chemical Technology, Zaria, Kaduna",   	  	 	  	
+    },
+    {
+     label: "Nigerian Navy College of Engineering, Sapele, Naval Base, Ogborode, Delta State",   	  	 	  	
+     value: "Nigerian Navy College of Engineering, Sapele, Naval Base, Ogborode, Delta State",   	  	 	  	
+    },
+    {
+     label: "Nigerian Navy Finance and Logistics College, Naval Base, Owerrinta, Abia State",   	  	 	  	
+     value: "Nigerian Navy Finance and Logistics College, Naval Base, Owerrinta, Abia State",   	  	 	  	
+    },
+    {
+     label: "National Institute for Legislative and Democratic Studies, Maitama, Abuja",   	  	 	  	
+     value: "National Institute for Legislative and Democratic Studies, Maitama, Abuja",   	  	 	  	
+    },
+    {
+     label: "Wavecrest College of Catering and Hospitality Management, Lagos",   	  	 	  	 	  	 	  	
+     value: "Wavecrest College of Catering and Hospitality Management, Lagos",}	  	 	  	 	  	 	  	
+]
 
 export const states = [
-    {title: "Abia"},
+    {
+     itle: "Abia"},
     {title: "Adamawa"},
     {title: "Akwa-Ibom"},
     {title: "Anambra"},
@@ -755,4 +3390,492 @@ export const categories = [
     {title: "Jobs"},
     // {title: "Body spray"},
     // {title: "Body spray"},
+]
+
+export const Categories = [
+    {
+       name: "Students Need",
+       items:[
+        "Room Mates",
+        "Apartments",
+        "Laptops",
+        "Desktops",
+        "Cameras",
+        "Beds",
+        "Clothes",
+        "Textbooks",
+        "Online Courses",
+        "Learning Apps",
+        "Study Guides",
+        "Generators",
+        "Kitchen Accesssories",
+        "Home appliances",
+        "Bags",
+        "Containers and Vessels",
+        "Footwears",
+        "E-books",
+        "Cylinders",
+        "Cookers",
+        "Tutorials",
+    ]
+},
+    {
+        name: "Electronics",
+        items:[
+        "Mobile Phones",
+        "Gadgets",
+        "Tablets",
+        "Laptops",
+        "Desktops",
+        "Cameras",
+        "Drones",
+        "Computer Components",
+        "Solar Panels",
+        "Inverters",
+        "Powerbanks",
+        "Generators",
+        "Energy Meters",
+        "Water Heaters",
+        "Lenses",
+        "Memory Cards",
+        "Photo Printers",
+        "Microphones",
+        "Headphones",
+        "Soundproofing Materials",
+        "Cables & Accessories",
+        "High-End Blenders",
+    ]
+},
+    {
+        name: "Fashion, Luxury & Travels",
+        items:[
+        "Men's Clothing",
+        "Women's Clothing",
+        "Footwear",
+        "Jewelry",
+        "Watches",
+        "Bags & Wallets",
+        "Sunglasses",
+        "Hats & Caps",
+        "Luggages",
+        "Travel Accessories",
+        "Passport Holders",
+        "Designer Clothing",
+        "Luxury Handbags",
+        "Luxury Perfumes",
+        "Designer Shoes",
+        "Maternity Wear",
+        "Plus Size Clothing",
+        "Lingerie",
+        "Costumes",
+        "Chef's Uniforms",
+        "Medical Lab Coats",
+    ]
+},
+    {
+        name: "Hardware & Home Materials",
+        items:[
+        "Furniture",
+        "Home Decor",
+        "Kitchen Appliances",
+        "Cookware",
+        "Bedding",
+        "Bath",
+        "Lighting",
+        "Cleaning Supplies",
+        "Tools & Home Improvement",
+        "Paint & Wall Treatments",
+        "Flooring",
+        "Plumbing",
+        "Electrical",
+        "Building Materials",
+        "Hardware",
+        "Wallpaper",
+        "Tile & Flooring",
+        "Cabinets & Countertops",
+        "Doors & Windows",
+        "Roofing Materials",
+        "Chef's Knives",
+        "Baking Tools",
+    ]
+},
+    {
+        name: "Health, Beauty & Emergency",
+        items:[
+        "Skincare",
+        "Haircare",
+        "Makeup",
+        "Fragrances",
+        "Personal Care",
+        "Health Supplements",
+        "Medical Supplies",
+        "Fitness Equipment",
+        "Oral Care",
+        "Men’s Grooming",
+        "Pain Killers",
+        "Tablets",
+        "Energy Boosters",
+        "Birth Control",
+        "Sexually Related Drugs",
+        "Children Drugs",
+        "Body Cleansers",
+        "First Aid Kits",
+        "Survival Kits",
+        "Personal Protective Equipment",
+        "Emergency Tools",
+    ]
+},
+    {
+        name: "Sports & Entertainment",
+        items:[
+        "Exercise & Fitness",
+        "Outdoor Recreation",
+        "Team Sports",
+        "Individual Sports",
+        "Cycling",
+        "Fishing",
+        "Water Sports",
+        " Movies",
+        "TV Shows",
+        "Concert Tickets",
+        "Theater Tickets",
+        "Sports Tickets",
+        "Music Festivals",
+    ]
+},
+    {
+        name: "Books & Media",
+        items:[
+        "Fiction Books",
+        "Non-Fiction Books",
+        "E-books",
+        "Audiobooks",
+        "Magazines",    
+        "CDs, DVDs & Blu-rays",
+        "Comics & Graphic Novels",
+        "Educational Media",
+        "Streaming Services",
+        "Online Courses",
+        "Live Streaming Events",
+        "Textbooks",
+        "Workbooks",
+        "Science Kits",
+        "Language Learning Tools",
+        "Classroom Supplies",
+        "Printable Templates",
+        "Digital Photography",
+        "Digital Patterns",
+        "Subscription Services",
+    ]
+},
+    {
+        name: "Toys And Games",
+        items:[
+        "Gaming Consoles",
+        "Action Figures",
+        "Dolls & Accessories",
+        "Building Sets",
+        "Educational Toys",
+        "Board Games",
+        "Video Games",
+        "Handheld Games",
+        "Outdoor Play Equipment",
+        "Remote Control Toys",
+        "Adult Toys",
+        "Science Kits",
+        "Math Games",
+        "Language Learning Toys",
+        "Puzzle Toys",
+        "Musical Toys",
+        "Robotics Kits",
+        "Strategy Games",
+        "Family Games",
+        "Party Games",
+        "Card Games",
+        "Cooperative Games",
+        "Role-Playing Games",
+        "Classic Games",
+        "Puzzle Games",
+        "Game Accessories",
+    ]
+},
+    {
+        name: "Automotive",
+        items:[
+        "Cars",
+        "Motorcycles",
+        "Tricycles",
+        "Trucks",
+        "Vehicle Parts",
+        "Other Automobiles",
+        "Other Automobiles spare parts",
+        "General spare parts",
+        "Car Accessories",
+        "Motorcycle Accessories",
+        "Tricycle Accessories",
+        "Motorcycle Parts",
+        "Car Care",
+        "Tools & Equipment",
+        "Tires & Wheels",
+        "GPS & Navigation",
+        "Bicycles & Accessories",
+        "Car Lifts",
+        "Tire Inflators",
+        "Car Wash Equipment",
+        "Garage Equipment",
+    ]
+},
+    {
+        name: "Babies, Kids, Pets & Animals",
+        items:[
+        "Baby Clothing",
+        "Baby Gear",
+        "Diapering",
+        "Feeding",
+        "Nursery",
+        "Baby Toys",
+        "Kids’ Clothing",
+        "Kids’ Shoes",
+        "School Supplies",
+        "Kids’ Furniture",
+        "Pet Food",
+        "Pet Toys",
+        "Pet Grooming",
+        "Pet Health Care",
+        "Pet Beds",
+        "Pet Carriers",
+        "Pet Clothing",
+        "Pet Training",
+        "Aquariums & Accessories",
+        "Small Animal Supplies",
+    ]
+},
+    {
+        name: "Occasions & Events",
+        items:[
+        "Gift Baskets",
+        "Greeting Cards",
+        "Party Supplies",
+        "Wedding Supplies",
+        "Seasonal Decor",
+        "Flowers",
+        "Gift Wrapping Supplies",
+        "Tents & Canopies",
+        "Portable Coolers",
+        "Folding Chairs",
+        "Bridal Accessories",
+        "Wedding Dresses",
+        "Bridesmaid Dresses",
+        "Wedding Invitations",
+        "Wedding Decorations",
+        "Wedding Jewelry",
+        "Wedding Shoes",
+        "Wedding Gifts",
+        "Balloons", 
+        "Baby Shower Supplies",
+        "Anniversary Supplies",
+        "Graduation Supplies",
+        "Religious Event Supplies",
+        "Festival Supplies",
+        "Concert Supplies",
+    ]
+},
+    {
+        name: "Industrial And Scientific",
+        items:[
+        "Lab Equipment",
+        "Safety Equipment",
+        "Test & Measurement Tools",
+        "Industrial Supplies",
+        "Janitorial Supplies",
+        "Material Handling",
+        "Power Transmission",
+        "Plumbing",
+        "Electrical",
+        "Heavy Machinery",
+        "Industrial Tools",
+        "Safety Gear",
+        "Material Handling",
+        "Power Tools",
+        "Welding Equipment",
+        "Pumps & Compressors",
+        "Medical Equipment",
+        "Dental Supplies",
+        "Veterinary Equipment",
+        "Barber & Salon Supplies",
+        "Spa Equipment",
+        "Restaurant Equipment",
+        "Photography Equipment",
+        "Film Production Gear",
+        "Construction Tools",
+        "Laboratory Instruments",
+    ]
+},
+    {
+        name: "Farm & Gardening",
+        items:[
+        "Plants & Seeds",
+        "Gardening Tools",
+        "Outdoor Furniture",
+        "Grills & Outdoor Cooking",
+        "Outdoor Lighting",
+        "Planters & Garden Decor",
+        "Watering Equipment",
+        "Pest Control",
+        "Fertilizers",
+        "Lawn Care",
+        "Outdoor Storage",
+    ]
+},
+    {
+        name: "Arts, Craft & Music",
+        items:[
+        "Painting,Drawing & Craft Supplies",
+        "Sewing & Knitting",
+        "Beading & Jewelry Making",
+        "Printmaking",
+        "Fabric & Textile Crafts",
+        "Audio Equipment",
+        "Guitars",
+        "Keyboards & Pianos",
+        "Drums & Percussion",
+        "Brass Instruments",
+        "DJ Equipment",
+        "Recording Equipment",
+        "Amplifiers & Effects",
+        "Instrument Cases",
+        "Music Stands",
+        "Metronomes",
+        "Tuners",
+        "Amplifiers",
+        "African Art",
+        "Continental Art",
+        "Oceanic Art",
+        "Religious Art",
+        "Tribal Art",
+    ]
+},
+    {
+        name: "Groceries & Foods",
+        items:[
+        "Farm Produce",
+        "Raw Foods",
+        "Beverages",
+        "Snacks",
+        "Baking Supplies",
+        "Canned & Packaged Goods",
+        "Dairy & Eggs",
+        "Meat & Seafood",
+        "Organic Products",
+        "Gluten-Free Products",
+        "Gourmet Gifts",
+        "Cooked Food",
+        "Fries",
+        "Baked Foods",
+        "Drinks",
+        "Barbeques & Sharwarma",
+        "Fast Foods",
+        "Packaged Foods",
+        "Herbal Foods",
+    ]
+},
+    {
+        name: "Office & Religious Supplies",
+        items:[
+        "Office Furniture",
+        "Stationery",
+        "Filing & Organization",
+        "Office Decor",
+        "Printers & Scanners",
+        "Ink & Toner",
+        "Bibles & Christian Books",
+        "Quran & Islamic Books",
+        "Religious Jewelry",
+        "Prayer Rugs",
+        "Rosaries & Beads",
+        "Religious Icons",
+        "Religious Candles",
+        "Native Items",
+        "Religious Clothing",
+        "Devotional Music",
+        "Religious Home Decor",
+    ]
+},
+    {
+        name: "Safety And Security",
+        items:[
+        "Home Security Systems",
+        "Surveillance Cameras",
+        "Fire Safety",
+        "Personal Safety",
+        "Car Safety",
+        "Child Safety",
+        "Locks & Locking Devices",
+        "Safes",
+        "Emergency Kits",
+        "Security Lighting",
+    ]
+},
+    {
+        name: "Services",
+        items:[
+        "Home Cleaning Services",
+        "Home Management Services",
+        "Personal Training",
+        "Event Planning",
+        "Pet Grooming",
+        "Landscaping",
+        "Tutoring",
+        "Handyman Services",
+        "Beauty Services",
+        "Photography Services",
+        "Tech Support",
+        "Health Care",
+        "Virtual Top-up",
+        "Transportation",
+        "General Services",
+    ]
+},
+    {
+        name: "Real Estate",
+        items:[
+        "Commercial Property for Rent",
+        "Houses and Apartments for Rent",
+        "Houses and Apartments for Sale",
+        "Commercial Property for Sale",
+        "Plots and Lands for Rent",
+        "Plots and Lands for Sale",
+        "Short-let Properties",
+        "Events Centers, Venues and Work Stations",
+    ]
+},
+    {
+        name: "Jobs_and_Gigs",
+        items:[
+        "Administrative & Office Support",
+        "Finance & Accounting",
+        "Healthcare & Medical",
+        "Information Technology",
+        "Education & Training",
+        "Marketing & Advertising",
+        "Sales & Retail",
+        "Engineering",
+        "Human Resources",
+        "Creative & Design",
+        "Legal",
+        "Operations & Logistics",
+        "Manufacturing & Production",
+        "Construction & Trades",
+        "Hospitality & Tourism",
+        "Customer Service",
+        "Science & Research",
+        "Media & Communication",
+        "Real Estate",
+        "Transportation",
+        "Environmental & Agriculture",
+        "Social Services & Non-Profit",
+        "Research",
+        "Public Relation",
+    ]
+},
 ]

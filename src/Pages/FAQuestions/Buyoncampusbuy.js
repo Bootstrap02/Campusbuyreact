@@ -8,7 +8,7 @@ const Buyoncampusbuy = () => {
 
   return (
     <div className='container'>
-        <div className='text-xl'><strong>Buy on Campusbuy</strong></div>
+        <div className='text-xl'><strong>Buy on Campusify</strong></div>
         <div className='mt-4'>
         <ul>
             <li className='my-3'>Type in your school and choose it on the homepage</li>

@@ -1,73 +1,158 @@
 import React, { useState, useEffect } from 'react';
 import {  useSelector } from 'react-redux';
 import { NavLink, Link, useNavigate, useParams } from 'react-router-dom';
-import images from '../Constants/images';
+import { Loginmodal } from '../Modals/Pages/Signin.js';
+import { Tokenerrormodal, Signedinmodal } from '../Modals/Forms.js';
 import axios from 'axios';
 import { Callbackmodals, Messagemodals, Trendingmessagemodals } from '../Components/Productmodals';
-import { Mobileproductpage, Mobiletrendingproductpage } from '../Components/Mobileproductpage';
+import { ContactSeller, Messagesent, Messagenotsent } from '../Modals/Pages/Message.js';
+import { Safetytips } from '../Modals/General/Safetytips.js';
+import { Addedtowishlist, Notaddedtowishlist } from '../Modals/Pages/Products.js'; 
+import { Callbacksent, Callbacknotsent } from '../Modals/Pages/Callback.js';
+import { Buttonloader } from '../Modals/Loaders.js';
 import {Helmet} from 'react-helmet';
-import { Trendingproductscards } from '../Components/Productcards';
+import { Trendingproductscards, Productcardreuseable, Mobileproductcardreuseable, Otherproductcard, Mobileotherproductcard } from '../Components/Productcards';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import { MdCancel } from 'react-icons/md';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
+import{ Trendingproducts, Sellerproducts } from '../Components/Trendingproducts.js';
 
 
 export const Trendingproductpage = () => {
-  const {id, title} = useParams()
-  const [modals, setModals] = useState(false);
-  const [callbackModals, setCallbackModals] = useState(false);
+  const {id, title} = useParams();
+  const navigate = useNavigate();
+  const [buttonloading, setButtonloading] = useState(false);
+  const [wishlist, setWishlist] = useState(false);
+  const [wishlistfailed, setWishlistfailed] = useState(false);
+  const [message, setMessage] = useState(false);
+  const [callback, setCallback] = useState(false);
+  const [safety, setSafety] = useState(false);
+  const [seller, setSeller] = useState(false);
+  const [messagesent, setMessagesent] = useState(false);
+  const [messagenotsent, setMessagenotsent] = useState(false);
+  const [callbacksent, setCallbacksent] = useState(false);
+  const [callbacknotsent, setCallbacknotsent] = useState(false);
+  const [loginModal, setLoginModal] = useState(false);
+  const [loginSuccessModal, setLoginSuccessModal] = useState(false);
+  const [loginError, setLoginError] = useState(false);
+  const modals = {
+    position: 'fixed',
+    top: '10%',
+    right: '10%',
+    zIndex: '4000',
+    width: '40%'
+  }
 
-  // Separate state variables for success messages
-  const [successMessage, setSuccessMessage] = useState(false);
-  const [callbackSuccessMessage, setCallbackSuccessMessage] = useState(false);
-
+  const openLoginModal= ()=>{
+    setLoginModal(true)
+  };
+  const closeLoginModal= ()=>{
+    setLoginModal(false)
+  };
+  const openLoginError= ()=>{
+    setLoginError(true)
+  };
+  const closeLoginError= ()=>{
+    setLoginError(false)
+  };
+  const openLoginSuccessModal= ()=>{
+    setLoginSuccessModal(true)
+  };
+  const closeLoginSuccessModal= ()=>{
+    setLoginSuccessModal(false)
+  };
 
   const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
+  const GET_MYSTORE_API_KEY = 'https://campusbuy.onrender.com/getmystore';
+
+  const openButtonloading = () => {
+    setButtonloading(true);
+  };
+  const closeButtonloading = () => {
+    setButtonloading(false);
+  };
+  const openWishlist = () => {
+    setWishlist(true);
+  };
+  const closeWishlist = () => {
+    setWishlist(false);
+  };
+  const openWishlistfailed = () => {
+    setWishlistfailed(true);
+  };
+  const closeWishlistfailed = () => {
+    setWishlistfailed(false);
+  };
+  const openMessage = () => {
+    setMessage(true);
+    setCallback(false);
+    setSeller(false);
+  };
+  const closeMessage = () => {
+    setMessage(false);
+  };
+  const openCallback = () => {
+    setCallback(true);
+    setMessage(false);
+    setSeller(false);
+  };
+  const closeCallback = () => {
+    setCallback(false);
+  };
+  const openSafety = () => {
+    setSafety(true);
+    setSeller(false)
+  };
+  const closeSafety = () => {
+    setSafety(false);
+  };
+  const openSeller = () => {
+    setSeller(true);
+    setSafety(false)
+  };
+  const closeSeller = () => {
+    setSeller(false);
+  };
+  const openMessagesent = () => {
+    setMessagesent(true);
+  };
+  const closeMessagesent = () => {
+    setMessagesent(false);
+  };
+  const openMessagenotsent = () => {
+    setMessagenotsent(true);
+  };
+  const closeMessagenotsent = () => {
+    setMessagenotsent(false);
+  };
+  const openCallbacksent = () => {
+    setCallbacksent(true);
+  };
+  const closeCallbacksent = () => {
+    setCallbacksent(false);
+  };
+  const openCallbacknotsent = () => {
+    setCallbacknotsent(true);
+  };
+  const closeCallbacknotsent = () => {
+    setCallbacknotsent(false);
+  };
+
+
 
   useEffect(() => {
     const Reload = async()=> {
       const response = await axios.get(GET_PRODUCT_API_KEY);
       console.log(response.data);
-        await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-        navigate(`/productpage/${id}/${title}`)
+         await localStorage.setItem('fullproduct', JSON.stringify(response.data));
+        await localStorage.setItem('sellerproduct', JSON.stringify(response.data)); 
+        const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${id}`);  
+        await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
+       navigate(`/trendingproductpage/${id}/${title}`)
     }
     Reload()
   },[]);
 
-
-  const openSuccessMessage = () => {
-    setSuccessMessage('message sent!');
-  };
-
-  const closeSuccessMessage = () => {
-    setSuccessMessage(false);
-  };
-
-  const openCallbackSuccessMessage = () => {
-    setCallbackSuccessMessage('Call request sent!');
-  };
-
-  const closeCallbackSuccessMessage = () => {
-    setCallbackSuccessMessage(false);
-  };
-
-  const openModals = () => {
-    setModals(true);
-  };
-
-  const closeModals = () => {
-    setModals(false);
-  };
-
-  const openCallbackModals = () => {
-    setCallbackModals(true);
-  };
-
-  const closeCallbackModals = () => {
-    setCallbackModals(false);
-  };
-
-  const navigate= useNavigate();
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
   const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
@@ -100,7 +185,7 @@ export const Trendingproductpage = () => {
   
   const addWishlist = async () => {
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
-
+    openButtonloading();
     if (!accessedToken) {
       setTimeout(() => {
         navigate('/signin');
@@ -111,14 +196,21 @@ export const Trendingproductpage = () => {
         formData.append('productId', productState._id);
 
         const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-
-        alert("Added to wishlist!");
+        closeButtonloading()
+        openWishlist();
+        setTimeout(() => {
+        closeWishlist();
+      }, 4000);
         console.log(response.data);
       } catch (error){
         if(error.response){
           if (error.response.status === 403) {
             navigate('/signin')
             }else {
+          openWishlistfailed();
+          setTimeout(() => {
+        closeWishlistfailed();
+      }, 4000);
         console.error('Error creating your product:', error);
       // Handle error as needed
             }
@@ -144,7 +236,7 @@ export const Trendingproductpage = () => {
   
 
   return (
-    <div className="container my-6">
+    <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
       <Helmet>
   {/* Other meta tags */}
   <meta property="og:url" content="https://campusify.net/home" />
@@ -169,308 +261,419 @@ export const Trendingproductpage = () => {
       <div className="row max-lg:hidden">
       
 
-        <div className="col-1 border border-gray-700 flex flex-col gap-3 ">
+        <div className="col-3 flex flex-col gap-2 ">
+        <div className="">
+            <img src={selectedImage} alt="big_image" width={500} />
+            </div>
+            <div className=" w-[100%] flex gap-2 ">
           {Object.values(productState.images).map((image, index) => (
-            <div
+            <div  className=""
             key={index}
             style={{
-              borderBottom: '1px solid #A3B1C1',
               border: selectedImage === image ? '1px solid #FFD700' : 'transparent',
             }}
           >
             <img
               src={image}
+              width={70} 
               alt="main_image"
-              className="mb-2"
+              className=""
               onClick={() => setSelectedImage(image)}
             />
           </div>
           ))}
+        </div> 
         </div>
 
-        <div className="col-8">
-          <div className="row flex justify-between">
-            <div className="col-6">
-            <img src={selectedImage} alt="big_image" />
-            </div>
-            <div className="col-6">
-              <h1 className="text-center text-2xl text-black text-bold shadow-md p-3 m-2">
-                {productState.title}
+        <div className="col-5 text-white">
+            <div className="my-2">
+              <h1 className=" text-2xl p-2">
+                <strong>{productState.title || productState.name}</strong>
               </h1>
-              <div className="m-2 flex flex-col gap-3 p-2">
-                <div className="m-1"><strong>Condition: </strong>{productState.condition}</div>
-                <div className="m-1"><strong>Brand: </strong>{productState.brand}</div>
-                <div className="m-1"><strong>Location: </strong>{productState.location}</div>
-                <div className="m-1"><strong>Remaining Stock: </strong>{productState.stock}</div>
-                <div className='flex justify-between'><div className="product-price d-flex gap-2 m-1 align-items-center">
-                  <strong>Price: </strong>
-                  <div className="text-2xl flex gap-2 text-[#5C1818]">
+              <div className="my-2 flex flex-col gap-3 p-2 w-[80%]">
+              <div className=""><strong>Description: </strong> {productState.description}</div>
+                <div className=""><strong>{productState.title ? "Details: ": "Terms "} </strong> {productState.details || productState.terms}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                <div className=""><strong>{productState.title ? "Condition: ": "Area Coverage "} </strong> {productState.Condition || productState.coverage}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                {productState.title ? (
+                  <div className='flex justify-between'>
+                <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[6px] text-gray-400'>{productState.promoQuantity}</div></div></div>
+                  <div className='flex gap-2'><strong>Price: </strong><div className="text-2xl flex gap-1 text-[#FFD700]">
                     <TbCurrencyNaira className="naira" />
                     <h3 className="card-price-text text-2xl">{productState.price}</h3>
-                  </div>
                 </div>
-                <button onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</button></div>
+                </div>
+                </div>
+                ) : (
+                  <div className='my-2'>
+                  <strong className='my-2'>Our Catalog:</strong> 
+                  <div className='flex justify-between'>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service1}</strong> <p className='text-[6px]'>{productState.price1}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service2}</strong> <p className='text-[6px]'>{productState.price2}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service3}</strong> <p className='text-[6px]'>{productState.price3}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service4}</strong> <p className='text-[6px]'>{productState.price4}</p>
+                  </div> 
+                </div>
+                </div>
+                )}
+                <div className=""><strong>{productState.title ? "Color: ": "Duration "} </strong> {productState.color || productState.duration}</div>
+                <div className=""><strong>{productState.title ? "Business Status: ": "Our Location "} </strong> {productState.person || productState.sellerLocation}</div>
+                <div className="">{productState.title ? (
+                  <div><strong>Fault: </strong> {productState.fault}</div>) : null}</div>   
+                
               </div>
-              <div className='flex justify-between'>
-                <div className="m-1"><strong>Color: </strong>{productState.color}</div>
-                <div className="m-1"><strong>Owner Status: </strong>{productState.person}</div>
-                <div className="m-1"><strong>Fault: </strong>{productState.fault}</div>
-
-                </div>
-                <div className="m-1"><strong>Sold: </strong>{productState.amountSold}</div>
-            </div>
-            
-                <div className="m-1"><strong>Description:</strong> {productState.description}</div>
-                <div className="m-1"><strong>Details:</strong> {productState.details}</div>
           </div>
-          <div className="container">
-          {/* <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
-        <h2>Popular Products</h2>
-      </div> */}
-                  {/* <Promoproducts /> */}
-                </div>
+         
         </div>
-        <div className="col-3 flex flex-col gap-4 border border-red-800">
-          <div className="text-center text-bold text-[#5C1818] text-2xl m-2 p-2">
-            Seller Information
-          </div>
-          <div className="flex flex-col gap-6 m-2 justify-center w-[100%] ">
-            <div className="flex gap-3 ">
-              <div className="flex flex-col gap-3 justify-center ">
-                <div className="flex gap-4 justify-center items-center mb-2">
-                  <div className="bg-[#f5f5f5] rounded-full shadow-lg">
-                    {productState.sellerImage && productState.sellerImage.length > 0 && (
-  <img src={productState.sellerImage} width={100} alt="seller_image" />
-)}
-
-                  </div>
-
-                  <div>
-                    <div className="text-bold text-lg">{productState.seller}</div>
-                    <div className="text-sm text-gray-600">{productState.sellerLocation}</div>
-                  </div>
-                </div>
-                <div className="flex flex-col gap-2 justify-center">
-                  <div>
-                    <h1 className="text-lg text-orange-700 underline text-center rounded-sm border inline-block">
-                      Seller Phone Number
-                    </h1>
-                    <p className="text-[#5C1818] text-bold m-1 p-1">
-                      {productState.mobile}
-                      <br />
-                      {productState.mobile2}
-                    </p>
-                  </div>
-                  <div className="text-center">
-                    <button
-                      className="bg-orange-700 p-2 inline-block w-full m-2"
-                      onClick={openModals}
-                    >
-                      <span className="text-white">Send a Message</span>
-                    </button>
-                    <div>
-                      {modals && <Trendingmessagemodals closeModals={closeModals} openSuccessMessage={openSuccessMessage} />}
-                      {successMessage && (
-                        <div className="container max-lg:w-[300px]">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] max-lg:p-4">
-                              <button className="bg-white ml-auto" onClick={closeSuccessMessage}>
-                              <MdCancel className="ml-auto w-[30px] h-[30px] bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">{successMessage}</p>
-                              <img src={images.picture.sent} width={20} alt="success_image" />
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="text-center">
-                    <button
-                      className="bg-orange-700 p-2 inline-block m-2 w-full"
-                      onClick={openCallbackModals}
-                    >
-                      <span className="text-white">Request for a Call</span>
-                    </button>
-                    <div>
-                      {callbackModals && (
-                        <Callbackmodals
-                          closeCallbackModals={closeCallbackModals}
-                          openCallbackSuccessMessage={openCallbackSuccessMessage}
-                        />
-                      )}
-                      {callbackSuccessMessage && (
-                        <div className="container max-lg:w-[300px]">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center  max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] p-8 max-lg:p-4">
-                              <button className="bg-white ml-auto" onClick={closeCallbackSuccessMessage}>
-                                <MdCancel className="ml-auto w-[30px] h-[30px]  bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">
-                                {callbackSuccessMessage}
-                              </p>
-                              <img src={images.picture.sent} width={20} alt="success_image" />
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <h1 className="text-lg text-orange-700 underline text-bold text-center m-2 p-2">
-                    Safety Tips
-                  </h1>
-                  <ul className="flex flex-col gap-2">
-                    <li className="p-2">Never pay in advance, even for delivery</li>
-                    <li className="p-2">Always meet with the seller at a safe public place</li>
-                    <li className="p-2">Never hurry. Take your time when buying</li>
-                    <li className="p-2">Inspect the item thoroughly and ensure it's exactly what you want</li>
-                    <li className="p-2">Pay only when you're satisfied</li>
-                    <li className="p-2">Keep in touch with the seller</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="col-4 flex flex-col gap-4">
+        <div className='flex gap-2'>
+        <button onClick={addWishlist}  className="btn btn-primary">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
+        <button onClick={openSeller}  className="btn btn-primary">Contact Seller</button>
+        <button onClick={openSafety}  className="btn btn-primary">Safety tips</button>
         </div>
+
+          <div className="text-center text-bold text-[#FFD700] text-2xl m-2 p-2">
+           <div> More products/services from this seller</div>
+        <div  className='w-[100%]'>
+        <Sellerproducts className=''/>
       </div>
-      <div className="hidden max-lg:block">
-            <Mobiletrendingproductpage/>
+          </div>
+        </div>
+        <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
+           <div> More Products/services like this</div>
+        <div  className='m-2'>
+       <Trendingproducts className='mb-4'/>
+
+      </div>
+          </div>
+      </div>
+
+
+      <div className="hidden max-lg:block text-[8px]">
+        <div className='flex gap 2 justify-center items-start'>
+<div className="w-[45%] flex flex-col gap-2 ">
+        <div className="">
+            <img src={selectedImage} alt="big_image" width={160} />
+            </div>
+            <div className=" w-[100%] flex gap-2 ">
+          {Object.values(productState.images).map((image, index) => (
+            <div  className=""
+            key={index}
+            style={{
+              border: selectedImage === image ? '1px solid #FFD700' : 'transparent',
+            }}
+          >
+            <img
+              src={image}
+              width={25} 
+              alt="main_image"
+              className=""
+              onClick={() => setSelectedImage(image)}
+            />
+          </div>
+          ))}
+        </div> 
+        </div>
+
+        <div className="w-[45%] text-white">
+            <div className="my-2">
+              <h1 className=" text-sm p-2">
+                <strong>{productState.title || productState.name}</strong>
+              </h1>
+              <div className="my-2 flex flex-col gap-3 p-2 w-[80%]">
+              <div className=""><strong>Description: </strong> {productState.description}</div>
+                <div className=""><strong>{productState.title ? "Details: ": "Terms "} </strong> {productState.details || productState.terms}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                <div className=""><strong>{productState.title ? "Condition: ": "Area Coverage "} </strong> {productState.Condition || productState.coverage}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                {productState.title ? (
+                  <div className='flex justify-between'>
+                <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[3px] text-gray-400'>{productState.promoQuantity}</div></div></div>
+                  <div className='flex gap-2'><strong>Price: </strong><div className="text-sm flex gap-1 text-[#FFD700]">
+                    <TbCurrencyNaira className="naira" />
+                    <h3 className="card-price-text text-sm">{productState.price}</h3>
+                </div>
+                </div>
+                </div>
+                ) : (
+                  <div className='my-2'>
+                  <strong className='my-2'>Our Catalog:</strong> 
+                  <div className='flex justify-between'>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className=''>{productState.service1}</strong> <p className='text-[3px]'>{productState.price1}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className=''>{productState.service2}</strong> <p className='text-[3px]'>{productState.price2}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className=''>{productState.service3}</strong> <p className='text-[3px]'>{productState.price3}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className=''>{productState.service4}</strong> <p className='text-[3px]'>{productState.price4}</p>
+                  </div> 
+                </div>
+                </div>
+                )}
+                <div className=""><strong>{productState.title ? "Color: ": "Duration "} </strong> {productState.color || productState.duration}</div>
+                <div className=""><strong>{productState.title ? "Business Status: ": "Our Location "} </strong> {productState.person || productState.sellerLocation}</div>
+                <div className="">{productState.title ? (
+                  <div><strong>Fault: </strong> {productState.fault}</div>) : null}</div>   
+                  <div className='flex gap-2 text-[8px]'>
+        <button onClick={addWishlist}  className="p-2 bg-[#0d6efd] rounded-sm ">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
+        <button onClick={openSeller}  className="p-2 bg-[#0d6efd] rounded-sm ">Contact Seller</button>
+        <button onClick={openSafety}  className="p-2 bg-[#0d6efd] rounded-sm ">Safety tips</button>
+        </div>
+              </div>
+          </div>
+         
+        </div>
+        </div>
+        <div className="text-center text-bold text-[#FFD700] text-2xl m-2 p-2">
+           <div> More products/services from this seller</div>
+        <div  className='w-[100%]'>
+        <Sellerproducts className=''/>
+      </div>
+          </div>
+          <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
+           <div> More Products/services like this</div>
+        <div  className='m-2'>
+       <Trendingproducts className='mb-4'/>
+
+      </div>
+          </div>
+          
          </div>
-      <div className='container'>
-        <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
-        <h2>Other products you might like</h2>
+         <div className='container'>
+        <div className='w-[100%] my-4 text-2xl text-[#FFD700] text-center max-lg:m-0 max-lg:text-xl '>
+        <h2 className='my-2'>Other products you might like</h2>
+        <div className='max-lg:hidden flex-wrap flex justify-center '><Otherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
+        <div className='hidden max-lg:flex flex-wrap  justify-center'><Mobileotherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
       </div>     
       </div>
+      {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+  {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
+      {wishlist && <div style={modals}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
+  {wishlistfailed && <div style={modals}><Notaddedtowishlist closeWishlistfailed={closeWishlistfailed}/></div>}
+  {message && <div style={modals}><Trendingmessagemodals 
+  closeMessage={closeMessage} openMessagenotsent={openMessagenotsent} openMessagesent={openMessagesent}
+  closeMessagesent={closeMessagesent} closeMessagenotsent={closeMessagenotsent} closeSeller={closeSeller}
+/></div>}
+  {callback && <div style={modals}><Callbackmodals 
+  closeCallback={closeCallback} openCallbacknotsent={openCallbacknotsent} closeCallbacksent={closeCallbacksent}
+  openCallbacksent={openCallbacksent} closeCallbacknotsent={closeCallbacknotsent} closeSeller={closeSeller}
+  /></div>}
+  {safety && <div style={modals}><Safetytips closeSafety={closeSafety}/></div>}
+  {seller && <div style={modals}>
+  <ContactSeller closeSeller={closeSeller} openMessage={openMessage} 
+  openCallback={openCallback}   
+  />
+  </div>}
+  {messagesent && <div style={modals}><Messagesent closeMessagesent={closeMessagesent}/></div>}
+  {messagenotsent && <div style={modals}><Messagenotsent closeMessagenotsent={closeMessagenotsent}/></div>}
+  {callbacksent && <div style={modals}><Callbacksent closeCallbacksent={closeCallbacksent}/></div>}
+  {callbacknotsent && <div style={modals}><Callbacknotsent closeCallbacknotsent={closeCallbacknotsent}/></div>}
     </div>
   );
 };
 
 
-
 export const Productpage = () => {
   const {id, title} = useParams()
+  const navigate= useNavigate();
+  const [buttonloading, setButtonloading] = useState(false);
+  const [wishlist, setWishlist] = useState(false);
+  const [wishlistfailed, setWishlistfailed] = useState(false);
+  const [message, setMessage] = useState(false);
+  const [callback, setCallback] = useState(false);
+  const [safety, setSafety] = useState(false);
+  const [seller, setSeller] = useState(false);
+  const [messagesent, setMessagesent] = useState(false);
+  const [messagenotsent, setMessagenotsent] = useState(false);
+  const [callbacksent, setCallbacksent] = useState(false);
+  const [callbacknotsent, setCallbacknotsent] = useState(false);
+  const [loginModal, setLoginModal] = useState(false);
+  const [loginSuccessModal, setLoginSuccessModal] = useState(false);
+  const [loginError, setLoginError] = useState(false);
+  const [productState, setProductState] = useState(null);
+  const [selectedImage, setSelectedImage] = useState(null);
+  
+  
 
-  const [modals, setModals] = useState(false);
-  const [callbackModals, setCallbackModals] = useState(false);
+  
+  const modals = {
+    position: 'fixed',
+    top: '10%',
+    right: '10%',
+    zIndex: '4000',
+    width: '40%'
+  }
 
-  // Separate state variables for success messages
-  const [successMessage, setSuccessMessage] = useState(false);
-  const [callbackSuccessMessage, setCallbackSuccessMessage] = useState(false);
+  const openLoginModal= ()=>{
+    setLoginModal(true)
+  };
+  const closeLoginModal= ()=>{
+    setLoginModal(false)
+  };
+  const openLoginError= ()=>{
+    setLoginError(true)
+  };
+  const closeLoginError= ()=>{
+    setLoginError(false)
+  };
+  const openLoginSuccessModal= ()=>{
+    setLoginSuccessModal(true)
+  };
+  const closeLoginSuccessModal= ()=>{
+    setLoginSuccessModal(false)
+  };
 
   const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
+  const GET_MYSTORE_API_KEY = 'https://campusbuy.onrender.com/getmystore';
 
+  const openButtonloading = () => {
+    setButtonloading(true);
+  };
+  const closeButtonloading = () => {
+    setButtonloading(false);
+  };
+  const openWishlist = () => {
+    setWishlist(true);
+  };
+  const closeWishlist = () => {
+    setWishlist(false);
+  };
+  const openWishlistfailed = () => {
+    setWishlistfailed(true);
+  };
+  const closeWishlistfailed = () => {
+    setWishlistfailed(false);
+  };
+  const openMessage = () => {
+    setMessage(true);
+    setCallback(false);
+    setSeller(false);
+  };
+  const closeMessage = () => {
+    setMessage(false);
+  };
+  const openCallback = () => {
+    setCallback(true);
+  };
+  const closeCallback = () => {
+    setCallback(false);
+  };
+  const openSafety = () => {
+    setSafety(true);
+    setSeller(false)
+  };
+  const closeSafety = () => {
+    setSafety(false);
+  };
+  const openSeller = () => {
+    setSeller(true);
+    setSafety(false)
+  };
+  const closeSeller = () => {
+    setSeller(false);
+  };
+  const openMessagesent = () => {
+    setMessagesent(true);
+  };
+  const closeMessagesent = () => {
+    setMessagesent(false);
+  };
+  const openMessagenotsent = () => {
+    setMessagenotsent(true);
+  };
+  const closeMessagenotsent = () => {
+    setMessagenotsent(false);
+  };
+  const openCallbacksent = () => {
+    setCallbacksent(true);
+  };
+  const closeCallbacksent = () => {
+    setCallbacksent(false);
+  };
+  const openCallbacknotsent = () => {
+    setCallbacknotsent(true);
+  };
+  const closeCallbacknotsent = () => {
+    setCallbacknotsent(false);
+  };
   useEffect(() => {
-    const Reload = async()=> {
-      const response = await axios.get(GET_PRODUCT_API_KEY);
-      console.log(response.data);
-        await localStorage.setItem('mainproduct', JSON.stringify(response.data));
-        navigate(`/productpage/${id}/${title}`)
-    }
-    Reload()
-  },[]);
+    const Reload = async () => {
+      try {
+        const response = await axios.get(GET_PRODUCT_API_KEY);
+        const productData = response.data;
+        setProductState(productData);
+        setSelectedImage(productData.images ? productData.images[0] : null);
+        localStorage.setItem('mainproduct', JSON.stringify(productData));
+        localStorage.setItem('sellerproduct', JSON.stringify(productData));
+        const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${id}`);  
+        await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
+        navigate(`/productpage/${id}/${title}`);
+      } catch (error) {
+        console.error('Error fetching product data:', error);
+      }
+    };
+    Reload();
+  }, [id, title, navigate]);
 
-
-
-  const openSuccessMessage = () => {
-    setSuccessMessage('message sent!');
-  };
-
-  const closeSuccessMessage = () => {
-    setSuccessMessage(false);
-  };
-
-  const openCallbackSuccessMessage = () => {
-    setCallbackSuccessMessage('Call request sent!');
-  };
-
-  const closeCallbackSuccessMessage = () => {
-    setCallbackSuccessMessage(false);
-  };
-
-  const openModals = () => {
-    setModals(true);
-  };
-
-  const closeModals = () => {
-    setModals(false);
-  };
-
-  const openCallbackModals = () => {
-    setCallbackModals(true);
-  };
-
-  const closeCallbackModals = () => {
-    setCallbackModals(false);
-  };
-
-  const navigate= useNavigate();
-  const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
+
+  const accessedToken = JSON.parse(localStorage.getItem('userData'));
   const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy.onrender.com',
     headers: {
       'Content-Type': 'application/json',
-      // Other default headers can be added here
     },
   });
-  
-  // Function to set JWT token in the headers
-  const setAuthToken = (token) => {
-    if (token) {
-      axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-    } else {
-      delete axiosInstance.defaults.headers.common['Authorization'];
-    }
-  };
-  
-  // Use this function to set the token when the user logs in or the token is available
-  if (accessedToken && accessedToken.accessToken){
-    setAuthToken(accessedToken.accessToken);
-  }  
-  // Now, you can use axiosInstance for your requests with the token included in the headers
-  
-  
-  const productState = JSON.parse(localStorage.getItem('mainproduct'));
-  console.log(productState)
-  const initialSelectedImage = productState ? productState.images[0] : null;
-  // console.log(productState.images[0])
-  const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
 
+  if (accessedToken && accessedToken.accessToken) {
+    axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
+  }
 
   const addWishlist = async () => {
-    const accessedToken = JSON.parse(localStorage.getItem('userData'));
-
+    openButtonloading();
     if (!accessedToken) {
-      setTimeout(() => {
-        navigate('/signin');
-      }, 3000);
+      setTimeout(() => navigate('/signin'), 3000);
     } else {
       try {
         const formData = new FormData();
         formData.append('productId', productState._id);
-
         const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-
-        alert("Added to wishlist!");
+        closeButtonloading();
+        openWishlist();
+        setTimeout(() => {
+        closeWishlist();
+      }, 4000);
         console.log(response.data);
-      } catch (error){
-        if(error.response){
-          if (error.response.status === 403) {
-            navigate('/signin')
-            }else {
+      } catch (error) {
+        if (error.response && error.response.status === 403) {
+          navigate('/signin');
+        } else {
+          openWishlistfailed();
+          setTimeout(() => {
+        closeWishlistfailed();
+      }, 4000);
         console.error('Error creating your product:', error);
       // Handle error as needed
             }
-       }
+        }
       }
-          }
-        };
+  };
 
-  
   if (!productState) {
     return (
       <div>
@@ -478,10 +681,9 @@ export const Productpage = () => {
       </div>
     );
   }
-  
 
   return (
-    <div className="container my-6">
+    <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
       <Helmet>
   {/* Other meta tags */}
   <meta property="og:url" content="https://campusify.net/home" />
@@ -506,183 +708,230 @@ export const Productpage = () => {
       <div className="row max-lg:hidden">
       
 
-        <div className="col-1 border border-gray-700 flex flex-col gap-3 ">
+        <div className="col-3 flex flex-col gap-2 ">
+        <div className="">
+            <img src={selectedImage} alt="big_image" width={500} />
+            </div>
+            <div className=" w-[100%] flex gap-2 ">
           {Object.values(productState.images).map((image, index) => (
-            <div
+            <div  className=""
             key={index}
             style={{
-              borderBottom: '1px solid #A3B1C1',
               border: selectedImage === image ? '1px solid #FFD700' : 'transparent',
             }}
           >
             <img
               src={image}
+              width={70} 
               alt="main_image"
-              className="mb-2"
+              className=""
               onClick={() => setSelectedImage(image)}
             />
           </div>
           ))}
+        </div> 
         </div>
 
-        <div className="col-8">
-          <div className="row flex justify-between">
-            <div className="col-6">
-            <img src={selectedImage} alt="big_image" />
-            </div>
-            <div className="col-6">
-              <h1 className="text-center text-2xl text-black text-bold shadow-md p-3 m-2">
-                {productState.title}
+        <div className="col-5 text-white">
+            <div className="my-2">
+              <h1 className=" text-2xl p-2">
+                <strong>{productState.title || productState.name}</strong>
               </h1>
-              <div className="m-2 flex flex-col gap-3 p-2">
-                <div className="m-1"><strong>Condition: </strong>{productState.condition}</div>
-                <div className="m-1"><strong>Brand: </strong>{productState.brand}</div>
-                <div className="m-1"><strong>Location: </strong>{productState.location}</div>
-                <div className="m-1"><strong>Remaining Stock: </strong>{productState.stock}</div>
-                <div className='flex justify-between'><div className="product-price d-flex gap-2 m-1 align-items-center">
-                  <strong>Price: </strong>
-                  <div className="text-2xl flex gap-2 text-[#5C1818]">
+              <div className="my-2 flex flex-col gap-3 p-2 w-[80%]">
+              <div className=""><strong>Description: </strong> {productState.description}</div>
+                <div className=""><strong>{productState.title ? "Details: ": "Terms "} </strong> {productState.details || productState.terms}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                <div className=""><strong>{productState.title ? "Condition: ": "Area Coverage "} </strong> {productState.Condition || productState.coverage}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                {productState.title ? (
+                  <div className='flex justify-between'>
+                <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[6px] text-gray-400'>{productState.promoQuantity}</div></div></div>
+                  <div className='flex gap-2'><strong>Price: </strong><div className="text-2xl flex gap-1 text-[#FFD700]">
                     <TbCurrencyNaira className="naira" />
                     <h3 className="card-price-text text-2xl">{productState.price}</h3>
-                  </div>
                 </div>
-                <button onClick={addWishlist}  className="btn btn-primary">Add to Wishlist</button></div>
+                </div>
+                </div>
+                ) : (
+                  <div className='my-2'>
+                  <strong className='my-2'>Our Catalog:</strong> 
+                  <div className='flex justify-between'>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service1}</strong> <p className='text-[6px]'>{productState.price1}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service2}</strong> <p className='text-[6px]'>{productState.price2}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service3}</strong> <p className='text-[6px]'>{productState.price3}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className='text-sm'>{productState.service4}</strong> <p className='text-[6px]'>{productState.price4}</p>
+                  </div> 
+                </div>
+                </div>
+                )}
+                <div className=""><strong>{productState.title ? "Color: ": "Duration "} </strong> {productState.color || productState.duration}</div>
+                <div className=""><strong>{productState.title ? "Business Status: ": "Our Location "} </strong> {productState.person || productState.sellerLocation}</div>
+                <div className="">{productState.title ? (
+                  <div><strong>Fault: </strong> {productState.fault}</div>) : null}</div>   
+                
               </div>
-              <div className='flex justify-between'>
-                <div className="m-1"><strong>Color: </strong>{productState.color}</div>
-                <div className="m-1"><strong>Owner Status: </strong>{productState.person}</div>
-                <div className="m-1"><strong>Fault: </strong>{productState.fault}</div>
-
-                </div>
-                <div className="m-1"><strong>Sold: </strong>{productState.amountSold}</div>
-            </div>
-                <div className="m-1"><strong>Description:</strong> {productState.description}</div>
-                <div className="m-1"><strong>Details:</strong> {productState.details}</div>
           </div>
-          <div className="container">
-          {/* <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
-        <h2>Popular Products</h2>
-      </div> */}
-                  {/* <Promoproducts /> */}
-                </div>
+         
         </div>
-        <div className="col-3 flex flex-col gap-4 border border-red-800">
-          <div className="text-center text-bold text-[#5C1818] text-2xl m-2 p-2">
-            Seller Information
-          </div>
-          <div className="flex flex-col gap-6 m-2 justify-center w-[100%] ">
-            <div className="flex gap-3 ">
-              <div className="flex flex-col gap-3 justify-center ">
-                <div className="flex gap-4 justify-center items-center mb-2">
-                  <div className="bg-[#f5f5f5] rounded-full shadow-lg">
-                    {productState.sellerImage && productState.sellerImage.length > 0 && (
-  <img src={productState.sellerImage} width={100} alt="seller_image" />
-)}
-
-                  </div>
-
-                  <div>
-                    <div className="text-bold text-lg">{productState.seller}</div>
-                    <div className="text-sm text-gray-600">{productState.sellerLocation}</div>
-                  </div>
-                </div>
-                <div className="flex flex-col gap-2 justify-center">
-                  <div>
-                    <h1 className="text-lg text-orange-700 underline text-center rounded-sm border inline-block">
-                      Seller Phone Number
-                    </h1>
-                    <p className="text-[#5C1818] text-bold m-1 p-1">
-                      {productState.mobile}
-                      <br />
-                      {productState.mobile2}
-                    </p>
-                  </div>
-                  <div className="text-center">
-                    <button
-                      className="bg-orange-700 p-2 inline-block w-full m-2"
-                      onClick={openModals}
-                    >
-                      <span className="text-white">Send a Message</span>
-                    </button>
-                    <div>
-                      {modals && <Messagemodals closeModals={closeModals} openSuccessMessage={openSuccessMessage} />}
-                      {successMessage && (
-                        <div className="container max-lg:w-[300px]">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410] max-lg:p-2">
-                              <button className="bg-white ml-auto" onClick={closeSuccessMessage}>
-                              <MdCancel className="ml-auto w-[30px] h-[30px] bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">{successMessage}</p>
-                              <img src={images.picture.sent} width={20} alt="success_image" />
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="text-center">
-                    <button
-                      className="bg-orange-700 p-2 inline-block m-2 w-full"
-                      onClick={openCallbackModals}
-                    >
-                      <span className="text-white">Request for a Call</span>
-                    </button>
-                    <div>
-                      {callbackModals && (
-                        <Callbackmodals
-                          closeCallbackModals={closeCallbackModals}
-                          openCallbackSuccessMessage={openCallbackSuccessMessage}
-                        />
-                      )}
-                      {callbackSuccessMessage && (
-                        <div className="container max-lg:w-[300px]">
-                          <div className="bg-black rounded-lg flex flex-col justify-center items-center  max-lg:p-2 max-lg:m-2 ">
-                            <div className="flex flex-col justify-center w-full  items-center rounded-lg border-2 border-[#B59410]  max-lg:p-2">
-                              <button className="bg-white ml-auto" onClick={closeCallbackSuccessMessage}>
-                                <MdCancel className="ml-auto w-[30px] h-[30px]  bg-black text-white" />
-                              </button>
-                              <p className="text-white font-black text-center text-xl mb-2">
-                                {callbackSuccessMessage}
-                              </p>
-                              <img src={images.picture.sent} width={20} alt="success_image" />
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <h1 className="text-lg text-orange-700 underline text-bold text-center m-2 p-2">
-                    Safety Tips
-                  </h1>
-                  <ul className="flex flex-col gap-2">
-                    <li className="p-2">Never pay in advance, even for delivery</li>
-                    <li className="p-2">Always meet with the seller at a safe public place</li>
-                    <li className="p-2">Never hurry. Take your time when buying</li>
-                    <li className="p-2">Inspect the item thoroughly and ensure it's exactly what you want</li>
-                    <li className="p-2">Pay only when you're satisfied</li>
-                    <li className="p-2">Keep in touch with the seller</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="col-4 flex flex-col gap-4">
+        <div className='flex gap-2'>
+        <button onClick={addWishlist}  className="btn btn-primary">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
+        <button onClick={openSeller}  className="btn btn-primary">Contact Seller</button>
+        <button onClick={openSafety}  className="btn btn-primary">Safety tips</button>
         </div>
+
+          <div className="text-center text-bold text-[#FFD700] text-2xl m-2 p-2">
+           <div> More products/services from this seller</div>
+        <div  className='w-[100%]'>
+        <Sellerproducts className=''/>
       </div>
-      <div className="hidden max-lg:block">
-            <Mobileproductpage/>
+          </div>
+        </div>
+        <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
+           <div> More Products/services like this</div>
+        <div  className='m-2 '>
+       <Productcardreuseable openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} className='mb-4'/>
+
+      </div>
+          </div>
+          {loginModal &&  <div className='w-[25%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+  {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
+      </div>
+      <div className="hidden max-lg:block text-[8px]">
+        <div className='flex gap 2 justify-center items-start'>
+<div className="w-[45%] flex flex-col gap-2 ">
+        <div className="">
+            <img src={selectedImage} alt="big_image" width={160} />
+            </div>
+            <div className=" w-[100%] flex gap-2 ">
+          {Object.values(productState.images).map((image, index) => (
+            <div  className=""
+            key={index}
+            style={{
+              border: selectedImage === image ? '1px solid #FFD700' : 'transparent',
+            }}
+          >
+            <img
+              src={image}
+              width={25} 
+              alt="main_image"
+              className=""
+              onClick={() => setSelectedImage(image)}
+            />
+          </div>
+          ))}
+        </div> 
+        </div>
+
+        <div className="w-[45%] text-white">
+            <div className="my-2">
+              <h1 className=" text-sm p-2">
+                <strong>{productState.title || productState.name}</strong>
+              </h1>
+              <div className="my-2 flex flex-col gap-3 p-2 w-[80%]">
+              <div className=""><strong>Description: </strong> {productState.description}</div>
+                <div className=""><strong>{productState.title ? "Details: ": "Terms "} </strong> {productState.details || productState.terms}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                <div className=""><strong>{productState.title ? "Condition: ": "Area Coverage "} </strong> {productState.Condition || productState.coverage}</div>
+                <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
+                {productState.title ? (
+                  <div className='flex justify-between'>
+                <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[3px] text-gray-400'>{productState.promoQuantity}</div></div></div>
+                  <div className='flex gap-2'><strong>Price: </strong><div className="text-sm flex gap-1 text-[#FFD700]">
+                    <TbCurrencyNaira className="naira" />
+                    <h3 className="card-price-text text-sm">{productState.price}</h3>
+                </div>
+                </div>
+                </div>
+                ) : (
+                  <div className='my-2'>
+                  <strong className='my-2'>Our Catalog:</strong> 
+                  <div className='flex justify-between'>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className=''>{productState.service1}</strong> <p className='text-[3px]'>{productState.price1}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className=''>{productState.service2}</strong> <p className='text-[3px]'>{productState.price2}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className=''>{productState.service3}</strong> <p className='text-[3px]'>{productState.price3}</p>
+                  </div>
+                <div className="flex flex-col gap-2 w-20%">
+                  <strong className=''>{productState.service4}</strong> <p className='text-[3px]'>{productState.price4}</p>
+                  </div> 
+                </div>
+                </div>
+                )}
+                <div className=""><strong>{productState.title ? "Color: ": "Duration "} </strong> {productState.color || productState.duration}</div>
+                <div className=""><strong>{productState.title ? "Business Status: ": "Our Location "} </strong> {productState.person || productState.sellerLocation}</div>
+                <div className="">{productState.title ? (
+                  <div><strong>Fault: </strong> {productState.fault}</div>) : null}</div>   
+                  <div className='flex gap-2 text-[8px]'>
+        <button onClick={addWishlist}  className="p-2 bg-[#0d6efd] rounded-sm ">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
+        <button onClick={openSeller}  className="p-2 bg-[#0d6efd] rounded-sm ">Contact Seller</button>
+        <button onClick={openSafety}  className="p-2 bg-[#0d6efd] rounded-sm ">Safety tips</button>
+        </div>
+              </div>
+          </div>
+         
+        </div>
+        </div>
+        <div className="text-center text-bold text-[#FFD700] text-2xl m-2 p-2">
+           <div> More products/services from this seller</div>
+        <div  className='w-[100%]'>
+        <Sellerproducts className=''/>
+      </div>
+          </div>
+          <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
+           <div> More Products/services like this</div>
+        <div  className='m-2'>
+       <Mobileproductcardreuseable openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} className='mb-4'/>
+
+      </div>
+      {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+  {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
+          </div>
          </div>
       <div className='container'>
-        <div className='w-[100%] my-4 text-4xl text-center max-lg:m-0 max-lg:text-xl  trending-products'>
-        <h2>Other products you might like</h2>
+        <div className='w-[100%] my-4 text-2xl text-[#FFD700] text-center max-lg:m-0 max-lg:text-xl '>
+        <h2 className='my-2'>Other products you might like</h2>
+        <div className='max-lg:hidden flex-wrap flex justify-center '><Otherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
+        <div className='hidden max-lg:flex flex-wrap  justify-center'><Mobileotherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
+      </div>   
+        
       </div>
-      <div className='flex-wrap flex justify-center'> <Trendingproductscards/></div>
-     
-      </div>
+      {wishlist && <div style={modals}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
+  {wishlistfailed && <div style={modals}><Notaddedtowishlist closeWishlistfailed={closeWishlistfailed}/></div>}
+  {message && <div style={modals}><Messagemodals 
+  closeMessage={closeMessage} openMessagenotsent={openMessagenotsent} openMessagesent={openMessagesent}
+  closeMessagesent={closeMessagesent} closeMessagenotsent={closeMessagenotsent} closeSeller={closeSeller}
+/></div>}
+  {callback && <div style={modals}><Callbackmodals 
+  closeCallback={closeCallback} openCallbacknotsent={openCallbacknotsent} closeCallbacksent={closeCallbacksent}
+  openCallbacksent={openCallbacksent} closeCallbacknotsent={closeCallbacknotsent} closeSeller={closeSeller}
+  /></div>}
+  {safety && <div style={modals}><Safetytips closeSafety={closeSafety}/></div>}
+  {seller && <div style={modals}>
+  <ContactSeller closeSeller={closeSeller} openMessage={openMessage} 
+  openCallback={openCallback}   
+  />
+  {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
+  {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
+  {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
+  </div>}
+  {messagesent && <div style={modals}><Messagesent closeMessagesent={closeMessagesent}/></div>}
+  {messagenotsent && <div style={modals}><Messagenotsent closeMessagenotsent={closeMessagenotsent}/></div>}
+  {callbacksent && <div style={modals}><Callbacksent closeCallbacksent={closeCallbacksent}/></div>}
+  {callbacknotsent && <div style={modals}><Callbacknotsent closeCallbacknotsent={closeCallbacknotsent}/></div>}
     </div>
   );
 };
-
-

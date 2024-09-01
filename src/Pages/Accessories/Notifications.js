@@ -53,7 +53,7 @@ const Notifications = () => {
 
 
   return (
-    <div className='container'>
+    <div className='w-[100%]'>
       <div className='max-lg:hidden'>
       <div className='text-2xl text-bold my-4 border shadow-md inline-block w-full max-lg:text-xl'>
         <h1>Notifications</h1>

@@ -2,415 +2,573 @@ import React, { useState, useEffect } from 'react';
 import Select from 'react-select';
 import { useNavigate } from 'react-router-dom'; 
 import axios from 'axios';
+import { Formik, Form, Field, ErrorMessage } from 'formik';
+import * as Yup from 'yup';
 import { NavLink, Link} from 'react-router-dom';
-import {Firstheader} from '../Components/Subheaders';
-import { universities, states } from '../Constants/Universities';
+import {Secondheader} from '../Components/Subheaders';
+import Footer from '../Components/Footer'
+import { schools, states } from '../Constants/Universities';
 import {Minifooter} from '../Components/Subheaders';
 import { ColorRing  } from 'react-loader-spinner';
-import Loading from 'react-loading';
+import {Helmet} from 'react-helmet';
 import { MdOutlineVisibility } from "react-icons/md";
 import { MdOutlineVisibilityOff } from "react-icons/md";
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
-import { Pageloader } from '../Modals/Loaders';
+import { Bigloader } from '../Modals/Loaders';
+import { Useralreadyexists, Userdoesnotexist, Resetpasswordlinkexpired, Incorrectpassword,Loginsuccessful,
+         Createaccountsuccessful, Resetpasswordemail, Resetpasswordsuccessful, Createaccountmobileerror, Createaccountmobile2error } from '../Modals/Pages/Signin';
 import { Existingusermodal, Signedinmodal,Unauthorizedpasswordmodal, Unexistingusermodal,
-         Forgotpasswordmodal, Passwordupdated, Resetpasswordexpired } from '../Modals/Forms';
+          Forgotpasswordmodal, Passwordupdated, Resetpasswordexpired } from '../Modals/Forms';
         
 
-export const Signup = ()=> {
 
-const navigate = useNavigate();
-const [createAccountModals, setCreateAccountModals] = useState(false);
-const [createAccountErrorModals, setCreateAccountErrorModals] = useState(false);
-const [loading, setLoading] = useState(false); // Add loading state
-const CREATE_USER_API_KEY = 'https://campusbuy.onrender.com/createuser';
+export const Signup = () => {
+  const navigate = useNavigate();
+  const [createAccountModals, setCreateAccountModals] = useState(false);
+  const [createAccountErrorModals, setCreateAccountErrorModals] = useState(false);
+  const [mobileErrorModal, setMobileErrorModal] = useState(false);
+  const [mobile2ErrorModal, setMobile2ErrorModal] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [passwordVisibility, setPasswordVisibility] = useState(false);
+  const [activeTip, setActiveTip] = useState(null);
 
-const openCreateAccountModal = () => {
-    setCreateAccountModals(true);
-};
-const closeCreateAccountModal = () => {
-    setCreateAccountModals(false);
-};
-const openCreateAccountErrorModal = () => {
-    setCreateAccountErrorModals(true);
-};
-const closeCreateAccountErrorModal = () => {
-    setCreateAccountErrorModals(false);
-};
-const openLoading = () => {
-    setLoading(true);
-};
-const closeLoading = () => {
-    setLoading(false);
-};
+  const CREATE_USER_API_KEY = 'https://campusbuy.onrender.com/createuser';
 
-const [selectedOption, setSelectedOption] = useState(null);
+  const mainBG = {
+    backgroundImage: 'url("https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png")',
+    backgroundSize: 'cover',
+    backgroundRepeat: 'no-repeat',
+    backgroundPosition: 'center center',
+    width: '100%',
+    height: '100%'
+  };
 
-const handleChange = (selectedOption) => {
-  setSelectedOption(selectedOption);
-};
-
-
-const [passwordVisibility, setPasswordVisibility] = useState(false);
-
-const showPassword =()=> {
-   setPasswordVisibility(true)
+  const modal = {
+    position: 'fixed',
+    top: '10%',
+    right: '5%',
+    zIndex: '4000',
+    width: '50%,'
   }
 
-  const hidepassword = ()=> {
-    setPasswordVisibility(false)
+  const customStyles = {
+    placeholder: (provided) => ({
+      ...provided,
+      color: 'black',
+      backgroundColor: '#F6BD63',
+      fontWeight: 'bold',
+    }),
+    control: (provided) => ({
+      ...provided,
+      borderColor: 'black',
+      borderWidth: 2,
+      borderRadius: '0.375rem',
+      backgroundColor: '#F6BD63',
+    }),
+    dropdownIndicator: (provided) => ({
+      ...provided,
+      color: 'black',
+    }),
+    menu: (provided) => ({
+      ...provided,
+      backgroundColor: '#F6BD63',
+    }),
+    option: (provided, state) => ({
+      ...provided,
+      backgroundColor: state.isSelected ? '#FEBD69' : '#F6BD63',
+      color: 'black',
+      '&:hover': {
+        backgroundColor: '#FFD700',
+      },
+    }),
+  };
+
+  const SignupSchema = Yup.object().shape({
+    firstname: Yup.string().required('First name is required'),
+    lastname: Yup.string().required('Last name is required'),
+    email: Yup.string().email('Invalid email address').required('Email is required'),
+    password: Yup.string()
+      .matches(/^[A-Za-z0-9]+$/, 'Password can only contain letters and numbers')
+      .min(8, 'Password must be at least 8 characters long')
+      .required('Password is required'),
+    mobile: Yup.string()
+      .matches(/^[0-9]{11}$/, 'Mobile number must be exactly 11 digits and contain only numbers.')
+      .required('Mobile number is required'),
+    mobile2: Yup.string()
+      .matches(/^[0-9]{11}$/, 'Mobile number must be exactly 11 digits and contain only numbers.')
+      .required('Mobile number is required'),
+    university: Yup.string().required('University is required'),
+    sex: Yup.string().required('Gender is required'),
+    address: Yup.string().required('Address is required'),
+});
+
+  const openCreateAccountModal = () => {
+    setCreateAccountModals(true);
+  };
+  const closeCreateAccountModal = () => {
+    setCreateAccountModals(false);
+  };
+  const openCreateAccountErrorModal = () => {
+    setCreateAccountErrorModals(true);
+  };
+  const closeCreateAccountErrorModal = () => {
+    setCreateAccountErrorModals(false);
+  };
+  const openMobileErrorModal = () => {
+    setMobileErrorModal(true);
+  };
+  const closeMobileErrorModal = () => {
+    setMobileErrorModal(false);
+  };
+  const openMobile2ErrorModal = () => {
+    setMobile2ErrorModal(true);
+  };
+  const closeMobile2ErrorModal = () => {
+    setMobile2ErrorModal(false);
+  };
+  const openLoading = () => {
+    setLoading(true);
+  };
+  const closeLoading = () => {
+    setLoading(false);
+  };
+
+  const showPassword = () => {
+    setPasswordVisibility(true);
+  };
+
+  const hidePassword = () => {
+    setPasswordVisibility(false);
+  };
+
+  const togglePassword = () => {
+    if (passwordVisibility === false) {
+      showPassword();
+    } else {
+      hidePassword();
     }
+  };
 
-    const togglePassword =()=>{
-      if (passwordVisibility === false){
-        showPassword()
-      }else{
-        hidepassword()
-      
-      }
+  const renderComponent = () => {
+    switch (passwordVisibility) {
+      case true:
+        return <MdOutlineVisibilityOff />;
+      case false:
+        return <MdOutlineVisibility />;
+      default:
+        return null;
     }
+  };
 
-    const renderComponent = () => {
-      switch (passwordVisibility) {
-        case true:
-          return <MdOutlineVisibilityOff />;
-        case false:
-          return <MdOutlineVisibility />;
-        default:
-          return null;
-      }
-    };
+  const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+  const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];
 
-
-const [activeTip, setActiveTip] = useState(null);
-
-const closeTips = () => {
-    setActiveTip(false);
-};
-
-const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
-const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
-useEffect(() => {
+  useEffect(() => {
     const displayRandomTip = () => {
       const randomTip = getRandomTip();
       setActiveTip(randomTip);
     };
 
-    // Display a random tip 30 seconds after the page mounts
     const displayTipTimeout = setTimeout(() => {
       displayRandomTip();
-    }, 30000);
+    }, 50000);
 
-    // Change the tip every 10 minutes
     const changeTipInterval = setInterval(() => {
       displayRandomTip();
     }, 600000);
 
-    // Clear the interval when the component unmounts
     return () => {
       clearTimeout(displayTipTimeout);
       clearInterval(changeTipInterval);
     };
-  }, []); // Empty dependency array ensures that this effect runs only once on mount
+  }, []);
 
-let tipComponent = null;
+  let tipComponent = null;
 
   if (activeTip === 'Pricetips') {
-    tipComponent = <Pricetips closeTips={closeTips} />;
+    tipComponent = <Pricetips closeTips={() => setActiveTip(null)} />;
   } else if (activeTip === 'Purchasetips') {
-    tipComponent = <Purchasetips closeTips={closeTips} />;
+    tipComponent = <Purchasetips closeTips={() => setActiveTip(null)} />;
   } else if (activeTip === 'Bulkgoodstips') {
-    tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+    tipComponent = <Bulkgoodstips closeTips={() => setActiveTip(null)} />;
   }
 
-
-
-
-const createAccount = async (e) => {
-    e.preventDefault();
+  const createAccount = async (values, { setSubmitting }) => {
     try {
-      openLoading(); // Set loading to true when starting the request
-      // Check if any required field is empty
-      const requiredFields = ['firstname', 'lastname', 'email', 'password', 'mobile', 'mobile2', 'university', 'sex', 'address'];
-      const formData = new FormData(e.target);
-      let hasEmptyField = false;
-  
-      requiredFields.forEach((field) => {
-        if (!formData.get(field)) {
-          hasEmptyField = true;
-          return;
-        }
-      });
-  
-      if (hasEmptyField) {
-        // Display an alert for empty required fields
-        alert('Please fill in all required fields.');
-        return;
-      }
-  
-      // If no empty required fields, proceed with API call
-      const userData = {};
-      formData.forEach((value, key) => {
-        userData[key] = value;
-      });
-  
-      const response = await axios.post(CREATE_USER_API_KEY, userData);
+      openLoading();
+      const response = await axios.post(CREATE_USER_API_KEY, values);
       if (response.data) {
         localStorage.setItem('userData', JSON.stringify(response.data));
-        const parsedUserData = JSON.parse(localStorage.getItem('userData'));
-  
-        console.log(parsedUserData);
-
+        console.log(response.data)
         setTimeout(() => {
           localStorage.removeItem('userData');
-          console.log('userData cleared after 24 hours');
         }, 24 * 60 * 60 * 1000);
-
-        openCreateAccountModal();
-        e.target.reset();
   
+        openCreateAccountModal();
         setTimeout(() => {
           closeCreateAccountModal();
-          navigate('/home');
-        }, 3000);
-      } 
+          navigate('/');
+        }, 5000);
+      }
     } catch (error) {
-        if(error.response){
-            if (error.response.status === 400) {
-                openCreateAccountErrorModal(true);
-                setTimeout(() => {
-                  closeCreateAccountErrorModal();
-                }, 3000);
-              }else {
-                alert('Connection error. Please refresh your network');
-              }
-        }else{
-            alert('Connection error. Please refresh your network');
-              console.error('Error creating Account:', error);
-        }
-        
-    
-    }finally {
-      closeLoading(); // Set loading to false after the request (whether success or failure)
+      if (error.response && error.response.status === 400) {
+        openCreateAccountErrorModal();
+        setTimeout(() => {
+          closeCreateAccountErrorModal();
+          navigate('/signin');
+        }, 4000);
+      }  else if (error.response && error.response.status === 411) {
+        openMobileErrorModal();
+      } else if (error.response && error.response.status === 412) {
+        openMobile2ErrorModal();
+      }  else {
+        alert('Connection error. Please refresh your network');
+      }
+    } finally {
+      closeLoading();
+      setSubmitting(false);
     }
   };
   
 
-
-const sexOptions = [
+  const sexOptions = [
     { value: 'male', label: 'Male' },
     { value: 'female', label: 'Female' },
     { value: 'other', label: 'Other' },
     { value: 'preferNotToSay', label: 'Prefer not to say' },
   ];
 
+  return (
 
+    <div className='' style={mainBG}>
+       <Helmet>
+   {/* Other meta tags */}
+   <meta property="og:url" content="https://campusify.net/signin" />
+   <meta property="og:title" content="Signin: Join the student market on campus" />
+   <meta
+     property="og:description"
+     content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+   />
+   <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+  {/* Add other Open Graph meta tags like og:site_name */}
 
+    <meta property="og:title" content="Campusify" />
+    <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    <meta property="og:url" content="https://campusify.net/signin" />
+    <meta property="og:type" content="website" />
 
-console.log(localStorage.getItem('userData'))
-
-return(
-<div className='w-[100%] mb-[4rem]'>
-<div className='max-lg:hidden'>
-<div className='text-black mt-3  '><Firstheader/></div>
-<div className='flex justify-between items-center p-2'>
-<div className='flex items-center  max-lg:flex-col'>
-  <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
-<h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
-</div>
-<div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
-
-</div>
-
-<div className='flex flex-col gap-4 justify-center items-center'>
-<div className='text-center'>
-<h1 className='text-4xl text-bold my-3'>Welcome</h1>
-<div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Campusify" />
+    <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    </Helmet>
+    <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
+       <div className=''><Secondheader/></div>
 
-<p>Create account <strong>or</strong><NavLink to='/signin' className='underline text-blue-500'>Sign in to your Account</NavLink></p>
+<div className='max-lg:hidden w-[100%]'>
+<div className='flex justify-between'>
+<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem] '>
+<div className='flex justify-end items-center m-1 gap-20 mr-4'>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={60} alt='logo'/></NavLink>
+  <p className=' text-[12px] text-center'>Already have an account? <NavLink to='/signin'><strong>Sign in</strong></NavLink></p>
 </div>
-<div className='w-[50%] max-lg:w-[100%]'>
-<form onSubmit={createAccount} className='p-2 border border-gray-400 w-full flex flex-col gap-5'>
-  <div className='flex justify-between'>
-    <label htmlFor='Firstname'> Firstname</label>
-    <input type='text' name='firstname' className='p-2 border w-[60%] border-gray-400' required placeholder='Firstname'/>
-  </div>
-  <div className='flex justify-between'>
-    <label htmlFor='Lastname'> Lastname</label>
-    <input type='text' name='lastname' className='p-2 border w-[60%] border-gray-400' required placeholder='Lastname'/>
-  </div>
-  <div className='flex justify-between'>
-    <label htmlFor='Email Address'> Email Address</label>
-    <input type='text' name='email' className='p-2 border w-[60%] border-gray-400' required placeholder='Email Address'/>
-  </div>
-  <div className='flex justify-between '>
-    <label htmlFor='Password'> Password</label>
-    <div className='relative w-[60%]  border-gray-400 '>
-    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
-    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
-    </div>
-  </div>
-  <div className='flex justify-between'>
-    <label htmlFor='Phone Number'> Phone Number</label>
-    <input type='text' name='mobile' className='p-2 w-[60%] border border-gray-400' required placeholder='Phone Number'/>
-  </div>
-  <div className='flex justify-between'>
-    <label htmlFor='Phone Number 2'> Phone Number 2</label>
-    <input type='text' name='mobile2' className='p-2 w-[60%] border border-gray-400' required placeholder='Phone Number2'/>
-  </div>
-  <div className='flex justify-between'>
-    <div className="w-[100%]">
+<div className='text-center m-1'>
+  <h1 className=' text-xl m-2'><strong>Welcome to Campusify</strong></h1>
+  <p className=' text-sm'>Sign up today and unlock a world of possiblities. Your adventure begins here.</p>
+</div>
+<div className='flex flex-col gap-1 justify-center items-center'>
+<Formik
+              initialValues={{
+                firstname: '',
+                lastname: '',
+                email: '',
+                password: '',
+                mobile: '',
+                mobile2: '',
+                university: '',
+                sex: '',
+                address: ''
+              }}
+              validationSchema={SignupSchema}
+              onSubmit={createAccount}
+            >
+                {({ isSubmitting }) => (
+
+ <Form  className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+  
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='First Name'><strong>First Name</strong></label>
+     <Field type='text' name='firstname' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='First Name'/>
+     <ErrorMessage name='firstname' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Last Name'><strong>Last Name</strong></label>
+     <Field type='text' name='lastname' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Last Name'/>
+       <ErrorMessage name='lastname' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+     <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+       <ErrorMessage name='email' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px]  '>
+     <label className='text-bold' htmlFor='Password'><strong> Password</strong></label>
+     <div className='relative rounded-[6px]  signup-border bg-[#F6BD63] text-black '>
+     <Field type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password'/>
+     <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+     </div>
+     <ErrorMessage name='password' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Phone Number'><strong>Phone Number</strong></label>
+     <Field type='text' name='mobile' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Phone Number'/>
+       <ErrorMessage name='mobile' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Phone Number'><strong>Phone Number 2</strong></label>
+     <Field type='text' name='mobile2' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Second Phone Number'/>
+       <ErrorMessage name='mobile2' component='div' className='text-red-500' />
+   </div>
+   <div className="col-span-2">
+  <label className="font-bold">University</label>
+  <Field name="university">
+    {({ field, form }) => (
       <Select
-        name='university'
-        className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-        value={selectedOption}
-        onChange={handleChange}
-        options={universities.map((university) => ({
-          value: university.title,
-          label: university.title,
-        }))}
-        required
-        placeholder="Search for your School..."
+        options={schools}
+        styles={customStyles}
+        placeholder="Select School"
         isClearable
+        value={schools.find(option => option.value === field.value) || null}
+        onChange={(option) => form.setFieldValue(field.name, option ? option.value : '')}
       />
-    </div>
-    
-    <div className="input-group mb-3">
+    )}
+  </Field>
+  <ErrorMessage name="university" component="div" className="text-red-500 text-sm" />
+</div>
+
+
+
+<div className="col-span-2">
+  <label className="font-bold">Gender</label>
+  <Field name="sex">
+    {({ field, form }) => (
       <Select
-        name='sex'
-        className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
         options={sexOptions}
-        required
-        placeholder='Select Gender'
-        isClearable
+        styles={customStyles}
+        placeholder="Select Gender"
+        value={sexOptions.find(option => option.value === field.value) || null}
+        onChange={(option) => form.setFieldValue(field.name, option ? option.value : '')}
       />
-    </div>
-  </div>
-  <div className='flex justify-between'>
-    <label htmlFor='Address'> Address</label>
-    <input type='text' name='address' className='p-2 w-[60%] border border-gray-400' required placeholder='Address'/>
-  </div>
-
-  <button type="submit" className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-</form>
-
-</div>
-</div>
-<div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
- <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Creating Account...</p>
-<div className='w-[40%]'><Pageloader 
-  /></div>
-  </div>}
-</div>
-<div className='  border p-4'>{createAccountModals && <Signedinmodal/>}</div>
-<div className='  border p-4'>{createAccountErrorModals && <Existingusermodal/>}</div></div>
-
-
-<div className='hidden max-lg:block'>
-<div className='flex justify-between items-center p-2'>
-<div className='flex items-center  max-lg:flex-col'>
-  <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={45} alt='logo'/></NavLink>
-<h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
-</div>
-<div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
-
+    )}
+  </Field>
+  <ErrorMessage name="sex" component="div" className="text-red-500 text-sm" />
 </div>
 
-<div className='flex flex-col gap-4 justify-center items-center'>
-<div className='text-center'>
-<h1 className='text-2xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
-</div>
+                  <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Address'><strong>Address</strong></label>
+     <Field type='text' name='address' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Address'/>
+     <ErrorMessage name='address' component='div' className='text-red-500' />
+   </div>
+   
+   <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
 
-<p className=' text-[12px]'>Create an account <strong>or</strong><NavLink to='/signin' className='underline text-blue-500'>Sign in to your Account</NavLink></p>
-</div>
-<div className='w-[100%] p-4 text-[12px]'>
-<form onSubmit={createAccount} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
-    <div className='flex justify-between'>
-        <label htmlFor='Firstname'> Firstname</label>
-        <input type='text' name='firstname' className='p-2 border w-[60%] border-gray-400' required='true' placeholder='Firstname'/>
-    </div>
-    <div className='flex justify-between'>
-        <label htmlFor='Lastname'> Lastname</label>
-        <input type='text' name='lastname' className='p-2 border w-[60%] border-gray-400' required='true' placeholder='Lastname'/>
-    </div>
-    <div className='flex justify-between'>
-        <label htmlFor='Email Address'> Email Address</label>
-        <input type='text' name='email' className='p-2 border w-[60%] border-gray-400' required='true' placeholder='Email Address'/>
-    </div>
-    <div className='flex justify-between '>
-    <label htmlFor='Password'> Password</label>
-    <div className='relative w-[60%]  border-gray-400 '>
-    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
-    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
-    </div>
-  </div>
-    <div className='flex justify-between'>
-        <label htmlFor='Phone Number'> Phone Number</label>
-        <input type='text' name='mobile' className='p-2 w-[60%] border border-gray-400' required='true' placeholder='Phone Number'/>
-    </div>
-    <div className='flex justify-between'>
-        <label htmlFor='Phone Number 2'> Phone Number 2</label>
-        <input type='text' name='mobile2' className='p-2 w-[60%] border border-gray-400' required='true' placeholder='Phone Number2'/>
-    </div>
-    <div>
-      <div className="w-[100%]">
-      <Select           
-      name='university' 
-      className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-        value={selectedOption}
-        onChange={handleChange}
-        options={universities.map((university) => ({
-          value: university.title,
-          label: university.title,
-        }))}
-        required='true' placeholder="Search for your School..."
+   <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+ </Form>
+)}
+</Formik>
+ </div>
+ <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
+ </div>
+ <div className='w-[50%] text-center p-2'>
+   <div className=' text-white  mt-[8rem]'>
+     <h1 className=' text-2xl m-4'><strong>Campusify</strong></h1>
+     <p className='my-2'>For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc. Campusify is the place you need to be to find these things</p>
+   </div>
+   <img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+ />
+ </div>
+ </div>
+
+
+ <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Creating account. Please wait...</p>
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader /></div>
+   </div>}
+ </div>
+   {createAccountModals && <div style={modal}><Createaccountsuccessful  closeModal={closeCreateAccountModal}/></div>}
+   {createAccountErrorModals && <div style={modal}><Useralreadyexists closeModal={closeCreateAccountErrorModal}/></div>}
+   {mobileErrorModal && <div style={modal}><Createaccountmobileerror closeModal={closeMobileErrorModal}/></div>}
+   {mobile2ErrorModal && <div style={modal}><Createaccountmobile2error closeModal={closeMobile2ErrorModal}/></div>}
+ </div>
+
+         
+ <div className='hidden max-lg:block w-[100%]'>
+<div className=''>
+<div className='w-[100%] text-center p-2'>
+<p style={{position: "fixed", top: "15%", left:"5%", zIndex:"3000" }} className='text-[10px] text-center text-white'>Already have an account? <NavLink to='/signin'><strong className='text-[#F6BD63]'>Sign in</strong></NavLink></p>
+<img className='' src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+/>
+   <div className=' text-white'>
+     <h1 className=' text-xl m-4'><strong>Campusify</strong></h1>
+     <p className='my-2'>Sign up today and unlock a world of possiblities. Your adventure begins here.</p>
+   </div>
+ </div>
+<div className='bg-[#0C0908] w-[100%] py-[1rem] px-[2rem] text-white  '>
+
+<div className='flex flex-col gap-1 justify-center items-center'>
+<Formik
+              initialValues={{
+                firstname: '',
+                lastname: '',
+                email: '',
+                password: '',
+                mobile: '',
+                mobile2: '',
+                university: '',
+                sex: '',
+                address: ''
+              }}
+              validationSchema={SignupSchema}
+              onSubmit={createAccount}
+            >
+                {({ isSubmitting }) => (
+
+ <Form  className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+  
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='First Name'><strong>First Name</strong></label>
+     <Field type='text' name='firstname' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='First Name'/>
+     <ErrorMessage name='firstname' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Last Name'><strong>Last Name</strong></label>
+     <Field type='text' name='lastname' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Last Name'/>
+       <ErrorMessage name='lastname' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+     <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+       <ErrorMessage name='email' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px]  '>
+     <label className='text-bold' htmlFor='Password'><strong> Password</strong></label>
+     <div className='relative rounded-[6px]  signup-border bg-[#F6BD63] text-black '>
+     <Field type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password'/>
+     <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+     </div>
+     <ErrorMessage name='password' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Phone Number'><strong>Phone Number</strong></label>
+     <Field type='text' name='mobile' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Phone Number'/>
+       <ErrorMessage name='mobile' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Phone Number'><strong>Phone Number 2</strong></label>
+     <Field type='text' name='mobile2' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Second Phone Number'/>
+       <ErrorMessage name='mobile2' component='div' className='text-red-500' />
+   </div>
+   <div className="col-span-2">
+  <label className="font-bold">University</label>
+  <Field name="university">
+    {({ field, form }) => (
+      <Select
+        options={schools}
+        styles={customStyles}
+        placeholder="Select School"
         isClearable
+        value={schools.find(option => option.value === field.value) || null}
+        onChange={(option) => form.setFieldValue(field.name, option ? option.value : '')}
       />
+    )}
+  </Field>
+  <ErrorMessage name="university" component="div" className="text-red-500 text-sm" />
 </div>
 
-<div className="input-group mb-3">
-        <Select
-        name='sex' 
-          className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-          options={sexOptions}
-          required='true' placeholder='Select Gender'
-          isClearable
-        />
-      </div>
-</div>
-    <div className='flex justify-between'>
-        <label htmlFor='Address'> Address</label>
-        <input type='text' name='address' className='p-2 w-[60%] border border-gray-400' required='true' placeholder='Address'/>
-    </div>
-    
-    <button type="submit" className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-</form>
 
+
+<div className="col-span-2">
+  <label className="font-bold">Gender</label>
+  <Field name="sex">
+    {({ field, form }) => (
+      <Select
+        options={sexOptions}
+        styles={customStyles}
+        placeholder="Select Gender"
+        value={sexOptions.find(option => option.value === field.value) || null}
+        onChange={(option) => form.setFieldValue(field.name, option ? option.value : '')}
+      />
+    )}
+  </Field>
+  <ErrorMessage name="sex" component="div" className="text-red-500 text-sm" />
 </div>
-</div>
-<div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
- <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Creating Account...</p>
-<div className='w-[70%]'><Pageloader 
-  /></div>
-  </div>}
-</div>
-<div><Minifooter/></div>
-<div className='  border p-4'>{createAccountModals && <Signedinmodal/>}</div>
-<div className='  border p-4'>{createAccountErrorModals && <Existingusermodal/>}</div>
-</div>
-</div>
-)
-}
+
+                  <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Address'><strong>Address</strong></label>
+     <Field type='text' name='address' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Address'/>
+     <ErrorMessage name='address' component='div' className='text-red-500' />
+   </div>
+   
+   <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
+
+   <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+ </Form>
+)}
+</Formik>
+ </div>
+ <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
+ </div>
+ 
+ </div>
+
+
+ <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Creating account. Please wait...</p>
+ <div className='w-[70%] my-[6rem]'><Bigloader /></div>
+   </div>}
+ </div>
+   {createAccountModals && <div style={modal}><Createaccountsuccessful  closeModal={closeCreateAccountModal}/></div>}
+   {createAccountErrorModals && <div style={modal}><Useralreadyexists closeModal={closeCreateAccountErrorModal}/></div>}
+   {mobileErrorModal && <div style={modal}><Createaccountmobileerror closeModal={closeMobileErrorModal}/></div>}
+   {mobile2ErrorModal && <div style={modal}><Createaccountmobile2error closeModal={closeMobile2ErrorModal}/></div>}
+   <div><Footer/></div>
+ </div>
+         {createAccountModals && <div className=' border p-4'><Createaccountsuccessful/></div>}
+         {createAccountErrorModals && <div className=' border p-4'><Useralreadyexists/></div>}
+     </div>
+  );
+};
 
 
 export const Signin = ()=> {
 
-const [passwordVisibility, setPasswordVisibility] = useState(false);
+const mainBG = {
+  backgroundImage: 'url("https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png")',
+  backgroundSize: 'cover', // or 'contain' based on your preference
+  backgroundRepeat: 'no-repeat',
+  backgroundPosition: 'center center',
+  width: '100%',
+  height: '100%'
+};
+
+const modal = {
+    position: 'fixed',
+    top: '10%',
+    right: '5%',
+    zIndex: '4000',
+    width: '50%,'
+  }
+
+
+  const [passwordVisibility, setPasswordVisibility] = useState(false);
+
+
 
 const showPassword =() =>{
    setPasswordVisibility(true)
@@ -469,7 +627,7 @@ useEffect(() => {
     // Display a random tip 30 seconds after the page mounts
     const displayTipTimeout = setTimeout(() => {
       displayRandomTip();
-    }, 30000);
+    }, 50000);
 
     // Change the tip every 10 minutes
     const changeTipInterval = setInterval(() => {
@@ -500,77 +658,36 @@ const [loginModals, setLoginModals] = useState(false);
 const [unexistingUserModals, setUnexistingUserModals] = useState(false);
 const [unauthorizedModals, setUnauthorizedModals] = useState(false);
 const LOGIN_API_KEY = 'https://campusbuy.onrender.com/login'
+const openLoginModal = () => setLoginModals(true);
+const closeLoginModal = () => setLoginModals(false);
+const openUnexistingUserModal = () => setUnexistingUserModals(true);
+const closeUnexistingUserModal = () => setUnexistingUserModals(false);
+const openUnauthorizedModal = () => setUnauthorizedModals(true);
+const closeUnauthorizedModal = () => setUnauthorizedModals(false);
 
-const openLoginModal = () => {
-    setLoginModals(true);
-};
-const closeLoginModal = () => {
-    setLoginModals(false);
-};
-const openUnexistingUserModal = () => {
-    setUnexistingUserModals(true);
-};
-const closeUnexistingUserModal = () => {
-    setUnexistingUserModals(false);
-};
-const openUnauthorizedmodal = () => {
-    setUnauthorizedModals(true);
-};
-const closeUnauthorizedmodal = () => {
-    setUnauthorizedModals(false);
-};
+const LoginSchema = Yup.object().shape({
+  email: Yup.string().email('Invalid email').required('Email is required'),
+  password: Yup.string()
+    .matches(/^[A-Za-z0-9]+$/, 'Password can only contain letters and numbers')
+    .min(8, 'Password must be at least 8 characters long')
+    .required('Password is required')
+});
 
-const Login = async (e) => {
-    e.preventDefault();
+const handleLogin= async (values, { resetForm }) => {
     try {
       openLoading();
-      // Check if any required field is empty
-      const requiredFields = ['email', 'password'];
-      const formData = new FormData(e.target);
-      let hasEmptyField = false;
-  console.log('clicked!')
-      requiredFields.forEach((field) => {
-        if (!formData.get(field)) {
-          hasEmptyField = true;
-          return;
-        }
-      });
-  
-      if (hasEmptyField) {
-        // Display an alert for empty required fields
-        alert('Please fill in all required fields.');
-        return;
-      }
-  
-      // If no empty required fields, proceed with API call
-      const userData = {};
-      formData.forEach((value, key) => {
-        userData[key] = value;
-      });
-  
-      const response = await axios.post(LOGIN_API_KEY, userData);
-      console.log(response.status)
-       if (response.data) {
+      const response = await axios.post(LOGIN_API_KEY, values);
+      if (response.data) {
         localStorage.setItem('userData', JSON.stringify(response.data));
-        const parsedUserData = JSON.parse(localStorage.getItem('userData'));
-        // Log the parsed user data
-        console.log(parsedUserData);
-        setTimeout(() => {
-          localStorage.removeItem('userData');
-          console.log('userData cleared after 24 hours');
-        }, 24 * 60 * 60 * 1000);
-        
-        await openLoginModal();
-        // Clear the form
-        e.target.reset();
-  
-        // Close the modal after 3 seconds
+        console.log(response.data)
+        setTimeout(() => localStorage.removeItem('userData'), 24 * 60 * 60 * 1000);
+        openLoginModal();
+        resetForm();
         setTimeout(() => {
           closeLoginModal();
-          // Navigate to '/home' after the modal is closed
-          navigate('/home');
-        }, 3000);
-      } 
+          navigate('/');
+        }, 5000);
+      }
     } catch (error) {
         if (error.response) {
           if (error.response.status === 403) {
@@ -580,9 +697,9 @@ const Login = async (e) => {
               navigate('/signup');
             }, 4000);
           } else if (error.response.status === 401) {
-            openUnauthorizedmodal(true);
+            openUnauthorizedModal();
             setTimeout(() => {
-              closeUnauthorizedmodal();
+              closeUnauthorizedModal();
             }, 9000);
           } else {
             alert('Connection error. Please refresh your network');
@@ -598,119 +715,183 @@ const Login = async (e) => {
 
 
 
-   return(
-    <div className='w-[100%]'>
-        <div className='max-lg:hidden'>
-        <div className='text-black mt-3 '><Firstheader/></div>
-        <div className='flex justify-between items-center p-2'>
-        <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
-        </div>
-        <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
+    return(
+     <div className='' style={mainBG}>
+       <Helmet>
+   {/* Other meta tags */}
+   <meta property="og:url" content="https://campusify.net/signin" />
+   <meta property="og:title" content="Signin: Join the student market on campus" />
+   <meta
+     property="og:description"
+     content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+   />
+   <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+  {/* Add other Open Graph meta tags like og:site_name */}
+
+    <meta property="og:title" content="Campusify" />
+    <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    <meta property="og:url" content="https://campusify.net/signin" />
+    <meta property="og:type" content="website" />
+
     
-        </div>
-    
-        <div className='flex flex-col gap-4 justify-center items-center'>
-        <div className='text-center'>
-        <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Campusify" />
+    <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    </Helmet>
+    <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
+       <div className=''><Secondheader/></div>
 
-        <p>Sign in to your Account <strong>or</strong><NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
-        </div>
-       <div className='w-[50%] max-lg:w-[100%]'>
-       <form onSubmit={Login} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
-            <div className='flex justify-between'>
-                <label htmlFor='Email Address'> Email Address</label>
-                <input type='text' name='email' required className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
-            </div>
-            <div className='flex justify-between '>
-    <label htmlFor='Password'> Password</label>
-    <div className='relative w-[60%]  border-gray-400 '>
-    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
-    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
-    </div>
-  </div>
-            
-            <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-        </form>
-        <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
-       </div>
-        <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
- <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
-<div className='w-[40%]'><Pageloader 
-  /></div>
-  </div>}
+<div className='max-lg:hidden w-[100%]'>
+<div className='flex justify-between'>
+<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem]'>
+<div className='flex justify-end items-center m-1 gap-20 mr-4'>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={60} alt='logo'/></NavLink>
+  <p className=' text-[12px] text-center'>Don't have an account? <NavLink to='/signup'><strong>Sign up</strong></NavLink></p>
 </div>
-        </div>
-        <div className=' border p-4'>{loginModals && <Signedinmodal/>}</div>
-        <div className=' border p-4'>{unauthorizedModals && <Unauthorizedpasswordmodal/>}</div>
-        <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
+<div className='text-center m-1'>
+  <h1 className=' text-xl m-2'><strong>Welcome to Campusify</strong></h1>
+  <p className=' text-sm'>Sign in today and unlock a world of possiblities. Your adventure begins here.</p>
+</div>
+<div className='flex flex-col gap-1 justify-center items-center'>
+<Formik
+                initialValues={{ email: '', password: '' }}
+                validationSchema={LoginSchema}
+                onSubmit={handleLogin}
+              >
+                {({ isSubmitting }) => (
 
-        </div>
+ <Form  className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+  
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+     <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+        <ErrorMessage name='email' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px]  '>
+     <label className='text-bold' htmlFor='Password'><strong> Password</strong></label>
+     <div className='relative rounded-[6px]  signup-border bg-[#F6BD63] text-black '>
+     <Field type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password'/>
+     <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+     </div>
+     <ErrorMessage name='password' component='div' className='text-red-500' />
+   </div>
+   <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
+
+   <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+ </Form>
+)}
+</Formik>
+ </div>
+ <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
+ </div>
+ <div className='w-[50%] text-center p-2'>
+   <div className=' text-white  mt-[8rem]'>
+     <h1 className=' text-2xl m-4'><strong>Campusify</strong></h1>
+     <p className='my-2'>For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc. Campusify is the place you need to be to find these things</p>
+   </div>
+   <img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+ />
+ </div>
+ </div>
+
+
+ <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Logging in. Please wait...</p>
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader 
+   /></div>
+   </div>}
+ </div>
+  {loginModals && <div style={modal}><Loginsuccessful closeModal={closeLoginModal}/></div>}
+   {unauthorizedModals && <div style={modal}><Incorrectpassword closeModal={closeUnauthorizedModal}/></div>}
+   {unexistingUserModals && <div style={modal}><Userdoesnotexist closeModal={closeUnexistingUserModal}/></div>}
+ </div>
 
          
-        <div className='hidden max-lg:block'>
-        <div className='flex justify-between items-center p-2'>
-        <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={45} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
-        </div>
-        <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
-    
-        </div>
-    
-        <div className='flex flex-col gap-4 justify-center items-center'>
-        <div className='text-center'>
-        <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
-</div>
+ <div className='hidden max-lg:block w-[100%]'>
+<div className=''>
+<div className='w-[100%] text-center p-2'>
+<p style={{position: "fixed", top: "15%", left:"5%", zIndex:"3000" }} className='text-[10px] text-center text-white'>Don't have an account? <NavLink to='/signup'><strong className='text-[#F6BD63]'>Sign up</strong></NavLink></p>
+<img className='' src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+/>
+   <div className=' text-white'>
+     <h1 className=' text-xl m-4'><strong>Campusify</strong></h1>
+     <p className='my-2'>Sign in today and unlock a world of possiblities. Your adventure begins here.</p>
+   </div>
+ </div>
+<div className='bg-[#0C0908] w-[100%] py-[1rem] px-[2rem] text-white  '>
 
-        <p className=' text-[10px]'>Sign in to your Account <strong>or</strong> <NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
-        </div>
+<div className='flex flex-col gap-1 justify-center items-center'>
+<Formik
+                initialValues={{ email: '', password: '' }}
+                validationSchema={LoginSchema}
+                onSubmit={handleLogin}
+              >
+                {({ isSubmitting }) => (
 
-       <div className='w-[100%] p-4 text-[12px]'>
-       <form onSubmit={Login} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
-            <div className='flex justify-between'>
-                <label htmlFor='Email Address'> Email Address</label>
-                <input type='text' name='email'  className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
-            </div>
-            <div className='flex justify-between '>
-    <label htmlFor='Password'> Password</label>
-    <div className='relative w-[60%]  border-gray-400 '>
-    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
-    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
-    </div>
-  </div>
-            
-            <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-        </form>
-        <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
-       </div>
-        </div>
-        <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
- <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Logging in...</p>
-<div className='w-[70%] '><Pageloader 
-  /></div>
+ <Form  className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+     <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+       <ErrorMessage name='email' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px]  '>
+     <label className='text-bold' htmlFor='Password'><strong> Password</strong></label>
+     <div className='relative rounded-[6px]  signup-border bg-[#F6BD63] text-black '>
+     <Field type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password'/>
+     <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+     </div>
+     <ErrorMessage name='password' component='div' className='text-red-500' />
+   </div>
+   <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
+
+   <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+ </Form>
+)}
+</Formik>
+ </div>
+ <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
+ </div>
+ 
+ </div>
+ <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Logging in. Please wait...</p>
+  <div className='w-[70%] my-[6rem]'><Bigloader /></div>
   </div>}
-</div>
-        <div><Minifooter/></div>
-        <div className=' border p-4'>{loginModals && <Signedinmodal/>}</div>
-        <div className=' border p-4'>{unauthorizedModals && <Unauthorizedpasswordmodal/>}</div>
-        <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
-        </div>
-    </div>
-   )
+ </div>
+ {loginModals && <div style={modal}><Loginsuccessful closeModal={closeLoginModal}/></div>}
+   {unauthorizedModals && <div style={modal}><Incorrectpassword closeModal={closeUnauthorizedModal}/></div>}
+   {unexistingUserModals && <div style={modal}><Userdoesnotexist closeModal={closeUnexistingUserModal}/></div>}
+   <div><Footer/></div>
+ </div>
+     </div>
+    )
 
-}
+ }
 
 export const Forgotpassword = ()=> {
 
+const mainBG = {
+  backgroundImage: 'url("https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png")',
+  backgroundSize: 'cover', // or 'contain' based on your preference
+  backgroundRepeat: 'no-repeat',
+  backgroundPosition: 'center center',
+  width: '100%',
+  height: '100%'
+};
+
+const modal = {
+    position: 'fixed',
+    top: '10%',
+    right: '5%',
+    zIndex: '4000',
+    width: '50%,'
+  }
 
 const [loading, setLoading] = useState(false); // Add loading state
 
@@ -743,7 +924,7 @@ useEffect(() => {
     // Display a random tip 30 seconds after the page mounts
     const displayTipTimeout = setTimeout(() => {
       displayRandomTip();
-    }, 30000);
+    }, 50000);
 
     // Change the tip every 10 minutes
     const changeTipInterval = setInterval(() => {
@@ -808,7 +989,7 @@ const closeUnexistingUserModal = () => {
     
             setTimeout(() => {
               closeForgotPasswordModal();
-            }, 3000);
+            }, 5000);
           } else {
             alert({
               message: 'Connection error. Please refresh your network',
@@ -839,93 +1020,122 @@ const closeUnexistingUserModal = () => {
     
 
     return(
-    <div className='w-[100%]'>
-        <div className='max-lg:hidden'>
-        <div className='text-black mt-3 '><Firstheader/></div>
-        <div className='flex justify-between items-center p-2'>
-        <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
-        </div>
-        <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
+    <div className='w-[100%]' style={mainBG}>
+      <Helmet>
+  {/* Other meta tags */}
+  <meta property="og:url" content="https://campusify.net/forgotpassword" />
+  <meta property="og:title" content="Forgot Password: Retrieve your password" />
+  <meta
+    property="og:description"
+    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+  />
+  <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+  {/* Add other Open Graph meta tags like og:site_name */}
+
+    <meta property="og:title" content="Campusify" />
+    <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    <meta property="og:url" content="https://campusify.net/forgotpassword" />
+    <meta property="og:type" content="website" />
+
     
-        </div>
-    
-        <div className='flex flex-col gap-4 justify-center items-center'>
-        <div className='text-center'>
-        <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Campusify" />
+    <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+    <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    </Helmet>
+    <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-
-        <p>Please input your email <strong>or</strong><NavLink  to= '/signin' className='underline text-blue-500'>Login to your Account</NavLink></p>
-        </div>
-       <div className='w-[50%] max-lg:w-[100%]'>
-       <form onSubmit={forgotPassword} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
-            <div className='flex justify-between'>
-                <label htmlFor='Email Address'> Email Address</label>
-                <input type='text' name='email' required className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
-            </div>
-           
-            <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-        </form>
-       </div>
-        </div>
-        <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
- <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
-<div className='w-[40%]'><Pageloader 
-  /></div>
-  </div>}
+   <div className=''><Secondheader/></div>
+    <div className='max-lg:hidden w-[100%]'>
+<div className='flex justify-between'>
+<div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem]'>
+<div className='flex justify-end items-center m-1 gap-20 mr-4'>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={60} alt='logo'/></NavLink>
+  <p className=' text-[12px] text-center'>Already have an account? <NavLink to='/signin'><strong>Sign in</strong></NavLink></p>
 </div>
-        <div className=' border p-4'>{forgotPasswordModal && <Forgotpasswordmodal/>}</div>
-        <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
+<div className='text-center m-1'>
+  <h1 className=' text-xl m-2'><strong>Welcome to Campusify</strong></h1>
+  <p className=' text-sm'>Please input your Email address to retrieve your password.</p>
+</div>
+<div className='flex flex-col gap-1 justify-center items-center'>
 
-        </div>
+<form onSubmit={forgotPassword} className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+  
+  <div className='flex flex-col gap-1  text-[12px] '>
+    <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+    <input type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+  </div>
+
+  <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+</form>
+</div>
+</div>
+<div className='w-[50%] text-center p-2'>
+  <div className=' text-white  mt-[8rem]'>
+    <h1 className=' text-2xl m-4'><strong>Campusify</strong></h1>
+    <p className='my-2'>For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc. Campusify is the place you need to be to find these things</p>
+  </div>
+  <img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+/>
+</div>
+</div>
+
+
+<div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Sending email. Please wait...</p>
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader 
+   /></div>
+   </div>}
+ </div>
+  {forgotPasswordModal && <div  style={modal}><Resetpasswordemail closeModal={closeForgotPasswordModal}/></div>}
+  {unexistingUserModals && <div  style={modal}><Userdoesnotexist closeModal={closeUnexistingUserModal}/></div>}
+</div>
 
          
-        <div className='hidden max-lg:block'>
-        <div className='flex justify-between items-center p-2'>
-        <div className='flex  items-center max-lg:flex-col'>
-          <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={45} alt='logo'/></NavLink>
-       <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
-        </div>
-        <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
-    
-        </div>
-    
-        <div className='flex flex-col gap-4 justify-center items-center'>
-        <div className='text-center'>
-        <h1 className='text-2xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
-</div>
+<div className='hidden max-lg:block w-[100%]'>
+<div className=''>
+<div className='w-[100%] text-center p-2'>
+<p style={{position: "fixed", top: "15%", left:"5%", zIndex:"3000" }} className='text-[10px] text-center text-white'>Already have an account? <NavLink to='/signin'><strong className='text-[#F6BD63]'>Sign in</strong></NavLink></p>
+<img className='' src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+/>
+   <div className=' text-white'>
+     <h1 className=' text-xl m-4'><strong>Campusify</strong></h1>
+     <p className=' text-sm'>Please input your Email address to retrieve your password.</p>
+     </div>
+ </div>
+<div className='bg-[#0C0908] w-[100%] py-[1rem] px-[2rem] text-white  '>
 
-        <p className=' text-center text-[10px]'>Please input your email <strong>or</strong><NavLink  to= '/signin' className='underline text-blue-500'>Login to your Account</NavLink></p>
-        </div>
+<div className='flex flex-col gap-1 justify-center items-center'>
 
-       <div className='w-[100%] p-4 text-[12px]'>
-       <form onSubmit={forgotPassword} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
-            <div className='flex justify-between'>
-                <label htmlFor='Email Address'> Email Address</label>
-                <input type='text' name='email'  className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
-            </div>
-           
-            <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-        </form>
-       </div>
-        </div>
-        <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
- <p style={{ color: 'white', marginTop: '10px' }}>Please wait...</p>
-<div className='w-[70%]'><Pageloader 
-  /></div>
-  </div>}
+<form onSubmit={forgotPassword} className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+  
+  <div className='flex flex-col gap-1  text-[12px] '>
+    <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+    <input type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+  </div>
+
+  <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+</form>
 </div>
-        <div><Minifooter/></div>
-        <div className='border p-4'>{forgotPasswordModal && <Forgotpasswordmodal/>}</div>
-                <div className=' border p-4'>{unexistingUserModals && <Unexistingusermodal/>}</div>
-        </div>
+ <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
+ </div>
+ 
+ </div>
+ <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Sending email. Please wait...</p>
+ <div className='w-[70%] my-[6rem]'><Bigloader 
+   /></div>
+   
+   </div>}
+ </div>
+  {forgotPasswordModal && <div  style={modal}><Resetpasswordemail closeModal={closeForgotPasswordModal}/></div>}
+  {unexistingUserModals && <div  style={modal}><Userdoesnotexist closeModal={closeUnexistingUserModal}/></div>}
+  <div><Footer/></div>
+ </div>
     </div>
    )
 }
@@ -934,8 +1144,29 @@ export const Resetpassword = ()=> {
 
 
 const [loading, setLoading] = useState(false); // Add loading state
-
 const [passwordVisibility, setPasswordVisibility] = useState(false);
+
+
+const mainBG = {
+  backgroundImage: 'url("https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png")',
+  backgroundSize: 'cover', // or 'contain' based on your preference
+  backgroundRepeat: 'no-repeat',
+  backgroundPosition: 'center center',
+  width: '100%',
+  height: '100%'
+};
+
+const modal = {
+    position: 'fixed',
+    top: '10%',
+    right: '5%',
+    zIndex: '4000',
+    width: '50%,'
+  }
+
+
+
+
 
 const showPassword = ()=> {
 setPasswordVisibility(true)
@@ -995,7 +1226,7 @@ useEffect(() => {
     // Display a random tip 30 seconds after the page mounts
     const displayTipTimeout = setTimeout(() => {
       displayRandomTip();
-    }, 30000);
+    }, 50000);
 
     // Change the tip every 10 minutes
     const changeTipInterval = setInterval(() => {
@@ -1041,20 +1272,20 @@ let tipComponent = null;
     };
     
     console.log(parsedUserData);
-    
 
-    const Login = async (e) => {
-      e.preventDefault();
+const LoginSchema = Yup.object().shape({
+  email: Yup.string().email('Invalid email').required('Email is required'),
+  password: Yup.string()
+    .matches(/^[A-Za-z0-9]+$/, 'Password can only contain letters and numbers')
+    .min(8, 'Password must be at least 8 characters long')
+    .required('Password is required')
+});    
+
+    const Login = async (values, { resetForm }) => {
       try {
-          openLoading();
-          const formData = new FormData(e.target);
-          const userData = {};
-          formData.forEach((value, key) => {
-              userData[key] = value;
-          });
-          
+          openLoading(); 
           // Making a POST request to find the user
-          const userResponse = await axios.post(FINDUSER_API_KEY, userData);
+          const userResponse = await axios.post(FINDUSER_API_KEY, values);
           
           // Extracting the passwordResetToken from the user response
           const user = userResponse.data;
@@ -1067,17 +1298,17 @@ let tipComponent = null;
           }
   
           // Making a PUT request to reset the password
-          const response = await axios.put(`${RESETPASSWORD_API_KEY}/${resetToken}`, userData);
+          const response = await axios.put(`${RESETPASSWORD_API_KEY}/${resetToken}`, values);
   
           if (response) {
               console.log(response.data);
               await openLoginModal();
-              e.target.reset();
+              resetForm();
   
               setTimeout(() => {
                   closeLoginModal();
                   navigate('/signin');
-              }, 3000);
+              }, 5000);
           }
   
       } catch (error) {
@@ -1100,113 +1331,161 @@ let tipComponent = null;
           closeLoading(); // Set loading to false after the request (whether success or failure)
       }
   };
-  
-    
-    
-    
     
        return(
-        <div className='w-[100%]'>
-            <div className='max-lg:hidden'>
-            <div className='text-black mt-3 '><Firstheader/></div>
-            <div className='flex justify-between items-center p-2'>
-            <div className='flex  items-center max-lg:flex-col'>
-              <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
-           <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
-            </div>
-            <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
-        
-            </div>
-        
-            <div className='flex flex-col gap-4 justify-center items-center'>
-            <div className='text-center'>
-            <h1 className='text-4xl text-bold my-3'>Welcome</h1>
-      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
-</div>
-
-            <p>Reset your Password <strong>or</strong><NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
-            </div>
-           <div className='w-[50%] max-lg:w-[100%]'>
-           <form onSubmit={Login} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
-                <div className='flex justify-between'>
-                    <label htmlFor='Email Address'> Email Address</label>
-                    <input type='text' name='email' required className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
-                </div>
-                <div className='flex justify-between '>
-    <label htmlFor='Password'> Password</label>
-    <div className='relative w-[60%]  border-gray-400 '>
-    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
-    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+        <div className='' style={mainBG}>
+        <Helmet>
+    {/* Other meta tags */}
+    <meta property="og:url" content="https://campusify.net/signin" />
+    <meta property="og:title" content="Signin: Join the student market on campus" />
+    <meta
+      property="og:description"
+      content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+    />
+    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+   {/* Add other Open Graph meta tags like og:site_name */}
+ 
+     <meta property="og:title" content="Campusify" />
+     <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+     <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+     <meta property="og:url" content="https://campusify.net/signin" />
+     <meta property="og:type" content="website" />
+ 
+     
+     <meta name="twitter:card" content="summary_large_image" />
+     <meta name="twitter:title" content="Campusify" />
+     <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
+     <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+     </Helmet>
+     <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+   {tipComponent}
+ </div>
+        <div className=''><Secondheader/></div>
+ 
+ <div className='max-lg:hidden w-[100%]'>
+ <div className='flex justify-between'>
+ <div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem]'>
+ <div className='flex justify-end items-center m-1 gap-20 mr-4'>
+   <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={60} alt='logo'/></NavLink>
+   <p className=' text-[12px] text-center'>Don't have an account? <NavLink to='/signup'><strong>Sign up</strong></NavLink></p>
+ </div>
+ <div className='text-center m-1'>
+   <h1 className=' text-xl m-2'><strong>Welcome to Campusify</strong></h1>
+   <p className=' text-sm'>Retrieve your password today and unlock a world of possiblities. Your adventure begins here.</p>
+ </div>
+ <div className='flex flex-col gap-1 justify-center items-center'>
+ <Formik
+                 initialValues={{ email: '', password: '' }}
+                 validationSchema={LoginSchema}
+                 onSubmit={Login}
+               >
+                 {({ isSubmitting }) => (
+ 
+  <Form  className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+   
+    <div className='flex flex-col gap-1  text-[12px] '>
+      <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+      <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+         <ErrorMessage name='email' component='div' className='text-red-500' />
     </div>
-  </div>
-                
-                <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-            </form>
-            <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
-           </div>
-            </div>
-            <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
- <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Resetting Password...</p>
-<div className='w-[40%]'><Pageloader 
-  /></div>
-  </div>}
-</div>
-            <div><Minifooter/></div>
-            <div className='ml-auto  border p-4'>{loginModals && <Passwordupdated/>}</div>
-            <div className='ml-auto  border p-4'>{resetPasswordModals && <Resetpasswordexpired/>}</div>
-    
-            </div>
-    
-             
-            <div className='hidden max-lg:block'>
-            <div className='flex justify-between items-center p-2'>
-            <div className='flex  items-center max-lg:flex-col'>
-              <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={45} alt='logo'/></NavLink>
-           <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
-            </div>
-            <div className='underline text-blue-500'><Link  to='/contact'>Send us a Message</Link></div>
-        
-            </div>
-        
-            <div className='flex flex-col gap-4 justify-center items-center'>
-            <div className='text-center'>
-            <h1 className='text-2xl text-bold my-3'>Welcome</h1>
-           <p className=' text-[12px]'>Reset your password <strong>or</strong> <NavLink  to= '/signup' className='underline text-blue-500'>Create an Account</NavLink></p>
-            </div>
-
-           <div className='w-[100%] p-4 text-[12px]'>
-           <form onSubmit={Login} className='p-2 border border-gray-400  w-full flex flex-col gap-5'>
-                <div className='flex justify-between'>
-                    <label htmlFor='Email Address'> Email Address</label>
-                    <input type='text' name='email'  className='p-2 border w-[60%] border-gray-400' placeholder='Email Address'/>
-                </div>
-                <div className='flex justify-between '>
-    <label htmlFor='Password'> Password</label>
-    <div className='relative w-[60%]  border-gray-400 '>
-    <input type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] border border-gray-400' required placeholder='Password'/>
-    <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+    <div className='flex flex-col gap-1  text-[12px]  '>
+      <label className='text-bold' htmlFor='Password'><strong> Password</strong></label>
+      <div className='relative rounded-[6px]  signup-border bg-[#F6BD63] text-black '>
+      <Field type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password'/>
+      <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+      </div>
+      <ErrorMessage name='password' component='div' className='text-red-500' />
     </div>
+    <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
+ 
+    <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+  </Form>
+ )}
+ </Formik>
   </div>
-                
-                <button type='submit' className='p-2 inline-block w-full text-white bg-[#141052]'>Submit</button>
-            </form>
-            <NavLink to='/forgotpassword' className='underline text-blue-500'>Forgot Password ?</NavLink>
-           </div>
-            </div>
-            <div  style={{position: "fixed", top: "50%", left:"50%"}}>
- {loading && <div className='loading-modal flex flex-col justify-center items-center my-[6rem] py-[6rem]'>    
- <p style={{ color: 'white', marginTop: '10px' }}>Please wait. Resetting Password...</p>
-<div className='w-[70%]'><Pageloader 
-  /></div>
-  </div>}
-</div>
-            <div><Minifooter/></div>
-            
-            <div className='ml-auto login-modal border p-4'>{loginModals && <Passwordupdated/>}</div>
-            <div className='ml-auto login-modal border p-4'>{resetPasswordModals && <Resetpasswordexpired/>}</div>            </div>
-        </div>
+  <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
+  </div>
+  <div className='w-[50%] text-center p-2'>
+    <div className=' text-white  '>
+      <h1 className=' text-2xl m-4'><strong>Campusify</strong></h1>
+      <p className='my-2'>For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc. Campusify is the place you need to be to find these things</p>
+    </div>
+    <img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+  />
+  </div>
+  </div>
+ 
+ 
+  <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Resetting password. Please wait...</p>
+ <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader 
+   /></div>
+   </div>}
+ </div>
+  {loginModals && <div style={modal}><Resetpasswordsuccessful closeModal={closeLoginModal}/></div>}
+  {resetPasswordModals && <div style={modal}><Resetpasswordlinkexpired closeModal={closeResetPasswordModal}/></div>}
+  </div>
+ 
+          
+  <div className='hidden max-lg:block w-[100%]'>
+<div className=''>
+<div className='w-[100%] text-center p-2'>
+<p style={{position: "fixed", top: "15%", left:"5%", zIndex:"3000" }} className='text-[10px] text-center text-white'>Don't have an account? <NavLink to='/signup'><strong className='text-[#F6BD63]'>Sign up</strong></NavLink></p>
+<img className='mt-[8rem]' src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
+/>
+   <div className=' text-white'>
+     <h1 className=' text-xl m-4'><strong>Campusify</strong></h1>
+     <p className=' text-sm'>Retrieve your password today and unlock a world of possiblities. Your adventure begins here.</p>
+     </div>
+ </div>
+<div className='bg-[#0C0908] w-[100%] py-[1rem] px-[2rem] text-white  '>
+
+<div className='flex flex-col gap-1 justify-center items-center'>
+<Formik
+                initialValues={{ email: '', password: '' }}
+                validationSchema={LoginSchema}
+                onSubmit={Login}
+              >
+                {({ isSubmitting }) => (
+
+ <Form  className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
+   <div className='flex flex-col gap-1  text-[12px] '>
+     <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
+     <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+       <ErrorMessage name='email' component='div' className='text-red-500' />
+   </div>
+   <div className='flex flex-col gap-1  text-[12px]  '>
+     <label className='text-bold' htmlFor='Password'><strong> Password</strong></label>
+     <div className='relative rounded-[6px]  signup-border bg-[#F6BD63] text-black '>
+     <Field type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password'/>
+     <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
+     </div>
+     <ErrorMessage name='password' component='div' className='text-red-500' />
+   </div>
+   <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
+
+   <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
+ </Form>
+)}
+</Formik>
+ </div>
+ <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
+ </div>
+ 
+ </div>
+ <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+  {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
+  <p style={{ color: 'white', marginTop: '10px' }}>Resetting password. Please wait...</p>
+ <div className='w-[70%] my-[6rem]'><Bigloader 
+   /></div>
+   </div>}
+ </div>
+  {loginModals && <div style={modal}><Resetpasswordsuccessful closeModal={closeLoginModal}/></div>}
+  {resetPasswordModals && <div style={modal}><Resetpasswordlinkexpired closeModal={closeResetPasswordModal}/></div>}
+  <div><Footer/></div>
+ </div>
+      </div>
        )
     
-    }
+      }
