@@ -2,7 +2,6 @@ import React, {useState} from 'react';
 import {Link, NavLink, useNavigate} from 'react-router-dom'
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
-import {Postproduct} from '../Components/Postproduct';
 import { MdCancel } from "react-icons/md";
 import { IoMdCloudDone } from "react-icons/io";
 

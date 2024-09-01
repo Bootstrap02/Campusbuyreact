@@ -89,7 +89,7 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
   }, [chatRoom.conversation]);
 
   useEffect(() => {
-    ws.current = new WebSocket('ws://campusbuy.onrender.com');
+    ws.current = new WebSocket('https://campusbuy.onrender.com');
 
     ws.current.onopen = () => {
       console.log('WebSocket Client Connected');

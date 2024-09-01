@@ -13,7 +13,6 @@ import Callbacks from './Callbacks';
 import Yourproducts from './Yourproducts';
 import Mystore from './Mystore';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../../Modals/Tips';
-import { Editproduct } from '../../Components/Editproduct';
 import { MdAccountCircle } from "react-icons/md";
 import { MdModeEdit } from "react-icons/md";
 import { Mediumloader } from '../../Modals/Loaders';
@@ -477,7 +476,6 @@ let tipComponent = null;
           <div className='col-8 shadow-md border border-gray-400'>{renderComponent()}</div>
         </div>
         <div>
-          {modal && <Editproduct  />}
           {loading && <div style={modals}><Mediumloader /></div>}
           {signin && <Sessiontimeout />}
           {accountDelete && <div style={modals}><Accountdeleteverifcation deleteAccount={deleteAccount} closeAccountDelete={closeAccountDelete}/></div>}
@@ -565,7 +563,6 @@ let tipComponent = null;
         </div>
           <div className='w-[100%] shadow-md border border-gray-400'>{renderComponent()}</div>
         </div>
-        {modal && <Editproduct  />}
           {loading && <div style={modals}><Mediumloader /></div>}
           {signin && <Sessiontimeout />}
           {accountDelete && <div style={modals}><Accountdeleteverifcation deleteAccount={deleteAccount} closeAccountDelete={closeAccountDelete}/></div>}
@@ -573,7 +570,6 @@ let tipComponent = null;
           {accountNotDeleted && <div style={modals}><Accountnotdeleted closeAccountNotDeleted={closeAccountNotDeleted}/></div>}
       </div>
       <div>
-          {modal && <Editproduct  />}
         </div>
        
       <div className=''><Footer /></div>

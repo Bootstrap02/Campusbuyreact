@@ -10,7 +10,7 @@ import {Signup, Signin, Forgotpassword, Resetpassword} from './Pages/Signup';
 import EmploymentForm from './Pages/Useguide';
 // import Mystore from './Pages/Accessories/Mystore';
 import FAQs from './Pages/FAQs';
-import { Createproductpage, Uploadproductimage } from './Pages/Createproductpage'
+import { Createproductpage } from './Pages/Createproductpage'
 import {  Editproductpage } from './Pages/Editproductpage';
 import {  Yourproductspage } from './Pages/Yourproductspage';
 import Newproduct from './Pages/Newproduct';
@@ -68,7 +68,6 @@ function App() {
         <Route path='/contact' element= {<Contact />}/>
         <Route path='/faqs' element= {<FAQs />}/>
         <Route path='/createproductpage' element= {<Createproductpage />}/>
-        <Route path='/uploadproductimage' element= {<Uploadproductimage />}/>
         <Route path='/useguide' element= {<EmploymentForm />}/>
     </Routes>
     </BrowserRouter>

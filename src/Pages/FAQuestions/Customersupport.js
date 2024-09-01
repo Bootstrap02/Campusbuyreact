@@ -29,7 +29,7 @@ For urgent matters or immediate assistance, you can contact us via phone at the 
 
 +23481649100957
 +2347042380116
-Your cooperation in providing detailed information will enable us to address your concerns more effectively. Thank you for choosing Campus Buy.
+Your cooperation in providing detailed information will enable us to address your concerns more effectively. Thank you for choosing Campusify.
         </div>
     </div>
   )

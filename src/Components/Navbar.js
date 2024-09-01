@@ -6,7 +6,6 @@ import { FaHeart } from "react-icons/fa";
 import { MdOutlineHelp } from "react-icons/md";
 import Loading from 'react-loading';
 import { IoMdCloudDone } from "react-icons/io";
-import {Postproduct} from './Postproduct';
 import axios from 'axios';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom'; 

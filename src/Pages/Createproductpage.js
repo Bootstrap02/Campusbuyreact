@@ -7,7 +7,6 @@ import {Firstheader} from '../Components/Subheaders';
 import Footer from '../Components/Footer';
 import ProductsNav from '../Components/Sellsomething/Products/Nav';
 import ServicesNav from '../Components/Sellsomething/Services/Nav';
-import { Productdropdowns, Checkout, Viewproduct } from '../Components/Sellsomething/Productsdetails';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 export const Createproductpage = () => {
@@ -129,92 +128,92 @@ let tipComponent = null;
 
 
 
-export const Uploadproductimage = () => {
+// export const Uploadproductimage = () => {
 
-const [activeTip, setActiveTip] = useState(null);
+// const [activeTip, setActiveTip] = useState(null);
   
-const closeTips = () => {
-    setActiveTip(false);
-};
+// const closeTips = () => {
+//     setActiveTip(false);
+// };
 
-const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
-const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
-useEffect(() => {
-    const displayRandomTip = () => {
-      const randomTip = getRandomTip();
-      setActiveTip(randomTip);
-    };
+// const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+// const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
+// useEffect(() => {
+//     const displayRandomTip = () => {
+//       const randomTip = getRandomTip();
+//       setActiveTip(randomTip);
+//     };
 
-    // Display a random tip 30 seconds after the page mounts
-    const displayTipTimeout = setTimeout(() => {
-      displayRandomTip();
-    }, 30000);
+//     // Display a random tip 30 seconds after the page mounts
+//     const displayTipTimeout = setTimeout(() => {
+//       displayRandomTip();
+//     }, 30000);
 
-    // Change the tip every 10 minutes
-    const changeTipInterval = setInterval(() => {
-      displayRandomTip();
-    }, 600000);
+//     // Change the tip every 10 minutes
+//     const changeTipInterval = setInterval(() => {
+//       displayRandomTip();
+//     }, 600000);
 
-    // Clear the interval when the component unmounts
-    return () => {
-      clearTimeout(displayTipTimeout);
-      clearInterval(changeTipInterval);
-    };
-  }, []); // Empty dependency array ensures that this effect runs only once on mount
+//     // Clear the interval when the component unmounts
+//     return () => {
+//       clearTimeout(displayTipTimeout);
+//       clearInterval(changeTipInterval);
+//     };
+//   }, []); // Empty dependency array ensures that this effect runs only once on mount
 
-let tipComponent = null;
+// let tipComponent = null;
 
-  if (activeTip === 'Pricetips') {
-    tipComponent = <Pricetips closeTips={closeTips} />;
-  } else if (activeTip === 'Purchasetips') {
-    tipComponent = <Purchasetips closeTips={closeTips} />;
-  } else if (activeTip === 'Bulkgoodstips') {
-    tipComponent = <Bulkgoodstips closeTips={closeTips} />;
-  }
+//   if (activeTip === 'Pricetips') {
+//     tipComponent = <Pricetips closeTips={closeTips} />;
+//   } else if (activeTip === 'Purchasetips') {
+//     tipComponent = <Purchasetips closeTips={closeTips} />;
+//   } else if (activeTip === 'Bulkgoodstips') {
+//     tipComponent = <Bulkgoodstips closeTips={closeTips} />;
+//   }
 
 
-  return (
-    <div className="w-[100%]  flex flex-col justify-center">
-      <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-     {tipComponent}
-   </div>
-    <div className='w-[100%] max-lg:hidden'>
-    <div className=''><Firstheader/></div>
-           {/* <div className='flex justify-between items-center p-2'>
-           <div className='flex  items-center max-lg:flex-col'>
-             <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={70} alt='logo'/></NavLink>
-          <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
-           </div>
+//   return (
+//     <div className="w-[100%]  flex flex-col justify-center">
+//       <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+//      {tipComponent}
+//    </div>
+//     <div className='w-[100%] max-lg:hidden'>
+//     <div className=''><Firstheader/></div>
+//            {/* <div className='flex justify-between items-center p-2'>
+//            <div className='flex  items-center max-lg:flex-col'>
+//              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={70} alt='logo'/></NavLink>
+//           <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
+//            </div>
    
-           <div className='underline text-blue-500'><Link  to='/faqs'>Help</Link></div>
-             </div> */}
+//            <div className='underline text-blue-500'><Link  to='/faqs'>Help</Link></div>
+//              </div> */}
    
-             <div className="p-3   w-[100%] items-center text-xl text-black my-3 shadow-lg shadow-gray-700 ">
-                 <strong>Add Images to your product</strong> 
-               </div>
+//              <div className="p-3   w-[100%] items-center text-xl text-black my-3 shadow-lg shadow-gray-700 ">
+//                  <strong>Add Images to your product</strong> 
+//                </div>
    
-               <div className='w-[100%] bg-white border-2  border-[#FFD700]'><Checkout /></div>
-           </div>
-           <div className='my-2'>
-             <div className='hidden max-lg:block'>
-             <div className='flex justify-between items-center p-2'>
-           <div className='flex  items-center max-lg:flex-col'>
-             <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={45} alt='logo'/></NavLink>
-          <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
-           </div>
+//                <div className='w-[100%] bg-white border-2  border-[#FFD700]'><Checkout /></div>
+//            </div>
+//            <div className='my-2'>
+//              <div className='hidden max-lg:block'>
+//              <div className='flex justify-between items-center p-2'>
+//            <div className='flex  items-center max-lg:flex-col'>
+//              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={45} alt='logo'/></NavLink>
+//           <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
+//            </div>
    
-           <div className='underline text-blue-500'><Link  to='/faqs'>Help</Link></div>
-             </div>
+//            <div className='underline text-blue-500'><Link  to='/faqs'>Help</Link></div>
+//              </div>
    
-               <div className="p-1 flex justify-between  w-[100%] items-center text-blak my-3 shadow-lg shadow-gray-700 ">
-                 <strong className='text-[10px]'>Add Images to your product</strong>
-               </div>
+//                <div className="p-1 flex justify-between  w-[100%] items-center text-blak my-3 shadow-lg shadow-gray-700 ">
+//                  <strong className='text-[10px]'>Add Images to your product</strong>
+//                </div>
    
-               <div className='w-[100%] bg-white border-2  border-[#FFD700]'><Checkout /></div>
-               <div><Minifooter/></div>
-               </div>
-             </div>
-         </div>
-  );
+//                <div className='w-[100%] bg-white border-2  border-[#FFD700]'><Checkout /></div>
+//                <div><Minifooter/></div>
+//                </div>
+//              </div>
+//          </div>
+//   );
 
-}
+// }
