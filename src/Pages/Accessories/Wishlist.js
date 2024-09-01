@@ -10,16 +10,16 @@ const Wishlist = () => {
         <h1>Wishlist</h1>
       </div>
       
-      <div className='flex flex-wrap justify-between items-center  w-[100%] max-lg:m-0 max-lg:p-0'>
+      <div className='flex flex-wrap justify-between items-center  w-[100%] '>
         <Wishlistcards/>
       </div>
       </div>
 
       <div className='hidden max-lg:block'>
-      <div className='text-2xl text-bold my-4  '>
+      <div className='text-xl text-bold my-2  '>
         <h1>Wishlist</h1>
       </div>
-      <div className='flex flex-col gap-3   '>
+      <div className='flex flex-wrap justify-between items-center  w-[100%]    '>
         <Wishlistmobilecards/>
       </div>
       </div>

@@ -9,13 +9,12 @@ import { Callbackdeleted, Callbacknotdeleted } from '../../Modals/Pages/Callback
 
 const Callbacks = () => {
   const [callbackId, setCallbackId] = useState('');
-  const [buttonloading, setButtonloading]= useState(false);
+  const [buttonloading, setButtonloading]= useState('');
   const [deleted, setDeleted]= useState(false);
   const [notdeleted, setNotdeleted]= useState(false);
   const user = JSON.parse(localStorage.getItem('userData'));
   const Callback = JSON.parse(localStorage.getItem('callbackcard'));
-  console.log(Callback);
-  console.log(user);
+
   const DELETE_CALLBACK_API_KEY = 'https://campusbuy.onrender.com/deletecallback';  
   const GET_CALLBACK_API_KEY = 'https://campusbuy.onrender.com/getcallback'; 
 
@@ -62,8 +61,9 @@ const Callbacks = () => {
   }
 
   const deleteCallback = async (id) => {
+    console.log(id)
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
-    setButtonloading(true);
+    setButtonloading(id);
     if (!accessedToken) {
       setTimeout(() => {
         navigate('/signin');
@@ -71,13 +71,15 @@ const Callbacks = () => {
     } else {
       try {
         setCallbackId(id);
-        const response = await axiosInstance.delete(`${DELETE_CALLBACK_API_KEY}/${id}`);
-        setButtonloading(false);
+        const response = await axiosInstance.put(`${DELETE_CALLBACK_API_KEY}/${id}`);
         const getCallback = await axiosInstance.get(GET_CALLBACK_API_KEY);
-        localStorage.setItem("callbackcard", JSON.stringify(getCallback.data));
-        sendCallback('Callbacks');
-        navigate(`/mainpage/${accessedToken.id}`);
-        openDeleted()
+        setButtonloading('');
+        await localStorage.setItem("callbackcard", JSON.stringify(getCallback.data));
+        const callbacks=await  JSON.parse(localStorage.getItem('callbackcard'));
+        await console.log(callbacks)
+       await sendCallback('Callbacks');
+       await navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
+       await openDeleted()
         setTimeout(()=>{
         closeDeleted()
         },4000)
@@ -121,7 +123,7 @@ const Callbacks = () => {
         <div className='flex gap-3 m-2 p-2 w-[100%] max-lg:m-0 max-lg:p-0'>
           <div className='w-[100%]'>
             {Callback && Callback.length > 0 ? Callback.map((callback) => (
-              <div key={callback._id} className='flex p-2 m-2 items-center justify-between bg-#C0C9BB w-[100%]' style={{ borderBottom: '1px solid #C0C9BB' }}>
+              <div key={callback._id} className='flex p-2 m-2 items-center justify-between bg-[#C0C9BB] w-[100%]' style={{ borderBottom: '1px solid #C0C9BB' }}>
                   <div 
                     className='w-[10%] p-3 rounded-[50%] flex items-center justify-center text-white text-[2rem]' 
                     style={{ backgroundColor: getRandomColor() }}
@@ -139,7 +141,7 @@ const Callbacks = () => {
                     {callback.sender === user.id ?
                       (<FaArrowCircleUp className='text-red-700 text-lg' />) : (<FaArrowAltCircleDown className='text-green-700 text-lg'/>)
                     }
-                    <button onClick={() => deleteCallback(callback._id)} className="btn btn-danger text-sm">{buttonloading ? (<div><Buttonloader/></div>) : ('Delete')}</button>                  
+                    <button onClick={() => deleteCallback(callback._id)} className="btn btn-danger text-sm">{buttonloading === callback._id? (<div><Buttonloader/></div>) : ('Delete')}</button>                  
                   </div>
               </div>
             )) : (
@@ -149,7 +151,39 @@ const Callbacks = () => {
         </div>
       </div>
       <div className='hidden max-lg:block'>
-        {/* Mobile view content can be added here */}
+        <div className='text-xl font-bold my-2 border shadow-md inline-block w-full'>
+          <h1>Callbacks</h1>
+        </div>
+        
+        <div className='flex gap-2 w-[100%] text-black text-[10px]'>
+          <div className='w-[100%]'>
+            {Callback && Callback.length > 0 ? Callback.map((callback) => (
+              <div key={callback._id} className='container flex items-center justify-between bg-[#C0C9BB]' style={{ borderBottom: '1px solid #C0C9BB' }}>
+                  <div 
+                    className='w-[10%] p-2 rounded-[50%] flex items-center justify-center text-white text-[1rem]' 
+                    style={{ backgroundColor: getRandomColor() }}
+                  >
+                    {getFirstLetter(callback.fullname)}
+                  </div>
+                  <div className='flex flex-col gap-1 justify-center items-center w-[60%]'>
+                    <div><strong>{callback.fullname}</strong> requests you to call back on <strong>{callback.mobile}</strong></div>
+                    <div className='flex justify-between items-center w-full'>
+                      <p>{formatDate(callback.createdAt).day}</p>
+                      <p>{formatDate(callback.createdAt).time}</p>
+                    </div>
+                  </div>
+                  <div className='flex flex-col gap-[0.5rem] py-2 items-center justify-start w-[10%]'>
+                    {callback.sender === user.id ?
+                      (<FaArrowCircleUp className='text-red-700 text-sm' />) : (<FaArrowAltCircleDown className='text-green-700 text-lg'/>)
+                    }
+                    <button onClick={() => deleteCallback(callback._id)} className="btn btn-danger text-[10px]">{buttonloading === callback._id ? (<div><Buttonloader/></div>) : ('Delete')}</button>                  
+                  </div>
+              </div>
+            )) : (
+              <p>No callbacks available</p>
+            )}
+          </div>
+        </div>
       </div>
       {deleted && <div style={modals}><Callbackdeleted /></div>}
       {notdeleted && <div style={modals}><Callbacknotdeleted /></div>}

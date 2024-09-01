@@ -59,7 +59,7 @@ const Mystore = () => {
           <strong>All Products in {storedUserData.firstname}'s Store</strong>
         </div>
         
-        <div className='flex flex-col gap-3'>
+        <div className='flex flex-wrap justify-between items-center w-[100%]'>
           <Mobilemystorecard />
         </div>
       </div>

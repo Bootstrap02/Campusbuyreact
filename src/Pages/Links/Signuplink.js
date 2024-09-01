@@ -272,7 +272,7 @@ export const Signuplink = () => {
 <div className='flex justify-between'>
 <div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem] '>
 <div className='flex justify-end items-center m-1 gap-20 mr-4'>
-  <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={60} alt='logo'/></NavLink>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={60} alt='logo'/></NavLink>
   <p className=' text-[12px] text-center'>Already have an account? <NavLink to='/signin'><strong>Sign in</strong></NavLink></p>
 </div>
 <div className='text-center m-1'>

@@ -1147,7 +1147,7 @@ export const Mobileproductcardreuseable = ({openLoginError, closeLoginError, ope
 export const Wishlistcards = () => {
   const wishlistCard = JSON.parse(localStorage.getItem('wishlistcard'));
   const navigate= useNavigate();
-  const [buttonloading, setButtonloading] = useState(false);
+  const [buttonloading, setButtonloading] = useState('');
   const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
   const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
@@ -1187,9 +1187,9 @@ export const Wishlistcards = () => {
     await navigate(`/trendingproductpage/${Product?._id}/${Product?.title}`);
    }
 
-   const deleteWishlist = async () => {
+   const deleteWishlist = async (id) => {
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
-    setButtonloading(true)
+    setButtonloading(id)
     if (!accessedToken) {
       setTimeout(() => {
         navigate('/signin');
@@ -1202,11 +1202,11 @@ export const Wishlistcards = () => {
         
 
         const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-        setButtonloading(false)
+        setButtonloading('')
         const getWishlist = await axiosInstance.get(GET_WISHLIST_API_KEY)
         await localStorage.setItem("wishlistcard", JSON.stringify(getWishlist.data));
         sendWishlist("Wishlist")
-        await navigate((`/mainpage/${accessedToken.id}`))
+        await navigate((`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`))
   
         alert("Removed from wishlist!");
         console.log(response.data);
@@ -1231,7 +1231,7 @@ export const Wishlistcards = () => {
       <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
       <div className='flex justify-between items-center'>
         <button onClick={moveForward} className="text-[8px] bg-[#FEBD69] rounded-md p-1 "><strong>View Product</strong></button>
-        <button onClick={deleteWishlist} className="text-[8px] p-1 mx-2"style={deleteButton}><strong>{buttonloading ? (<div><Buttonloader/></div>) : ('Delete Product')}
+        <button onClick={()=>{deleteWishlist(Product._id)}} className="text-[8px] p-1 mx-2"style={deleteButton}><strong>{buttonloading === Product._id ? (<div><Buttonloader/></div>) : ('Delete Product')}
         </strong></button>
       </div>
     </div>
@@ -1251,13 +1251,12 @@ export const Wishlistcards = () => {
 export const Wishlistmobilecards = () => {
   const wishlistCard = JSON.parse(localStorage.getItem('wishlistcard'));
   const navigate= useNavigate();
-  const [buttonloading, setButtonloading] = useState(false);
+  const [buttonloading, setButtonloading] = useState('');
   const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
   const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   const dispatch = useDispatch();
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
     headers: {
@@ -1265,7 +1264,8 @@ export const Wishlistmobilecards = () => {
       // Other default headers can be added here
     },
   });
-  
+    const deleteButton= {border: "1px solid #8B0000", borderRadius: "5px"}
+
   // Function to set JWT token in the headers
   const setAuthToken = (token) => {
     if (token) {
@@ -1281,21 +1281,19 @@ export const Wishlistmobilecards = () => {
   }
   // Now, you can use axiosInstance for your requests with the token included in the headers
 
-  
-  if(wishlistCard && wishlistCard.length > 0){
+   if(wishlistCard && wishlistCard.length > 0){
     return wishlistCard.map((Product, index) => {
-    const truncatedDescription = truncateDescription(Product.description,15);
+    const truncatedDescription = truncateDescription(Product.description,25);
 
-    const moveForward = async()=>{
-     
+    const moveForward = async()=>{   
       await  localStorage.setItem('fullproduct', JSON.stringify(Product));
        console.log(Product)
     await navigate(`/trendingproductpage/${Product?._id}/${Product?.title}`);
    }
 
-   const deleteWishlist = async () => {
+   const deleteWishlist = async (id) => {
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
-    setButtonloading(true)
+    setButtonloading(id)
     if (!accessedToken) {
       setTimeout(() => {
         navigate('/signin');
@@ -1308,11 +1306,11 @@ export const Wishlistmobilecards = () => {
         
 
         const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-        setButtonloading(false)
+        setButtonloading('')
         const getWishlist = await axiosInstance.get(GET_WISHLIST_API_KEY)
         await localStorage.setItem("wishlistcard", JSON.stringify(getWishlist.data));
         sendWishlist("Wishlist")
-        await navigate((`/mainpage/${accessedToken.id}`))
+        await navigate((`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`))
   
         alert("Removed from wishlist!");
         console.log(response.data);
@@ -1324,28 +1322,26 @@ export const Wishlistmobilecards = () => {
   
 
     return (
-      <div onClick={moveForward} className='product-card w-[100%] flex gap-2 justify-center items-center text-[10px]' key={Product._id}>
-  <div className="mb-3 flex relative items-center">
-    <div className='card-person'>{Product.person || Product.status}</div>
-    <div className='w-[30%]'>
+      <div  className='product-card w-[49%] text-[8px]  flex justify-center  items-center my-1 ' key={Product._id}>
+    <div className='w-[50%]' onClick={moveForward}>
       <img src={Product.images[0]} className="card-img-top" alt="image" />
     </div>
-    <div className="card-body">
+    <div className="card-body ">
       <h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
-      <p className="card-text">{truncatedDescription}</p>
-      <div className='product-price d-flex gap-2 align-items-center justify-center'>
-        <TbCurrencyNaira className='naira' />
-        <h3 className="card-price-text text-2xl">{Product.price}</h3>
+      <div className='product-price d-flex gap-1 text-[#FEBD69]'>
+        <TbCurrencyNaira className='wishlist-naira' />
+        <h3 className="card-price-text text-sm">{Product.price}</h3>
       </div>
       <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
       <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
       <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
-      <button onClick={deleteWishlist} className="btn border border-[#8B0000] text-[12px]">{buttonloading ? (<div><Buttonloader/></div>) : ('Delete Product')}
-      </button>
+      <div className='flex justify-between items-center'>
+        <button onClick={moveForward} className="text-[8px] bg-[#FEBD69] rounded-md p-1 "><strong>View Product</strong></button>
+        <button onClick={()=>{deleteWishlist(Product._id)}} className="text-[8px] p-1 mx-2"style={deleteButton}><strong>{buttonloading === Product._id ? (<div><Buttonloader/></div>) : ('Delete Product')}
+        </strong></button>
+      </div>
     </div>
   </div>
-</div>
-
     );
   });
   }else{
@@ -1360,7 +1356,7 @@ export const Yourproductscards = () => {
   const [showModal, setShowModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState('');
   const [copiedLinkId, setCopiedLinkId] = useState('');
-  const [buttonLoading, setButtonLoading] = useState(false);
+  const [buttonLoading, setButtonLoading] = useState('');
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
   const yourProductCard = JSON.parse(localStorage.getItem('yourproductscard'));
 
@@ -1417,9 +1413,9 @@ export const Yourproductscards = () => {
         await navigate(`/yourproductspage/${Product._id}/${Product.title}`);
       };
 
-      const deleteProduct = async () => {
+      const deleteProduct = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        setButtonLoading(true);
+        setButtonLoading(id);
         console.log(Product._id);
 
         if (!accessedToken) {
@@ -1429,12 +1425,12 @@ export const Yourproductscards = () => {
         } else {
           try {
             const response = await axiosInstance.delete(DELETE_PRODUCT_API_KEY);
-            setButtonLoading(false);
+            setButtonLoading('');
             const getYourProducts = await axiosInstance.get(GET_YOURPRODUCTS_API_KEY);
-            setButtonLoading(false);
+            setButtonLoading('');
             await localStorage.setItem("yourproductscard", JSON.stringify(getYourProducts.data));
             sendYourProducts('Yourproducts');
-            await navigate(`/mainpage/${accessedToken.id}`);
+            await navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
 
             alert("Deleted that Product!");
             console.log(response.data);
@@ -1461,7 +1457,7 @@ export const Yourproductscards = () => {
             <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
             <p className="card-condition"><strong>Condition:</strong> {Product.condition}</p>
             <div className='flex justify-between items-center'>
-              <button onClick={deleteProduct} className="text-[8px] p-1 mx-2" style={{ border: "1px solid #8B0000", borderRadius: "5px" }}><strong>{buttonLoading ? (<div><Buttonloader /></div>) : ('Delete Product')}</strong></button>
+              <button onClick={()=>{deleteProduct(Product._id)}} className="text-[8px] p-1 mx-2" style={{ border: "1px solid #8B0000", borderRadius: "5px" }}><strong>{buttonLoading === Product._id ? (<div><Buttonloader /></div>) : ('Delete Product')}</strong></button>
               <button onClick={() => handleCopyLink(productLink, Product._id)} className="text-[8px] bg-[#FEBD69] rounded-md p-1 mx-2"><strong>{showModal && copiedLinkId === Product._id? (<div><Buttoncopy /></div>) : ('Copy Link')}</strong></button>
             </div>
           </div>
@@ -1478,24 +1474,27 @@ export const Yourproductscards = () => {
 
 export const Yourproductsmobilecards = () => {
 
+  const deleteButton= {border: "1px solid #8B0000", borderRadius: "5px"}
 
+  const [showModal, setShowModal] = useState(false);
+  const [copiedLink, setCopiedLink] = useState('');
+  const [copiedLinkId, setCopiedLinkId] = useState('');
+  const [buttonloading, setButtonLoading] = useState('');
+  const accessedToken = JSON.parse(localStorage.getItem('userData'));
   const yourProductCard = JSON.parse(localStorage.getItem('yourproductscard'));
 
-    const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-  const navigate= useNavigate();
-  const [buttonloading, setButtonloading] = useState(false);
-
+  const navigate = useNavigate();
   const dispatch = useDispatch();
-  const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+
+  const sendYourProducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy.onrender.com',
     headers: {
       'Content-Type': 'application/json',
-      // Other default headers can be added here
     },
   });
-  
-  // Function to set JWT token in the headers
+
   const setAuthToken = (token) => {
     if (token) {
       axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
@@ -1503,79 +1502,91 @@ export const Yourproductsmobilecards = () => {
       delete axiosInstance.defaults.headers.common['Authorization'];
     }
   };
-  
-  // Use this function to set the token when the user logs in or the token is available
-  if (accessedToken && accessedToken.accessToken){
+
+  if (accessedToken && accessedToken.accessToken) {
     setAuthToken(accessedToken.accessToken);
   }
-  // Now, you can use axiosInstance for your requests with the token included in the headers
 
-  if(yourProductCard && yourProductCard.length > 0){
+  const handleCopyLink = (link, ID) => {
+    navigator.clipboard.writeText(link).then(() => {
+      setCopiedLink(link);
+      setCopiedLinkId(ID);
+      setShowModal(true);
+      setTimeout(() => {
+        setShowModal(false);
+      }, 4000); // Hide modal after 4 seconds
+    }).catch((err) => {
+      console.error('Failed to copy: ', err);
+    });
+  };
+
+  const truncateDescription = (description, length) => {
+    return description.length > length ? description.substring(0, length) + '...' : description;
+  };
+
+  if (yourProductCard && yourProductCard.length > 0) {
     return yourProductCard.map((Product) => {
-    const truncatedDescription = truncateDescription(Product.description,25);
-    const DELETE_PRODUCT_API_KEY= `https://campusbuy.onrender.com/deleteproduct/${Product._id}`;  
-    const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
+      const truncatedDescription = truncateDescription(Product.description, 25);
+      const DELETE_PRODUCT_API_KEY = `https://campusbuy.onrender.com/deleteproduct/${Product._id}`;
+      const GET_YOURPRODUCTS_API_KEY = "https://campusbuy.onrender.com/getyourproduct";
 
-    const moveForward = async()=>{
-     
-    await  localStorage.setItem('editproduct', JSON.stringify(Product));
-     console.log(Product)
-  await navigate(`/yourproductspage/${Product?._id}/${Product?.title}`);
- }
+      const moveForward = async () => {
+        await localStorage.setItem('editproduct', JSON.stringify(Product));
+        console.log(Product);
+        await navigate(`/yourproductspage/${Product._id}/${Product.title}`);
+      };
 
- const deleteProduct = async () => {
-  const accessedToken = JSON.parse(localStorage.getItem('userData'));
-  setButtonloading(true)
-console.log(Product._id)
-  if (!accessedToken) {
-    setTimeout(() => {
-      navigate('/signin');
-    }, 3000);
-  } else {
-    try {
-      
-      
-      const response = await axiosInstance.delete(DELETE_PRODUCT_API_KEY);
-      setButtonloading(false)
-      const getYourProducts = await axiosInstance.get(GET_YOURPRODUCTS_API_KEY)
-      await localStorage.setItem("yourproductscard", JSON.stringify(getYourProducts.data));
-      sendYourproducts('Yourproducts')
-      await navigate((`/mainpage/${accessedToken.id}`))
+      const deleteProduct = async (id) => {
+        const accessedToken = JSON.parse(localStorage.getItem('userData'));
+        setButtonLoading(id);
+        console.log(Product._id);
 
-      alert("Deleted that Product!");
-      console.log(response.data);
-    } catch (error) {
-      console.error('Error deleting your product:', error);
-    }
-  }
-};
+        if (!accessedToken) {
+          setTimeout(() => {
+            navigate('/signin');
+          }, 3000);
+        } else {
+          try {
+            const response = await axiosInstance.delete(DELETE_PRODUCT_API_KEY);
+            setButtonLoading('');
+            const getYourProducts = await axiosInstance.get(GET_YOURPRODUCTS_API_KEY);
+            setButtonLoading('');
+            await localStorage.setItem("yourproductscard", JSON.stringify(getYourProducts.data));
+            sendYourProducts('Yourproducts');
+            await navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
+
+            alert("Deleted that Product!");
+            console.log(response.data);
+          } catch (error) {
+            console.error('Error deleting your product:', error);
+          }
+        }
+      };
+
+      const productLink = `https://campusify.net/productpage/${Product._id}/${Product.title || Product.name}`;
 
 
 
     return (
-      <div onClick={moveForward} className='product-card w-[100%] flex gap-2 justify-center items-center text-[10px]' key={Product._id}>
-  <div className="mb-3 flex gap-3 relative items-center">
-    <div className='card-person'>{Product.person || Product.status}</div>
-    <div className='w-[20%]'>
-      <img src={Product.images[0]} className="card-img-top" alt="image" />
-    </div>
-    <div className="card-body">
-      <h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
-      <p className="card-text">{truncatedDescription}</p>
-      <div className='product-price d-flex gap-2 align-items-center justify-center'>
-        <TbCurrencyNaira className='naira' />
-        <h3 className="card-price-text text-2xl">{Product.price}</h3>
-      </div>
-      <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
-      <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
-      <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
-      <div className='flex justify-between'>
-        <button onClick={moveForward} className="btn bg-bg-[#FEBD69]">View Product</button>
-        <button onClick={deleteProduct} className="btn border border-[#8B0000]">{buttonloading ? (<div><Buttonloader/></div>) : ('Delete Product')}
-</button>
-      </div>
-    </div>
+<div  className='product-card w-[49%] text-[8px]  flex justify-center  items-center my-1 ' key={Product._id}>
+<div className='w-[50%]' onClick={moveForward}>
+  <img src={Product.images[0]} className="card-img-top" alt="image" />
+</div>
+<div className="card-body ">
+  <h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
+  <div className='product-price d-flex gap-1 text-[#FEBD69]'>
+    <TbCurrencyNaira className='wishlist-naira' />
+    <h3 className="card-price-text text-sm">{Product.price}</h3>
   </div>
+  <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
+  <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
+  <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
+  <div className='flex justify-between items-center'>
+    <button onClick={() => handleCopyLink(productLink, Product._id)} className="text-[8px] bg-[#FEBD69] rounded-md p-1"><strong>{showModal && copiedLinkId === Product._id? (<div><Buttoncopy /></div>) : ('Copy Link')}</strong></button>
+    <button onClick={()=>{deleteProduct(Product._id)}} className="text-[8px] p-1 mx-2"style={deleteButton}><strong>{buttonloading === Product._id ? (<div><Buttonloader/></div>) : ('Delete Product')}
+    </strong></button>
+  </div>
+</div>
 </div>
 
     );
@@ -1602,6 +1613,11 @@ export const Conversations = ({setChatRoom}) => {
     borderRadius: '50%',
     border: "3px solid #5D1523",
     width: "40%",
+  };
+  const miniAvatar = {
+    borderRadius: '50%',
+    border: "3px solid #5D1523",
+    width: "30%",
   };
 
   const axiosInstance = axios.create({
@@ -1676,7 +1692,7 @@ export const Conversations = ({setChatRoom}) => {
             const getConversations = await axiosInstance.get(GET_CONVERSATIONS_API_KEY);
             await localStorage.setItem("conversationscard", JSON.stringify(getConversations.data));
             sendConversations('Messages');
-            await navigate((`/mainpage/${accessedToken.id}`));
+            await navigate((`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`));
             alert("Deleted that Conversation!");
             console.log(response.data);
           } catch (error) {
@@ -1710,14 +1726,28 @@ export const Conversations = ({setChatRoom}) => {
       <div className='w-[15px]'><img src={conversations.unread === true ? unreadIMG : readIMG}alt="."/></div>
     </div>
   </div>
-  <div  className='hidden max-lg:block product-card w-[95%] justify-center items-center'>
-    <div className="mb-3 flex gap-3 relative justify-center items-center">
-      <div className='flex item-start justify-center'><button onClick={deleteConversation} className="btn border border-[#8B0000]"><span className='text-sm'>{buttonloading ? (<div><Buttonloader /></div>) : ('Delete Product')}</span></button></div>
-      <div className='flex flex-col gap-2'>
-        <p className="text-sm"><p>{accessedToken.firstname === conversations?.sender ? conversations?.receiver : conversations?.sender}</p></p>
-        <p className="card-text text-[8px]">{truncatedDescription}</p>
+  
+  <div style={{ borderBottom: '1px solid black', marginBottom: '10px' }} onClick={()=>{moveForward(conversations)}} className='product-card hidden gap-1 max-lg:flex w-[100%] justify-between items-center'>
+    {accessedToken && accessedToken.image && accessedToken.image[0] === conversations.senderImage ? (
+      <div className='flex  justify-center gap-1 items-center w-[85%]'>
+        <img src={conversations.receiverImage? conversations.receiverImage : Avatarsample} alt="Avatar" style={miniAvatar} />
+        <div className='flex flex-col gap-2'>
+        <strong className="text-[8px]">{accessedToken.firstname === conversations?.sender ? conversations?.receiver : conversations?.sender}</strong>
+        <strong className="card-text text-[6px]">{truncatedDescription}</strong>
       </div>
-      <p className="card-text text-[5px]">{formattedDate}</p>
+      </div>
+    ) : (
+      <div className='flex gap-3 justify-center gap-1 items-center w-[85%]'>
+        <img src={conversations.senderImage? conversations.senderImage : Avatarsample} alt="Avatar" style={miniAvatar} />
+        <div className='flex flex-col gap-1'>
+        <strong className="text-[8px]">{accessedToken.firstname === conversations?.sender ? conversations?.receiver : conversations?.sender}</strong>
+        <strong className="card-text text-[6px]">{truncatedDescription}</strong>
+      </div>
+      </div>
+    )}
+    <div className='flex flex-col items-center gap-1'>
+      <strong className="text-[8px]">{formattedDate}</strong>
+      <div className='w-[10px]'><img src={conversations.unread === true ? unreadIMG : readIMG}alt="."/></div>
     </div>
   </div>
 </div>
@@ -1739,7 +1769,7 @@ export const Conversations = ({setChatRoom}) => {
 export const Mystorecard = () => {
 
   const navigate= useNavigate();
-  const [buttonloading, setButtonloading] = useState(false);
+  const [buttonloading, setButtonloading] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   const wishlistButton= {border: "1px solid #FEBD69", borderRadius: "5px"}
 
@@ -1791,9 +1821,9 @@ export const Mystorecard = () => {
        await navigate(`/productpage/${Product?._id}/${Product?.title}`);
       }
 
-     const addWishlist = async () => {
+     const addWishlist = async (id) => {
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
-      setButtonloading(true)
+      setButtonloading(id)
     if (!accessedToken) {
       setTimeout(() => {
         navigate('/signin');
@@ -1805,7 +1835,7 @@ export const Mystorecard = () => {
         console.log(Product._id)
 
         const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-        setButtonloading(false)
+        setButtonloading('')
         alert("Added to wishlist!");
         console.log(response.data);
       } catch (error) {
@@ -1830,7 +1860,7 @@ export const Mystorecard = () => {
           <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
           <div className='flex justify-between items-center'>
             <button onClick={moveForward} className="text-[8px] bg-[#FEBD69] rounded-md p-1 "><strong>View Product</strong></button>
-            <button onClick={addWishlist} className="text-[8px] p-1 mx-2"style={wishlistButton}><strong>{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}
+            <button onClick={()=>{addWishlist(Product._id)}} className="text-[8px] p-1 mx-2"style={wishlistButton}><strong>{buttonloading === Product._id ? (<div><Buttonloader/></div>) : ('Add Wishlist')}
             </strong></button>
           </div>
         </div>
@@ -1848,9 +1878,10 @@ export const Mystorecard = () => {
 };
 
 export const Mobilemystorecard = () => {
+  const deleteButton= {border: "1px solid #8B0000", borderRadius: "5px"}
 
   const navigate= useNavigate();
-  const [buttonloading, setButtonloading] = useState(false);
+  const [buttonloading, setButtonloading] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
   const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
@@ -1900,9 +1931,9 @@ const Productcard = searchedProducts ? (
     };
 
 
-   const addWishlist = async () => {
+   const addWishlist = async (id) => {
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
-    setButtonloading(true)
+    setButtonloading(id)
   if (!accessedToken) {
     setTimeout(() => {
       navigate('/signin');
@@ -1914,7 +1945,7 @@ const Productcard = searchedProducts ? (
       console.log(Product._id)
 
       const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-      setButtonloading(false)
+      setButtonloading('')
       alert("Added to wishlist!");
       console.log(response.data);
     } catch (error) {
@@ -1926,31 +1957,25 @@ const Productcard = searchedProducts ? (
 
     
     return (
-      <div className='product-card m-1 p-1' key={Product._id}>
-  <div className="card mb-3">
-    <div className='card-person'>{Product.person || Product.status}</div>
-    <div onClick={moveForward} className='flex gap-2'>
-      <div><img src={Product.images[0]} className="card-img-top" alt="..." /></div>
-      <div>
-        <h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
-        <p className="card-text">{truncatedDescription}</p>
-        <div className='product-price d-flex gap-2 align-items-center'>
-          <TbCurrencyNaira className='naira' />
-          <h3 className="card-price-text text-2xl">{Product.price}</h3>
-        </div>
-        <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
-        <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
-        <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
-      </div>
-    </div>
-    <div className="card-body">
-      <div className='flex justify-between'>
-        <button onClick={moveForward} className="btn bg-bg-[#FEBD69]">View Product</button>
-        <NavLink onClick={addWishlist} className="btn btn-secondary">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}
-        </NavLink>
-      </div>
-    </div>
+<div  className='product-card w-[49%] text-[8px]  flex justify-center  items-center my-1 ' key={Product._id}>
+<div className='w-[50%]' onClick={moveForward}>
+  <img src={Product.images[0]} className="card-img-top" alt="image" />
+</div>
+<div className="card-body ">
+  <h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
+  <div className='product-price d-flex gap-1 text-[#FEBD69]'>
+    <TbCurrencyNaira className='wishlist-naira' />
+    <h3 className="card-price-text text-sm">{Product.price}</h3>
   </div>
+  <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
+  <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
+  <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
+  <div className='flex justify-between items-center'>
+    <button onClick={moveForward} className="text-[8px] bg-[#FEBD69] rounded-md p-1 "><strong>View Product</strong></button>
+    <button onClick={()=>{addWishlist(Product._id)}} className="text-[8px] p-1 mx-2"style={deleteButton}><strong>{buttonloading === Product._id ? (<div><Buttonloader/></div>) : ('Add Wishlist')}
+    </strong></button>
+  </div>
+</div>
 </div>
 
     );

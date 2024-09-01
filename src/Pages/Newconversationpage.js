@@ -148,7 +148,8 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
   };
 
   return (
-    <div style={backgroundStyle} className="w-[100%] flex flex-col justify-start items-center text-black max-lg:py-[9rem]">
+    <div>
+<div style={backgroundStyle} className="w-[100%] max-lg:hidden flex flex-col justify-start items-center text-black ">
       <PerfectScrollbar style={{ height: 'calc(100vh - 150px)',  }} containerRef={(ref) => chatContainerRef.current = ref}>
         <div className="w-[100%] flex text-sm m-2 flex-1">
           <div className="w-[100%]">
@@ -199,5 +200,58 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
         </button>
       </form>
     </div>
+    <div style={backgroundStyle} className="w-[100%] hidden max-lg:flex flex-col justify-start items-center text-black">
+      <PerfectScrollbar style={{ height: 'calc(34vh - 40px)',  }} containerRef={(ref) => chatContainerRef.current = ref}>
+        <div className="w-[100%] flex text-sm m-2 flex-1">
+          <div className="w-[100%]">
+            {chatRoom
+              ? chatRoom.conversation.map((conversations, index) => {
+                  const currentDay = formatDay(conversations.createdAt);
+                  const formattedTime = formatTime(conversations.createdAt);
+                  const displayDay = currentDay !== previousDay ? currentDay : null;
+                  previousDay = currentDay;
+                  return (
+                    <div className="w-[100%] flex flex-col" key={index}>
+                      {displayDay && <h5 className="text-center text-gray-700 m-2">{displayDay}</h5>}
+                      <div className="w-[100%] px-2">
+                        <div
+                          className="w-[100%] flex text-sm"
+                          style={conversations.sender === accessedToken.id ? senderChatStyle : receiverChatStyle}
+                        >
+                          <div className="w-[100%]">
+                            <div className="w-[90%] flex items-start">{conversations.message}</div>
+                          </div>
+                          {conversations.sender === accessedToken.id ? (
+                            <div className="w-[20%] flex justify-end items-end">
+                              <img src={conversations.unread === true ? unreadIMG : readIMG} alt="." width={20} />
+                            </div>
+                          ) : null}
+                        </div>
+                        <div className="text-[8px] text-gray-700 w-[100%] flex justify-between items-start">
+                          {conversations.sender === accessedToken.id ? <strong>You</strong> : null}
+                          <strong>{formattedTime}</strong>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              : null}
+          </div>
+        </div>
+      </PerfectScrollbar>
+      <form onSubmit={sendMessage} className="text-black mt-[1rem] p-2 w-[100%] rounded-lg shadow-lg">
+        <input
+          className="w-[100%] bg-[#F0FFF0] p-2 rounded-sm"
+          placeholder="Type here"
+          value={message}
+          onChange={handleMessage}
+        />
+        <button type="submit" className="border-2 text-black bg-[#379B07] rounded-sm p-2 inline-block w-full mt-2">
+          <strong>{buttonloading ? <Buttonloader /> : 'Send'}</strong>
+        </button>
+      </form>
+    </div>
+    </div>
+    
   );
 };

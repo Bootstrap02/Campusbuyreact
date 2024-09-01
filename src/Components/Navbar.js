@@ -163,8 +163,8 @@ const loggedinOrOut = async (API, store) => {
       await localStorage.setItem(store, JSON.stringify(response.data));
       
       // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id) {
-        navigate(`/mainpage/${accessedToken.id}`);
+      if (accessedToken.id ? accessedToken.id : accessedToken._id) {
+        navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
       } else {
         console.error('Error navigating to Your Account: Invalid accessedToken');
       }
@@ -195,8 +195,8 @@ const accountNavigate = async () => {
   try {
     if (accessedToken) {
       // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id) {
-        navigate(`/mainpage/${accessedToken.id}`);
+      if (accessedToken.id ? accessedToken.id : accessedToken._id) {
+        navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
       } else {
         console.error('Error navigating to Your Account: Invalid accessedToken');
       }
@@ -293,7 +293,7 @@ const customStyles = {
         <header className={`middle-mobile-nav w-[100%] text-[12px] ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
       <div className='flex justify-between items-center px-4'>
         <div>
-          <Link to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={40} alt='logo'/></Link>
+          <Link to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={40} alt='logo'/></Link>
         </div>
         <div className=' w-[60%] search-for-schools '>
           <div className="search-container flex w-[100%]">

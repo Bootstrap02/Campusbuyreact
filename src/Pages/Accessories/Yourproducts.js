@@ -18,7 +18,7 @@ const Yourproducts = () => {
       <div className='text-2xl text-bold my-4  '>
         <h1>Yourproducts</h1>
       </div>
-      <div className='flex flex-col gap-3   '>
+      <div className='flex flex-wrap justify-between items-center w-[100%] '>
         <Yourproductsmobilecards  />
       </div>
 

@@ -51,8 +51,8 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
     try {
       if (accessedToken) {
         // Check if 'id' property exists in accessedToken before navigating
-        if (accessedToken.id) {
-          navigate(`/mainpage/${accessedToken.id}`);
+        if (accessedToken.id ? accessedToken.id : accessedToken._id) {
+          navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
         } else {
           console.error('Error navigating to Your Account: Invalid accessedToken');
         }
@@ -70,8 +70,8 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
         await localStorage.setItem(store, JSON.stringify(response.data));
         
         // Check if 'id' property exists in accessedToken before navigating
-        if (accessedToken.id) {
-          navigate(`/mainpage/${accessedToken.id}`);
+        if (accessedToken.id ? accessedToken.id : accessedToken._id) {
+          navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
         } else {
           console.error('Error navigating to Your Account: Invalid accessedToken');
         }

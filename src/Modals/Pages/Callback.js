@@ -6,7 +6,7 @@ import failed from '../../assets/failed.png'
 
 export const Callbacknotsent = ({closeCallbacknotsent})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:w-[100%] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeCallbacknotsent}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
@@ -19,7 +19,7 @@ export const Callbacknotsent = ({closeCallbacknotsent})=> {
 
 export const Callbacksent = ({closeCallbacksent})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:w-[100%] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeCallbacksent}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
@@ -33,7 +33,7 @@ export const Callbacksent = ({closeCallbacksent})=> {
 
  export const Callbacknotdeleted = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:w-[100%] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
@@ -46,7 +46,7 @@ export const Callbacksent = ({closeCallbacksent})=> {
 
 export const Callbackdeleted = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:w-[100%] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
@@ -59,7 +59,7 @@ export const Callbackdeleted = ({closeModal})=> {
 
 export const Callbackdeleteverifcation = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:w-[100%] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>

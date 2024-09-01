@@ -162,7 +162,7 @@ let tipComponent = null;
 //     <div className=''><Firstheader/></div>
 //            {/* <div className='flex justify-between items-center p-2'>
 //            <div className='flex  items-center max-lg:flex-col'>
-//              <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={70} alt='logo'/></NavLink>
+//              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={70} alt='logo'/></NavLink>
 //           <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
 //            </div>
    
@@ -179,7 +179,7 @@ let tipComponent = null;
 //              <div className='hidden max-lg:block'>
 //              <div className='flex justify-between items-center p-2'>
 //            <div className='flex  items-center max-lg:flex-col'>
-//              <NavLink to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={45} alt='logo'/></NavLink>
+//              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={45} alt='logo'/></NavLink>
 //           <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
 //            </div>
    

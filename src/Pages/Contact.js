@@ -195,7 +195,7 @@ const Contact = () => {
       </div>
       <div className='flex gap-4 items-center justify-center mt-4'>
         <div>
-          <Link to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={40} alt='logo'/></Link>
+          <Link to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={40} alt='logo'/></Link>
         </div>
         <div>
           <NavLink to='/about'><span className='text-white'>About</span></NavLink>
@@ -273,7 +273,7 @@ const Contact = () => {
       </div>
       <div className='container flex gap-4 items-center justify-center mt-4'>
         <div>
-          <Link to='/'><img src='https://res.cloudinary.com/dvxey3ycn/image/upload/v1708467466/Default/Group_85_r6n2ki.png' width={40} alt='logo'/></Link>
+          <Link to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={40} alt='logo'/></Link>
         </div>
         <div>
           <NavLink to='/about'><span className='text-white'>About</span></NavLink>
