@@ -4,7 +4,7 @@ import { useParams, NavLink, useNavigate } from 'react-router-dom';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import { MdCancel } from 'react-icons/md';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
-import { Mediumadlink1, Mediumadlink2, Mediumadlink3 } from '../Modals/Adslinks.js';
+// import { Mediumadlink1, Mediumadlink2, Mediumadlink3 } from '../Modals/Adslinks.js';
 
 
 
@@ -13,46 +13,46 @@ export const Yourproductspage = () => {
     const navigate= useNavigate();
     const dispatch= useDispatch();
 
-    const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
+    // const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
 
-    const closeAdslinkmedium = () => {
-        setActiveAdslinkmedium(false);
-    };
+    // const closeAdslinkmedium = () => {
+    //     setActiveAdslinkmedium(false);
+    // };
     
-    const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
-    const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
-    useEffect(() => {
-        const displayRandomAdlinkmedium = () => {
-          const randomAdlinkmedium = getRandomAdlinkmedium();
-          setActiveAdslinkmedium(randomAdlinkmedium);
-        };
+    // const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
+    // const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
+    // useEffect(() => {
+    //     const displayRandomAdlinkmedium = () => {
+    //       const randomAdlinkmedium = getRandomAdlinkmedium();
+    //       setActiveAdslinkmedium(randomAdlinkmedium);
+    //     };
     
-        // Display a random tip 30 seconds after the page mounts
-        const displayAdlinkmediumTimeout = setTimeout(() => {
-          displayRandomAdlinkmedium();
-        }, 30000);
+    //     // Display a random tip 30 seconds after the page mounts
+    //     const displayAdlinkmediumTimeout = setTimeout(() => {
+    //       displayRandomAdlinkmedium();
+    //     }, 30000);
     
-        // Change the tip every 90 seconds
-        const changeAdlinkmediumInterval = setInterval(() => {
-          displayRandomAdlinkmedium();
-        }, 90000);
+    //     // Change the tip every 90 seconds
+    //     const changeAdlinkmediumInterval = setInterval(() => {
+    //       displayRandomAdlinkmedium();
+    //     }, 90000);
     
-        // Clear the interval when the component unmounts
-        return () => {
-          clearTimeout(displayAdlinkmediumTimeout);
-          clearInterval(changeAdlinkmediumInterval);
-        };
-      }, []); // Empty dependency array ensures that this effect runs only once on mount
+    //     // Clear the interval when the component unmounts
+    //     return () => {
+    //       clearTimeout(displayAdlinkmediumTimeout);
+    //       clearInterval(changeAdlinkmediumInterval);
+    //     };
+    //   }, []); // Empty dependency array ensures that this effect runs only once on mount
     
-    let adlinkmediumComponent = null;
+    // let adlinkmediumComponent = null;
     
-      if (activeAdslinkmedium === 'Studyabroad') {
-        adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
-      } else if (activeAdslinkmedium === 'Auctionedgoods') {
-        adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
-      } else if (activeAdslinkmedium === 'Boostsales') {
-        adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
-      }
+    //   if (activeAdslinkmedium === 'Studyabroad') {
+    //     adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
+    //   } else if (activeAdslinkmedium === 'Auctionedgoods') {
+    //     adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
+    //   } else if (activeAdslinkmedium === 'Boostsales') {
+    //     adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
+    //   }
       
     
     const productState = JSON.parse(localStorage.getItem('editproduct'));
@@ -85,9 +85,9 @@ export const Yourproductspage = () => {
     return (
       <div className="container my-6">
         <div className="row max-lg:hidden">
-        <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
+        {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
   {adlinkmediumComponent}
-</div>
+</div> */}
   
           <div className="col-1 border border-gray-700 flex flex-col gap-3 ">
             {Object.values(productState.images).map((image, index) => (
@@ -198,9 +198,9 @@ export const Yourproductspage = () => {
           </div>
         </div>
         <div className="hidden max-lg:block text-[8px]">
-        <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
+        {/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
   {adlinkmediumComponent}
-</div>
+</div> */}
         <div className='flex gap 2 justify-center items-start'>
 <div className="w-[45%] flex flex-col gap-2 ">
         <div className="">

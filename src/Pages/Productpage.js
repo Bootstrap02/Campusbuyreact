@@ -16,7 +16,7 @@ import { TbCurrencyNaira } from 'react-icons/tb';
 import { MdCancel } from 'react-icons/md';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 import{ Trendingproducts, Sellerproducts } from '../Components/Trendingproducts.js';
-import { Mediumadlink1, Mediumadlink2, Mediumadlink3, Smalladlink2,Smalladlink1, Smalladlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
+// import { Mediumadlink1, Mediumadlink2, Mediumadlink3, Smalladlink2,Smalladlink1, Smalladlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
 
 
 export const Trendingproductpage = () => {
@@ -180,129 +180,129 @@ export const Trendingproductpage = () => {
   }  
   // Now, you can use axiosInstance for your requests with the token included in the headers
   
-  const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
+//   const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
 
-  const closeAdslinkmedium = () => {
-      setActiveAdslinkmedium(false);
-  };
+//   const closeAdslinkmedium = () => {
+//       setActiveAdslinkmedium(false);
+//   };
   
-  const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
-  const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
-  useEffect(() => {
-      const displayRandomAdlinkmedium = () => {
-        const randomAdlinkmedium = getRandomAdlinkmedium();
-        setActiveAdslinkmedium(randomAdlinkmedium);
-      };
+//   const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
+//   const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
+//   useEffect(() => {
+//       const displayRandomAdlinkmedium = () => {
+//         const randomAdlinkmedium = getRandomAdlinkmedium();
+//         setActiveAdslinkmedium(randomAdlinkmedium);
+//       };
   
-      // Display a random tip 30 seconds after the page mounts
-      const displayAdlinkmediumTimeout = setTimeout(() => {
-         displayRandomAdlinkmedium();
-      }, 300000);
+//       // Display a random tip 30 seconds after the page mounts
+//       const displayAdlinkmediumTimeout = setTimeout(() => {
+//          displayRandomAdlinkmedium();
+//       }, 300000);
 
   
-      // Change the tip every 90 seconds
-      const changeAdlinkmediumInterval = setInterval(() => {
-        displayRandomAdlinkmedium();
-      }, 20000);
+//       // Change the tip every 90 seconds
+//       const changeAdlinkmediumInterval = setInterval(() => {
+//         displayRandomAdlinkmedium();
+//       }, 20000);
   
-      // Clear the interval when the component unmounts
-      return () => {
-        clearTimeout(displayAdlinkmediumTimeout);
-        clearInterval(changeAdlinkmediumInterval);
-      };
-    }, []); // Empty dependency array ensures that this effect runs only once on mount
+//       // Clear the interval when the component unmounts
+//       return () => {
+//         clearTimeout(displayAdlinkmediumTimeout);
+//         clearInterval(changeAdlinkmediumInterval);
+//       };
+//     }, []); // Empty dependency array ensures that this effect runs only once on mount
   
-  let adlinkmediumComponent = null;
+//   let adlinkmediumComponent = null;
   
-    if (activeAdslinkmedium === 'Studyabroad') {
-      adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
-    } else if (activeAdslinkmedium === 'Auctionedgoods') {
-      adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
-    } else if (activeAdslinkmedium === 'Boostsales') {
-      adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
-    }
+//     if (activeAdslinkmedium === 'Studyabroad') {
+//       adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
+//     } else if (activeAdslinkmedium === 'Auctionedgoods') {
+//       adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
+//     } else if (activeAdslinkmedium === 'Boostsales') {
+//       adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
+//     }
 
-    const [activeAdslinksmall, setActiveAdslinksmall] = useState(null);
+//     const [activeAdslinksmall, setActiveAdslinksmall] = useState(null);
 
-const closeAdslinksmall = () => {
-    setActiveAdslinksmall(false);
-};
+// const closeAdslinksmall = () => {
+//     setActiveAdslinksmall(false);
+// };
 
-const adslinksmallArray = ['Freeairtime', 'Scholarship', 'Playgames'];
-const getRandomAdlinksmall = () => adslinksmallArray[Math.floor(Math.random() * adslinksmallArray.length)];const selectAdslinksmall = Math.floor(Math.random() * 3); 
-useEffect(() => {
-    const displayRandomAdlinksmall = () => {
-      const randomAdlinksmall = getRandomAdlinksmall();
-      setActiveAdslinksmall(randomAdlinksmall);
-    };
+// const adslinksmallArray = ['Freeairtime', 'Scholarship', 'Playgames'];
+// const getRandomAdlinksmall = () => adslinksmallArray[Math.floor(Math.random() * adslinksmallArray.length)];const selectAdslinksmall = Math.floor(Math.random() * 3); 
+// useEffect(() => {
+//     const displayRandomAdlinksmall = () => {
+//       const randomAdlinksmall = getRandomAdlinksmall();
+//       setActiveAdslinksmall(randomAdlinksmall);
+//     };
 
-    // Display a random tip 30 seconds after the page mounts
-    const displayAdlinksmallTimeout = setTimeout(() => {
-      displayRandomAdlinksmall();
-    }, 30000);
+//     // Display a random tip 30 seconds after the page mounts
+//     const displayAdlinksmallTimeout = setTimeout(() => {
+//       displayRandomAdlinksmall();
+//     }, 30000);
 
-    // Change the tip every 90 seconds
-    const changeAdlinksmallInterval = setInterval(() => {
-      displayRandomAdlinksmall();
-    }, 20000);
+//     // Change the tip every 90 seconds
+//     const changeAdlinksmallInterval = setInterval(() => {
+//       displayRandomAdlinksmall();
+//     }, 20000);
 
-    // Clear the interval when the component unmounts
-    return () => {
-      clearTimeout(displayAdlinksmallTimeout);
-      clearInterval(changeAdlinksmallInterval);
-    };
-  }, []); // Empty dependency array ensures that this effect runs only once on mount
+//     // Clear the interval when the component unmounts
+//     return () => {
+//       clearTimeout(displayAdlinksmallTimeout);
+//       clearInterval(changeAdlinksmallInterval);
+//     };
+//   }, []); // Empty dependency array ensures that this effect runs only once on mount
 
-let adlinksmallComponent = null;
+// let adlinksmallComponent = null;
 
-  if (activeAdslinksmall === 'Freeairtime') {
-    adlinksmallComponent = <Smalladlink1 closeAdslink={closeAdslinksmall} />;
-  } else if (activeAdslinksmall === 'Scholarship') {
-    adlinksmallComponent = <Smalladlink2 closeAdslink={closeAdslinksmall} />;
-  } else if (activeAdslinksmall === 'Playgames') {
-    adlinksmallComponent = <Smalladlink3 closeAdslink={closeAdslinksmall} />;
-  }
+//   if (activeAdslinksmall === 'Freeairtime') {
+//     adlinksmallComponent = <Smalladlink1 closeAdslink={closeAdslinksmall} />;
+//   } else if (activeAdslinksmall === 'Scholarship') {
+//     adlinksmallComponent = <Smalladlink2 closeAdslink={closeAdslinksmall} />;
+//   } else if (activeAdslinksmall === 'Playgames') {
+//     adlinksmallComponent = <Smalladlink3 closeAdslink={closeAdslinksmall} />;
+//   }
 
-  const [activeAdslink2, setActiveAdslink2] = useState(null);
+//   const [activeAdslink2, setActiveAdslink2] = useState(null);
 
-const closeAdslink2 = () => {
-    setActiveAdslink2(false);
-};
+// const closeAdslink2 = () => {
+//     setActiveAdslink2(false);
+// };
 
-const adslink2Array = ['link1', 'link2', 'link3'];
-const getRandomAdlink2 = () => adslink2Array[Math.floor(Math.random() * adslink2Array.length)];const selectAdslink2 = Math.floor(Math.random() * 3); 
-useEffect(() => {
-    const displayRandomAdlink2 = () => {
-      const randomAdlink2 = getRandomAdlink2();
-      setActiveAdslink2(randomAdlink2);
-    };
+// const adslink2Array = ['link1', 'link2', 'link3'];
+// const getRandomAdlink2 = () => adslink2Array[Math.floor(Math.random() * adslink2Array.length)];const selectAdslink2 = Math.floor(Math.random() * 3); 
+// useEffect(() => {
+//     const displayRandomAdlink2 = () => {
+//       const randomAdlink2 = getRandomAdlink2();
+//       setActiveAdslink2(randomAdlink2);
+//     };
 
-    // Display a random tip 30 seconds after the page mounts
-    const displayAdlink2Timeout = setTimeout(() => {
-      displayRandomAdlink2();
-    }, 30000);
+//     // Display a random tip 30 seconds after the page mounts
+//     const displayAdlink2Timeout = setTimeout(() => {
+//       displayRandomAdlink2();
+//     }, 30000);
 
-    // Change the tip every 90 seconds
-    const changeAdlink2Interval = setInterval(() => {
-      displayRandomAdlink2();
-    }, 20000);
+//     // Change the tip every 90 seconds
+//     const changeAdlink2Interval = setInterval(() => {
+//       displayRandomAdlink2();
+//     }, 20000);
 
-    // Clear the interval when the component unmounts
-    return () => {
-      clearTimeout(displayAdlink2Timeout);
-      clearInterval(changeAdlink2Interval);
-    };
-  }, []); // Empty dependency array ensures that this effect runs only once on mount
+//     // Clear the interval when the component unmounts
+//     return () => {
+//       clearTimeout(displayAdlink2Timeout);
+//       clearInterval(changeAdlink2Interval);
+//     };
+//   }, []); // Empty dependency array ensures that this effect runs only once on mount
 
-let adlink2Component = null;
+// let adlink2Component = null;
 
-  if (activeAdslink2 === 'link1') {
-    adlink2Component = <Adlink1 closeAdslink={closeAdslink2} />;
-  } else if (activeAdslink2 === 'link2') {
-    adlink2Component = <Adlink2 closeAdslink={closeAdslink2} />;
-  } else if (activeAdslink2 === 'link3') {
-    adlink2Component = <Adlink3 closeAdslink={closeAdslink2} />;
-  }
+//   if (activeAdslink2 === 'link1') {
+//     adlink2Component = <Adlink1 closeAdslink={closeAdslink2} />;
+//   } else if (activeAdslink2 === 'link2') {
+//     adlink2Component = <Adlink2 closeAdslink={closeAdslink2} />;
+//   } else if (activeAdslink2 === 'link3') {
+//     adlink2Component = <Adlink3 closeAdslink={closeAdslink2} />;
+//   }
   const productState = JSON.parse(localStorage.getItem('fullproduct'));
   console.log(productState)
   
@@ -382,7 +382,7 @@ let adlink2Component = null;
     <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
     </Helmet>
       <div className="row max-lg:hidden">
-      <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
+      {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
   {adlinkmediumComponent}
 </div>
       <div style={{zIndex:"5000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
@@ -390,7 +390,7 @@ let adlink2Component = null;
 </div>
       <div style={{zIndex:"5000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
   {adlink2Component}
-</div>
+</div> */}
 
         <div className="col-3 flex flex-col gap-2 ">
         <div className="">
@@ -489,7 +489,7 @@ let adlink2Component = null;
 
 
       <div className="hidden max-lg:block text-[8px]">
-        <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
+        {/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
   {adlinkmediumComponent}
 </div>
         <div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinkssmall  rounded-lg'>
@@ -497,7 +497,7 @@ let adlink2Component = null;
 </div>
         <div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinks2  rounded-lg'>
   {adlink2Component}
-</div>
+</div> */}
         <div className='flex gap 2 justify-center items-start'>
 <div className="w-[45%] flex flex-col gap-2 ">
         <div className="">
@@ -769,129 +769,129 @@ export const Productpage = () => {
     Reload();
   }, [id, title, navigate]);
 
-  const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
+//   const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
 
-  const closeAdslinkmedium = () => {
-      setActiveAdslinkmedium(false);
-  };
+//   const closeAdslinkmedium = () => {
+//       setActiveAdslinkmedium(false);
+//   };
   
-  const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
-  const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
-  useEffect(() => {
-      const displayRandomAdlinkmedium = () => {
-        const randomAdlinkmedium = getRandomAdlinkmedium();
-        setActiveAdslinkmedium(randomAdlinkmedium);
-      };
+//   const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
+//   const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
+//   useEffect(() => {
+//       const displayRandomAdlinkmedium = () => {
+//         const randomAdlinkmedium = getRandomAdlinkmedium();
+//         setActiveAdslinkmedium(randomAdlinkmedium);
+//       };
   
-      // Display a random tip 30 seconds after the page mounts
-      const displayAdlinkmediumTimeout = setTimeout(() => {
-         displayRandomAdlinkmedium();
-      }, 300000);
+//       // Display a random tip 30 seconds after the page mounts
+//       const displayAdlinkmediumTimeout = setTimeout(() => {
+//          displayRandomAdlinkmedium();
+//       }, 300000);
 
   
-      // Change the tip every 90 seconds
-      const changeAdlinkmediumInterval = setInterval(() => {
-        displayRandomAdlinkmedium();
-      }, 90000);
+//       // Change the tip every 90 seconds
+//       const changeAdlinkmediumInterval = setInterval(() => {
+//         displayRandomAdlinkmedium();
+//       }, 90000);
   
-      // Clear the interval when the component unmounts
-      return () => {
-        clearTimeout(displayAdlinkmediumTimeout);
-        clearInterval(changeAdlinkmediumInterval);
-      };
-    }, []); // Empty dependency array ensures that this effect runs only once on mount
+//       // Clear the interval when the component unmounts
+//       return () => {
+//         clearTimeout(displayAdlinkmediumTimeout);
+//         clearInterval(changeAdlinkmediumInterval);
+//       };
+//     }, []); // Empty dependency array ensures that this effect runs only once on mount
   
-  let adlinkmediumComponent = null;
+//   let adlinkmediumComponent = null;
   
-    if (activeAdslinkmedium === 'Studyabroad') {
-      adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
-    } else if (activeAdslinkmedium === 'Auctionedgoods') {
-      adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
-    } else if (activeAdslinkmedium === 'Boostsales') {
-      adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
-    }
+//     if (activeAdslinkmedium === 'Studyabroad') {
+//       adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
+//     } else if (activeAdslinkmedium === 'Auctionedgoods') {
+//       adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
+//     } else if (activeAdslinkmedium === 'Boostsales') {
+//       adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
+//     }
 
-    const [activeAdslinksmall, setActiveAdslinksmall] = useState(null);
+//     const [activeAdslinksmall, setActiveAdslinksmall] = useState(null);
 
-const closeAdslinksmall = () => {
-    setActiveAdslinksmall(false);
-};
+// const closeAdslinksmall = () => {
+//     setActiveAdslinksmall(false);
+// };
 
-const adslinksmallArray = ['Freeairtime', 'Scholarship', 'Playgames'];
-const getRandomAdlinksmall = () => adslinksmallArray[Math.floor(Math.random() * adslinksmallArray.length)];const selectAdslinksmall = Math.floor(Math.random() * 3); 
-useEffect(() => {
-    const displayRandomAdlinksmall = () => {
-      const randomAdlinksmall = getRandomAdlinksmall();
-      setActiveAdslinksmall(randomAdlinksmall);
-    };
+// const adslinksmallArray = ['Freeairtime', 'Scholarship', 'Playgames'];
+// const getRandomAdlinksmall = () => adslinksmallArray[Math.floor(Math.random() * adslinksmallArray.length)];const selectAdslinksmall = Math.floor(Math.random() * 3); 
+// useEffect(() => {
+//     const displayRandomAdlinksmall = () => {
+//       const randomAdlinksmall = getRandomAdlinksmall();
+//       setActiveAdslinksmall(randomAdlinksmall);
+//     };
 
-    // Display a random tip 30 seconds after the page mounts
-    const displayAdlinksmallTimeout = setTimeout(() => {
-      displayRandomAdlinksmall();
-    }, 30000);
+//     // Display a random tip 30 seconds after the page mounts
+//     const displayAdlinksmallTimeout = setTimeout(() => {
+//       displayRandomAdlinksmall();
+//     }, 30000);
 
-    // Change the tip every 90 seconds
-    const changeAdlinksmallInterval = setInterval(() => {
-      displayRandomAdlinksmall();
-    }, 90000);
+//     // Change the tip every 90 seconds
+//     const changeAdlinksmallInterval = setInterval(() => {
+//       displayRandomAdlinksmall();
+//     }, 90000);
 
-    // Clear the interval when the component unmounts
-    return () => {
-      clearTimeout(displayAdlinksmallTimeout);
-      clearInterval(changeAdlinksmallInterval);
-    };
-  }, []); // Empty dependency array ensures that this effect runs only once on mount
+//     // Clear the interval when the component unmounts
+//     return () => {
+//       clearTimeout(displayAdlinksmallTimeout);
+//       clearInterval(changeAdlinksmallInterval);
+//     };
+//   }, []); // Empty dependency array ensures that this effect runs only once on mount
 
-let adlinksmallComponent = null;
+// let adlinksmallComponent = null;
 
-  if (activeAdslinksmall === 'Freeairtime') {
-    adlinksmallComponent = <Smalladlink1 closeAdslink={closeAdslinksmall} />;
-  } else if (activeAdslinksmall === 'Scholarship') {
-    adlinksmallComponent = <Smalladlink2 closeAdslink={closeAdslinksmall} />;
-  } else if (activeAdslinksmall === 'Playgames') {
-    adlinksmallComponent = <Smalladlink2 closeAdslink={closeAdslinksmall} />;
-  }
+//   if (activeAdslinksmall === 'Freeairtime') {
+//     adlinksmallComponent = <Smalladlink1 closeAdslink={closeAdslinksmall} />;
+//   } else if (activeAdslinksmall === 'Scholarship') {
+//     adlinksmallComponent = <Smalladlink2 closeAdslink={closeAdslinksmall} />;
+//   } else if (activeAdslinksmall === 'Playgames') {
+//     adlinksmallComponent = <Smalladlink2 closeAdslink={closeAdslinksmall} />;
+//   }
 
-  const [activeAdslink2, setActiveAdslink2] = useState(null);
+//   const [activeAdslink2, setActiveAdslink2] = useState(null);
 
-const closeAdslink2 = () => {
-    setActiveAdslink2(false);
-};
+// const closeAdslink2 = () => {
+//     setActiveAdslink2(false);
+// };
 
-const adslink2Array = ['link1', 'link2', 'link3'];
-const getRandomAdlink2 = () => adslink2Array[Math.floor(Math.random() * adslink2Array.length)];const selectAdslink2 = Math.floor(Math.random() * 3); 
-useEffect(() => {
-    const displayRandomAdlink2 = () => {
-      const randomAdlink2 = getRandomAdlink2();
-      setActiveAdslink2(randomAdlink2);
-    };
+// const adslink2Array = ['link1', 'link2', 'link3'];
+// const getRandomAdlink2 = () => adslink2Array[Math.floor(Math.random() * adslink2Array.length)];const selectAdslink2 = Math.floor(Math.random() * 3); 
+// useEffect(() => {
+//     const displayRandomAdlink2 = () => {
+//       const randomAdlink2 = getRandomAdlink2();
+//       setActiveAdslink2(randomAdlink2);
+//     };
 
-    // Display a random tip 30 seconds after the page mounts
-    const displayAdlink2Timeout = setTimeout(() => {
-      displayRandomAdlink2();
-    }, 30000);
+//     // Display a random tip 30 seconds after the page mounts
+//     const displayAdlink2Timeout = setTimeout(() => {
+//       displayRandomAdlink2();
+//     }, 30000);
 
-    // Change the tip every 90 seconds
-    const changeAdlink2Interval = setInterval(() => {
-      displayRandomAdlink2();
-    }, 90000);
+//     // Change the tip every 90 seconds
+//     const changeAdlink2Interval = setInterval(() => {
+//       displayRandomAdlink2();
+//     }, 90000);
 
-    // Clear the interval when the component unmounts
-    return () => {
-      clearTimeout(displayAdlink2Timeout);
-      clearInterval(changeAdlink2Interval);
-    };
-  }, []); // Empty dependency array ensures that this effect runs only once on mount
+//     // Clear the interval when the component unmounts
+//     return () => {
+//       clearTimeout(displayAdlink2Timeout);
+//       clearInterval(changeAdlink2Interval);
+//     };
+//   }, []); // Empty dependency array ensures that this effect runs only once on mount
 
-let adlink2Component = null;
+// let adlink2Component = null;
 
-  if (activeAdslink2 === 'link1') {
-    adlink2Component = <Adlink1 closeAdslink={closeAdslink2} />;
-  } else if (activeAdslink2 === 'link2') {
-    adlink2Component = <Adlink2 closeAdslink={closeAdslink2} />;
-  } else if (activeAdslink2 === 'link3') {
-    adlink2Component = <Adlink3 closeAdslink={closeAdslink2} />;
-  }
+//   if (activeAdslink2 === 'link1') {
+//     adlink2Component = <Adlink1 closeAdslink={closeAdslink2} />;
+//   } else if (activeAdslink2 === 'link2') {
+//     adlink2Component = <Adlink2 closeAdslink={closeAdslink2} />;
+//   } else if (activeAdslink2 === 'link3') {
+//     adlink2Component = <Adlink3 closeAdslink={closeAdslink2} />;
+//   }
 
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
   const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
@@ -969,7 +969,7 @@ let adlink2Component = null;
     <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
     </Helmet>
       <div className="row max-lg:hidden">
-      <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
+      {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
   {adlinkmediumComponent}
 </div>
       <div style={{zIndex:"5000"}} className='w-[70%] all-round-adslinkssmall max-lg:hidden rounded-lg'>
@@ -977,7 +977,7 @@ let adlink2Component = null;
 </div>
       <div style={{zIndex:"5000"}} className='w-[70%] all-round-adslinks2 max-lg:hidden rounded-lg'>
   {adlink2Component}
-</div>
+</div> */}
 
         <div className="col-3 flex flex-col gap-2 ">
         <div className="">
@@ -1077,7 +1077,7 @@ let adlink2Component = null;
   {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
       </div>
       <div className="hidden max-lg:block text-[8px]">
-        <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
+        {/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
   {adlinkmediumComponent}
 </div>
 <div style={{zIndex:"5000"}} className='w-[80%] hidden max-lg:block mobile-all-round-adslinkssmall  rounded-lg'>
@@ -1085,7 +1085,7 @@ let adlink2Component = null;
 </div>
 <div style={{zIndex:"5000"}} className='w-[60%] hidden max-lg:block mobile-all-round-adslinks2 rounded-lg'>
   {adlink2Component}
-</div>
+</div> */}
         <div className='flex gap 2 justify-center items-start'>
 <div className="w-[45%] flex flex-col gap-2 ">
         <div className="">

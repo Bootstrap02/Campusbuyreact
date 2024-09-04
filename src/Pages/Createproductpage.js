@@ -8,7 +8,7 @@ import Footer from '../Components/Footer';
 import ProductsNav from '../Components/Sellsomething/Products/Nav';
 import ServicesNav from '../Components/Sellsomething/Services/Nav';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
-import { Mediumadlink1, Mediumadlink2, Mediumadlink3 } from '../Modals/Adslinks';
+// import { Mediumadlink1, Mediumadlink2, Mediumadlink3 } from '../Modals/Adslinks';
 
 export const Createproductpage = () => {
 
@@ -89,47 +89,47 @@ let tipComponent = null;
     }
   };  
   
-  const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
+  // const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
 
-  const closeAdslinkmedium = () => {
-      setActiveAdslinkmedium(false);
-  };
+  // const closeAdslinkmedium = () => {
+  //     setActiveAdslinkmedium(false);
+  // };
   
-  const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
-  const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
-  useEffect(() => {
-      const displayRandomAdlinkmedium = () => {
-        const randomAdlinkmedium = getRandomAdlinkmedium();
-        setActiveAdslinkmedium(randomAdlinkmedium);
-      };
+  // const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
+  // const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
+  // useEffect(() => {
+  //     const displayRandomAdlinkmedium = () => {
+  //       const randomAdlinkmedium = getRandomAdlinkmedium();
+  //       setActiveAdslinkmedium(randomAdlinkmedium);
+  //     };
   
-      // Display a random tip 30 seconds after the page mounts
-      const displayAdlinkmediumTimeout = setTimeout(() => {
-         displayRandomAdlinkmedium();
-      }, 600000);
+  //     // Display a random tip 30 seconds after the page mounts
+  //     const displayAdlinkmediumTimeout = setTimeout(() => {
+  //        displayRandomAdlinkmedium();
+  //     }, 600000);
 
   
-      // Change the tip every 90 seconds
-      const changeAdlinkmediumInterval = setInterval(() => {
-        displayRandomAdlinkmedium();
-      }, 90000);
+  //     // Change the tip every 90 seconds
+  //     const changeAdlinkmediumInterval = setInterval(() => {
+  //       displayRandomAdlinkmedium();
+  //     }, 90000);
   
-      // Clear the interval when the component unmounts
-      return () => {
-        clearTimeout(displayAdlinkmediumTimeout);
-        clearInterval(changeAdlinkmediumInterval);
-      };
-    }, []); // Empty dependency array ensures that this effect runs only once on mount
+  //     // Clear the interval when the component unmounts
+  //     return () => {
+  //       clearTimeout(displayAdlinkmediumTimeout);
+  //       clearInterval(changeAdlinkmediumInterval);
+  //     };
+  //   }, []); // Empty dependency array ensures that this effect runs only once on mount
   
-  let adlinkmediumComponent = null;
+  // let adlinkmediumComponent = null;
   
-    if (activeAdslinkmedium === 'Studyabroad') {
-      adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
-    } else if (activeAdslinkmedium === 'Auctionedgoods') {
-      adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
-    } else if (activeAdslinkmedium === 'Boostsales') {
-      adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
-    }
+  //   if (activeAdslinkmedium === 'Studyabroad') {
+  //     adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
+  //   } else if (activeAdslinkmedium === 'Auctionedgoods') {
+  //     adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
+  //   } else if (activeAdslinkmedium === 'Boostsales') {
+  //     adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
+  //   }
 
     return (
       <div className='w-[100%]'>
@@ -137,9 +137,9 @@ let tipComponent = null;
         <div className='w-[20%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-<div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
+{/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
   {adlinkmediumComponent}
-</div>
+</div> */}
 <div className=''><Secondheader/></div>
 
  <div className='flex mt-[12rem] border-2 border-white w-[fit-content] rounded-[6px] mx-4'>
@@ -156,9 +156,9 @@ let tipComponent = null;
         <div className='w-[20%]  max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-<div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
+{/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
   {adlinkmediumComponent}
-</div>
+</div> */}
 <div className=''><Secondheader/></div>
 
  <div className='flex mt-[6rem] border-2 border-white w-[fit-content] rounded-[4px] mx-2'>
@@ -177,93 +177,3 @@ let tipComponent = null;
 };
 
 
-
-// export const Uploadproductimage = () => {
-
-// const [activeTip, setActiveTip] = useState(null);
-  
-// const closeTips = () => {
-//     setActiveTip(false);
-// };
-
-// const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
-// const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
-// useEffect(() => {
-//     const displayRandomTip = () => {
-//       const randomTip = getRandomTip();
-//       setActiveTip(randomTip);
-//     };
-
-//     // Display a random tip 30 seconds after the page mounts
-//     const displayTipTimeout = setTimeout(() => {
-//       displayRandomTip();
-//     }, 30000);
-
-//     // Change the tip every 10 minutes
-//     const changeTipInterval = setInterval(() => {
-//       displayRandomTip();
-//     }, 600000);
-
-//     // Clear the interval when the component unmounts
-//     return () => {
-//       clearTimeout(displayTipTimeout);
-//       clearInterval(changeTipInterval);
-//     };
-//   }, []); // Empty dependency array ensures that this effect runs only once on mount
-
-// let tipComponent = null;
-
-//   if (activeTip === 'Pricetips') {
-//     tipComponent = <Pricetips closeTips={closeTips} />;
-//   } else if (activeTip === 'Purchasetips') {
-//     tipComponent = <Purchasetips closeTips={closeTips} />;
-//   } else if (activeTip === 'Bulkgoodstips') {
-//     tipComponent = <Bulkgoodstips closeTips={closeTips} />;
-//   }
-
-
-//   return (
-//     <div className="w-[100%]  flex flex-col justify-center">
-//       <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-//      {tipComponent}
-//    </div>
-//     <div className='w-[100%] max-lg:hidden'>
-//     <div className=''><Firstheader/></div>
-//            {/* <div className='flex justify-between items-center p-2'>
-//            <div className='flex  items-center max-lg:flex-col'>
-//              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={70} alt='logo'/></NavLink>
-//           <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
-//            </div>
-   
-//            <div className='underline text-blue-500'><Link  to='/faqs'>Help</Link></div>
-//              </div> */}
-   
-//              <div className="p-3   w-[100%] items-center text-xl text-black my-3 shadow-lg shadow-gray-700 ">
-//                  <strong>Add Images to your product</strong> 
-//                </div>
-   
-//                <div className='w-[100%] bg-white border-2  border-[#FFD700]'><Checkout /></div>
-//            </div>
-//            <div className='my-2'>
-//              <div className='hidden max-lg:block'>
-//              <div className='flex justify-between items-center p-2'>
-//            <div className='flex  items-center max-lg:flex-col'>
-//              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={45} alt='logo'/></NavLink>
-//           <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
-//            </div>
-   
-//            <div className='underline text-blue-500'><Link  to='/faqs'>Help</Link></div>
-//              </div>
-   
-//                <div className="p-1 flex justify-between  w-[100%] items-center text-blak my-3 shadow-lg shadow-gray-700 ">
-//                  <strong className='text-[10px]'>Add Images to your product</strong>
-//                </div>
-   
-//                <div className='w-[100%] bg-white border-2  border-[#FFD700]'><Checkout /></div>
-//                <div><Minifooter/></div>
-//                </div>
-//              </div>
-//          </div>
-//   );
-
-// }
