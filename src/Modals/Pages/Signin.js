@@ -107,12 +107,12 @@ export const Loginmodal = ({ closeModal, openLoginSuccessModal, closeLoginSucces
           {({ isSubmitting }) => (
             <Form className=' w-[100%] flex flex-col gap-1.5 mt-[1rem]'>
               <div className='text-[12px] w-[100%]'>
-                <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black w-[100%]' required placeholder='Email Address' />
+                <Field type='text' name='email' autoComplete="off" className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black w-[100%]' required placeholder='Email Address' />
                 <ErrorMessage name='email' component='div' className='text-red-500' />
               </div>
               <div className='text-[12px] w-[100%]'>
                 <div className='relative rounded-[6px] signup-border bg-[#F6BD63] text-black'>
-                  <Field type={passwordVisibility ? "text" : "password"} name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password' />
+                  <Field type={passwordVisibility ? "text" : "password"} name='password' autoComplete="off" className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password' />
                   <div style={{ left: "85%", top: "40%" }} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
                 </div>
                 <ErrorMessage name='password' component='div' className='text-red-500' />

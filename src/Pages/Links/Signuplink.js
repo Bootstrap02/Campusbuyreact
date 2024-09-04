@@ -17,6 +17,7 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../../Modals/Tips';
 import { Bigloader } from '../../Modals/Loaders';
 import { Useralreadyexists, Userdoesnotexist, Resetpasswordlinkexpired, Incorrectpassword,Loginsuccessful,
          Createaccountsuccessful, Resetpasswordemail, Resetpasswordsuccessful, Createaccountmobileerror, Createaccountmobile2error } from '../../Modals/Pages/Signin';
+import { Bigadlink1, Bigadlink2, Bigadlink3, Smalladlink2,Smalladlink1, Smalladlink3, Adlink1, Adlink2, Adlink3 } from '../../Modals/Adslinks.js';
         
 
 
@@ -192,6 +193,133 @@ export const Signuplink = () => {
     tipComponent = <Bulkgoodstips closeTips={() => setActiveTip(null)} />;
   }
 
+  // Ads Links setup starts here
+const [activeAdslink1, setActiveAdslink1] = useState(null);
+
+const closeAdslink1 = () => {
+    setActiveAdslink1(false);
+};
+
+const adslink1Array = ['link1', 'link2', 'link3'];
+const getRandomAdlink1 = () => adslink1Array[Math.floor(Math.random() * adslink1Array.length)];const selectAdslink1 = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomAdlink1 = () => {
+      const randomAdlink1 = getRandomAdlink1();
+      setActiveAdslink1(randomAdlink1);
+    };
+
+    // Display a random tip 10 seconds after the page mounts
+    const displayAdlink1Timeout = setTimeout(() => {
+      displayRandomAdlink1();
+    }, 10000);
+
+    // Change the tip every 90 seconds
+    const changeAdlink1Interval = setInterval(() => {
+      displayRandomAdlink1();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayAdlink1Timeout);
+      clearInterval(changeAdlink1Interval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let adlink1Component = null;
+
+  if (activeAdslink1 === 'link1') {
+    adlink1Component = <Adlink1 closeAdslink={closeAdslink1} />;
+  } else if (activeAdslink1 === 'link2') {
+    adlink1Component = <Adlink2 closeAdslink={closeAdslink1} />;
+  } else if (activeAdslink1 === 'link3') {
+    adlink1Component = <Adlink3 closeAdslink={closeAdslink1} />;
+  }
+  
+
+  const [activeAdslinkbig, setActiveAdslinkbig] = useState(null);
+
+const closeAdslinkbig = () => {
+    setActiveAdslinkbig(false);
+};
+
+const adslinkbigArray = ['Hotproducts', 'Yourwebsite', 'Importchina'];
+const getRandomAdlinkbig = () => adslinkbigArray[Math.floor(Math.random() * adslinkbigArray.length)];const selectAdslinkbig = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomAdlinkbig = () => {
+      const randomAdlinkbig = getRandomAdlinkbig();
+      setActiveAdslinkbig(randomAdlinkbig);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayAdlinkbigTimeout = setTimeout(() => {
+      displayRandomAdlinkbig();
+    }, 10000);
+
+    // Change the tip every 90 seconds
+    const changeAdlinkbigInterval = setInterval(() => {
+      displayRandomAdlinkbig();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayAdlinkbigTimeout);
+      clearInterval(changeAdlinkbigInterval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let adlinkbigComponent = null;
+
+  if (activeAdslinkbig === 'Hotproducts') {
+    adlinkbigComponent = <Bigadlink1 closeAdslink={closeAdslinkbig} className='w-full'/>;
+  } else if (activeAdslinkbig === 'Yourwebsite') {
+    adlinkbigComponent = <Bigadlink2 closeAdslink={closeAdslinkbig} className='w-full'/>;
+  } else if (activeAdslinkbig === 'Importchina') {
+    adlinkbigComponent = <Bigadlink3 closeAdslink={closeAdslinkbig} className='w-full' />;
+  }
+ 
+  const [activeAdslinksmall, setActiveAdslinksmall] = useState(null);
+
+const closeAdslinksmall = () => {
+    setActiveAdslinksmall(false);
+};
+
+const adslinksmallArray = ['Freeairtime', 'Scholarship', 'Playgames'];
+const getRandomAdlinksmall = () => adslinksmallArray[Math.floor(Math.random() * adslinksmallArray.length)];const selectAdslinksmall = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomAdlinksmall = () => {
+      const randomAdlinksmall = getRandomAdlinksmall();
+      setActiveAdslinksmall(randomAdlinksmall);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayAdlinksmallTimeout = setTimeout(() => {
+      displayRandomAdlinksmall();
+    }, 30000);
+
+    // Change the tip every 90 seconds
+    const changeAdlinksmallInterval = setInterval(() => {
+      displayRandomAdlinksmall();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayAdlinksmallTimeout);
+      clearInterval(changeAdlinksmallInterval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let adlinksmallComponent = null;
+
+  if (activeAdslinksmall === 'Freeairtime') {
+    adlinksmallComponent = <Smalladlink1 closeAdslink={closeAdslinksmall} />;
+  } else if (activeAdslinksmall === 'Scholarship') {
+    adlinksmallComponent = <Smalladlink2 closeAdslink={closeAdslinksmall} />;
+  } else if (activeAdslinksmall === 'Playgames') {
+    adlinksmallComponent = <Smalladlink3 closeAdslink={closeAdslinksmall} />;
+  }
+
+// Ads Links setup ends here
+
   const createAccount = async (values, { setSubmitting }) => {
     try {
       openLoading();
@@ -266,13 +394,32 @@ export const Signuplink = () => {
     <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
+<div style={{zIndex:"5000"}} className='w-[70%] all-round-adslinks1 max-lg:hidden rounded-lg'>
+  {adlink1Component}
+</div>
+
+<div style={{zIndex:"8000"}} className='w-[70%] all-round-adslinksbig max-lg:hidden rounded-lg'>
+   {adlinkbigComponent}
+</div>
+        <div style={{zIndex:"6000"}} className='w-[70%] all-round-adslinkssmall max-lg:hidden rounded-lg'>
+  {adlinksmallComponent}
+</div>
+<div style={{zIndex:"8000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksbig rounded-lg'>
+   {adlinkbigComponent}
+</div>
+        <div style={{zIndex:"6000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinkssmall  rounded-lg'>
+  {adlinksmallComponent}
+</div>
+<div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinks1 rounded-lg'>
+  {adlink1Component}
+</div>
        <div className=''><Secondheader/></div>
 
 <div className='max-lg:hidden w-[100%]'>
 <div className='flex justify-between'>
 <div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem] '>
 <div className='flex justify-end items-center m-1 gap-20 mr-4'>
-  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={60} alt='logo'/></NavLink>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={60} alt='logo'/></NavLink>
   <p className=' text-[12px] text-center'>Already have an account? <NavLink to='/signin'><strong>Sign in</strong></NavLink></p>
 </div>
 <div className='text-center m-1'>
@@ -311,7 +458,7 @@ export const Signuplink = () => {
    </div>
    <div className='flex flex-col gap-1  text-[12px] '>
      <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
-     <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+     <Field type='text' name='email' autoComplete="off" className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
        <ErrorMessage name='email' component='div' className='text-red-500' />
    </div>
    <div className='flex flex-col gap-1  text-[12px]  '>
@@ -451,7 +598,7 @@ export const Signuplink = () => {
    </div>
    <div className='flex flex-col gap-1  text-[12px] '>
      <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
-     <Field type='text' name='email' className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
+     <Field type='text' name='email' autoComplete="off" className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
        <ErrorMessage name='email' component='div' className='text-red-500' />
    </div>
    <div className='flex flex-col gap-1  text-[12px]  '>

@@ -10,7 +10,7 @@ import Selloncampusbuy from './FAQuestions/Selloncampusbuy';
 import Subscribenewsletter from './FAQuestions/Subscribenewsletter';
 import Unsubscribenewsletter from './FAQuestions/Unsubscribenewsletter';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
-import { Categoriesmodal } from '../Modals/General/Categories';
+import { Mediumadlink1, Mediumadlink2, Mediumadlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
 
 
 const Mainpage = () => {
@@ -91,7 +91,86 @@ const Mainpage = () => {
       tipComponent = <Bulkgoodstips closeTips={closeTips} />;
     }
   
-  
+    const [activeAdslink1, setActiveAdslink1] = useState(null);
+
+    const closeAdslink1 = () => {
+        setActiveAdslink1(false);
+    };
+    
+    const adslink1Array = ['link1', 'link2', 'link3'];
+    const getRandomAdlink1 = () => adslink1Array[Math.floor(Math.random() * adslink1Array.length)];const selectAdslink1 = Math.floor(Math.random() * 3); 
+    useEffect(() => {
+        const displayRandomAdlink1 = () => {
+          const randomAdlink1 = getRandomAdlink1();
+          setActiveAdslink1(randomAdlink1);
+        };
+    
+        // Display a random tip 10 seconds after the page mounts
+        const displayAdlink1Timeout = setTimeout(() => {
+          displayRandomAdlink1();
+        }, 10000);
+    
+        // Change the tip every 90 seconds
+        const changeAdlink1Interval = setInterval(() => {
+          displayRandomAdlink1();
+        }, 600000);
+    
+        // Clear the interval when the component unmounts
+        return () => {
+          clearTimeout(displayAdlink1Timeout);
+          clearInterval(changeAdlink1Interval);
+        };
+      }, []); // Empty dependency array ensures that this effect runs only once on mount
+    
+    let adlink1Component = null;
+    
+      if (activeAdslink1 === 'link1') {
+        adlink1Component = <Adlink1 closeAdslink={closeAdslink1} />;
+      } else if (activeAdslink1 === 'link2') {
+        adlink1Component = <Adlink2 closeAdslink={closeAdslink1} />;
+      } else if (activeAdslink1 === 'link3') {
+        adlink1Component = <Adlink3 closeAdslink={closeAdslink1} />;
+      }
+        const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
+    
+        const closeAdslinkmedium = () => {
+            setActiveAdslinkmedium(false);
+        };
+        
+        const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
+        const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
+        useEffect(() => {
+            const displayRandomAdlinkmedium = () => {
+              const randomAdlinkmedium = getRandomAdlinkmedium();
+              setActiveAdslinkmedium(randomAdlinkmedium);
+            };
+        
+            // Display a random tip 30 seconds after the page mounts
+            const displayAdlinkmediumTimeout = setTimeout(() => {
+              displayRandomAdlinkmedium();
+            }, 30000);
+        
+            // Change the tip every 90 seconds
+            const changeAdlinkmediumInterval = setInterval(() => {
+              displayRandomAdlinkmedium();
+            }, 90000);
+        
+            // Clear the interval when the component unmounts
+            return () => {
+              clearTimeout(displayAdlinkmediumTimeout);
+              clearInterval(changeAdlinkmediumInterval);
+            };
+          }, []); // Empty dependency array ensures that this effect runs only once on mount
+        
+        let adlinkmediumComponent = null;
+        
+          if (activeAdslinkmedium === 'Studyabroad') {
+            adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
+          } else if (activeAdslinkmedium === 'Auctionedgoods') {
+            adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
+          } else if (activeAdslinkmedium === 'Boostsales') {
+            adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
+          }
 
 
 
@@ -104,6 +183,13 @@ const Mainpage = () => {
       <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div> 
+<div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
+  {adlinkmediumComponent}
+</div>
+<div style={{zIndex:"5000"}} className='w-[70%] all-round-adslinks1 max-lg:hidden rounded-lg'>
+  {adlink1Component}
+</div>
+
 <div className='my-[6rem] py=[2rem] text-white '>
 <div className=' text-2xl text-center mb-6'> <p><strong>FAQS</strong></p></div>
 <div className=' flex justify-center gap-2'><NavLink to='/'>Home ||</NavLink> <NavLink to='/faqs'>FAQS</NavLink></div>
@@ -168,8 +254,14 @@ const Mainpage = () => {
      </div>
      <div className='w-[100%] hidden max-lg:block'>
      <div className='row '>
-     <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+     <div className='w-[25%]  max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
+</div>
+<div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
+  {adlinkmediumComponent}
+</div>
+<div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinks1 rounded-lg'>
+  {adlink1Component}
 </div>
         <div className='w-[20%]  flex flex-col gap-2 justify-start items-center text-sm '>
           <NavLink
@@ -228,6 +320,9 @@ const Mainpage = () => {
      <div  className=''><Footer/></div>
     </div>
     <div className=' text-center w-[100%]  hidden max-lg:block pb-[8rem] '>
+    <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
+  {adlinkmediumComponent}
+</div>
       <Header className='mb-[2rem] bg-black'/>
       <div className='w-[100%] bg-black p-4'>
       

@@ -292,7 +292,7 @@ const customStyles = {
         <header className={`middle-mobile-nav w-[100%] text-[12px] ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
       <div className='flex justify-between items-center px-4'>
         <div>
-          <Link to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={40} alt='logo'/></Link>
+          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={40} alt='logo'/></Link>
         </div>
         <div className=' w-[60%] search-for-schools '>
           <div className="search-container flex w-[100%]">

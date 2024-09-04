@@ -12,7 +12,7 @@ import Home from './Home';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 import {Helmet} from "react-helmet";
 import { IoIosAdd } from "react-icons/io";
-import Nav from '../Modals/General/Nav';
+import { Bigadlink1, Bigadlink2, Bigadlink3, Smalladlink2,Smalladlink1, Smalladlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
 
 const Firstpage = () => {
 const navigate = useNavigate();
@@ -253,6 +253,7 @@ const navigate = useNavigate();
     setSignin(false);
   };
   
+// Tips setup starts here
 const [activeTip, setActiveTip] = useState(null);
 
 const closeTips = () => {
@@ -293,6 +294,261 @@ let tipComponent = null;
   } else if (activeTip === 'Bulkgoodstips') {
     tipComponent = <Bulkgoodstips closeTips={closeTips} />;
   }
+// Tips setup ends here
+
+// Ads Links setup starts here
+const [activeAdslink1, setActiveAdslink1] = useState(null);
+
+const closeAdslink1 = () => {
+    setActiveAdslink1(false);
+};
+
+const adslink1Array = ['link1', 'link2', 'link3'];
+const getRandomAdlink1 = () => adslink1Array[Math.floor(Math.random() * adslink1Array.length)];const selectAdslink1 = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomAdlink1 = () => {
+      const randomAdlink1 = getRandomAdlink1();
+      setActiveAdslink1(randomAdlink1);
+    };
+
+    // Display a random tip 10 seconds after the page mounts
+    const displayAdlink1Timeout = setTimeout(() => {
+      displayRandomAdlink1();
+    }, 10000);
+
+    // Change the tip every 90 seconds
+    const changeAdlink1Interval = setInterval(() => {
+      displayRandomAdlink1();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayAdlink1Timeout);
+      clearInterval(changeAdlink1Interval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let adlink1Component = null;
+
+  if (activeAdslink1 === 'link1') {
+    adlink1Component = <Adlink1 closeAdslink={closeAdslink1} />;
+  } else if (activeAdslink1 === 'link2') {
+    adlink1Component = <Adlink2 closeAdslink={closeAdslink1} />;
+  } else if (activeAdslink1 === 'link3') {
+    adlink1Component = <Adlink3 closeAdslink={closeAdslink1} />;
+  }
+  
+
+  const [activeAdslinkbig, setActiveAdslinkbig] = useState(null);
+
+const closeAdslinkbig = () => {
+    setActiveAdslinkbig(false);
+};
+
+const adslinkbigArray = ['Hotproducts', 'Yourwebsite', 'Importchina'];
+const getRandomAdlinkbig = () => adslinkbigArray[Math.floor(Math.random() * adslinkbigArray.length)];const selectAdslinkbig = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomAdlinkbig = () => {
+      const randomAdlinkbig = getRandomAdlinkbig();
+      setActiveAdslinkbig(randomAdlinkbig);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayAdlinkbigTimeout = setTimeout(() => {
+      displayRandomAdlinkbig();
+    }, 10000);
+
+    // Change the tip every 90 seconds
+    const changeAdlinkbigInterval = setInterval(() => {
+      displayRandomAdlinkbig();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayAdlinkbigTimeout);
+      clearInterval(changeAdlinkbigInterval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let adlinkbigComponent = null;
+
+  if (activeAdslinkbig === 'Hotproducts') {
+    adlinkbigComponent = <Bigadlink1 closeAdslink={closeAdslinkbig} className='w-full'/>;
+  } else if (activeAdslinkbig === 'Yourwebsite') {
+    adlinkbigComponent = <Bigadlink2 closeAdslink={closeAdslinkbig} className='w-full'/>;
+  } else if (activeAdslinkbig === 'Importchina') {
+    adlinkbigComponent = <Bigadlink3 closeAdslink={closeAdslinkbig} className='w-full' />;
+  }
+ 
+  const [activeAdslinksmall, setActiveAdslinksmall] = useState(null);
+
+const closeAdslinksmall = () => {
+    setActiveAdslinksmall(false);
+};
+
+const adslinksmallArray = ['Freeairtime', 'Scholarship', 'Playgames'];
+const getRandomAdlinksmall = () => adslinksmallArray[Math.floor(Math.random() * adslinksmallArray.length)];const selectAdslinksmall = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomAdlinksmall = () => {
+      const randomAdlinksmall = getRandomAdlinksmall();
+      setActiveAdslinksmall(randomAdlinksmall);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayAdlinksmallTimeout = setTimeout(() => {
+      displayRandomAdlinksmall();
+    }, 30000);
+
+    // Change the tip every 90 seconds
+    const changeAdlinksmallInterval = setInterval(() => {
+      displayRandomAdlinksmall();
+    }, 600000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayAdlinksmallTimeout);
+      clearInterval(changeAdlinksmallInterval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let adlinksmallComponent = null;
+
+  if (activeAdslinksmall === 'Freeairtime') {
+    adlinksmallComponent = <Smalladlink1 closeAdslink={closeAdslinksmall} />;
+  } else if (activeAdslinksmall === 'Scholarship') {
+    adlinksmallComponent = <Smalladlink2 closeAdslink={closeAdslinksmall} />;
+  } else if (activeAdslinksmall === 'Playgames') {
+    adlinksmallComponent = <Smalladlink3 closeAdslink={closeAdslinksmall} />;
+  }
+
+// Ads Links setup ends here
+
+
+// Affiliate Links setup starts here
+const [activeAffiliateslink1, setActiveAffiliateslink1] = useState(null);
+
+const closeAffiliateslink1 = () => {
+    setActiveAffiliateslink1(false);
+};
+
+const affiliateslink1Array = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+const getRandomAffiliatelink1 = () => affiliateslink1Array[Math.floor(Math.random() * affiliateslink1Array.length)];const selectAffiliateslink1 = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomAffiliatelink1 = () => {
+      const randomAffiliatelink1 = getRandomAffiliatelink1();
+      setActiveAffiliateslink1(randomAffiliatelink1);
+    };
+
+    // Display a random tip 10 seconds after the page mounts
+    const displayAffiliatelink1Timeout = setTimeout(() => {
+      displayRandomAffiliatelink1();
+    }, 10000);
+
+    // Change the tip every 90 seconds
+    const changeAffiliatelink1Interval = setInterval(() => {
+      displayRandomAffiliatelink1();
+    }, 90000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayAffiliatelink1Timeout);
+      clearInterval(changeAffiliatelink1Interval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let affiliatelink1Component = null;
+
+  if (activeAffiliateslink1 === 'Pricetips') {
+    affiliatelink1Component = <Pricetips closeAffiliateslink={closeAffiliateslink1} />;
+  } else if (activeAffiliateslink1 === 'Purchasetips') {
+    affiliatelink1Component = <Purchasetips closeAffiliateslink={closeAffiliateslink1} />;
+  } else if (activeAffiliateslink1 === 'Bulkgoodstips') {
+    affiliatelink1Component = <Bulkgoodstips closeAffiliateslink={closeAffiliateslink1} />;
+  }
+  
+  const [activeAffiliateslink2, setActiveAffiliateslink2] = useState(null);
+
+const closeAffiliateslink2 = () => {
+    setActiveAffiliateslink2(false);
+};
+
+const affiliateslink2Array = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+const getRandomAffiliatelink2 = () => affiliateslink2Array[Math.floor(Math.random() * affiliateslink2Array.length)];const selectAffiliateslink2 = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomAffiliatelink2 = () => {
+      const randomAffiliatelink2 = getRandomAffiliatelink2();
+      setActiveAffiliateslink2(randomAffiliatelink2);
+    };
+
+    // Display a random tip 20 seconds after the page mounts
+    const displayAffiliatelink2Timeout = setTimeout(() => {
+      displayRandomAffiliatelink2();
+    }, 10000);
+
+    // Change the tip every 90 seconds
+    const changeAffiliatelink2Interval = setInterval(() => {
+      displayRandomAffiliatelink2();
+    }, 90000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayAffiliatelink2Timeout);
+      clearInterval(changeAffiliatelink2Interval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let affiliatelink2Component = null;
+
+  if (activeAffiliateslink2 === 'Pricetips') {
+    affiliatelink2Component = <Pricetips closeAffiliateslink={closeAffiliateslink2} />;
+  } else if (activeAffiliateslink2 === 'Purchasetips') {
+    affiliatelink2Component = <Purchasetips closeAffiliateslink={closeAffiliateslink2} />;
+  } else if (activeAffiliateslink2 === 'Bulkgoodstips') {
+    affiliatelink2Component = <Bulkgoodstips closeAffiliateslink={closeAffiliateslink2} />;
+  }
+  
+  const [activeAffiliateslink3, setActiveAffiliateslink3] = useState(null);
+
+const closeAffiliateslink3 = () => {
+    setActiveAffiliateslink3(false);
+};
+
+const affiliateslink3Array = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
+const getRandomAffiliatelink3 = () => affiliateslink3Array[Math.floor(Math.random() * affiliateslink3Array.length)];const selectAffiliateslink3 = Math.floor(Math.random() * 3); 
+useEffect(() => {
+    const displayRandomAffiliatelink3 = () => {
+      const randomAffiliatelink3 = getRandomAffiliatelink3();
+      setActiveAffiliateslink3(randomAffiliatelink3);
+    };
+
+    // Display a random tip 30 seconds after the page mounts
+    const displayAffiliatelink3Timeout = setTimeout(() => {
+      displayRandomAffiliatelink3();
+    }, 30000);
+
+    // Change the tip every 90 seconds
+    const changeAffiliatelink3Interval = setInterval(() => {
+      displayRandomAffiliatelink3();
+    }, 90000);
+
+    // Clear the interval when the component unmounts
+    return () => {
+      clearTimeout(displayAffiliatelink3Timeout);
+      clearInterval(changeAffiliatelink3Interval);
+    };
+  }, []); // Empty dependency array ensures that this effect runs only once on mount
+
+let affiliatelink3Component = null;
+
+  if (activeAffiliateslink3 === 'Pricetips') {
+    affiliatelink3Component = <Pricetips closeAffiliateslink={closeAffiliateslink3} />;
+  } else if (activeAffiliateslink3 === 'Purchasetips') {
+    affiliatelink3Component = <Purchasetips closeAffiliateslink={closeAffiliateslink3} />;
+  } else if (activeAffiliateslink3 === 'Bulkgoodstips') {
+    affiliatelink3Component = <Bulkgoodstips closeAffiliateslink={closeAffiliateslink3} />;
+  }
+
+// Affiliate Links setup ends here
 
   return (
     <div className='bg-[#222121]' >
@@ -325,6 +581,42 @@ let tipComponent = null;
       <div className='w-[15%]  max-lg:w-[20%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
+<div style={{zIndex:"5000"}} className='w-[70%] all-round-adslinks1 max-lg:hidden rounded-lg'>
+  {adlink1Component}
+</div>
+{/* <div style={{zIndex:"5000"}} className='w-[70%] all-round-affiliateslinks1 max-lg:hidden rounded-lg'>
+  {affiliatelink1Component}
+</div>
+        <div style={{zIndex:"5000"}} className='w-[70%] all-round-affiliateslinks2 max-lg:hidden rounded-lg'>
+  {affiliatelink2Component}
+</div>
+        <div style={{zIndex:"5000"}} className='w-[70%] all-round-affiliateslinks3 max-lg:hidden rounded-lg'>
+  {affiliatelink3Component}
+</div> */}
+<div style={{zIndex:"8000"}} className='w-[70%] all-round-adslinksbig max-lg:hidden rounded-lg'>
+   {adlinkbigComponent}
+</div>
+        <div style={{zIndex:"6000"}} className='w-[70%] all-round-adslinkssmall max-lg:hidden rounded-lg'>
+  {adlinksmallComponent}
+</div>
+<div style={{zIndex:"8000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksbig rounded-lg'>
+   {adlinkbigComponent}
+</div>
+        <div style={{zIndex:"6000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinkssmall  rounded-lg'>
+  {adlinksmallComponent}
+</div>
+<div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinks1 rounded-lg'>
+  {adlink1Component}
+</div>
+{/* <div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-affiliateslinks1 rounded-lg'>
+  {affiliatelink1Component}
+</div>
+        <div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-affiliateslinks2 rounded-lg'>
+  {affiliatelink2Component}
+</div>
+        <div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-affiliateslinks3 rounded-lg'>
+  {affiliatelink3Component}
+</div> */}
       </div>
       <div style={{zIndex: '3000'}} className='flex justify-between items-start mt-4 max-lg:items-center'>
       <div className='w-[40%] max-lg:w-[70%] mt-[2rem] max-lg:mt-[1rem]'>

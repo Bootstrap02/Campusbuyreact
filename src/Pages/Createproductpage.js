@@ -8,6 +8,7 @@ import Footer from '../Components/Footer';
 import ProductsNav from '../Components/Sellsomething/Products/Nav';
 import ServicesNav from '../Components/Sellsomething/Services/Nav';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
+import { Mediumadlink1, Mediumadlink2, Mediumadlink3 } from '../Modals/Adslinks';
 
 export const Createproductpage = () => {
 
@@ -69,6 +70,7 @@ let tipComponent = null;
     tipComponent = <Bulkgoodstips closeTips={closeTips} />;
   };
 
+  
 
   const handleButtonClick = (componentName,) => {
     setActiveComponent(componentName);
@@ -87,11 +89,56 @@ let tipComponent = null;
     }
   };  
   
+  const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
+
+  const closeAdslinkmedium = () => {
+      setActiveAdslinkmedium(false);
+  };
+  
+  const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
+  const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
+  useEffect(() => {
+      const displayRandomAdlinkmedium = () => {
+        const randomAdlinkmedium = getRandomAdlinkmedium();
+        setActiveAdslinkmedium(randomAdlinkmedium);
+      };
+  
+      // Display a random tip 30 seconds after the page mounts
+      const displayAdlinkmediumTimeout = setTimeout(() => {
+         displayRandomAdlinkmedium();
+      }, 600000);
+
+  
+      // Change the tip every 90 seconds
+      const changeAdlinkmediumInterval = setInterval(() => {
+        displayRandomAdlinkmedium();
+      }, 90000);
+  
+      // Clear the interval when the component unmounts
+      return () => {
+        clearTimeout(displayAdlinkmediumTimeout);
+        clearInterval(changeAdlinkmediumInterval);
+      };
+    }, []); // Empty dependency array ensures that this effect runs only once on mount
+  
+  let adlinkmediumComponent = null;
+  
+    if (activeAdslinkmedium === 'Studyabroad') {
+      adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
+    } else if (activeAdslinkmedium === 'Auctionedgoods') {
+      adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
+    } else if (activeAdslinkmedium === 'Boostsales') {
+      adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
+    }
+
     return (
       <div className='w-[100%]'>
          <div className="w-[100%] max-lg:hidden flex flex-col justify-center bg-[#0C0908]">
         <div className='w-[20%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
+</div>
+<div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
+  {adlinkmediumComponent}
 </div>
 <div className=''><Secondheader/></div>
 
@@ -108,6 +155,9 @@ let tipComponent = null;
         <div className="w-[100%] hidden max-lg:flex flex-col justify-center bg-[#0C0908]">
         <div className='w-[20%]  max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
+</div>
+<div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
+  {adlinkmediumComponent}
 </div>
 <div className=''><Secondheader/></div>
 
@@ -181,7 +231,7 @@ let tipComponent = null;
 //     <div className=''><Firstheader/></div>
 //            {/* <div className='flex justify-between items-center p-2'>
 //            <div className='flex  items-center max-lg:flex-col'>
-//              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={70} alt='logo'/></NavLink>
+//              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={70} alt='logo'/></NavLink>
 //           <h2><strong className='text-[#363D94] text-xl'>Campusify</strong></h2>
 //            </div>
    
@@ -198,7 +248,7 @@ let tipComponent = null;
 //              <div className='hidden max-lg:block'>
 //              <div className='flex justify-between items-center p-2'>
 //            <div className='flex  items-center max-lg:flex-col'>
-//              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725178326/Campusbuy/IMG-20240831-WA0020_f74fub.jpg' width={45} alt='logo'/></NavLink>
+//              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={45} alt='logo'/></NavLink>
 //           <h2><strong className='text-[#363D94] text-lg'>Campusify</strong></h2>
 //            </div>
    

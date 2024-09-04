@@ -14,7 +14,7 @@ const Serviceimages = ({ setActiveComponent }) => {
     const [loading, setLoading] = useState(false);
     const [viewProduct, setViewProduct] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
-    const CREATE_SERVICE_API_KEY = 'https://campusbuy.onrender.com/createservice';
+    const CREATE_SERVICE_API_KEY = 'https://campusbuy.onrender.com/createproduct';
     const UPLOAD_IMAGES_API_KEY = 'https://campusbuy.onrender.com/uploadproductimage';
     const { id } = useParams();
     const serviceStore = useSelector((state) => state.createService.createService);

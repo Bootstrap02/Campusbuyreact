@@ -408,6 +408,103 @@ aside summary {
   z-index: 5000;
 }
 
+/* Ads Links end here */
+.all-round-adslinks1{
+  position: fixed;
+  top: 30%;
+  z-index: 6000;
+}
+.mobile-all-round-adslinks1{
+  position: fixed;
+  top: 40%;
+  z-index: 6000;
+}
+.all-round-adslinks2{
+  position: fixed;
+  top: 90%;
+  left: 40%;
+  z-index: 6000;
+}
+.mobile-all-round-adslinks2{
+  position: fixed;
+  bottom: 60%;
+  left: 50%;
+  z-index: 6000;
+}
+.all-round-adslinks3{
+  position: fixed;
+  top: 80%;
+  z-index: 6000;
+}
+.mobile-all-round-adslinks3{
+  position: fixed;
+  bottom: 60%;
+  left: 50%;
+  z-index: 6000;
+}
+.all-round-adslinksbig{
+  position: fixed;
+  top: 10%;
+  z-index: 8000;
+}
+.mobile-all-round-adslinksbig{
+  position: fixed;
+  top: 10%;
+  z-index: 8000;
+}
+.all-round-adslinksmedium{
+  position: fixed;
+  top: 30%;
+  left: 10%;
+  z-index: 7000;
+}
+.mobile-all-round-adslinksmedium{
+  position: fixed;
+  top: 25%;
+  z-index: 7000;
+}
+.all-round-adslinkssmall{
+  position: fixed;
+  top: 60%;
+  z-index: 6000;
+}
+.mobile-all-round-adslinkssmall{
+  position: fixed;
+  top: 60%;
+  z-index: 6000;
+}
+.all-round-affiliateslinks1{
+  position: fixed;
+  top: 30%;
+  z-index: 6000;
+}
+.mobile-all-round-affiliateslinks1{
+  position: fixed;
+  top: 20%;
+  z-index: 6000;
+}
+.all-round-affiliateslinks2{
+  position: fixed;
+  top: 60%;
+  z-index: 6000;
+}
+.mobile-all-round-affiliateslinks2{
+  position: fixed;
+  top: 50%;
+  z-index: 6000;
+}
+.all-round-affiliateslinks3{
+  position: fixed;
+  top: 90%;
+  z-index: 6000;
+}
+.mobile-all-round-affiliateslinks3{
+  position: fixed;
+  top: 80%;
+  z-index: 6000;
+}
+/* Ads Links end here */
+
 .homepage-hot-categories
 {
   border-bottom: 1px solid silver;
