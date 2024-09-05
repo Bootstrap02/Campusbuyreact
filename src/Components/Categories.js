@@ -253,16 +253,11 @@ const Categories = () => {
         <div className='w-[100%] flex-wrap flex justify-center'>
         {
 slicedProducts? slicedProducts.map((Product) => {
-      const moveForward = async () => {
-        await localStorage.setItem('product', JSON.stringify(Product._id));
-        const product = await JSON.parse(localStorage.getItem('product'));
-        const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-        const response = await axios.get(GET_PRODUCT_API_KEY);
-        if (response.data) {
-          await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-        }
-        await navigate(`/productpage/${Product?._id}/${Product?.title}`);
-      };
+  const moveForward = async () => {
+            await localStorage.setItem('product', JSON.stringify(Product._id));
+            await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+          };
       const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
         const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
@@ -388,17 +383,11 @@ slicedProducts? slicedProducts.map((Product) => {
         <div className='w-[100%] flex-wrap flex justify-between items-center '>
           {
           slicedProducts? slicedProducts.map((Product) => {
-      const moveForward = async () => {
-        await localStorage.setItem('product', JSON.stringify(Product._id));
-        const product = await JSON.parse(localStorage.getItem('product'));
-        const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-        const response = await axios.get(GET_PRODUCT_API_KEY);
-        if (response.data) {
-          await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-        }
-        await navigate(`/productpage/${Product?._id}/${Product?.title}`);
-      };
+            const moveForward = async () => {
+            await localStorage.setItem('product', JSON.stringify(Product._id));
+            await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+          };
       const addWishlist = async (id) => {
         const accessedToken=  await JSON.parse(localStorage.getItem('userData'));
         const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';

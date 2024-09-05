@@ -35,7 +35,7 @@ export const Trendingproductscards = ({openLoginError, closeLoginError, openLogi
     slidesToShow: 4,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 4000,
+    autoplaySpeed: 3000,
     responsive: [
       {
         breakpoint: 768,
@@ -80,13 +80,7 @@ export const Trendingproductscards = ({openLoginError, closeLoginError, openLogi
 
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
-            const product = await JSON.parse(localStorage.getItem('product'));
-            const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-            const response = await axios.get(GET_PRODUCT_API_KEY);
-            if (response.data) {
-              await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-            }
+            await localStorage.setItem('fullproduct', JSON.stringify(Product));
             await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
@@ -185,7 +179,7 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
     slidesToShow: 4,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 4000,
+    autoplaySpeed: 3000,
     responsive: [
       {
         breakpoint: 768,
@@ -230,13 +224,7 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
 
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
-            const product = await JSON.parse(localStorage.getItem('product'));
-            const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-            const response = await axios.get(GET_PRODUCT_API_KEY);
-            if (response.data) {
-              await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-            }
+              await localStorage.setItem('fullproduct', JSON.stringify(Product));
             await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
@@ -320,7 +308,7 @@ export const Latestproductscards = ({openLoginError, closeLoginError, openLoginM
     slidesToShow: 4,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 4000,
+    autoplaySpeed: 3000,
     responsive: [
       {
         breakpoint: 768,
@@ -365,13 +353,7 @@ export const Latestproductscards = ({openLoginError, closeLoginError, openLoginM
 
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
-            const product = await JSON.parse(localStorage.getItem('product'));
-            const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-            const response = await axios.get(GET_PRODUCT_API_KEY);
-            if (response.data) {
-              await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-            }
+            await localStorage.setItem('fullproduct', JSON.stringify(Product));
             await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
@@ -470,7 +452,7 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
     slidesToShow: 4,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 4000,
+    autoplaySpeed: 3000,
     responsive: [
       {
         breakpoint: 768,
@@ -515,13 +497,7 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
 
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
-            const product = await JSON.parse(localStorage.getItem('product'));
-            const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-            const response = await axios.get(GET_PRODUCT_API_KEY);
-            if (response.data) {
-              await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-            }
+            await localStorage.setItem('fullproduct', JSON.stringify(Product));
             await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
@@ -635,15 +611,7 @@ const Productcard = slicedProducts ? (
 
     const moveForward = async () => {
       await localStorage.setItem('product', JSON.stringify(Product._id));
-      const product = await JSON.parse(localStorage.getItem('product'));
-      console.log(product);
-      const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-      const response = await axios.get(GET_PRODUCT_API_KEY);
-      if (response.data) {
-        await localStorage.setItem('mainproduct', JSON.stringify(response.data));
-        console.log(response.data);
-      }
+      await localStorage.setItem('mainproduct', JSON.stringify(Product));
       await navigate(`/productpage/${Product?._id}/${Product?.title}`);
     };
 
@@ -773,15 +741,7 @@ const Productcard = slicedProducts ? (
 
     const moveForward = async () => {
       await localStorage.setItem('product', JSON.stringify(Product._id));
-      const product = await JSON.parse(localStorage.getItem('product'));
-      console.log(product);
-      const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-      const response = await axios.get(GET_PRODUCT_API_KEY);
-      if (response.data) {
-        await localStorage.setItem('mainproduct', JSON.stringify(response.data));
-        console.log(response.data);
-      }
+      await localStorage.setItem('mainproduct', JSON.stringify(Product));
       await navigate(`/productpage/${Product?._id}/${Product?.title}`);
     };
 
@@ -870,7 +830,7 @@ export const Productcardreuseable = ({openLoginError, closeLoginError, openLogin
     slidesToShow: 4,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 4000,
+    autoplaySpeed: 3000,
     responsive: [
       {
         breakpoint: 768,
@@ -915,13 +875,7 @@ export const Productcardreuseable = ({openLoginError, closeLoginError, openLogin
 
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
-            const product = await JSON.parse(localStorage.getItem('product'));
-            const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-            const response = await axios.get(GET_PRODUCT_API_KEY);
-            if (response.data) {
-              await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-            }
+           await localStorage.setItem('fullproduct', JSON.stringify(Product));
             await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
@@ -1020,7 +974,7 @@ export const Mobileproductcardreuseable = ({openLoginError, closeLoginError, ope
     slidesToShow: 4,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 4000,
+    autoplaySpeed: 3000,
     responsive: [
       {
         breakpoint: 768,
@@ -1065,13 +1019,7 @@ export const Mobileproductcardreuseable = ({openLoginError, closeLoginError, ope
 
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
-            const product = await JSON.parse(localStorage.getItem('product'));
-            const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-            const response = await axios.get(GET_PRODUCT_API_KEY);
-            if (response.data) {
-              await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-            }
+           await localStorage.setItem('fullproduct', JSON.stringify(Product));
             await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
@@ -1181,11 +1129,11 @@ export const Wishlistcards = () => {
     return wishlistCard.map((Product, index) => {
     const truncatedDescription = truncateDescription(Product.description,25);
 
-    const moveForward = async()=>{   
-      await  localStorage.setItem('fullproduct', JSON.stringify(Product));
-       console.log(Product)
-    await navigate(`/trendingproductpage/${Product?._id}/${Product?.title}`);
-   }
+    const moveForward = async () => {
+            await localStorage.setItem('product', JSON.stringify(Product._id));
+           await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+          };
 
    const deleteWishlist = async (id) => {
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -1285,11 +1233,11 @@ export const Wishlistmobilecards = () => {
     return wishlistCard.map((Product, index) => {
     const truncatedDescription = truncateDescription(Product.description,25);
 
-    const moveForward = async()=>{   
-      await  localStorage.setItem('fullproduct', JSON.stringify(Product));
-       console.log(Product)
-    await navigate(`/trendingproductpage/${Product?._id}/${Product?.title}`);
-   }
+    const moveForward = async () => {
+            await localStorage.setItem('product', JSON.stringify(Product._id));
+           await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+          };
 
    const deleteWishlist = async (id) => {
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -1807,19 +1755,12 @@ export const Mystorecard = () => {
     const Productcard = trendingProducts.map((Product) => {
       const truncatedDescription = truncateDescription(Product.description,25);
 
-      const moveForward = async()=>{
+      const moveForward = async () => {
         await localStorage.setItem('product', JSON.stringify(Product._id));
-        const product = await JSON.parse(localStorage.getItem('product'));
-        console.log(product);
-        const GET_PRODUCT_API_KEY= `https://campusbuy.onrender.com/getproduct/${product}`;
-
-          const response = await axios.get(GET_PRODUCT_API_KEY);
-        if (response.data){
-         await  localStorage.setItem('mainproduct', JSON.stringify(response.data));
-          console.log(response.data)      
-        }
-       await navigate(`/productpage/${Product?._id}/${Product?.title}`);
-      }
+        await localStorage.setItem('mainproduct', JSON.stringify(Product));
+        await navigate(`/productpage/${Product?._id}/${Product?.title}`);
+      };
+  
 
      const addWishlist = async (id) => {
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -1918,15 +1859,7 @@ const Productcard = searchedProducts ? (
 
     const moveForward = async () => {
       await localStorage.setItem('product', JSON.stringify(Product._id));
-      const product = await JSON.parse(localStorage.getItem('product'));
-      console.log(product);
-      const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-      const response = await axios.get(GET_PRODUCT_API_KEY);
-      if (response.data) {
-        await localStorage.setItem('mainproduct', JSON.stringify(response.data));
-        console.log(response.data);
-      }
+      await localStorage.setItem('mainproduct', JSON.stringify(Product));
       await navigate(`/productpage/${Product?._id}/${Product?.title}`);
     };
 
@@ -1999,19 +1932,19 @@ return Productcard;
       slidesToShow: 2, // Number of slides to show at a time
       slidesToScroll: 1, // Number of slides to scroll
       autoplay: true, // Add this line
-      autoplaySpeed: 4000,
+      autoplaySpeed: 3000,
       responsive: [
         {
           breakpoint: 768,
           settings: {
-            slidesToShow: 1,
+            slidesToShow: 2,
             slidesToScroll: 1,
           },
         },
         {
           breakpoint: 576,
           settings: {
-            slidesToShow: 1,
+            slidesToShow: 2,
             slidesToScroll: 1,
           },
         },
@@ -2043,17 +1976,10 @@ return Productcard;
       const truncatedDescription = truncateDescription(Product.description, 25);
 
       const moveForward = async () => {
-        await localStorage.setItem('product', JSON.stringify(Product._id));
-        const product = await JSON.parse(localStorage.getItem('product'));
-        const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-
-        const response = await axios.get(GET_PRODUCT_API_KEY);
-        if (response.data) {
-          await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-        }
-        await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
-      };
-
+            await localStorage.setItem('product', JSON.stringify(Product._id));
+            await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+          };
       const addWishlist = async (id) => {
       const accessedToken = JSON.parse(localStorage.getItem('userData'));
       const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
@@ -2166,16 +2092,8 @@ return Productcard;
   
       const moveForward = async () => {
         await localStorage.setItem('product', JSON.stringify(Product._id));
-        const product = await JSON.parse(localStorage.getItem('product'));
-        console.log(product);
-        const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-  
-        const response = await axios.get(GET_PRODUCT_API_KEY);
-        if (response.data) {
-          await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-          console.log(response.data);
-        }
-        await navigate(`/trendingproductpage/${Product?._id}/${Product?.title}`);
+        await localStorage.setItem('fullproduct', JSON.stringify(Product));
+        await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
       };
   
   
@@ -2304,18 +2222,9 @@ return Productcard;
   
       const moveForward = async () => {
         await localStorage.setItem('product', JSON.stringify(Product._id));
-        const product = await JSON.parse(localStorage.getItem('product'));
-        console.log(product);
-        const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${product}`;
-  
-        const response = await axios.get(GET_PRODUCT_API_KEY);
-        if (response.data) {
-          await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-          console.log(response.data);
-        }
-        await navigate(`/trendingproductpage/${Product?._id}/${Product?.title}`);
+        await localStorage.setItem('fullproduct', JSON.stringify(Product));
+        await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
       };
-  
   
       const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
