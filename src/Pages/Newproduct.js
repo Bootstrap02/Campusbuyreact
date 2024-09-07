@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate, useParams } from 'react-router-dom';
+import {  useDispatch, useSelector } from 'react-redux';
 import axios from 'axios';
 import { Callbackmodals, Messagemodals, Trendingmessagemodals } from '../Components/Productmodals';
 import { ContactSeller, Messagesent, Messagenotsent } from '../Modals/Pages/Message.js';
@@ -16,19 +17,14 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 
 export const Newproduct = () => {
   const {id, title} = useParams();
+  const dispatch= useDispatch();
   const navigate = useNavigate();
   const [buttonloading, setButtonloading] = useState(false);
   const [wishlist, setWishlist] = useState(false);
   const [wishlistfailed, setWishlistfailed] = useState(false);
-  const [message, setMessage] = useState(false);
-  const [callback, setCallback] = useState(false);
+  const [modals, setModals] = useState(false);
   const [safety, setSafety] = useState(false);
-  const [seller, setSeller] = useState(false);
-  const [messagesent, setMessagesent] = useState(false);
-  const [messagenotsent, setMessagenotsent] = useState(false);
-  const [callbacksent, setCallbacksent] = useState(false);
-  const [callbacknotsent, setCallbacknotsent] = useState(false);
-  const modals = {
+  const modalstyle = {
     position: 'fixed',
     top: '10%',
     right: '10%',
@@ -55,61 +51,13 @@ export const Newproduct = () => {
   const closeWishlistfailed = () => {
     setWishlistfailed(false);
   };
-  const openMessage = () => {
-    setMessage(true);
-    setCallback(false);
-    setSeller(false);
-  };
-  const closeMessage = () => {
-    setMessage(false);
-  };
-  const openCallback = () => {
-    setCallback(true);
-    setMessage(false);
-    setSeller(false);
-  };
-  const closeCallback = () => {
-    setCallback(false);
-  };
   const openSafety = () => {
     setSafety(true);
-    setSeller(false)
   };
   const closeSafety = () => {
     setSafety(false);
   };
-  const openSeller = () => {
-    setSeller(true);
-    setSafety(false)
-  };
-  const closeSeller = () => {
-    setSeller(false);
-  };
-  const openMessagesent = () => {
-    setMessagesent(true);
-  };
-  const closeMessagesent = () => {
-    setMessagesent(false);
-  };
-  const openMessagenotsent = () => {
-    setMessagenotsent(true);
-  };
-  const closeMessagenotsent = () => {
-    setMessagenotsent(false);
-  };
-  const openCallbacksent = () => {
-    setCallbacksent(true);
-  };
-  const closeCallbacksent = () => {
-    setCallbacksent(false);
-  };
-  const openCallbacknotsent = () => {
-    setCallbacknotsent(true);
-  };
-  const closeCallbacknotsent = () => {
-    setCallbacknotsent(false);
-  };
-
+  
 
 
   useEffect(() => {
@@ -317,6 +265,19 @@ export const Newproduct = () => {
   const initialSelectedImage = productState ? productState.images[0] : null;
   console.log(productState.images[0])
   const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
+
+  const openModals = () => {
+      
+    if (productState && productState.title) {
+        dispatch({ type: 'EDIT_GENERAL_DETAILS', productDetails: productState });
+    }else if(productState && productState.name){
+      dispatch({ type: 'EDIT_GENERAL_SERVICE_DETAILS', serviceGeneralDetails: productState });
+      dispatch({ type: 'TOGGLE_PRODUCT_AND_SERVICE', productToggle: "Service" });
+    }
+    navigate(`/editproductpage/${productState._id}/${productState.title || productState.name}`)
+  };
+
+
   
   if (!productState) {
     return (
@@ -430,14 +391,14 @@ export const Newproduct = () => {
         <div className="col-4 flex flex-col gap-4">
         <div className='flex gap-2'>
         <button onClick={addWishlist}  className="btn btn-primary">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
-        <button onClick={openSeller}  className="btn btn-primary">Contact Seller</button>
+        <button onClick={openModals}  className="btn btn-warning">Edit Product</button>
         <button onClick={openSafety}  className="btn btn-primary">Safety tips</button>
         </div>
         </div>
       </div>
 
 
-      <div className="hidden max-lg:block text-[8px]">
+      <div className="container hidden max-lg:block text-[8px]">
       {/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
   {adlinkmediumComponent}
 </div> */}
@@ -511,7 +472,7 @@ export const Newproduct = () => {
                   <div><strong>Fault: </strong> {productState.fault}</div>) : null}</div>   
                   <div className='flex gap-2 text-[8px]'>
         <button onClick={addWishlist}  className="p-2 bg-[#0d6efd] rounded-sm ">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
-        <button onClick={openSeller}  className="p-2 bg-[#0d6efd] rounded-sm ">Contact Seller</button>
+        <button onClick={openModals}  className="btn btn-warning">Edit Product</button>
         <button onClick={openSafety}  className="p-2 bg-[#0d6efd] rounded-sm ">Safety tips</button>
         </div>
               </div>
@@ -520,26 +481,9 @@ export const Newproduct = () => {
         </div>
         </div>
          </div>
-      {wishlist && <div style={modals}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
-  {wishlistfailed && <div style={modals}><Notaddedtowishlist closeWishlistfailed={closeWishlistfailed}/></div>}
-  {message && <div style={modals}><Trendingmessagemodals 
-  closeMessage={closeMessage} openMessagenotsent={openMessagenotsent} openMessagesent={openMessagesent}
-  closeMessagesent={closeMessagesent} closeMessagenotsent={closeMessagenotsent} closeSeller={closeSeller}
-/></div>}
-  {callback && <div style={modals}><Callbackmodals 
-  closeCallback={closeCallback} openCallbacknotsent={openCallbacknotsent} closeCallbacksent={closeCallbacksent}
-  openCallbacksent={openCallbacksent} closeCallbacknotsent={closeCallbacknotsent} closeSeller={closeSeller}
-  /></div>}
-  {safety && <div style={modals}><Safetytips closeSafety={closeSafety}/></div>}
-  {seller && <div style={modals}>
-  <ContactSeller closeSeller={closeSeller} openMessage={openMessage} 
-  openCallback={openCallback}   
-  />
-  </div>}
-  {messagesent && <div style={modals}><Messagesent closeMessagesent={closeMessagesent}/></div>}
-  {messagenotsent && <div style={modals}><Messagenotsent closeMessagenotsent={closeMessagenotsent}/></div>}
-  {callbacksent && <div style={modals}><Callbacksent closeCallbacksent={closeCallbacksent}/></div>}
-  {callbacknotsent && <div style={modals}><Callbacknotsent closeCallbacknotsent={closeCallbacknotsent}/></div>}
+      {wishlist && <div style={modalstyle}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
+  {wishlistfailed && <div style={modalstyle}><Notaddedtowishlist closeWishlistfailed={closeWishlistfailed}/></div>} 
+  {safety && <div style={modalstyle}><Safetytips closeSafety={closeSafety}/></div>}
     </div>
   );
 };

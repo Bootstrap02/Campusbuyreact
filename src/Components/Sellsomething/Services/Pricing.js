@@ -51,11 +51,11 @@ const Pricing = ({ setActiveComponent }) => {
             dispatch({ type: 'SEND_SERVICE_PRICE2', servicePrice2: values.price2 });
             dispatch({ type: 'SEND_SERVICE_PRICE3', servicePrice3: values.price3 });
             dispatch({ type: 'SEND_SERVICE_PRICE4', servicePrice4: values.price4 });
-            dispatch({ type: 'SEND_SERVICE_SERVICE1', serviceservice1: values.service1 });
-            dispatch({ type: 'SEND_SERVICE_SERVICE2', serviceservice2: values.service2 });
-            dispatch({ type: 'SEND_SERVICE_SERVICE3', serviceservice3: values.service3 });
-            dispatch({ type: 'SEND_SERVICE_SERVICE4', serviceservice4: values.service4 });
-            setActiveComponent('serviceimages');
+            dispatch({ type: 'SEND_SERVICE_SERVICE1', serviceService1: values.service1 });
+            dispatch({ type: 'SEND_SERVICE_SERVICE2', serviceService2: values.service2 });
+            dispatch({ type: 'SEND_SERVICE_SERVICE3', serviceService3: values.service3 });
+            dispatch({ type: 'SEND_SERVICE_SERVICE4', serviceService4: values.service4 });
+            setActiveComponent('Serviceimages');
         }
         setSubmitting(false);
     };

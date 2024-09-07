@@ -10,7 +10,7 @@ const Contactinformation = ({ setActiveComponent }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const storedUserData = JSON.parse(localStorage.getItem('userData'));
-    const serviceStore = JSON.parse(localStorage.getItem('editproduct'));
+    const serviceStore =  useSelector((state) => state.editService.editService);
 
     const [seller, setSeller] = useState('');
     const [sellerLocation, setSellerLocation] = useState('');
@@ -42,12 +42,12 @@ const Contactinformation = ({ setActiveComponent }) => {
 
     const handleSubmit = async (values, { setSubmitting }) => {
         if (storedUserData && storedUserData.accessToken) {
-            dispatch({ type: 'SEND_SERVICE_SELLER', serviceSeller: values.seller });
-            dispatch({ type: 'SEND_SERVICE_SELLERLOCATION', serviceSellerLocation: values.sellerLocation });
-            dispatch({ type: 'SEND_SERVICE_COVERAGE', serviceCoverage: values.Coverage });
-            dispatch({ type: 'SEND_SERVICE_UNIVERSITY', serviceUniversity: values.university.value });
-            dispatch({ type: 'SEND_SERVICE_MOBILE', serviceMobile: values.mobile });
-            dispatch({ type: 'SEND_SERVICE_MOBILE2', serviceMobile2: values.mobile2 });
+            dispatch({ type: 'EDIT_SERVICE_SELLER', serviceSeller: values.seller });
+            dispatch({ type: 'EDIT_SERVICE_SELLERLOCATION', serviceSellerLocation: values.sellerLocation });
+            dispatch({ type: 'EDIT_SERVICE_COVERAGE', serviceCoverage: values.coverage });
+            dispatch({ type: 'EDIT_SERVICE_UNIVERSITY', serviceUniversity: values.university.value });
+            dispatch({ type: 'EDIT_SERVICE_MOBILE', serviceMobile: values.mobile });
+            dispatch({ type: 'EDIT_SERVICE_MOBILE2', serviceMobile2: values.mobile2 });
 
             setActiveComponent('Pricing');
         }
@@ -88,8 +88,8 @@ const Contactinformation = ({ setActiveComponent }) => {
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-4">
                             <label className="mb-2"><h3><strong>Business Territory</strong></h3></label>
-                            <Field name="sellerLocation" className="rounded-lg text-black w-[90%] p-2" placeholder="eg. Nigeria, eg. Lagos only" />
-                            <ErrorMessage name="sellerLocation" component="div" className="text-red-500" />
+                            <Field name="coverage" className="rounded-lg text-black w-[90%] p-2" placeholder="eg. Nigeria, eg. Lagos only" />
+                            <ErrorMessage name="coverage" component="div" className="text-red-500" />
                         </div>
                         <div className='w-[100%] flex flex-col gap-2 my-2'>
                             <div className="input-group-prepend">
@@ -158,8 +158,8 @@ const Contactinformation = ({ setActiveComponent }) => {
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-2">
                             <label className="mb-2"><h3><strong>Business Territory</strong></h3></label>
-                            <Field name="sellerLocation" className="rounded-lg text-black w-[90%] p-2" placeholder="eg. Nigeria, eg. Lagos only" />
-                            <ErrorMessage name="sellerLocation" component="div" className="text-red-500" />
+                            <Field name="coverage" className="rounded-lg text-black w-[90%] p-2" placeholder="eg. Nigeria, eg. Lagos only" />
+                            <ErrorMessage name="coverage" component="div" className="text-red-500" />
                         </div>
                         <div className='w-[100%] flex flex-col gap-2 my-2'>
                             <div className="input-group-prepend">

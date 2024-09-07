@@ -13,7 +13,7 @@ const Productstatus = ({ setActiveComponent }) => {
     const [category, setCategory] = useState(null);
     const [categories, setCategories] = useState(false);
     const [condition, setCondition] = useState(null);
-    const [status, setStatus] = useState(null);
+    const [person, setPerson] = useState(null);
 
     const openCategories = ()=>{
         setCategories(true)
@@ -33,24 +33,24 @@ const Productstatus = ({ setActiveComponent }) => {
                     ? { value: productStore.condition, label: productStore.condition } 
                     : condition
             );
-            setStatus(productStore.status 
-                    ? { value: productStore.status, label: productStore.status } 
-                    : status
+            setPerson(productStore.person 
+                    ? { value: productStore.person, label: productStore.person } 
+                    : person
             );
         }
-    }, [productStore, category, condition, status]);
+    }, [productStore, category, condition, person]);
 
     const validationSchema = Yup.object().shape({
         category: Yup.object().required('Category is required'),
         condition: Yup.object().required('Condition is required'),
-        status: Yup.object().required('Status is required'),
+        person: Yup.object().required('Status is required'),
     });
 
     const handleSubmit = async (values, { setSubmitting }) => {
         if (storedUserData && storedUserData.accessToken) {
             dispatch({ type: 'EDIT_PRODUCT_CATEGORY', productCategory: values.category.value });
             dispatch({ type: 'EDIT_PRODUCT_CONDITION', productCondition: values.condition.value });
-            dispatch({ type: 'EDIT_PRODUCT_STATUS', productStatus: values.status.value });
+            dispatch({ type: 'EDIT_PRODUCT_PERSON', productPerson: values.person.value });
 
             setActiveComponent('Contactinformation');
         }
@@ -79,7 +79,7 @@ const Productstatus = ({ setActiveComponent }) => {
     initialValues={{
         category: category,
         condition: condition,
-        status: status,
+        person: person,
     }}
     validationSchema={validationSchema}
     onSubmit={handleSubmit}
@@ -137,15 +137,15 @@ const Productstatus = ({ setActiveComponent }) => {
                                     <label className="mb-2" htmlFor="inputGroupSelect01"><strong>Status</strong></label>
                                 </div>
                                 <Select
-                                    name='status'
+                                    name='person'
                                     className="form-control p-2 m-2 border max-lg:m-0 max-lg:p-0 border-gray-400"
-                                    value={values.status}
-                                    onChange={(option) => setFieldValue('status', option)}
+                                    value={values.person}
+                                    onChange={(option) => setFieldValue('person', option)}
                                     options={personOptions}
-                                    placeholder='Seller status'
+                                    placeholder='Seller Status'
                                     isClearable
                                 />
-                                <ErrorMessage name="status" component="div" className="text-red-500" />
+                                <ErrorMessage name="person" component="div" className="text-red-500" />
                             </div>
                         </div>
                         <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>
@@ -165,7 +165,7 @@ const Productstatus = ({ setActiveComponent }) => {
     initialValues={{
         category: category,
         condition: condition,
-        status: status,
+        person: person,
     }}
     validationSchema={validationSchema}
     onSubmit={handleSubmit}
@@ -223,15 +223,15 @@ const Productstatus = ({ setActiveComponent }) => {
                                     <label className="mb-2" htmlFor="inputGroupSelect01"><strong>Status</strong></label>
                                 </div>
                                 <Select
-                                    name='status'
+                                    name='person'
                                     className="form-control  border border-gray-400"
-                                    value={values.status}
-                                    onChange={(option) => setFieldValue('status', option)}
+                                    value={values.person}
+                                    onChange={(option) => setFieldValue('person', option)}
                                     options={personOptions}
-                                    placeholder='Seller status'
+                                    placeholder='Seller Status'
                                     isClearable
                                 />
-                                <ErrorMessage name="status" component="div" className="text-red-500" />
+                                <ErrorMessage name="person" component="div" className="text-red-500" />
                             </div>
                         </div>
                         <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>

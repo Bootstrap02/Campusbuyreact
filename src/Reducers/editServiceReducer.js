@@ -28,6 +28,11 @@ const initstate = {
   
   export const editServiceReducer = (state = initstate, action) => {
     switch (action.type) {
+        case 'EDIT_GENERAL_SERVICE_DETAILS':
+            return {
+                ...state,
+                editService: action.serviceGeneralDetails
+            };
         case 'EDIT_SERVICE_NAME':
             return {
                 ...state,
@@ -55,7 +60,7 @@ const initstate = {
             case 'EDIT_GENERALSERVICE_DETAILS':
                 return {
                     ...state,
-                    editProduct: action.serviceDetails
+                    editService: action.serviceDetails
                 };
         case 'EDIT_SERVICE_AVAILABILITY':
             return {

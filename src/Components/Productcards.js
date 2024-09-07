@@ -612,7 +612,7 @@ const Productcard = slicedProducts ? (
     const moveForward = async () => {
       await localStorage.setItem('product', JSON.stringify(Product._id));
       await localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product?._id}/${Product?.title}`);
+      await navigate(`/productpage/${Product?._id}/${Product?.title || Product.name}`);
     };
 
 
@@ -742,7 +742,7 @@ const Productcard = slicedProducts ? (
     const moveForward = async () => {
       await localStorage.setItem('product', JSON.stringify(Product._id));
       await localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product?._id}/${Product?.title}`);
+      await navigate(`/productpage/${Product?._id}/${Product?.title || Product.name}`);
     };
 
 
@@ -1175,8 +1175,7 @@ export const Wishlistcards = () => {
         <h3 className="card-price-text text-sm">{Product.price}</h3>
       </div>
       <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
-      <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
-      <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
+      <p className="card-brand"><strong>{Product.brand ? "Brand:" : "Category:"}</strong> {Product.brand || Product.category}</p>
       <div className='flex justify-between items-center'>
         <button onClick={moveForward} className="text-[8px] bg-[#FEBD69] rounded-md p-1 "><strong>View Product</strong></button>
         <button onClick={()=>{deleteWishlist(Product._id)}} className="text-[8px] p-1 mx-2"style={deleteButton}><strong>{buttonloading === Product._id ? (<div><Buttonloader/></div>) : ('Delete Product')}
@@ -1281,8 +1280,7 @@ export const Wishlistmobilecards = () => {
         <h3 className="card-price-text text-sm">{Product.price}</h3>
       </div>
       <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
-      <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
-      <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
+                  <p className="card-condition"><strong>{Product.brand ? "Condition:" : "Availability:"}</strong> {Product.condition || Product.availability}</p>
       <div className='flex justify-between items-center'>
         <button onClick={moveForward} className="text-[8px] bg-[#FEBD69] rounded-md p-1 "><strong>View Product</strong></button>
         <button onClick={()=>{deleteWishlist(Product._id)}} className="text-[8px] p-1 mx-2"style={deleteButton}><strong>{buttonloading === Product._id ? (<div><Buttonloader/></div>) : ('Delete Product')}
@@ -1358,7 +1356,7 @@ export const Yourproductscards = () => {
       const moveForward = async () => {
         await localStorage.setItem('editproduct', JSON.stringify(Product));
         console.log(Product);
-        await navigate(`/yourproductspage/${Product._id}/${Product.title}`);
+        await navigate(`/yourproductspage/${Product._id}/${Product.title || Product.name}`);
       };
 
       const deleteProduct = async (id) => {
@@ -1391,19 +1389,22 @@ export const Yourproductscards = () => {
       const productLink = `https://campusify.net/productpage/${Product._id}/${Product.title || Product.name}`;
 
       return (
-        <div className='product-card w-[40%] text-sm max-lg:w-[95%] flex justify-center items-center p-1 max-lg:m-0 max-lg:p-0' key={Product._id}>
-          <div className='w-[50%]' onClick={moveForward}>
+        <div  className='product-card w-[40%] text-sm max-lg:w-[95%] flex justify-center items-center p-1 max-lg:m-0 max-lg:p-0' key={Product._id}>
+          <div className='w-[50%]'onClick={moveForward} >
             <img src={Product.images[0]} className="card-img-top" alt="Product" />
           </div>
-          <div className="card-body">
+          <div className="card-body" >
+            <div onClick={moveForward}>
             <h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
             <div className='product-price d-flex gap-1 text-[#FEBD69]'>
               <TbCurrencyNaira className='wishlist-naira' />
-              <h3 className="card-price-text text-sm">{Product.price}</h3>
+              <h3 className="card-price-text text-sm">{Product.price || Product.price1}</h3>
             </div>
             <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
-            <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
-            <p className="card-condition"><strong>Condition:</strong> {Product.condition}</p>
+            <p className="card-brand"><strong>{Product.brand ? "Brand:" : "Category:"}</strong> {Product.brand || Product.category}</p>
+            <p className="card-condition"><strong>{Product.brand ? "Condition:" : "Availability:"}</strong> {Product.condition || Product.availability}</p>
+            </div>
+           
             <div className='flex justify-between items-center'>
               <button onClick={()=>{deleteProduct(Product._id)}} className="text-[8px] p-1 mx-2" style={{ border: "1px solid #8B0000", borderRadius: "5px" }}><strong>{buttonLoading === Product._id ? (<div><Buttonloader /></div>) : ('Delete Product')}</strong></button>
               <button onClick={() => handleCopyLink(productLink, Product._id)} className="text-[8px] bg-[#FEBD69] rounded-md p-1 mx-2"><strong>{showModal && copiedLinkId === Product._id? (<div><Buttoncopy /></div>) : ('Copy Link')}</strong></button>
@@ -1481,7 +1482,7 @@ export const Yourproductsmobilecards = () => {
       const moveForward = async () => {
         await localStorage.setItem('editproduct', JSON.stringify(Product));
         console.log(Product);
-        await navigate(`/yourproductspage/${Product._id}/${Product.title}`);
+        await navigate(`/yourproductspage/${Product._id}/${Product.title || Product.name}`);
       };
 
       const deleteProduct = async (id) => {
@@ -1521,14 +1522,16 @@ export const Yourproductsmobilecards = () => {
   <img src={Product.images[0]} className="card-img-top" alt="image" />
 </div>
 <div className="card-body ">
+<div onClick={moveForward}>
   <h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
   <div className='product-price d-flex gap-1 text-[#FEBD69]'>
     <TbCurrencyNaira className='wishlist-naira' />
     <h3 className="card-price-text text-sm">{Product.price}</h3>
   </div>
   <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
-  <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
-  <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
+  <p className="card-brand"><strong>{Product.brand ? "Brand:" : "Category:"}</strong> {Product.brand || Product.category}</p>
+  <p className="card-condition"><strong>{Product.brand ? "Condition:" : "Availability:"}</strong> {Product.condition || Product.availability}</p>
+      </div>
   <div className='flex justify-between items-center'>
     <button onClick={() => handleCopyLink(productLink, Product._id)} className="text-[8px] bg-[#FEBD69] rounded-md p-1"><strong>{showModal && copiedLinkId === Product._id? (<div><Buttoncopy /></div>) : ('Copy Link')}</strong></button>
     <button onClick={()=>{deleteProduct(Product._id)}} className="text-[8px] p-1 mx-2"style={deleteButton}><strong>{buttonloading === Product._id ? (<div><Buttonloader/></div>) : ('Delete Product')}
@@ -1758,7 +1761,7 @@ export const Mystorecard = () => {
       const moveForward = async () => {
         await localStorage.setItem('product', JSON.stringify(Product._id));
         await localStorage.setItem('mainproduct', JSON.stringify(Product));
-        await navigate(`/productpage/${Product?._id}/${Product?.title}`);
+        await navigate(`/productpage/${Product?._id}/${Product?.title || Product.name}`);
       };
   
 
@@ -1797,8 +1800,8 @@ export const Mystorecard = () => {
             <h3 className="card-price-text text-sm">{Product.price}</h3>
           </div>
           <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
-          <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
-          <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
+          <p className="card-brand"><strong>{Product.brand ? "Brand:" : "Category:"}</strong> {Product.brand || Product.category}</p>
+            <p className="card-condition"><strong>{Product.brand ? "Condition:" : "Availability:"}</strong> {Product.condition || Product.availability}</p>
           <div className='flex justify-between items-center'>
             <button onClick={moveForward} className="text-[8px] bg-[#FEBD69] rounded-md p-1 "><strong>View Product</strong></button>
             <button onClick={()=>{addWishlist(Product._id)}} className="text-[8px] p-1 mx-2"style={wishlistButton}><strong>{buttonloading === Product._id ? (<div><Buttonloader/></div>) : ('Add Wishlist')}
@@ -1860,7 +1863,7 @@ const Productcard = searchedProducts ? (
     const moveForward = async () => {
       await localStorage.setItem('product', JSON.stringify(Product._id));
       await localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product?._id}/${Product?.title}`);
+      await navigate(`/productpage/${Product?._id}/${Product?.title || Product.name}`);
     };
 
 
@@ -1901,8 +1904,8 @@ const Productcard = searchedProducts ? (
     <h3 className="card-price-text text-sm">{Product.price}</h3>
   </div>
   <p className="card-location"><strong>Location:</strong> {Product.location || Product.coverage}</p>
-  <p className="card-brand"><strong>Brand:</strong> {Product.brand}</p>
-  <p className="card-brand"><strong>Condition:</strong> {Product.condition}</p>
+  <p className="card-brand"><strong>{Product.brand ? "Brand:" : "Category:"}</strong> {Product.brand || Product.category}</p>
+            <p className="card-condition"><strong>{Product.brand ? "Condition:" : "Availability:"}</strong> {Product.condition || Product.availability}</p>
   <div className='flex justify-between items-center'>
     <button onClick={moveForward} className="text-[8px] bg-[#FEBD69] rounded-md p-1 "><strong>View Product</strong></button>
     <button onClick={()=>{addWishlist(Product._id)}} className="text-[8px] p-1 mx-2"style={deleteButton}><strong>{buttonloading === Product._id ? (<div><Buttonloader/></div>) : ('Add Wishlist')}

@@ -12,15 +12,14 @@ export const ServiceDetailsForm = ({ serviceStore }) => {
     useEffect(() => {
         if (serviceStore) {
             setValues({
-                name: serviceStore.name || '',
-                address: serviceStore.address || '',
-                terms: serviceStore.terms || '',
-                availability: serviceStore.availability || '',
-                description: serviceStore.description || '',
+                name: serviceStore?.name || '',
+                address: serviceStore?.address || '',
+                terms: serviceStore?.terms || '',
+                availability: serviceStore?.availability || '',
+                description: serviceStore?.description || '',
             });
         }
     }, [serviceStore, setValues]);
-
     return (
         <>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
@@ -62,34 +61,37 @@ export const Servicedetails = ({ setActiveComponent }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const storedUserData = JSON.parse(localStorage.getItem('userData'));  
-    const serviceStore = JSON.parse(localStorage.getItem('editproduct'));
+    const serviceStore =  useSelector((state) => state.editService.editService);
 
     const validationSchema = Yup.object().shape({
-        title: Yup.string()
+        name: Yup.string()
             .min(10, 'Service name must be at least 10 characters long')
             .required('Service name is required'),
         address: Yup.string().required('Service address is required'),
         description: Yup.string()
-        .min(30, 'Service description must be at least 30 characters long')
+            .min(30, 'Service description must be at least 30 characters long')
             .required('Service description is required'),
-        availablity: Yup.string().required('Time of  availablity for your service is required')
+        availability: Yup.string().required('Time of availability for your service is required'), // Correct the typo here
     });
+    
+    
 
     const handleSubmit = async (values, { setSubmitting }) => {
         if (storedUserData && storedUserData.accessToken) {
-            dispatch({ type: 'SEND_SERVICE_NAME', serviceName: values.name });
-            dispatch({ type: 'SEND_SERVICE_TERMS', serviceTerms: values.terms });
-            dispatch({ type: 'SEND_SERVICE_ADDRESS', serviceAddress: values.address });
-            dispatch({ type: 'SEND_SERVICE_DESCRIPTION', serviceDescription: values.description });
-            dispatch({ type: 'SEND_SERVICE_AVAILABILITY', serviceAvailability: values.availability });
-
-            await setActiveComponent('Servicestatus');
+            // Dispatch actions to update state with the form data
+            dispatch({ type: 'EDIT_SERVICE_NAME', serviceName: values.name });
+            dispatch({ type: 'EDIT_SERVICE_TERMS', serviceTerms: values.terms });
+            dispatch({ type: 'EDIT_SERVICE_ADDRESS', serviceAddress: values.address });
+            dispatch({ type: 'EDIT_SERVICE_DESCRIPTION', serviceDescription: values.description });
+            dispatch({ type: 'EDIT_SERVICE_AVAILABILITY', serviceAvailability: values.availability });
+    
+            await setActiveComponent('Servicestatus'); // This should trigger the next step
         }
         setSubmitting(false);
     };
 
     return (
-        <div className='max-lg:pb-[8rem]'>
+        <div className='container max-lg:pb-[8rem]'>
             <strong className='text-bold my-[1.5rem] text-xl max-lg:my-[0.5rem] max-lg:text-md text-white'>Input Service Details</strong>
             <div className='text-[13px] text-[#40EF14] max-lg:text-[8px] my-4 max-lg:my-2'>
                 <strong>Please Click<span className ='text-[#FEBD69]'> Next</span> when you fill the form to save your service details and proceed to the next page</strong>
