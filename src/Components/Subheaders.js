@@ -45,12 +45,7 @@ const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
 const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
  
   
-const openSignin = ()=>{
-    setSignin(true)
-  }
-  const closeSignin = ()=>{
-    setSignin(false)
-  }
+
   const openLoading = ()=>{
     setLoading(true)
   }
@@ -150,10 +145,10 @@ useEffect(() => {
     if(accessedToken){
       navigate('/createproductpage')
     }else{
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }
 
@@ -266,19 +261,19 @@ const loggedinOrOut = async (API, store) => {
         console.error('Error navigating to Your Account: Invalid accessedToken');
       }
     } else {
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }
   } catch (error) {
     console.error('Error navigating to Your Account:', error);
     if (error.response && error.response.status === 403) {
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }else{
       alert('Connection error. Please refresh your network')
@@ -460,8 +455,7 @@ const customStyles = {
           <div className='flex  flex-col gap-1 justify-center items-center'>
             <RiAccountPinBoxFill className='mobile-header-react-icons' />
           </div>
-          {unreadcallback || unreadnotification ? <div style={{ position: 'absolute', bottom: '50%', right: '5%' }}>
-      <GeneralNoticemodal/></div> : null}
+          
         </button>
         <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
           <li>
@@ -666,10 +660,10 @@ export const BlackSecondheader = () => {
       if(accessedToken){
         navigate('/createproductpage')
       }else{
-        await openSignin();
+        await setSignin(true);
         setTimeout(() => {
         navigate('/signin')
-        closeSignin();
+        setSignin(false);
         }, 3000);
       }
   
@@ -782,19 +776,19 @@ export const BlackSecondheader = () => {
           console.error('Error navigating to Your Account: Invalid accessedToken');
         }
       } else {
-        await openSignin();
+        await setSignin(true);
         setTimeout(() => {
         navigate('/signin')
-        closeSignin();
+        setSignin(false);
         }, 3000);
       }
     } catch (error) {
       console.error('Error navigating to Your Account:', error);
       if (error.response && error.response.status === 403) {
-        await openSignin();
+        await setSignin(true);
         setTimeout(() => {
         navigate('/signin')
-        closeSignin();
+        setSignin(false);
         }, 3000);
       }else{
         alert('Connection error. Please refresh your network')
@@ -976,8 +970,7 @@ export const BlackSecondheader = () => {
           <div className='flex  flex-col gap-1 justify-center items-center'>
             <RiAccountPinBoxFill className='mobile-header-react-icons' />
           </div>
-          {unreadcallback || unreadnotification ? <div style={{ position: 'absolute', bottom: '50%', right: '5%' }}>
-      <GeneralNoticemodal/></div> : null}
+          
         </button>
         <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
           <li>
@@ -1597,12 +1590,7 @@ const Messagenotice = JSON.parse(localStorage.getItem("unreadmessage"));
 const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
  
   
-const openSignin = ()=>{
-    setSignin(true)
-  }
-  const closeSignin = ()=>{
-    setSignin(false)
-  }
+
   const openNav = ()=>{
     setNav(true)
   }
@@ -1695,10 +1683,10 @@ useEffect(() => {
     if(accessedToken){
       navigate('/createproductpage')
     }else{
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }
 
@@ -1749,19 +1737,19 @@ const loggedinOrOut = async (API, store) => {
         console.error('Error navigating to Your Account: Invalid accessedToken');
       }
     } else {
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }
   } catch (error) {
     console.error('Error navigating to Your Account:', error);
     if (error.response && error.response.status === 403) {
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }else{
       alert('Connection error. Please refresh your network')
@@ -1954,8 +1942,7 @@ const customStyles = {
         </div>
    <div className='flex justify-center items-center gap-[1.5rem]'>
    <IoMenu  onClick={openNav} className='header-react-icons' />
-   {unreadcallback || Messagenotice || unreadnotification ? <div style={{ position: 'absolute', bottom: '50%', right: '5%' }}>
-      <GeneralNoticemodal/></div> : null}
+      
       </div>
       </div>
       </header>

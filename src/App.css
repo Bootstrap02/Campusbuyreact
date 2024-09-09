@@ -94,6 +94,12 @@ a:hover, .nav-link:hover {
   font-weight:bold;
   color: white;
 }
+.navbar-react-icons {
+  width:30px;
+  height:30px;
+  font-weight:bold;
+  color: white;
+}
 .header-react-icons-add {
   width:20px;
   height:20px;

@@ -370,8 +370,7 @@ const customStyles = {
           <div className='flex  flex-col gap-1 justify-center items-center'>
             <RiAccountPinBoxFill className='mobile-header-react-icons' />
           </div>
-          {unreadcallback  || Messagenotice|| unreadnotification ? <div style={{ position: 'absolute', bottom: '50%', right: '5%' }}>
-      <GeneralNoticemodal/></div> : null}
+          
         </button>
         <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
           <li>
