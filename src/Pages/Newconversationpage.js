@@ -73,6 +73,7 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
   if (accessedToken && accessedToken.accessToken) {
     setAuthToken(accessedToken.accessToken);
   }
+  const READ_CONVERSATION_API_KEY = `https://campusbuy.onrender.com/createreadmessages/${conversationId}`;
 
   const scrollToBottom = () => {
     if (chatContainerRef.current) {
@@ -86,6 +87,7 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
 
   useEffect(() => {
     scrollToBottom();
+    const response = axiosInstance.put(READ_CONVERSATION_API_KEY);
   }, [chatRoom.conversation]);
 
   useEffect(() => {

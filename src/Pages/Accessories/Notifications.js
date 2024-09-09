@@ -1,53 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 const Notifications = () => {
-  // const [isCheckedAll, setIsCheckedAll] = useState(false);
-  // const [isCheckedList, setIsCheckedList] = useState(Array(Notification.length).fill(false));
-
-  // const handleMarkAsReadToggle = () => {
-  //   const newIsCheckedAll = !isCheckedAll;
-  //   setIsCheckedAll(newIsCheckedAll);
-  //   setIsCheckedList(Array(Notification.length).fill(newIsCheckedAll));
-  // };
-
-  // const handleCheckboxToggle = (index) => {
-  //   const newIsCheckedList = [...isCheckedList];
-  //   newIsCheckedList[index] = !newIsCheckedList[index];
-  //   setIsCheckedList(newIsCheckedList);
-  //   setIsCheckedAll(newIsCheckedList.every((isChecked) => isChecked));
-  // };
-
-  // const storedUserData = JSON.parse(localStorage.getItem('userData')); 
-  // const NOTIFICATION_API_KEY = 'https://campusbuy.onrender.com/getnotification'
-  // const axiosInstance = axios.create({
-  //   baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
-  //   headers: {
-  //     'Content-Type': 'application/json',
-  //     // Other default headers can be added here
-  //   },
-  // });
-  
-  // // Function to set JWT token in the headers
-  // const setAuthToken = (token) => {
-  //   if (token) {
-  //     axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-  //   } else {
-  //     delete axiosInstance.defaults.headers.common['Authorization'];
-  //   }
-  // };
-  
-  // // Use this function to set the token when the user logs in or the token is available
-  // if (storedUserData && storedUserData.accessToken){
-  //   setAuthToken(storedUserData.accessToken);
-  // }  
-  // // Now, you can use axiosInstance for your requests with the token included in the headers
-  
-  //   useEffect(() => {
-  //     const getNotification = async() => {
-  //     const response = await axiosInstance.get(NOTIFICATION_API_KEY)
-  //     console.log(response.data);
-  //     }
-  //   },[])
+  useEffect(()=> {
+    localStorage.setItem("unreadnotification", JSON.stringify(false));
+   const notifications=  JSON.parse(localStorage.getItem('unreadnotification'));
+   }, []
+ )
   const Notification = JSON.parse(localStorage.getItem('notificationscard'));
 
 

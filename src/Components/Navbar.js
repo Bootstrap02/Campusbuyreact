@@ -11,12 +11,9 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom'; 
 import Select from 'react-select';
 import { universities } from "../Constants/Universities";
-import { Tokenerrormodal } from '../Modals/Forms';
-import { Noticemodal } from './Productmodals';
+import { GeneralNoticemodal } from './Productmodals';
 import Nav from "../Modals/General/Nav";
-
-
-
+import { Tokenerrormodal } from "../Modals/Forms";
 
 const Navbar = () => {
   const [scrollDirection, setScrollDirection] = useState('up');
@@ -28,8 +25,9 @@ const navigate = useNavigate();
 const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
 const accessedToken = JSON.parse(localStorage.getItem('userData'));
-const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
-
+const Messagenotice = JSON.parse(localStorage.getItem('unreadmessage'));
+const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
+  const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
  
   const openSignin = ()=>{
     setSignin(true)
@@ -89,7 +87,19 @@ const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
 const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
   
-  
+useEffect(() => {
+  const getApis = async () => {
+    try {
+      if (accessedToken && accessedToken.accessToken) {
+        const yourReferrals = await axiosInstance.get("https://campusbuy.onrender.com/getyourreferrals");
+        localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
+      }
+    } catch (error) {
+      console.error('Error getting APIs:', error);
+    }
+  };
+  getApis();
+}, []);  
 
 
   const handleScroll = () => {
@@ -312,10 +322,12 @@ const customStyles = {
         </div>
    <div className='flex justify-center items-center gap-[1.5rem]'>
    <IoMenu  onClick={openNav} className='header-react-icons' />
+   {unreadcallback || Messagenotice || unreadnotification ? <div style={{ position: 'absolute', bottom: '50%', right: '5%' }}>
+      <GeneralNoticemodal/></div> : null}
       </div>
       </div>
       </header>
-      <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
+      {signin && <div className='  border p-4'> <Tokenerrormodal/></div>}
       <div className='w-[40%] rounded-md ' style={{position:'fixed', top:'10%', left:'60%', zIndex:'4000'}}>{nav && <Nav closeModal={closeNav}/>}</div>
       <div  style={{position: "fixed", top: "40%", left:"40%"}}>
  {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={30} width={30} />

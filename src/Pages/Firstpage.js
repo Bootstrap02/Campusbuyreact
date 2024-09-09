@@ -104,6 +104,7 @@ const navigate = useNavigate();
         if (accessedToken && accessedToken.accessToken) {
           const notifications = await axiosInstance.get("https://campusbuy.onrender.com/getnotification");
           localStorage.setItem('notificationscard', JSON.stringify(notifications.data));
+          localStorage.setItem('unreadnotification', JSON.stringify(true));
         }
       } catch (error) {
         console.error('Error getting APIs:', error);
@@ -118,6 +119,7 @@ const navigate = useNavigate();
         if (accessedToken && accessedToken.accessToken) {
           const conversations = await axiosInstance.get("https://campusbuy.onrender.com/getconversations");
           localStorage.setItem('conversationscard', JSON.stringify(conversations.data));
+          localStorage.setItem('unreadmessage', JSON.stringify(true));
         }
       } catch (error) {
         console.error('Error getting APIs:', error);
@@ -132,6 +134,7 @@ const navigate = useNavigate();
         if (accessedToken && accessedToken.accessToken) {
           const callback = await axiosInstance.get("https://campusbuy.onrender.com/getcallback");
           localStorage.setItem('callbackcard', JSON.stringify(callback.data));
+          localStorage.setItem('unreadcallback', JSON.stringify(true));
         }
       } catch (error) {
         console.error('Error getting APIs:', error);

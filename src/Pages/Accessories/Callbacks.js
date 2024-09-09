@@ -18,6 +18,12 @@ const Callbacks = () => {
   const DELETE_CALLBACK_API_KEY = 'https://campusbuy.onrender.com/deletecallback';  
   const GET_CALLBACK_API_KEY = 'https://campusbuy.onrender.com/getcallback'; 
 
+  useEffect(()=> {
+     localStorage.setItem("unreadcallback", JSON.stringify(false));
+    const callbacks=  JSON.parse(localStorage.getItem('unreadcallback'));
+    }, []
+  )
+
   const modals = {
     position: 'fixed',
     top: '10%',
