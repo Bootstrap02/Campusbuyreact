@@ -142,6 +142,7 @@ const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification
 const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
 const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
+const GET_YOURREFERRALS_API_KEY= "https://campusbuy.onrender.com/getyourreferrals";
 const UPDATE_AVATAR_API_KEY = 'https://campusbuy.onrender.com/uploaduserimage'
 const DELETE_USER_API_KEY = 'https://campusbuy.onrender.com/deleteuser'
 
@@ -269,6 +270,10 @@ const loadPage = async (API, store) => {
 }catch (error){
       console.error('Error signing out Account:', error);
     }
+    
+  }
+  const Referrals= () => {
+    navigate('/yourreferrals', '_blank');
     
   }
 
@@ -657,6 +662,13 @@ let tipComponent = null;
               activeclassname='active-link'
             >Sign out
             </NavLink>
+            <NavLink
+              className='m-2 mainpage-components'
+              style={activeComponent === 'account'? activepage : null}
+              onClick={Referrals}
+              activeclassname='active-link'
+            >Referrals
+            </NavLink>
           </div>
           <div className='col-8 shadow-md border border-gray-400'>{renderComponent()}</div>
         </div>
@@ -729,13 +741,15 @@ let tipComponent = null;
     </div>
   )}
 </div>
-<div className='flex gap-1 text-[10px]'>
+<div className='flex flex-wrap gap-1 text-[10px]'>
 <button onClick={AccountreferralLink}  className="p-2 bg-[#0d6efd] rounded-md ">{showModal ? (<div><Buttoncopy /></div>) : ('Referral Link')}</button>
 <button onClick={handleStoreLink}  className="p-2 bg-[#0d6efd] rounded-md ">{showStoreModal ? (<div><Buttoncopy /></div>) : ('Store Link')}</button>
 <button className='bg-[#c61a09] text-white border border-[#FDD700] rounded-md'
         onClick={openAccountDelete} activeClassName='active-link'>Delete Account</button>   
         <button className='bg-[#FF6701] text-white border rounded-md'
         onClick={Signout} activeClassName='active-link'>Signout</button>   
+        <button className='bg-[#FF6701] text-white border rounded-md'
+        onClick={Referrals} activeClassName='active-link'>Referrals</button>   
 </div>
         </div>
 

@@ -8,7 +8,7 @@ const Pricing = ({ setActiveComponent }) => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const storedUserData = JSON.parse(localStorage.getItem('userData'));
-    const serviceStore = JSON.parse(localStorage.getItem('editproduct'));
+    const serviceStore =  useSelector((state) => state.editService.editService);
 
     const [price1, setPrice1] = useState('');
     const [price2, setPrice2] = useState('');
@@ -47,15 +47,15 @@ const Pricing = ({ setActiveComponent }) => {
 
     const handleSubmit = async (values, { setSubmitting }) => {
         if (storedUserData && storedUserData.accessToken) {
-            dispatch({ type: 'SEND_SERVICE_PRICE1', servicePrice1: values.price1 });
-            dispatch({ type: 'SEND_SERVICE_PRICE2', servicePrice2: values.price2 });
-            dispatch({ type: 'SEND_SERVICE_PRICE3', servicePrice3: values.price3 });
-            dispatch({ type: 'SEND_SERVICE_PRICE4', servicePrice4: values.price4 });
-            dispatch({ type: 'SEND_SERVICE_SERVICE1', serviceservice1: values.service1 });
-            dispatch({ type: 'SEND_SERVICE_SERVICE2', serviceservice2: values.service2 });
-            dispatch({ type: 'SEND_SERVICE_SERVICE3', serviceservice3: values.service3 });
-            dispatch({ type: 'SEND_SERVICE_SERVICE4', serviceservice4: values.service4 });
-            setActiveComponent('serviceimages');
+            dispatch({ type: 'EDIT_SERVICE_PRICE1', servicePrice1: values.price1 });
+            dispatch({ type: 'EDIT_SERVICE_PRICE2', servicePrice2: values.price2 });
+            dispatch({ type: 'EDIT_SERVICE_PRICE3', servicePrice3: values.price3 });
+            dispatch({ type: 'EDIT_SERVICE_PRICE4', servicePrice4: values.price4 });
+            dispatch({ type: 'EDIT_SERVICE_SERVICE1', serviceservice1: values.service1 });
+            dispatch({ type: 'EDIT_SERVICE_SERVICE2', serviceservice2: values.service2 });
+            dispatch({ type: 'EDIT_SERVICE_SERVICE3', serviceservice3: values.service3 });
+            dispatch({ type: 'EDIT_SERVICE_SERVICE4', serviceservice4: values.service4 });
+            setActiveComponent('Serviceimages');
         }
         setSubmitting(false);
     };

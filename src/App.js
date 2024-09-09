@@ -5,10 +5,10 @@ import './App.css';
 import axios from 'axios';
 import Layout from './Components/Layout';
 import {About} from './Pages/About';
+import {Yourreferrals} from './Pages/Accessories/Yourreferrals';
 import Contact from './Pages/Contact';
 import {Signup, Signin, Forgotpassword, Resetpassword} from './Pages/Signup';
 import EmploymentForm from './Pages/Useguide';
-// import Mystore from './Pages/Accessories/Mystore';
 import FAQs from './Pages/FAQs';
 import { Createproductpage } from './Pages/Createproductpage'
 import {  Editproductpage } from './Pages/Editproductpage';
@@ -19,7 +19,6 @@ import Mainpage from  './Pages/Accessories/Mainpage';
 import {Trendingproductpage, Productpage } from   './Pages/Productpage';
 import Store from './Pages/Links/Store';
 import { Signuplink } from './Pages/Links/Signuplink';
-// set PORT=3001 && npm start
 
 const Firstpage = lazy(() => import("./Pages/Firstpage"));
 
@@ -65,6 +64,7 @@ function App() {
         <Route path='/forgotpassword' element= {<Forgotpassword />}/>
         <Route path='/resetpassword' element= {<Resetpassword />}/>
         <Route path='/about' element= {<About />}/>
+        <Route path='/yourreferrals' element= {<Yourreferrals />}/>
         <Route path='/contact' element= {<Contact />}/>
         <Route path='/faqs' element= {<FAQs />}/>
         <Route path='/createproductpage' element= {<Createproductpage />}/>

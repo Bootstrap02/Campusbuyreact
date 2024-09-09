@@ -78,12 +78,12 @@ export const createProductReducer = (state = initstate, action) => {
                   condition: action.productCondition
               }
           };
-      case 'SEND_PRODUCT_STATUS':
+      case 'SEND_PRODUCT_PERSON':
           return {
               ...state,
               createProduct: {
                   ...state.createProduct,
-                  person: action.productStatus
+                  person: action.productPerson
               }
           };
       case 'SEND_PRODUCT_CATEGORY':

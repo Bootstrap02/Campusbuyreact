@@ -53,7 +53,7 @@ const Contactinformation = ({ setActiveComponent }) => {
 
     return (
         <div>
-            <div className=''>
+            <div className='container max-lg:hidden pb-[12rem]'>
             <strong className='text-bold my-[1.5rem] text-xl text-white'>Contact Information</strong>
             <div className='text-[13px] text-[#40EF14] my-4'>
                 <strong>Please Click<span className ='text-[#FEBD69]'> Next</span> when you fill the form to save your contact details and proceed to the next page</strong>

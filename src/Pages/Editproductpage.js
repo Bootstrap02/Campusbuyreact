@@ -27,6 +27,12 @@ export const Editproductpage = () => {
  padding: '5px',
 //  borderRadius: ' 0 6px 6px 0'
   }
+  const serviceToggler= useSelector(state => state.productToggle.productToggle);
+  useEffect(()=> {
+    if (serviceToggler) {
+      setActiveComponent("ServicesNav")
+    }
+  })
 
   const [activeTip, setActiveTip] = useState(null);
   const [activeComponent, setActiveComponent] = useState('ProductsNav'); // Initial active component
@@ -131,27 +137,66 @@ let tipComponent = null;
   };  
   
     return (
-      <div className="w-[100%]  flex flex-col justify-center bg-[#0C0908]">
-        {/* <div className='w-[20%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
+//       <div className="w-[100%]  flex flex-col justify-center bg-[#0C0908]">
+//         {/* <div className='w-[20%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+//   {tipComponent}
+// </div>
+// <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
+//   {adlinkmediumComponent}
+// </div>
+// <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
+//   {adlinkmediumComponent}
+// </div> */}
+// <div className=''><Secondheader/></div>
+
+//  <div className='flex mt-[8rem] border-2 border-white w-[fit-content] rounded-[6px] mx-4'>
+//   <button className='' style={activeComponent === 'ProductsNav' ? activeButton : inActiveButton} 
+//   onClick={() => handleButtonClick('ProductsNav')}>Products</button>
+//   <button className='' style={activeComponent === 'ServicesNav' ? activeButton : inActiveButton} 
+//   onClick={() => handleButtonClick('ServicesNav')}>Services</button>
+//  </div>
+//           <div className= 'w-[100%]'>{renderComponent()}</div>
+//           <Footer/>
+//         </div>
+        <div className='w-[100%]'>
+        <div className="w-[100%] max-lg:hidden flex flex-col justify-center bg-[#0C0908]">
+       <div className='w-[20%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+ {tipComponent}
 </div>
-<div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
-  {adlinkmediumComponent}
-</div>
-<div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
-  {adlinkmediumComponent}
+{/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
+ {adlinkmediumComponent}
 </div> */}
 <div className=''><Secondheader/></div>
 
- <div className='flex mt-[8rem] border-2 border-white w-[fit-content] rounded-[6px] mx-4'>
-  <button className='' style={activeComponent === 'ProductsNav' ? activeButton : inActiveButton} 
-  onClick={() => handleButtonClick('ProductsNav')}>Products</button>
-  <button className='' style={activeComponent === 'ServicesNav' ? activeButton : inActiveButton} 
-  onClick={() => handleButtonClick('ServicesNav')}>Services</button>
- </div>
-          <div className= 'w-[100%]'>{renderComponent()}</div>
-          <Footer/>
-        </div>
+<div className='flex mt-[12rem] border-2 border-white w-[fit-content] rounded-[6px] mx-4'>
+ <button className='' style={activeComponent === 'ProductsNav' ? activeButton : inActiveButton} 
+ onClick={() => handleButtonClick('ProductsNav')}>Products</button>
+ <button className='' style={activeComponent === 'ServicesNav' ? activeButton : inActiveButton} 
+ onClick={() => handleButtonClick('ServicesNav')}>Services</button>
+</div>
+         <div className= 'w-[100%]'>{renderComponent()}</div>
+         <Footer/>
+       </div>
+
+       <div className="w-[100%] hidden max-lg:flex flex-col justify-center bg-[#0C0908]">
+       <div className='w-[20%]  max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+ {tipComponent}
+</div>
+{/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
+ {adlinkmediumComponent}
+</div> */}
+<div className=''><Secondheader/></div>
+
+<div className='flex mt-[6rem] border-2 border-white w-[fit-content] rounded-[4px] mx-2'>
+ <button className='' style={activeComponent === 'ProductsNav' ? activeButton : inActiveButton} 
+ onClick={() => handleButtonClick('ProductsNav')}>Products</button>
+ <button className='' style={activeComponent === 'ServicesNav' ? activeButton : inActiveButton} 
+ onClick={() => handleButtonClick('ServicesNav')}>Services</button>
+</div>
+         <div className= 'w-[100%]'>{renderComponent()}</div>
+         <Footer/>
+       </div>
+     </div>
     );
   
 };

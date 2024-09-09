@@ -36,6 +36,7 @@ export const Trendingproductpage = () => {
   const [loginModal, setLoginModal] = useState(false);
   const [loginSuccessModal, setLoginSuccessModal] = useState(false);
   const [loginError, setLoginError] = useState(false);
+  const [noProduct, setNoProduct] = useState(false);
   const modals = {
     position: 'fixed',
     top: '10%',
@@ -139,20 +140,23 @@ export const Trendingproductpage = () => {
     setCallbacknotsent(false);
   };
 
-
-
   useEffect(() => {
-    const Reload = async()=> {
-      const response = await axios.get(GET_PRODUCT_API_KEY);
-      console.log(response.data);
-         await localStorage.setItem('fullproduct', JSON.stringify(response.data));
-        await localStorage.setItem('sellerproduct', JSON.stringify(response.data)); 
+    const Reload = async () => {
+      try {
+        const response = await axios.get(GET_PRODUCT_API_KEY);
+        const productData = response.data;
+        localStorage.setItem('fullproduct', JSON.stringify(productData));
+        localStorage.setItem('sellerproduct', JSON.stringify(productData));
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
-       navigate(`/trendingproductpage/${id}/${title}`)
-    }
-    Reload()
-  },[]);
+        navigate(`/trendingproductpage/${id}/${title}`);
+      } catch (error) {
+        setNoProduct(true)
+        console.error('Error fetching product data:', error);
+      }
+    };
+    Reload();
+  }, [id, title, navigate]);
 
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
@@ -304,7 +308,6 @@ export const Trendingproductpage = () => {
 //     adlink2Component = <Adlink3 closeAdslink={closeAdslink2} />;
 //   }
   const productState = JSON.parse(localStorage.getItem('fullproduct'));
-  console.log(productState)
   
   const addWishlist = async () => {
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -352,7 +355,7 @@ export const Trendingproductpage = () => {
   if (!productState) {
     return (
       <div>
-        <h2 className="text-center">Product not found</h2>
+        <h2 className="text-center">{noProduct? "Product not found" : "Product loading. Please wait..."}</h2>
       </div>
     );
   }
@@ -488,7 +491,7 @@ export const Trendingproductpage = () => {
       </div>
 
 
-      <div className="hidden max-lg:block text-[8px]">
+      <div className="container hidden max-lg:block text-[8px]">
         {/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
   {adlinkmediumComponent}
 </div>
@@ -643,6 +646,7 @@ export const Productpage = () => {
   const [loginModal, setLoginModal] = useState(false);
   const [loginSuccessModal, setLoginSuccessModal] = useState(false);
   const [loginError, setLoginError] = useState(false);
+  const [noProduct, setNoProduct] = useState(false);
   const [productState, setProductState] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
   
@@ -759,10 +763,10 @@ export const Productpage = () => {
         localStorage.setItem('mainproduct', JSON.stringify(productData));
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
-        await console.log(sellerStore.data)
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
         navigate(`/productpage/${id}/${title}`);
       } catch (error) {
+        setNoProduct(true)
         console.error('Error fetching product data:', error);
       }
     };
@@ -940,7 +944,7 @@ export const Productpage = () => {
   if (!productState) {
     return (
       <div>
-        <h2 className="text-center">Product not found</h2>
+        <h2 className="text-center">{noProduct? "Product not found" : "Product loading. Please wait..."}</h2>
       </div>
     );
   }
@@ -1076,7 +1080,7 @@ export const Productpage = () => {
   {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
   {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
       </div>
-      <div className="hidden max-lg:block text-[8px]">
+      <div className="container hidden max-lg:block text-[8px]">
         {/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
   {adlinkmediumComponent}
 </div>

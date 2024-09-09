@@ -65,8 +65,8 @@ const Nav = () => {
 
 
    </div>
-   <div className='hidden max-lg:block p-2 container '>
-        <div className='flex justify-end items-center gap-[12rem] '>
+   <div className='hidden max-lg:block p-2 container border-2'>
+        <div className='flex justify-end items-center '>
         <div className='flex p-2 gap-2 mx-2 my-2 justify-start items-center text-white text-bold '>
         <NavLink   style={{borderBottom: activeComponent === 'Servicedetails' ? '2px solid #40EF14' : 'none'}} 
         onClick={() => handleNavLinkClick('Servicedetails')}activeClassName='active-link'>Service details</NavLink>

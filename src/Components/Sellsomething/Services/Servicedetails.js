@@ -20,7 +20,7 @@ export const ServiceDetailsForm = ({ serviceStore }) => {
             });
         }
     }, [serviceStore, setValues]);
-
+    
     return (
         <>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
@@ -65,15 +65,16 @@ export const Servicedetails = ({ setActiveComponent }) => {
     const serviceStore = useSelector((state) => state.createService.createService);
 
     const validationSchema = Yup.object().shape({
-        title: Yup.string()
+        name: Yup.string()
             .min(10, 'Service name must be at least 10 characters long')
             .required('Service name is required'),
         address: Yup.string().required('Service address is required'),
         description: Yup.string()
-        .min(30, 'Service description must be at least 30 characters long')
+            .min(30, 'Service description must be at least 30 characters long')
             .required('Service description is required'),
-        availablity: Yup.string().required('Time of  availablity for your service is required')
+        availability: Yup.string().required('Time of availability for your service is required'),
     });
+    
 
     const handleSubmit = async (values, { setSubmitting }) => {
         if (storedUserData && storedUserData.accessToken) {
@@ -95,16 +96,17 @@ export const Servicedetails = ({ setActiveComponent }) => {
                 <strong>Please Click<span className ='text-[#FEBD69]'> Next</span> when you fill the form to save your service details and proceed to the next page</strong>
             </div>
             <Formik
-                initialValues={{
-                    name: '',
-                    description: '',
-                    terms: '',
-                    availability: '',
-                    address: '',
-                }}
-                validationSchema={validationSchema}
-                onSubmit={handleSubmit}
-            >
+    initialValues={{
+        name: serviceStore?.name || '',
+        description: serviceStore?.description || '',
+        terms: serviceStore?.terms || '',
+        availability: serviceStore?.availability || '',
+        address: serviceStore?.address || '',
+    }}
+    validationSchema={validationSchema}
+    onSubmit={handleSubmit}
+>
+
                 {({ isSubmitting }) => (
                     <Form className=' text-white'>
                         <ServiceDetailsForm serviceStore={serviceStore} />

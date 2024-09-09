@@ -23,10 +23,7 @@ const Servicestatus = ({ setActiveComponent }) => {
                     ? { value: serviceStore.category, label: serviceStore.category } 
                     : category
             );
-            setDuration(serviceStore.duration 
-                    ? { value: serviceStore.duration, label: serviceStore.duration } 
-                    : duration
-            );
+            setDuration(serviceStore.duration || '');
             setStatus(serviceStore.status 
                     ? { value: serviceStore.status, label: serviceStore.status } 
                     : status
@@ -50,7 +47,7 @@ const Servicestatus = ({ setActiveComponent }) => {
     const handleSubmit = async (values, { setSubmitting }) => {
         if (storedUserData && storedUserData.accessToken) {
             dispatch({ type: 'SEND_SERVICE_CATEGORY', serviceCategory: values.category.value });
-            dispatch({ type: 'SEND_SERVICE_DURATION', serviceDuration: values.duration.value });
+            dispatch({ type: 'SEND_SERVICE_DURATION', serviceDuration: values.duration });
             dispatch({ type: 'SEND_SERVICE_STATUS', serviceStatus: values.status.value });
 
             setActiveComponent('Contactinformation');

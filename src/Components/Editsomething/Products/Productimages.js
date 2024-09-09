@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { Formik, Form, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
+import { Buttonloader } from "../../../Modals/Loaders"
 
 const Productimages = ({ setActiveComponent }) => {
     const dispatch = useDispatch();
@@ -49,7 +50,7 @@ const Productimages = ({ setActiveComponent }) => {
 
         try {
             openLoading();
-            const response = await axiosInstance.post(UPDATE_PRODUCT_API_KEY, updatedProductStore);
+            const response = await axiosInstance.put(UPDATE_PRODUCT_API_KEY, updatedProductStore);
             console.log(response.data);
 
             if (selectedImages) {
@@ -194,7 +195,7 @@ const Productimages = ({ setActiveComponent }) => {
                             />
                             <ErrorMessage name="images" component="div" className="text-red-500" />
                         </div>
-                        <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black'><strong>finish</strong></button>
+                        <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black'><strong>{loading ? <Buttonloader/> : "finish"}</strong></button>
                     </Form>
                 )}
             </Formik>
@@ -258,7 +259,7 @@ const Productimages = ({ setActiveComponent }) => {
                             />
                             <ErrorMessage name="images" component="div" className="text-red-500" />
                         </div>
-                        <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black'><strong>finish</strong></button>
+                        <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black'><strong>{loading ? <Buttonloader/> : "finish"}</strong></button>
                     </Form>
                 )}
             </Formik>

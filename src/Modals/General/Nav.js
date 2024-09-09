@@ -2,10 +2,10 @@ import React from "react";
 import { MdCancel } from "react-icons/md";
 import { useDispatch } from "react-redux";
 import axios from 'axios';
-import { Noticemodal } from '../../Components/Productmodals';
+import { Noticemodal, AllNoticemodal } from '../../Components/Productmodals';
 import { Link, NavLink, useNavigate } from "react-router-dom";
 
-const Nav = ({ closeModal, openSignin, closeSignin }) => {
+const Nav = ({ closeModal, setSignin }) => {
   const dispatch= useDispatch();
   const navigate= useNavigate();
 
@@ -15,6 +15,9 @@ const Nav = ({ closeModal, openSignin, closeSignin }) => {
   };
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
+const Unreadcallback = JSON.parse(localStorage.getItem('unreadcallback'));
+const Unreadmessage = JSON.parse(localStorage.getItem('unreadmessage'));
+const Unreadnotification = JSON.parse(localStorage.getItem('unreadnotification'));
 
 
   const axiosInstance = axios.create({
@@ -76,19 +79,19 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
           console.error('Error navigating to Your Account: Invalid accessedToken');
         }
       } else {
-        await openSignin();
+         setSignin(true);
         setTimeout(() => {
         navigate('/signin')
-        closeSignin();
+       setSignin(false);
         }, 3000);
       }
     } catch (error) {
       console.error('Error navigating to Your Account:', error);
       if (error.response && error.response.status === 403) {
-        await openSignin();
+         setSignin(true);
         setTimeout(() => {
         navigate('/signin')
-        closeSignin();
+        setSignin(false);
         }, 3000);
       }else{
         alert('Connection error. Please refresh your network')
@@ -129,8 +132,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
               sendMessages('Messages')}}
             >
               Messages
-            {Messagenotice ? <div style={{ position: 'absolute', top: '20%', right: '15%' }}>
-      <Noticemodal/></div> : null}
+            
           </li>
           <li
               className='text-[12px] p-1'
@@ -147,6 +149,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
               sendCallbacks('Callbacks')}}
             >
               Callbacks
+              
           </li>
           <li
               className='text-[12px] p-1'
@@ -156,6 +159,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
             }}
             >
               Notifications
+             
           </li>
           <li
               className='text-[12px] p-1'

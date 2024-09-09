@@ -97,7 +97,7 @@ export const Productdetails = ({ setActiveComponent }) => {
     };
 
     return (
-        <div className='max-lg:pb-[8rem]'>
+        <div className='container max-lg:pb-[8rem]'>
             <strong className='text-bold my-[1.5rem] max-lg:my-[0.5rem] max-lg:text-md text-xl text-white'>Input Product Details</strong>
             <div className='text-[13px] max-lg:text-[8px] text-[#40EF14] my-4 max-lg:my-2'>
                 <strong>Please Click<span className ='text-[#FEBD69]'> Next</span> when you fill the form to save your product details and proceed to the next page</strong>

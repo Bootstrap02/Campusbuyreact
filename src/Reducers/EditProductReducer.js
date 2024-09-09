@@ -83,12 +83,12 @@ const initstate = {
                     condition: action.productCondition
                 }
             };
-        case 'EDIT_PRODUCT_STATUS':
+        case 'EDIT_PRODUCT_PERSON':
             return {
                 ...state,
                 editProduct: {
                     ...state.editProduct,
-                    person: action.productStatus
+                    person: action.productPerson
                 }
             };
         case 'EDIT_PRODUCT_CATEGORY':

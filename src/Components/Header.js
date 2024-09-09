@@ -15,8 +15,8 @@ import Navbar from './Navbar';
 import Loading from 'react-loading';
 import { universities } from '../Constants/Universities';
 import { Tokenerrormodal } from '../Modals/Forms';
-import { Noticemodal } from './Productmodals';
 import { IoIosAdd } from "react-icons/io";
+import { Noticemodal, GeneralNoticemodal } from './Productmodals';
 
 
 
@@ -31,8 +31,10 @@ const navigate = useNavigate();
 const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
 const accessedToken = JSON.parse(localStorage.getItem('userData'));
-const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
-
+const Messagenotice = JSON.parse(localStorage.getItem('unreadmessage'));
+const Messagesnotice = JSON.parse(localStorage.getItem('messagenotice'));
+const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
+const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
  
   const openSignin = ()=>{
     setSignin(true)
@@ -84,8 +86,22 @@ const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";
 const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
 const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
 const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
-const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
+const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";  
   
+useEffect(() => {
+  const getApis = async () => {
+    try {
+      if (accessedToken && accessedToken.accessToken) {
+        const yourReferrals = await axiosInstance.get("https://campusbuy.onrender.com/getyourreferrals");
+        localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
+      }
+    } catch (error) {
+      console.error('Error getting APIs:', error);
+    }
+  };
+  getApis();
+}, []);  
+
   
 
 
@@ -354,8 +370,7 @@ const customStyles = {
           <div className='flex  flex-col gap-1 justify-center items-center'>
             <RiAccountPinBoxFill className='mobile-header-react-icons' />
           </div>
-          {Messagenotice ? <div style={{ position: 'absolute', bottom: '50%', right: '5%' }}>
-      <Noticemodal/></div> : null}
+          
         </button>
         <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
           <li>
@@ -380,7 +395,7 @@ const customStyles = {
             >
               Messages
             </a>
-            {Messagenotice ? <div style={{ position: 'absolute', top: '20%', right: '15%' }}>
+            {Messagesnotice ? <div style={{ position: 'absolute', top: '20%', right: '15%' }}>
       <Noticemodal/></div> : null}
           </li>
           <li>

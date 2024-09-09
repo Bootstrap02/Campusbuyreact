@@ -13,7 +13,6 @@ import { Buttonloader } from '../Modals/Loaders';
 import { universities } from '../Constants/Universities';
 import Nav from "../Modals/General/Nav";
 import { Tokenerrormodal } from '../Modals/Forms';
-import { Noticemodal } from './Productmodals';
 import { IoIosAdd } from "react-icons/io";
 import { MdHome } from "react-icons/md";
 import { MdAddIcCall } from "react-icons/md";
@@ -23,6 +22,7 @@ import {BsSearch} from 'react-icons/bs';
 import { IoMenu } from "react-icons/io5";
 import Loading from 'react-loading';
 import { BsSend } from "react-icons/bs";
+import { Noticemodal,AllNoticemodal, GeneralNoticemodal } from './Productmodals';
 
 
 
@@ -41,14 +41,11 @@ const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
 const accessedToken = JSON.parse(localStorage.getItem('userData'));
 const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
-
+const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
+const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
  
-  const openSignin = ()=>{
-    setSignin(true)
-  }
-  const closeSignin = ()=>{
-    setSignin(false)
-  }
+  
+
   const openLoading = ()=>{
     setLoading(true)
   }
@@ -97,6 +94,21 @@ const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification
 const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
 const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
+
+useEffect(() => {
+  const getApis = async () => {
+    try {
+      if (accessedToken && accessedToken.accessToken) {
+        const yourReferrals = await axiosInstance.get("https://campusbuy.onrender.com/getyourreferrals");
+        localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
+      }
+    } catch (error) {
+      console.error('Error getting APIs:', error);
+    }
+  };
+  getApis();
+}, []);  
+
   
   
 
@@ -133,10 +145,10 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
     if(accessedToken){
       navigate('/createproductpage')
     }else{
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }
 
@@ -249,19 +261,19 @@ const loggedinOrOut = async (API, store) => {
         console.error('Error navigating to Your Account: Invalid accessedToken');
       }
     } else {
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }
   } catch (error) {
     console.error('Error navigating to Your Account:', error);
     if (error.response && error.response.status === 403) {
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }else{
       alert('Connection error. Please refresh your network')
@@ -443,8 +455,7 @@ const customStyles = {
           <div className='flex  flex-col gap-1 justify-center items-center'>
             <RiAccountPinBoxFill className='mobile-header-react-icons' />
           </div>
-          {Messagenotice ? <div style={{ position: 'absolute', bottom: '50%', right: '5%' }}>
-      <Noticemodal/></div> : null}
+          
         </button>
         <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
           <li>
@@ -543,8 +554,9 @@ export const BlackSecondheader = () => {
   const dispatch = useDispatch();
   // Move the declaration of 'university' above its usage
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
+  const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
   const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
-  
+  const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));  
    
     const openSignin = ()=>{
       setSignin(true)
@@ -597,6 +609,21 @@ export const BlackSecondheader = () => {
   const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
   const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
   const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
+
+  useEffect(() => {
+  const getApis = async () => {
+    try {
+      if (accessedToken && accessedToken.accessToken) {
+        const yourReferrals = await axiosInstance.get("https://campusbuy.onrender.com/getyourreferrals");
+        localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
+      }
+    } catch (error) {
+      console.error('Error getting APIs:', error);
+    }
+  };
+  getApis();
+}, []);  
+
     
     
   
@@ -633,10 +660,10 @@ export const BlackSecondheader = () => {
       if(accessedToken){
         navigate('/createproductpage')
       }else{
-        await openSignin();
+        await setSignin(true);
         setTimeout(() => {
         navigate('/signin')
-        closeSignin();
+        setSignin(false);
         }, 3000);
       }
   
@@ -749,19 +776,19 @@ export const BlackSecondheader = () => {
           console.error('Error navigating to Your Account: Invalid accessedToken');
         }
       } else {
-        await openSignin();
+        await setSignin(true);
         setTimeout(() => {
         navigate('/signin')
-        closeSignin();
+        setSignin(false);
         }, 3000);
       }
     } catch (error) {
       console.error('Error navigating to Your Account:', error);
       if (error.response && error.response.status === 403) {
-        await openSignin();
+        await setSignin(true);
         setTimeout(() => {
         navigate('/signin')
-        closeSignin();
+        setSignin(false);
         }, 3000);
       }else{
         alert('Connection error. Please refresh your network')
@@ -943,8 +970,7 @@ export const BlackSecondheader = () => {
           <div className='flex  flex-col gap-1 justify-center items-center'>
             <RiAccountPinBoxFill className='mobile-header-react-icons' />
           </div>
-          {Messagenotice ? <div style={{ position: 'absolute', bottom: '50%', right: '5%' }}>
-      <Noticemodal/></div> : null}
+          
         </button>
         <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
           <li>
@@ -1316,6 +1342,21 @@ const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
 const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
 
+useEffect(() => {
+  const getApis = async () => {
+    try {
+      if (accessedToken && accessedToken.accessToken) {
+        const yourReferrals = await axiosInstance.get("https://campusbuy.onrender.com/getyourreferrals");
+        localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
+      }
+    } catch (error) {
+      console.error('Error getting APIs:', error);
+    }
+  };
+  getApis();
+}, []);  
+
+
 
  
 
@@ -1544,15 +1585,12 @@ const navigate = useNavigate();
 const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
 const accessedToken = JSON.parse(localStorage.getItem('userData'));
-const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
-
+const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
+const Messagenotice = JSON.parse(localStorage.getItem("unreadmessage"));
+const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
  
-  const openSignin = ()=>{
-    setSignin(true)
-  }
-  const closeSignin = ()=>{
-    setSignin(false)
-  }
+  
+
   const openNav = ()=>{
     setNav(true)
   }
@@ -1604,6 +1642,21 @@ const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification
 const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
 const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
+
+useEffect(() => {
+  const getApis = async () => {
+    try {
+      if (accessedToken && accessedToken.accessToken) {
+        const yourReferrals = await axiosInstance.get("https://campusbuy.onrender.com/getyourreferrals");
+        localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
+      }
+    } catch (error) {
+      console.error('Error getting APIs:', error);
+    }
+  };
+  getApis();
+}, []);  
+
   
   
 
@@ -1630,10 +1683,10 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
     if(accessedToken){
       navigate('/createproductpage')
     }else{
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }
 
@@ -1684,19 +1737,19 @@ const loggedinOrOut = async (API, store) => {
         console.error('Error navigating to Your Account: Invalid accessedToken');
       }
     } else {
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }
   } catch (error) {
     console.error('Error navigating to Your Account:', error);
     if (error.response && error.response.status === 403) {
-      await openSignin();
+      await setSignin(true);
       setTimeout(() => {
       navigate('/signin')
-      closeSignin();
+      setSignin(false);
       }, 3000);
     }else{
       alert('Connection error. Please refresh your network')
@@ -1889,6 +1942,7 @@ const customStyles = {
         </div>
    <div className='flex justify-center items-center gap-[1.5rem]'>
    <IoMenu  onClick={openNav} className='header-react-icons' />
+      
       </div>
       </div>
       </header>

@@ -11,12 +11,9 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom'; 
 import Select from 'react-select';
 import { universities } from "../Constants/Universities";
-import { Tokenerrormodal } from '../Modals/Forms';
-import { Noticemodal } from './Productmodals';
+import { GeneralNoticemodal } from './Productmodals';
 import Nav from "../Modals/General/Nav";
-
-
-
+import { Tokenerrormodal } from "../Modals/Forms";
 
 const Navbar = () => {
   const [scrollDirection, setScrollDirection] = useState('up');
@@ -28,15 +25,10 @@ const navigate = useNavigate();
 const dispatch = useDispatch();
 // Move the declaration of 'university' above its usage
 const accessedToken = JSON.parse(localStorage.getItem('userData'));
-const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
-
+const Messagenotice = JSON.parse(localStorage.getItem('unreadmessage'));
+const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
+  const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
  
-  const openSignin = ()=>{
-    setSignin(true)
-  }
-  const closeSignin = ()=>{
-    setSignin(false)
-  }
   const openNav = ()=>{
     setNav(true)
   }
@@ -89,7 +81,19 @@ const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
 const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
   
-  
+useEffect(() => {
+  const getApis = async () => {
+    try {
+      if (accessedToken && accessedToken.accessToken) {
+        const yourReferrals = await axiosInstance.get("https://campusbuy.onrender.com/getyourreferrals");
+        localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
+      }
+    } catch (error) {
+      console.error('Error getting APIs:', error);
+    }
+  };
+  getApis();
+}, []);  
 
 
   const handleScroll = () => {
@@ -108,21 +112,6 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [prevScrollPos]);
-
-
-  const postProduct =async ()=> {
-    if(accessedToken){
-      navigate('/createproductpage')
-    }else{
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }
-
-  }
-
   
  
  
@@ -152,60 +141,6 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
     navigate('/signin')
   }
 }
-
-
-
-const loggedinOrOut = async (API, store) => {
-  try {
-    if (accessedToken) {
-      const response = await axiosInstance.get(API);
-      await localStorage.setItem(store, JSON.stringify(response.data));
-      
-      // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id ? accessedToken.id : accessedToken._id) {
-        navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
-      } else {
-        console.error('Error navigating to Your Account: Invalid accessedToken');
-      }
-    } else {
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }
-  } catch (error) {
-    console.error('Error navigating to Your Account:', error);
-    if (error.response && error.response.status === 403) {
-      await openSignin();
-      setTimeout(() => {
-      navigate('/signin')
-      closeSignin();
-      }, 3000);
-    }else{
-      alert('Connection error. Please refresh your network')
-    }
-  }
-};
-
-
-
-const accountNavigate = async () => {
-  try {
-    if (accessedToken) {
-      // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id ? accessedToken.id : accessedToken._id) {
-        navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
-      } else {
-        console.error('Error navigating to Your Account: Invalid accessedToken');
-      }
-    } else {
-      navigate('/signin');
-    }
-  } catch (error) {
-    console.error('Error navigating to Your Account:', error);
-  }
-};
 
 
  const [selectedOption, setSelectedOption] = useState(null);
@@ -266,13 +201,7 @@ const customStyles = {
     borderRadius: '0.375rem', // rounded-md equivalent
   }),
 };
-  const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendMessages = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendMystore = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  
   return (
     <div className=" w-[100%] ">
         <header className='upper-mobile-nav w-[100%] flex items-center justify-between text-[12px] gap-2 bg-black'>
@@ -311,12 +240,12 @@ const customStyles = {
           </div>
         </div>
    <div className='flex justify-center items-center gap-[1.5rem]'>
-   <IoMenu  onClick={openNav} className='header-react-icons' />
+   <IoMenu  onClick={openNav} className='navbar-react-icons' />
       </div>
       </div>
       </header>
-      <div className='  border p-4'>{signin && <Tokenerrormodal/>}</div>
-      <div className='w-[40%] rounded-md ' style={{position:'fixed', top:'10%', left:'60%', zIndex:'4000'}}>{nav && <Nav closeModal={closeNav}/>}</div>
+      {signin && <div className='  border p-4'> <Tokenerrormodal/></div>}
+      <div className='w-[40%] rounded-md ' style={{position:'fixed', top:'10%', left:'60%', zIndex:'4000'}}>{nav && <Nav closeModal={closeNav} setSignin={setSignin}/>}</div>
       <div  style={{position: "fixed", top: "40%", left:"40%"}}>
  {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={30} width={30} />
     <p style={{ color: 'white', marginTop: '8px' }}>Please wait...</p>

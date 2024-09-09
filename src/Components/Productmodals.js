@@ -323,3 +323,22 @@ export const Noticemodal = ()=> {
     </div>
   )
 }
+export const GeneralNoticemodal = ()=> {
+  return(
+    <div className=''>
+      <strong style={{zIndex: "4000"}} className='p-1 rounded-full bg-red-700 text-white text-[6px]'>New !</strong>
+    </div>
+  )
+}
+export const AllNoticemodal = ()=> {
+  return(
+    <div className=''>
+  <strong 
+    style={{ zIndex: "4000", color: 'red' }} 
+    className='rounded-full text-[20px]'>
+    !
+  </strong>
+</div>
+
+  )
+}
