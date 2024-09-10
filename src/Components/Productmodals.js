@@ -65,7 +65,7 @@ export const Callbackmodals = ({ closeCallback, openCallbacksent, openCallbackno
         setButtonloading(false)
         closeCallback();
         openCallbacksent();
-        console.log(response.data);
+       
         setTimeout(()=>{
           closeCallback();
         }, 4000)
@@ -168,12 +168,12 @@ export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsen
         const formData = new FormData();
         formData.append('message', message);
 
-        console.log(formData);
+        
         const response = await axiosInstance.post(`${MESSAGE_API_KEY}/${productState._id}`, formData);
         setButtonloading(false);
         closeMessage();
         openMessagesent();
-        console.log(response.data);
+       
         setTimeout(() => {
           closeMessagesent();
         }, 4000);
@@ -265,12 +265,12 @@ export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessa
         const formData = new FormData();
         formData.append('message', message);
 
-        console.log(formData);
+        
         const response = await axiosInstance.post(`${MESSAGE_API_KEY}/${productState._id}`, formData);
         setButtonloading(false);
         closeMessage();
         openMessagesent();
-        console.log(response.data);
+       
         setTimeout(() => {
           closeMessagesent();
         }, 4000);

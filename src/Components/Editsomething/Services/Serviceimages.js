@@ -27,7 +27,6 @@
 //     const closeViewProduct = () => setViewProduct(false);
 
 //     useEffect(() => {
-//         console.log(serviceStore);
 //     }, [serviceStore]);
 
 //     const axiosInstance = axios.create({
@@ -55,21 +54,17 @@
 //         try {
 //             openLoading();
 //             const response = await axiosInstance.post(CREATE_SERVICE_API_KEY, serviceStore);
-//             console.log(response.data);
 
 //             const formData = new FormData();
 //             selectedImages.forEach((image) => {
 //                 formData.append('images', image);
 //             });
 
-//             console.log("FormData:");
 //             for (const [key, value] of formData.entries()) {
-//                 console.log(key, value);
 //             }
 
 //             const uploadImages = await axiosInstance.put(`${UPLOAD_IMAGES_API_KEY}/${response.data._id}`, formData);
 
-//             console.log("uploadImages:", uploadImages.data);
 //             localStorage.setItem('newproduct', JSON.stringify(uploadImages.data));
 
 //             if (uploadImages.data) {
@@ -326,7 +321,6 @@ const Serviceimages = ({ setActiveComponent }) => {
         try {
             openLoading();
             const response = await axiosInstance.put(UPDATE_PRODUCT_API_KEY, updatedProductStore);
-            console.log(response.data);
 
             if (selectedImages) {
                 const formData = new FormData();
@@ -334,14 +328,11 @@ const Serviceimages = ({ setActiveComponent }) => {
                     formData.append('images', image);
                 });
     
-                console.log("FormData:");
                 for (const [key, value] of formData.entries()) {
-                    console.log(key, value);
                 }
     
                 const uploadImages = await axiosInstance.put(`${UPLOAD_IMAGES_API_KEY}/${productStore._id}`, formData);
     
-                console.log("uploadImages:", uploadImages.data);
                 localStorage.setItem('newproduct', JSON.stringify(uploadImages.data));
     
                 if (uploadImages.data) {

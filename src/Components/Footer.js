@@ -135,19 +135,19 @@ const Footer = () => {
           <h4 className='text-2xl'>Quick Links</h4>
             <div className='flex flex-col gap-2'>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[0].APARTMENTS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Apartments</NavLink></p>
+              }} className='text-white' href = '#'>Apartments</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[1].ACCESSORIES_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Accessories</NavLink></p>
+              }} className='text-white' href = '#'>Accessories</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[2].PHONES_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Phones</NavLink></p>
+              }} className='text-white' href = '#'>Phones</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[3].BAGS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Bags</NavLink></p>
+              }} className='text-white' href = '#'>Bags</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[4].CLOTHES_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Clothes</NavLink></p>
+              }} className='text-white' href = '#'>Clothes</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[5].LAPTOPS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Laptops</NavLink></p>
+              }} className='text-white' href = '#'>Laptops</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[6].HAIRS_AND_WIGS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Hair and Wigs</NavLink></p>
+              }} className='text-white' href = '#'>Hair and Wigs</NavLink></p>
           </div>
           </div>
           <div className='col-3 flex flex-col gap-2'>
@@ -237,19 +237,19 @@ const Footer = () => {
           <h4 className='text-sm'>Quick Links</h4>
             <div className='flex flex-col gap-1 text-[8px]'>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[0].APARTMENTS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Apartments</NavLink></p>
+              }} className='text-white' href = '#'>Apartments</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[1].ACCESSORIES_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Accessories</NavLink></p>
+              }} className='text-white' href = '#'>Accessories</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[2].PHONES_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Phones</NavLink></p>
+              }} className='text-white' href = '#'>Phones</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[3].BAGS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Bags</NavLink></p>
+              }} className='text-white' href = '#'>Bags</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[4].CLOTHES_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Clothes</NavLink></p>
+              }} className='text-white' href = '#'>Clothes</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[5].LAPTOPS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Laptops</NavLink></p>
+              }} className='text-white' href = '#'>Laptops</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[6].HAIRS_AND_WIGS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Hair and Wigs</NavLink></p>
+              }} className='text-white' href = '#'>Hair and Wigs</NavLink></p>
           </div>
           </div>
           <div className='col-3 flex flex-col gap-1'>

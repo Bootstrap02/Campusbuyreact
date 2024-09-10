@@ -81,7 +81,7 @@ export const Trendingproductscards = ({openLoginError, closeLoginError, openLogi
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
             await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -95,7 +95,6 @@ export const Trendingproductscards = ({openLoginError, closeLoginError, openLogi
           }, 3000)
         } else {
           setButtonloading(id);
-          console.log(axiosInstance)
           
           try {
             const formData = new FormData();
@@ -225,7 +224,7 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
               await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -239,7 +238,6 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
           }, 3000)
         } else {
           setButtonloading(id);
-          console.log(axiosInstance)
           
           try {
             const formData = new FormData();
@@ -354,7 +352,7 @@ export const Latestproductscards = ({openLoginError, closeLoginError, openLoginM
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
             await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -368,7 +366,6 @@ export const Latestproductscards = ({openLoginError, closeLoginError, openLoginM
           }, 3000)
         } else {
           setButtonloading(id);
-          console.log(axiosInstance)
           
           try {
             const formData = new FormData();
@@ -498,7 +495,7 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
             await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -512,7 +509,6 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
           }, 3000)
         } else {
           setButtonloading(id);
-          console.log(axiosInstance)
           
           try {
             const formData = new FormData();
@@ -612,7 +608,7 @@ const Productcard = slicedProducts ? (
     const moveForward = async () => {
       await localStorage.setItem('product', JSON.stringify(Product._id));
       await localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product?._id}/${Product?.title || Product.name}`);
+      await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
     };
 
 
@@ -627,7 +623,6 @@ const Productcard = slicedProducts ? (
         }, 3000)
       } else {
         setButtonloading(id);
-        console.log(axiosInstance)
         
         try {
           const formData = new FormData();
@@ -742,7 +737,7 @@ const Productcard = slicedProducts ? (
     const moveForward = async () => {
       await localStorage.setItem('product', JSON.stringify(Product._id));
       await localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product?._id}/${Product?.title || Product.name}`);
+      await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
     };
 
 
@@ -757,7 +752,6 @@ const Productcard = slicedProducts ? (
         }, 3000)
       } else {
         setButtonloading(id);
-        console.log(axiosInstance)
         
         try {
           const formData = new FormData();
@@ -876,7 +870,7 @@ export const Productcardreuseable = ({openLoginError, closeLoginError, openLogin
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
            await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -890,7 +884,6 @@ export const Productcardreuseable = ({openLoginError, closeLoginError, openLogin
           }, 3000)
         } else {
           setButtonloading(id);
-          console.log(axiosInstance)
           
           try {
             const formData = new FormData();
@@ -1020,7 +1013,7 @@ export const Mobileproductcardreuseable = ({openLoginError, closeLoginError, ope
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
            await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -1034,7 +1027,6 @@ export const Mobileproductcardreuseable = ({openLoginError, closeLoginError, ope
           }, 3000)
         } else {
           setButtonloading(id);
-          console.log(axiosInstance)
           
           try {
             const formData = new FormData();
@@ -1132,7 +1124,7 @@ export const Wishlistcards = () => {
     const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
            await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
 
    const deleteWishlist = async (id) => {
@@ -1146,7 +1138,6 @@ export const Wishlistcards = () => {
       try {
         const formData = new FormData();
         formData.append('productId', Product._id);
-        console.log(Product._id)
         
 
         const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
@@ -1157,7 +1148,7 @@ export const Wishlistcards = () => {
         await navigate((`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`))
   
         alert("Removed from wishlist!");
-        console.log(response.data);
+        
       } catch (error) {
         console.error('Error removing to wishlist:', error);
       }
@@ -1235,7 +1226,7 @@ export const Wishlistmobilecards = () => {
     const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
            await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
 
    const deleteWishlist = async (id) => {
@@ -1249,7 +1240,6 @@ export const Wishlistmobilecards = () => {
       try {
         const formData = new FormData();
         formData.append('productId', Product._id);
-        console.log(Product._id)
         
 
         const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
@@ -1260,7 +1250,7 @@ export const Wishlistmobilecards = () => {
         await navigate((`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`))
   
         alert("Removed from wishlist!");
-        console.log(response.data);
+        
       } catch (error) {
         console.error('Error removing to wishlist:', error);
       }
@@ -1355,14 +1345,14 @@ export const Yourproductscards = () => {
 
       const moveForward = async () => {
         await localStorage.setItem('editproduct', JSON.stringify(Product));
-        console.log(Product);
+        
         await navigate(`/yourproductspage/${Product._id}/${Product.title || Product.name}`);
       };
 
       const deleteProduct = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
         setButtonLoading(id);
-        console.log(Product._id);
+       
 
         if (!accessedToken) {
           setTimeout(() => {
@@ -1379,7 +1369,7 @@ export const Yourproductscards = () => {
             await navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
 
             alert("Deleted that Product!");
-            console.log(response.data);
+            
           } catch (error) {
             console.error('Error deleting your product:', error);
           }
@@ -1481,14 +1471,14 @@ export const Yourproductsmobilecards = () => {
 
       const moveForward = async () => {
         await localStorage.setItem('editproduct', JSON.stringify(Product));
-        console.log(Product);
+        
         await navigate(`/yourproductspage/${Product._id}/${Product.title || Product.name}`);
       };
 
       const deleteProduct = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
         setButtonLoading(id);
-        console.log(Product._id);
+       
 
         if (!accessedToken) {
           setTimeout(() => {
@@ -1505,7 +1495,7 @@ export const Yourproductsmobilecards = () => {
             await navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
 
             alert("Deleted that Product!");
-            console.log(response.data);
+            
           } catch (error) {
             console.error('Error deleting your product:', error);
           }
@@ -1645,7 +1635,7 @@ export const Conversations = ({setChatRoom}) => {
             sendConversations('Messages');
             await navigate((`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`));
             alert("Deleted that Conversation!");
-            console.log(response.data);
+            
           } catch (error) {
             console.error('Error deleting your conversation:', error);
           }
@@ -1761,7 +1751,7 @@ export const Mystorecard = () => {
       const moveForward = async () => {
         await localStorage.setItem('product', JSON.stringify(Product._id));
         await localStorage.setItem('mainproduct', JSON.stringify(Product));
-        await navigate(`/productpage/${Product?._id}/${Product?.title || Product.name}`);
+        await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
       };
   
 
@@ -1776,12 +1766,11 @@ export const Mystorecard = () => {
       try {
         const formData = new FormData();
         formData.append('productId', Product._id);
-        console.log(Product._id)
 
         const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
         setButtonloading('')
         alert("Added to wishlist!");
-        console.log(response.data);
+        
       } catch (error) {
         console.error('Error adding to wishlist:', error);
       }
@@ -1863,7 +1852,7 @@ const Productcard = searchedProducts ? (
     const moveForward = async () => {
       await localStorage.setItem('product', JSON.stringify(Product._id));
       await localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product?._id}/${Product?.title || Product.name}`);
+      await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
     };
 
 
@@ -1878,12 +1867,11 @@ const Productcard = searchedProducts ? (
     try {
       const formData = new FormData();
       formData.append('productId', Product._id);
-      console.log(Product._id)
 
       const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
       setButtonloading('')
       alert("Added to wishlist!");
-      console.log(response.data);
+      
     } catch (error) {
       console.error('Error adding to wishlist:', error);
     }
@@ -1981,7 +1969,7 @@ return Productcard;
       const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
             await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
       const addWishlist = async (id) => {
       const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -1994,7 +1982,6 @@ return Productcard;
         }, 3000)
       } else {
         setButtonloading(id);
-        console.log(axiosInstance)
         
         try {
           const formData = new FormData();
@@ -2096,7 +2083,7 @@ return Productcard;
       const moveForward = async () => {
         await localStorage.setItem('product', JSON.stringify(Product._id));
         await localStorage.setItem('fullproduct', JSON.stringify(Product));
-        await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+        await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
       };
   
   
@@ -2111,7 +2098,6 @@ return Productcard;
           }, 3000)
         } else {
           setButtonloading(id);
-          console.log(axiosInstance)
           
           try {
             const formData = new FormData();
@@ -2226,7 +2212,7 @@ return Productcard;
       const moveForward = async () => {
         await localStorage.setItem('product', JSON.stringify(Product._id));
         await localStorage.setItem('fullproduct', JSON.stringify(Product));
-        await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+        await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
       };
   
       const addWishlist = async (id) => {
@@ -2240,7 +2226,6 @@ return Productcard;
           }, 3000)
         } else {
           setButtonloading(id);
-          console.log(axiosInstance)
           
           try {
             const formData = new FormData();

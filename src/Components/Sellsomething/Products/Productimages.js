@@ -28,7 +28,6 @@ const Productimages = ({ setActiveComponent }) => {
     const closeViewProduct = () => setViewProduct(false);
 
     useEffect(() => {
-        console.log(productStore);
     }, [productStore]);
 
     const axiosInstance = axios.create({
@@ -56,21 +55,17 @@ const Productimages = ({ setActiveComponent }) => {
         try {
             openLoading();
             const response = await axiosInstance.post(CREATE_PRODUCT_API_KEY, productStore);
-            console.log(response.data);
 
             const formData = new FormData();
             selectedImages.forEach((image) => {
                 formData.append('images', image);
             });
 
-            console.log("FormData:");
             for (const [key, value] of formData.entries()) {
-                console.log(key, value);
             }
 
             const uploadImages = await axiosInstance.put(`${UPLOAD_IMAGES_API_KEY}/${response.data._id}`, formData);
 
-            console.log("uploadImages:", uploadImages.data);
             localStorage.setItem('newproduct', JSON.stringify(uploadImages.data));
 
             if (uploadImages.data) {

@@ -183,7 +183,6 @@ const navigate = useNavigate();
       e.preventDefault(); // Prevents the default form submission
     }
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    console.log(searchValue)
     try {
       if(!searchValue){
         navigate("#")
@@ -196,8 +195,7 @@ const navigate = useNavigate();
           closeLoading()
         }
         await sendSearchKeyword(searchValue);
-        console.log(SEARCH_API_KEY)
-        console.log(response.data);
+        localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
         navigate(`/search/${university.value}/${searchValue}`)
       };
@@ -567,14 +565,14 @@ let affiliatelink3Component = null;
   {/* Add other Open Graph meta tags like og:site_name */}
     <meta property="og:title" content="Campusify" />
     <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
-    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    <meta property="og:image" content="" />
     <meta property="og:url" content="https://campusify.net/" />
     <meta property="og:type" content="website" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Campusify" />
     <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
-    <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+    <meta name="twitter:image" content="" />
     </Helmet>
 
 <div style={mainBG} className=''>

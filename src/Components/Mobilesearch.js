@@ -73,7 +73,6 @@ const Mobilesearch = ()=> {
     await setPageNumber(e.target.value);
     if(start.length > searchedProducts.length) {
      await setNoProducts(true);
-    await console.log(noProducts)
     }else{
       await setSlicedProducts(searchedProducts.slice(start, end));
     }
@@ -85,7 +84,6 @@ const Mobilesearch = ()=> {
     await setPageNumber(num);
     if(start.length > searchedProducts.length) {
       await setNoProducts(true);
-     await console.log(noProducts)
      }else{
        await setSlicedProducts(searchedProducts.slice(start, end));
      }
@@ -103,7 +101,6 @@ const Mobilesearch = ()=> {
   useEffect(() => {
     const Reload = async()=> {
       const response = await axios.get(SEARCH_API_KEY);
-      console.log(response.data);
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
         navigate(`/search/${university}/${title}`)
     }
@@ -115,8 +112,7 @@ const Mobilesearch = ()=> {
       
     try {
         const response = await axios.get(Apikey);
-        console.log(response.data);
-        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+          await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
         window.location.reload(); // Reload the page after updating localStorage
       
     } catch (error) {
