@@ -2,7 +2,7 @@ import React, {useState, useEffect} from 'react';
 import {Link, NavLink, useNavigate} from 'react-router-dom'
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
-import { MdCancel } from "react-icons/md";
+import { Helmet } from "react-helmet";
 import { IoMdCloudDone } from "react-icons/io";
 // import { Mediumadlink1, Mediumadlink2, Mediumadlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
 
@@ -105,6 +105,11 @@ export const About= ()=> {
 
 return(
     <div className=' w-[100%] '>
+      <Helmet>
+  <title>About Us - Campusify</title>
+  <meta name="description" content="Learn more about Campusify, the largest student-to-student marketplace in Nigeria." />
+  <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png" />
+</Helmet>
         <Header className='mb-[2rem] bg-black'/>
         {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
   {adlinkmediumComponent}
