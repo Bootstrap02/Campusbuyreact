@@ -559,7 +559,7 @@ let affiliatelink3Component = null;
   <meta property="og:title" content="Campusify: Buy and Sell Anything on Campus (Nigeria)" />
   <meta
     property="og:description"
-    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
+    content="The smallest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
   />
   <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
   {/* Add other Open Graph meta tags like og:site_name */}
