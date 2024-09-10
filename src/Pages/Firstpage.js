@@ -555,7 +555,7 @@ let affiliatelink3Component = null;
     <div className='bg-[#222121]' >
       <Helmet>
   {/* Other meta tags */}
-  <meta property="og:url" content="https://campusify.net/" />
+  <meta property="og:url" content="https://campusify.net" />
   <meta property="og:title" content="Campusify: Buy and Sell Anything on Campus (Nigeria)" />
   <meta
     property="og:description"

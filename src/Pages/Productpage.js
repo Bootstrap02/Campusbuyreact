@@ -394,13 +394,13 @@ export const Trendingproductpage = () => {
     <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
       
     <Helmet>
-    <meta property="og:url" content={`https://campusify.net/product/${slug}/${id}`} />
-    <meta property="og:title" content={productState.title} />
+    <meta property="og:url" content={`https://campusify.net/trendingproductpage/${productState.slug}/${productState.id}/${productState.title || productState.name}`} />
+    <meta property="og:title" content={productState.title || productState.name} />
     <meta property="og:description" content={productState.description} />
     <meta property="og:image" content={selectedImage} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={productState.title} />
+    <meta name="twitter:title" content={productState.title || productState.name} />
     <meta name="twitter:description" content={productState.description} />
     <meta name="twitter:image" content={selectedImage} />
   </Helmet>
@@ -1003,14 +1003,14 @@ export const Productpage = () => {
   return (
     <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
       
-    <Helmet>
-    <meta property="og:url" content={`https://campusify.net/product/${slug}/${id}`} />
-    <meta property="og:title" content={productState.title} />
+      <Helmet>
+    <meta property="og:url" content={`https://campusify.net/productpage/${productState.slug}/${productState.id}/${productState.title || productState.name}`} />
+    <meta property="og:title" content={productState.title || productState.name} />
     <meta property="og:description" content={productState.description} />
     <meta property="og:image" content={selectedImage} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={productState.title} />
+    <meta name="twitter:title" content={productState.title || productState.name} />
     <meta name="twitter:description" content={productState.description} />
     <meta name="twitter:image" content={selectedImage} />
   </Helmet>
