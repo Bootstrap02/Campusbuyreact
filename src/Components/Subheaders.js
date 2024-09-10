@@ -63,8 +63,6 @@ let university = JSON.parse(localStorage.getItem("universities"));
       localStorage.setItem("universities", JSON.stringify(university));
   }
   
-  console.log(university);
-
 
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
@@ -168,7 +166,6 @@ useEffect(() => {
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
   const moveForward = async () => {
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    console.log(searchValue)
     try {
       if(!searchValue){
         navigate("#")
@@ -181,8 +178,9 @@ useEffect(() => {
           closeLoading()
         }
         await sendSearchKeyword(searchValue);
-        console.log(SEARCH_API_KEY)
-        console.log(response.data);
+        await localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
+        
+        
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
         navigate(`/search/${university.value}/${searchValue}`)
       };
@@ -251,7 +249,7 @@ const loggedinOrOut = async (API, store) => {
   try {
     if (accessedToken) {
       const response = await axiosInstance.get(API);
-      console.log(response.data);
+      
       await localStorage.setItem(store, JSON.stringify(response.data));
       
       // Check if 'id' property exists in accessedToken before navigating
@@ -325,7 +323,6 @@ const trendingProducts = async () => {
   } catch (error) {
     if (error.response && error.response.status === 404) {
       localStorage.removeItem('trendingproducts');
-      console.log('Trending products not found. Local storage cleared.');
     } else {
       console.error('Error fetching trending products:', error);
     }
@@ -465,7 +462,6 @@ const customStyles = {
               onClick={() => {
                 accountNavigate();
                 sendAccount('Account');
-                console.log('Clicked Account');
               }}
               >
               Account
@@ -683,7 +679,7 @@ export const BlackSecondheader = () => {
     const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
     const moveForward = async () => {
       const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-      console.log(searchValue)
+      
       try {
         if(!searchValue){
           navigate("#")
@@ -696,8 +692,9 @@ export const BlackSecondheader = () => {
             closeLoading()
           }
           await sendSearchKeyword(searchValue);
-          console.log(SEARCH_API_KEY)
-          console.log(response.data);
+          await localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
+          
+          
           await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
           navigate(`/search/${university.value}/${searchValue}`)
         };
@@ -766,7 +763,7 @@ export const BlackSecondheader = () => {
     try {
       if (accessedToken) {
         const response = await axiosInstance.get(API);
-        console.log(response.data);
+        
         await localStorage.setItem(store, JSON.stringify(response.data));
         
         // Check if 'id' property exists in accessedToken before navigating
@@ -840,8 +837,7 @@ export const BlackSecondheader = () => {
     } catch (error) {
       if (error.response && error.response.status === 404) {
         localStorage.removeItem('trendingproducts');
-        console.log('Trending products not found. Local storage cleared.');
-      } else {
+        } else {
         console.error('Error fetching trending products:', error);
       }
     }
@@ -980,7 +976,6 @@ export const BlackSecondheader = () => {
               onClick={() => {
                 accountNavigate();
                 sendAccount('Account');
-                console.log('Clicked Account');
               }}
               >
               Account
@@ -1075,7 +1070,6 @@ export const Miniheader = ()=> {
       localStorage.setItem("universities", JSON.stringify(university));
   }
   
-  console.log(university);
 
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
@@ -1243,19 +1237,19 @@ export const Minifooter= ()=> {
           <h4 className='text-sm'>Quick Links</h4>
             <div className='flex flex-col gap-1 text-[8px]'>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[0].APARTMENTS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Apartments</NavLink></p>
+              }} className='text-white' href = '#'>Apartments</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[1].ACCESSORIES_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Accessories</NavLink></p>
+              }} className='text-white' href = '#'>Accessories</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[2].PHONES_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Phones</NavLink></p>
+              }} className='text-white' href = '#'>Phones</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[3].BAGS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Bags</NavLink></p>
+              }} className='text-white' href = '#'>Bags</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[4].CLOTHES_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Clothes</NavLink></p>
+              }} className='text-white' href = '#'>Clothes</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[5].LAPTOPS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Laptops</NavLink></p>
+              }} className='text-white' href = '#'>Laptops</NavLink></p>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[6].HAIRS_AND_WIGS_API_KEY)  
-              console.log(returnedCategory)}} className='text-white' href = '#'>Hair and Wigs</NavLink></p>
+              }} className='text-white' href = '#'>Hair and Wigs</NavLink></p>
           </div>
           </div>
           <div className='col-3 flex flex-col gap-1'>
@@ -1311,7 +1305,6 @@ export const Firstheader= ()=> {
       localStorage.setItem("universities", JSON.stringify(university));
   }
   
-  console.log(university);
 
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
@@ -1375,8 +1368,9 @@ useEffect(() => {
       }else{
         const response = await axios.get(SEARCH_API_KEY);
         await sendSearchKeyword(searchValue);
-        console.log(SEARCH_API_KEY)
-        console.log(response.data);
+        await localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
+        
+        
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
         navigate(`/search/${university.value}/${searchValue}`)
       };
@@ -1443,7 +1437,7 @@ const accountNavigate = async () => {
     try {
       if (accessedToken) {
         const response = await axiosInstance.get(API);
-        console.log(response.data);
+        
         await localStorage.setItem(store, JSON.stringify(response.data));
         navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
       } else {
@@ -1458,7 +1452,7 @@ const accountNavigate = async () => {
     try {
       if (accessedToken) {
         const response = await axiosInstance.get(API);
-        console.log(response.data);
+        
         await localStorage.setItem(store, JSON.stringify(response.data));
         navigate(`/mystore/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
       } else {
@@ -1492,7 +1486,6 @@ const trendingProducts = async () => {
   } catch (error) {
     if (error.response && error.response.status === 404) {
       localStorage.removeItem('trendingproducts');
-      console.log('Trending products not found. Local storage cleared.');
     } else {
       console.error('Error fetching trending products:', error);
     }
@@ -1774,7 +1767,6 @@ const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWO
       e.preventDefault(); // Prevents the default form submission
     }
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    console.log(searchValue)
     try {
       if(!searchValue){
         navigate("#")
@@ -1787,8 +1779,8 @@ const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWO
           closeLoading()
         }
         await sendSearchKeyword(searchValue);
-        console.log(SEARCH_API_KEY)
-        console.log(response.data);
+        await localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
+        
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
         navigate(`/search/${university.value}/${searchValue}`)
       };
@@ -1847,7 +1839,6 @@ const trendingProducts = async () => {
   } catch (error) {
     if (error.response && error.response.status === 404) {
       localStorage.removeItem('trendingproducts');
-      console.log('Trending products not found. Local storage cleared.');
     } else {
       console.error('Error fetching trending products:', error);
     }

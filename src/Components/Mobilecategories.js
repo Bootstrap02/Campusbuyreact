@@ -52,7 +52,6 @@ export const Mobilecategories = () => {
     try {
       const response = await axios.get(categoryApi);
       await sendSearchKeyword(category);
-      console.log(response.data)
       await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
       navigate(`/search/${universities.value}/${category}`);
     } catch (error) {
@@ -91,7 +90,6 @@ const fetchCategories = async (category, categoryApi) => {
   try {
     const response = await axios.get(categoryApi);
     await localStorage.setItem('searchkeyword', JSON.stringify(category));
-    console.log(response.data)
     await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
     window.location.reload(); // Reload the page after updating localStorage
   } catch (error) {
@@ -170,7 +168,6 @@ const fetchCategories = async (category, categoryApi) => {
   try {
     const response = await axios.get(categoryApi);
     await localStorage.setItem('searchkeyword', JSON.stringify(category));
-    console.log(response.data)
     closeLoader();
     await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
     window.location.reload(); // Reload the page after updating localStorage

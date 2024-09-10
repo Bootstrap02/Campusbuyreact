@@ -183,7 +183,6 @@ const navigate = useNavigate();
       e.preventDefault(); // Prevents the default form submission
     }
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    console.log(searchValue)
     try {
       if(!searchValue){
         navigate("#")
@@ -196,8 +195,7 @@ const navigate = useNavigate();
           closeLoading()
         }
         await sendSearchKeyword(searchValue);
-        console.log(SEARCH_API_KEY)
-        console.log(response.data);
+        localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
         navigate(`/search/${university.value}/${searchValue}`)
       };

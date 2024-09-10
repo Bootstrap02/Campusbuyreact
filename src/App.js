@@ -48,10 +48,10 @@ function App() {
           }
         />
         <Route path="/" element={<Layout />}>
-<Route path='/trendingproductpage/:id/:title' element={<Trendingproductpage />}/>
-<Route path='/productpage/:id/:title' element={<Productpage />}/>
-<Route path='/yourproductspage/:id/:title' element={<Yourproductspage />}/>
-<Route path='/newproduct/:id/:title' element={<Newproduct />}/>
+<Route path='/trendingproductpage/:slug/:id/:title' element={<Trendingproductpage />}/>
+<Route path='/productpage/:slug/:id/:title' element={<Productpage />}/>
+<Route path='/yourproductspage/:title/:id' element={<Yourproductspage />}/>
+<Route path='/newproduct/:title/:id' element={<Newproduct />}/>
 {/* <Route path='/mystore/:id' element= {<Mystore />}/> */}
         </Route>
         <Route path='/store/:id' element={<Store />}/>

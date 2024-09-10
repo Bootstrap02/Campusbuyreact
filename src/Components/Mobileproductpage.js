@@ -61,7 +61,6 @@ const settings = {
 
 
 const productState = JSON.parse(localStorage.getItem('editproduct'));
-console.log(productState)
 
 
 
@@ -190,13 +189,11 @@ export const Mobilenewproductpage = () => {
   const navigate = useNavigate();
   const {id, title} = useParams()
     const newProduct = JSON.parse(localStorage.getItem('newproduct'));
-    console.log(newProduct)
   const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
 
   useEffect(() => {
     const Reload = async()=> {
       const response = await axios.get(GET_PRODUCT_API_KEY);
-      console.log(response.data);
         await localStorage.setItem('newproduct', JSON.stringify(response.data));
         navigate(`/newproduct/${id}/${title}`)
     }

@@ -51,7 +51,7 @@ const Productimages = ({ setActiveComponent }) => {
         try {
             openLoading();
             const response = await axiosInstance.put(UPDATE_PRODUCT_API_KEY, updatedProductStore);
-            console.log(response.data);
+            
 
             if (selectedImages) {
                 const formData = new FormData();
@@ -59,14 +59,14 @@ const Productimages = ({ setActiveComponent }) => {
                     formData.append('images', image);
                 });
     
-                console.log("FormData:");
+                
                 for (const [key, value] of formData.entries()) {
-                    console.log(key, value);
+                    
                 }
     
                 const uploadImages = await axiosInstance.put(`${UPLOAD_IMAGES_API_KEY}/${productStore._id}`, formData);
     
-                console.log("uploadImages:", uploadImages.data);
+                
                 localStorage.setItem('newproduct', JSON.stringify(uploadImages.data));
     
                 if (uploadImages.data) {

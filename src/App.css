@@ -87,6 +87,10 @@ a:hover, .nav-link:hover {
 .sell-something-button {
   border: 1px solid #FEBD69;
 }
+.ps {
+  position: relative;
+  overflow: hidden !important;
+}
 
 .header-react-icons {
   width:20px;

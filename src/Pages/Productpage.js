@@ -20,7 +20,7 @@ import{ Trendingproducts, Sellerproducts } from '../Components/Trendingproducts.
 
 
 export const Trendingproductpage = () => {
-  const {id, title} = useParams();
+  const {id, slug, title, name} = useParams();
   const navigate = useNavigate();
   const [buttonloading, setButtonloading] = useState(false);
   const [wishlist, setWishlist] = useState(false);
@@ -149,15 +149,46 @@ export const Trendingproductpage = () => {
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
-        navigate(`/trendingproductpage/${id}/${title}`);
+        navigate(`/trendingproductpage/${slug}/${id}/${title|| name}`);
       } catch (error) {
         setNoProduct(true)
         console.error('Error fetching product data:', error);
       }
     };
     Reload();
-  }, [id, title, navigate]);
+  }, [id, navigate]);
 
+   const [Productimage, setProductImage] = useState({
+    images: [],
+    title: '',
+    description: ''
+  });
+
+  const Getimage = async () => {
+    try {
+      const response = await axios.get(GET_PRODUCT_API_KEY);
+      const productData = response.data;
+      
+      // Store images and other product data in state
+      setProductImage({
+        images: productData.images || [],
+        title: productData.title || title || name,
+        description: productData.description || 'Buy and sell anything on Campus'
+      });
+      
+      // Set the first image as selected image
+      if (productData.images.length > 0) {
+        setSelectedImage(productData.images[0]);
+      }
+    } catch (error) {
+      console.error('Error fetching product images:', error);
+    }
+  };
+
+  // Fetch the product images when the component loads
+  useEffect(() => {
+    Getimage();
+  }, [id]);
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
   const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
@@ -327,7 +358,6 @@ export const Trendingproductpage = () => {
         setTimeout(() => {
         closeWishlist();
       }, 4000);
-        console.log(response.data);
       } catch (error){
         if(error.response){
           if (error.response.status === 403) {
@@ -349,7 +379,6 @@ export const Trendingproductpage = () => {
   
   
   const initialSelectedImage = productState ? productState.images[0] : null;
-  console.log(productState.images[0])
   const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
   
   if (!productState) {
@@ -363,27 +392,19 @@ export const Trendingproductpage = () => {
 
   return (
     <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
-      <Helmet>
-  {/* Other meta tags */}
-  <meta property="og:url" content="https://campusify.net/home" />
-  <meta property="og:title" content="Products: Buy and Sell Anything on Campus (Nigeria)" />
-  <meta
-    property="og:description"
-    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
-  />
-  <meta property="og:image" content={productState.images[0]} />
-  {/* Add other Open Graph meta tags like og:site_name */}
-    <meta property="og:title" content="Campusify" />
-    <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
-    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
-    <meta property="og:url" content="https://campusify.net/" />
-    <meta property="og:type" content="website" />
+      
+    <Helmet>
+    <meta property="og:url" content={`https://campusify.net/product/${slug}/${id}`} />
+    <meta property="og:title" content={productState.title} />
+    <meta property="og:description" content={productState.description} />
+    <meta property="og:image" content={selectedImage} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Campusify" />
-    <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
-    <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
-    </Helmet>
+    <meta name="twitter:title" content={productState.title} />
+    <meta name="twitter:description" content={productState.description} />
+    <meta name="twitter:image" content={selectedImage} />
+  </Helmet>
+
       <div className="row max-lg:hidden">
       {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
   {adlinkmediumComponent}
@@ -630,7 +651,7 @@ export const Trendingproductpage = () => {
 
 
 export const Productpage = () => {
-  const {id, title} = useParams()
+  const {id, slug, title, name} = useParams()
   const navigate= useNavigate();
   const [buttonloading, setButtonloading] = useState(false);
   const [wishlist, setWishlist] = useState(false);
@@ -764,15 +785,46 @@ export const Productpage = () => {
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
-        navigate(`/productpage/${id}/${title}`);
+        navigate(`/productpage/${slug}/${id}/${title|| name}`);
       } catch (error) {
         setNoProduct(true)
         console.error('Error fetching product data:', error);
       }
     };
     Reload();
-  }, [id, title, navigate]);
+  }, [id, navigate]);
 
+   const [Productimage, setProductImage] = useState({
+    images: [],
+    title: '',
+    description: ''
+  });
+
+  const Getimage = async () => {
+    try {
+      const response = await axios.get(GET_PRODUCT_API_KEY);
+      const productData = response.data;
+      
+      // Store images and other product data in state
+      setProductImage({
+        images: productData.images || [],
+        title: productData.title || title || name,
+        description: productData.description || 'Buy and sell anything on Campus'
+      });
+      
+      // Set the first image as selected image
+      if (productData.images.length > 0) {
+        setSelectedImage(productData.images[0]);
+      }
+    } catch (error) {
+      console.error('Error fetching product images:', error);
+    }
+  };
+
+  // Fetch the product images when the component loads
+  useEffect(() => {
+    Getimage();
+  }, [id]);
 //   const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
 
 //   const closeAdslinkmedium = () => {
@@ -925,7 +977,6 @@ export const Productpage = () => {
         setTimeout(() => {
         closeWishlist();
       }, 4000);
-        console.log(response.data);
       } catch (error) {
         if (error.response && error.response.status === 403) {
           navigate('/signin');
@@ -951,27 +1002,19 @@ export const Productpage = () => {
 
   return (
     <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
-      <Helmet>
-  {/* Other meta tags */}
-  <meta property="og:url" content="https://campusify.net/home" />
-  <meta property="og:title" content="Products: Buy and Sell Anything on Campus (Nigeria)" />
-  <meta
-    property="og:description"
-    content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
-  />
-  <meta property="og:image" content={productState.images[0]} />
-  {/* Add other Open Graph meta tags like og:site_name */}
-    <meta property="og:title" content="Campusify" />
-    <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
-    <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
-    <meta property="og:url" content="https://campusify.net/" />
-    <meta property="og:type" content="website" />
+      
+    <Helmet>
+    <meta property="og:url" content={`https://campusify.net/product/${slug}/${id}`} />
+    <meta property="og:title" content={productState.title} />
+    <meta property="og:description" content={productState.description} />
+    <meta property="og:image" content={selectedImage} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Campusify" />
-    <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
-    <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
-    </Helmet>
+    <meta name="twitter:title" content={productState.title} />
+    <meta name="twitter:description" content={productState.description} />
+    <meta name="twitter:image" content={selectedImage} />
+  </Helmet>
+
       <div className="row max-lg:hidden">
       {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
   {adlinkmediumComponent}

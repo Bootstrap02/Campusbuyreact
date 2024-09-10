@@ -75,12 +75,7 @@ let university = JSON.parse(localStorage.getItem("universities"));
   }  
   // Now, you can use axiosInstance for your requests with the token included in the headers
   
-const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
-const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
-const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
-const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
-const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
-  
+
 useEffect(() => {
   const getApis = async () => {
     try {
@@ -171,7 +166,6 @@ const trendingProducts = async () => {
   } catch (error) {
     if (error.response && error.response.status === 404) {
       localStorage.removeItem('trendingproducts');
-      console.log('Trending products not found. Local storage cleared.');
     } else {
       console.error('Error fetching trending products:', error);
     }

@@ -120,7 +120,6 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";
               onClick={() => {
                 accountNavigate();
                 sendAccount('Account');
-                console.log('Clicked Account');
               }}
               >
               Account

@@ -249,7 +249,6 @@ const trendingProducts = async () => {
   } catch (error) {
     if (error.response && error.response.status === 404) {
       localStorage.removeItem('trendingproducts');
-      console.log('Trending products not found. Local storage cleared.');
     } else {
       console.error('Error fetching trending products:', error);
     }
@@ -380,7 +379,6 @@ const customStyles = {
               onClick={() => {
                 accountNavigate();
                 sendAccount('Account');
-                console.log('Clicked Account');
               }}
               >
               Account

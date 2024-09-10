@@ -147,7 +147,6 @@ const Categories = () => {
       const categories = await JSON.parse(localStorage.getItem('categoriescard'));
       if(start.length > categories.length) {
        await setNoProducts(true);
-      await console.log(noProducts)
       }else{
         await setSlicedProducts(categories.slice(start, end));
       }
@@ -256,7 +255,7 @@ slicedProducts? slicedProducts.map((Product) => {
   const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
             await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
       const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -269,7 +268,6 @@ slicedProducts? slicedProducts.map((Product) => {
           }, 3000)
         } else {
           setButtonloading(id);
-          console.log(axiosInstance)
           
           try {
             const formData = new FormData();
@@ -386,7 +384,7 @@ slicedProducts? slicedProducts.map((Product) => {
             const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
             await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
       const addWishlist = async (id) => {
         const accessedToken=  await JSON.parse(localStorage.getItem('userData'));
