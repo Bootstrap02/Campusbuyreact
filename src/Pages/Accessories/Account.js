@@ -121,6 +121,9 @@ const avatar= {
     setSaveVerification(false)
   }
 
+  const Referrals= () => {
+    window.open('/yourreferrals', '_blank');
+  }
 
   const GET_ACCOUNT_API_KEY= 'https://campusbuy.onrender.com/getuser';  
   const UPDATE_ACCOUNT_API_KEY = 'https://campusbuy.onrender.com/updateuser'
@@ -256,7 +259,9 @@ const avatar= {
     <div className=' w-full '>
       <div className='max-lg:hidden '>
      <div className='flex justify-between ites-center w-[60%]'>
-      <div><button onClick={AccountreferralLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Referral Link')}</button>
+      <div>
+        <button onClick={AccountreferralLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Referral Link')}</button>
+        <button onClick={Referrals} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>Your Referrals</button>
       </div>
      <div className="flex justify-center items-center relative">
   {storedUserData && storedUserData.image && storedUserData.image[0] ? (

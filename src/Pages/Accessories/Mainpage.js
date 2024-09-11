@@ -39,6 +39,7 @@ const [storeLink, setStoreLink] = useState('');
   const updateProduct = useSelector(state => state.editProduct.editProduct);
    const storedUserData = JSON.parse(localStorage.getItem('userData'));  
 
+
   useEffect(() => {
     const Setlinks= async()=>{
       const storedUserData = await JSON.parse(localStorage.getItem('userData'));  
@@ -273,8 +274,7 @@ const loadPage = async (API, store) => {
     
   }
   const Referrals= () => {
-    navigate('/yourreferrals', '_blank');
-    
+    window.open('/yourreferrals', '_blank');
   }
 
   const deleteAccount = async()=> {
@@ -661,13 +661,6 @@ let tipComponent = null;
               onClick={Signout}
               activeclassname='active-link'
             >Sign out
-            </NavLink>
-            <NavLink
-              className='m-2 mainpage-components'
-              style={activeComponent === 'account'? activepage : null}
-              onClick={Referrals}
-              activeclassname='active-link'
-            >Referrals
             </NavLink>
           </div>
           <div className='col-8 shadow-md border border-gray-400'>{renderComponent()}</div>

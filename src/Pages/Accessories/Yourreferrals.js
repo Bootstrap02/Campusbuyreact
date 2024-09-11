@@ -12,7 +12,7 @@ export const Yourreferrals= ()=> {
     const navigate = useNavigate();
     const accessedToken =   JSON.parse(localStorage.getItem('userData'));
     const referrals = JSON.parse(localStorage.getItem('referrals'));
-
+    console.log(referrals);
 
     
 //     const [activeAdslink1, setActiveAdslink1] = useState(null);
