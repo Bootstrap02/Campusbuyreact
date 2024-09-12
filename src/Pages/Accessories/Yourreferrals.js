@@ -2,7 +2,7 @@ import React, {useState, useEffect} from 'react';
 import {Link, NavLink, useNavigate} from 'react-router-dom'
 import Header from '../../Components/Header';
 import Footer from '../../Components/Footer';
-import { MdCancel } from "react-icons/md";
+import Avatarsample from '../../assets/Avatarsample.jpg';
 import { IoMdCloudDone } from "react-icons/io";
 // import { Mediumadlink1, Mediumadlink2, Mediumadlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
 
@@ -12,7 +12,30 @@ export const Yourreferrals= ()=> {
     const navigate = useNavigate();
     const accessedToken =   JSON.parse(localStorage.getItem('userData'));
     const referrals = JSON.parse(localStorage.getItem('referrals'));
-    console.log(referrals);
+    const avatar = {
+      borderRadius: '50%',
+      border: "3px solid #5D1523",
+      width: "10%",
+    };
+    // Helper function to format the date to "Month Year"
+const formatDate = (dateString) => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+};
+const groupReferralsByMonth = (referrals) => {
+  return referrals.reduce((acc, user) => {
+    const date = new Date(user.createdAt);
+    const monthYear = formatDate(user.createdAt);
+    if (!acc[monthYear]) {
+      acc[monthYear] = [];
+    }
+    acc[monthYear].push(user);
+    return acc;
+  }, {});
+};
+
+const groupedReferrals = groupReferralsByMonth(referrals);
+
 
     
 //     const [activeAdslink1, setActiveAdslink1] = useState(null);
@@ -96,41 +119,98 @@ export const Yourreferrals= ()=> {
 //         adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
 //       }
 
-return(
-    <div className=' w-[100%] '>
-        <Header className='mb-[2rem] bg-black'/>
-        {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
-  {adlinkmediumComponent}
-</div>
-<div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
-  {adlinkmediumComponent}
-</div>
-<div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinks1 rounded-lg'>
-  {adlink1Component}
-</div>
-<div style={{zIndex:"5000"}} className='w-[70%] all-round-adslinks1 max-lg:hidden rounded-lg'>
-  {adlink1Component}
-</div> */}
-      <div className='w-[100%] bg-black p-4'>
-<div className='my-[6rem] max-lg:m-[3rem]  text-white '>
-<div className=' text-2xl text-center mb-6'> <p><strong> Your Referrals</strong></p></div>
-<div className=' flex justify-center gap-2'><NavLink to='/'>Home ||</NavLink> <NavLink to='/about'>Referrals</NavLink></div>
-</div>
-</div>
-   <div className=' w-[100%] max-lg:mb-6'>
-    <div className='w-[100%]'>
-    {referrals.map((user)=>{
-        <ul style={{borderBottom: '2px solid black', marginBottom:'5px'}}>
-    <li>{user.firstname} {user.lastname}</li>
-    </ul>
-    })}
+// return(
+//     <div className=' w-[100%] '>
+//         <Header className='mb-[2rem] bg-black'/>
+//         {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
+//   {adlinkmediumComponent}
+// </div>
+// <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
+//   {adlinkmediumComponent}
+// </div>
+// <div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinks1 rounded-lg'>
+//   {adlink1Component}
+// </div>
+// <div style={{zIndex:"5000"}} className='w-[70%] all-round-adslinks1 max-lg:hidden rounded-lg'>
+//   {adlink1Component}
+// </div> */}
+//       <div className='w-[100%] bg-black p-4'>
+// <div className='my-[6rem] max-lg:m-[3rem]  text-white '>
+// <div className=' text-2xl text-center mb-6'> <p><strong> Your Referrals</strong></p></div>
+// <div className=' flex justify-center gap-2'><NavLink to='/'>Home ||</NavLink> <NavLink to='/about'>Referrals</NavLink></div>
+// </div>
+// </div>
+//    <div className=' w-[100%] text-white bg-black'>
+//     <div className='w-[100%]'>
+//     {referrals.map((user)=>{
+//       return(
+//         <div key={user._id}>
+//           <div className='m-2 bg-[#FFD700] border border-white '>{Monthly Date deamrkation}
+//        <ul style={{borderBottom: '2px solid black', marginBottom:'5px'}} >
+//     <li className='flex gap-1 justify-center items-center w-[100%]'>
+//       {user.createdAt}
+//     <img src={user.image && user.image.length > 0 ? user.image[0] : Avatarsample} alt="Avatar" style={avatar} />
+//     <div className='flex  gap-2'>
+//         {user.firstname} {user.lastname}
+//       </div>
+      
+//       </li>
+//     </ul>
+//     </div>
+//       )
+//     })}
    
-    </div>
-   </div>
-    <div><Footer/></div>
+//     </div>
+//    </div>
+//     <div><Footer/></div>
 
-</div>
-)
+// </div>
+// )
+return (
+  <div className='w-[100%]'>
+    <Header className='mb-[2rem] bg-black'/>
+    <div className='w-[100%] bg-black p-4'>
+      <div className='my-[6rem] max-lg:m-[3rem] text-white'>
+        <div className='text-2xl text-center mb-6'>
+          <p><strong>Your Referrals</strong></p>
+        </div>
+        <div className='flex justify-center gap-2'>
+          <NavLink to='/'>Home ||</NavLink>
+          <NavLink to='/about'>Referrals</NavLink>
+        </div>
+      </div>
+    </div>
+
+    <div className='container text-white bg-black'>
+      <div className='container'>
+        {Object.keys(groupedReferrals).map((monthYear, idx) => (
+          <div key={idx}>
+            {/* Monthly Bar */}
+            <div className='bg-[#FEBD69] flex  justify-between items-center text-center p-2 border text-black'>
+              <strong>{monthYear}</strong>
+              <strong>{referrals.length} Users</strong>
+            </div>
+            
+            {groupedReferrals[monthYear].map((user) => (
+              <ul key={user._id} style={{borderBottom: '2px solid black', marginBottom: '5px'}}>
+                <li style={{borderBottom: "1px solid white"}} className='flex gap-1 m-4 items-center container '>
+                  {/* Display only the date part of createdAt */}
+                  {new Date(user.createdAt).toLocaleDateString()}
+                  <img src={user.image && user.image.length > 0 ? user.image[0] : Avatarsample} alt="Avatar" style={avatar} />
+                  <div className='flex gap-2'>
+                    {user.firstname} {user.lastname}
+                  </div>
+                </li>
+              </ul>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div><Footer/></div>
+  </div>
+);
 }
 
 
