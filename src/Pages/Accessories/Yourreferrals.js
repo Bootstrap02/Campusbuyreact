@@ -4,12 +4,16 @@ import Header from '../../Components/Header';
 import Footer from '../../Components/Footer';
 import Avatarsample from '../../assets/Avatarsample.jpg';
 import { IoMdCloudDone } from "react-icons/io";
+import { Referrals } from '../../Modals/Pages/Referrals';
 // import { Mediumadlink1, Mediumadlink2, Mediumadlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
 
 
 
 export const Yourreferrals= ()=> {
     const navigate = useNavigate();
+    const [modal, setModal]= useState(false);
+    const [successMessage, setSuccessMessage]= useState(false);
+    const [failedMessage, setFailedMessage]= useState(false);
     const accessedToken =   JSON.parse(localStorage.getItem('userData'));
     const referrals = JSON.parse(localStorage.getItem('referrals'));
     const avatar = {
@@ -17,6 +21,33 @@ export const Yourreferrals= ()=> {
       border: "3px solid #5D1523",
       width: "10%",
     };
+
+    const modals = {
+      position: 'fixed',
+      top: '30%',
+      right: '30%',
+      zIndex: '4000',
+      width: '50%,'
+    }
+
+  const openModal=()=>{
+    setModal(true)
+  }
+  const closeModal=()=>{
+    setModal(false)
+  }
+  const openSuccessMessage=()=>{
+    setSuccessMessage(true)
+  }
+  const closeSuccessMessage=()=>{
+    setSuccessMessage(false)
+  }
+  const openFailedMessage=()=>{
+    setFailedMessage(true)
+  }
+  const closeFailedMessage=()=>{
+    setFailedMessage(false)
+  }
     // Helper function to format the date to "Month Year"
 const formatDate = (dateString) => {
   const date = new Date(dateString);
@@ -34,10 +65,63 @@ const groupReferralsByMonth = (referrals) => {
   }, {});
 };
 
-const groupedReferrals = groupReferralsByMonth(referrals);
+const groupedReferrals = groupReferralsByMonth(referrals.users);
 
 
     
+
+return (
+  <div className='w-[100%]'>
+    <Header className='mb-[2rem] bg-black'/>
+    <div className='w-[100%] bg-black p-4'>
+      <div className='my-[6rem] max-lg:m-[3rem] text-white'>
+        <div className='text-2xl text-center mb-6'>
+          <p><strong>Your Referrals</strong></p>
+        </div>
+        <div className='flex justify-center gap-2'>
+          <NavLink to='/'>Home ||</NavLink>
+          <NavLink to='/about'>Referrals</NavLink>
+        </div>
+      </div>
+    </div>
+
+    <div className='container text-white bg-black'>
+      <div className='container'>
+        <button onClick={openModal} className='p-2 rounded-md ml-auto bg-gray-500 border '>Request Payment</button>
+        {Object.keys(groupedReferrals).map((monthYear, idx) => (
+          <div key={idx}>
+            {/* Monthly Bar */}
+            <div className='bg-[#FEBD69] flex  justify-between items-center text-center p-2 border text-black'>
+              <strong>{monthYear}</strong>
+              <strong>{referrals.length} Users</strong>
+            </div>
+            
+            <div className='flex flex-wrap justify-center items-center gap-2'>
+            {groupedReferrals[monthYear].map((user) => (
+              <ul key={user._id} style={{borderBottom: '2px solid black', marginBottom: '5px'}}>
+                <li style={{borderBottom: "1px solid white"}} className='flex gap-1 m-4 items-center w-[45%] '>
+                  {/* Display only the date part of createdAt */}
+                  {new Date(user.createdAt).toLocaleDateString()}
+                  <img src={user.image && user.image.length > 0 ? user.image[0] : Avatarsample} alt="Avatar" style={avatar} />
+                  <div className='flex gap-2'>
+                    {user.firstname} {user.lastname}
+                  </div>
+                </li>
+              </ul>
+            ))}
+              </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    {modal && <div style={modals}><Referrals closeModal={closeModal} openSuccessMessage={openSuccessMessage} openFailedMessage={openFailedMessage}/></div>}
+    <div><Footer/></div>
+  </div>
+);
+}
+
+
+
 //     const [activeAdslink1, setActiveAdslink1] = useState(null);
 
 // const closeAdslink1 = () => {
@@ -166,52 +250,3 @@ const groupedReferrals = groupReferralsByMonth(referrals);
 
 // </div>
 // )
-return (
-  <div className='w-[100%]'>
-    <Header className='mb-[2rem] bg-black'/>
-    <div className='w-[100%] bg-black p-4'>
-      <div className='my-[6rem] max-lg:m-[3rem] text-white'>
-        <div className='text-2xl text-center mb-6'>
-          <p><strong>Your Referrals</strong></p>
-        </div>
-        <div className='flex justify-center gap-2'>
-          <NavLink to='/'>Home ||</NavLink>
-          <NavLink to='/about'>Referrals</NavLink>
-        </div>
-      </div>
-    </div>
-
-    <div className='container text-white bg-black'>
-      <div className='container'>
-        {Object.keys(groupedReferrals).map((monthYear, idx) => (
-          <div key={idx}>
-            {/* Monthly Bar */}
-            <div className='bg-[#FEBD69] flex  justify-between items-center text-center p-2 border text-black'>
-              <strong>{monthYear}</strong>
-              <strong>{referrals.length} Users</strong>
-            </div>
-            
-            {groupedReferrals[monthYear].map((user) => (
-              <ul key={user._id} style={{borderBottom: '2px solid black', marginBottom: '5px'}}>
-                <li style={{borderBottom: "1px solid white"}} className='flex gap-1 m-4 items-center container '>
-                  {/* Display only the date part of createdAt */}
-                  {new Date(user.createdAt).toLocaleDateString()}
-                  <img src={user.image && user.image.length > 0 ? user.image[0] : Avatarsample} alt="Avatar" style={avatar} />
-                  <div className='flex gap-2'>
-                    {user.firstname} {user.lastname}
-                  </div>
-                </li>
-              </ul>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <div><Footer/></div>
-  </div>
-);
-}
-
-
-
