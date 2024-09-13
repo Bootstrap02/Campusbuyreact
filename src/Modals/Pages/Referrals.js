@@ -182,9 +182,9 @@ export const Referrals = ({ closeModal, openSuccessMessage, openFailedMessage })
     fullName: "",
     email: user.email,
     phoneNumber: "",
-    totalNumber: referrals.referrals.length,
+    totalNumber: referrals.length,
     userID: user.id || user._id,
-    expectedAmount: 70 * referrals.referrals.length,
+    expectedAmount: 70 * referrals.length,
     accountName: "",
     accountNumber: "",
     bank: "",
@@ -205,7 +205,7 @@ export const Referrals = ({ closeModal, openSuccessMessage, openFailedMessage })
       setLoading(true);
 
       // Sending the form data (you can customize this if you are using your own API)
-      const response = await fetch("https://formspree.io/f/xeqbpyny", {
+      const response = await fetch("https://formspree.io/f/myzgapzd", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -319,7 +319,7 @@ export const SuccessMessage = ({ closeMessage }) => {
   const createPDFPaymentSlip = async () => {
     try {
       // Extract data from local storage
-      const { fullName, email, Bank, accountName, accountNumber, expectedAmount, totalUsers } = referrals;
+      const { fullName, email, bank, accountName, accountNumber, expectedAmount, totalNumber } = referrals;
 
       // Create a new jsPDF instance
       const doc = new jsPDF();
@@ -330,11 +330,11 @@ export const SuccessMessage = ({ closeMessage }) => {
       doc.setFontSize(12);
       doc.text(`Full Name: ${fullName}`, 10, 30);
       doc.text(`Email: ${email}`, 10, 40);
-      doc.text(`Bank: ${Bank}`, 10, 50);
+      doc.text(`Bank: ${bank}`, 10, 50);
       doc.text(`Account Name: ${accountName}`, 10, 60);
       doc.text(`Account Number: ${accountNumber}`, 10, 70);
       doc.text(`Amount: $${expectedAmount}`, 10, 80);
-      doc.text(`Total Users: ${totalUsers}`, 10, 90);
+      doc.text(`Total Users: ${totalNumber}`, 10, 90);
 
       // Save the PDF and trigger the download
       doc.save('PaymentSlip.pdf');
@@ -353,7 +353,7 @@ export const SuccessMessage = ({ closeMessage }) => {
           Payment Request successfully! Please await payment within 5 business days.
         </strong>
       </div>
-      <button onClick={createPDFPaymentSlip} className="p-2 rounded-md ml-auto bg-green-500 border">
+      <button onClick={createPDFPaymentSlip} className="p-2 rounded-md text-sm ml-auto bg-green-500 border">
         Download Payment Slip
       </button>
     </div>
