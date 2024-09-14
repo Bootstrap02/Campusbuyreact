@@ -205,7 +205,15 @@ export const Referrals = ({ closeModal, openSuccessMessage, openFailedMessage })
       setLoading(true);
 
       // Sending the form data (you can customize this if you are using your own API)
+      // const response = await fetch("https://formspree.io/f/myzgapzd", {
+      //   method: "POST",
+      //   headers: {
+      //     "Content-Type": "application/json",
+      //   },
+      //   body: JSON.stringify(formData),
+      //       const response = await fetch("https://formspree.io/f/xeqbpyny", {});
       const response = await fetch("https://formspree.io/f/myzgapzd", {
+        action: "https://formspree.io/f/myzgapzd",
         method: "POST",
         headers: {
           "Content-Type": "application/json",
