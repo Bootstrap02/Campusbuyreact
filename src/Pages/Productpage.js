@@ -504,10 +504,6 @@ export const Trendingproductpage = () => {
         </div>
         <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
            <div> More Products/services like this</div>
-        <div  className='m-2'>
-       <Trendingproducts className='mb-4'/>
-
-      </div>
           </div>
       </div>
 
@@ -609,7 +605,6 @@ export const Trendingproductpage = () => {
           <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
            <div> More Products/services like this</div>
         <div  className='m-2'>
-       <Trendingproducts className='mb-4'/>
 
       </div>
           </div>
@@ -1114,10 +1109,6 @@ export const Productpage = () => {
         </div>
         <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
            <div> More Products/services like this</div>
-        <div  className='m-2 '>
-       <Productcardreuseable openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} className='mb-4'/>
-
-      </div>
           </div>
           {loginModal &&  <div className='w-[25%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
   {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
@@ -1219,10 +1210,7 @@ export const Productpage = () => {
           </div>
           <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
            <div> More Products/services like this</div>
-        <div  className='m-2'>
-       <Mobileproductcardreuseable openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} className='mb-4'/>
-
-      </div>
+        
       {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
   {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
   {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
