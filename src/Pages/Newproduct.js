@@ -2,16 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate, useParams } from 'react-router-dom';
 import {  useDispatch, useSelector } from 'react-redux';
 import axios from 'axios';
-import { Callbackmodals, Messagemodals, Trendingmessagemodals } from '../Components/Productmodals';
-import { ContactSeller, Messagesent, Messagenotsent } from '../Modals/Pages/Message.js';
 import { Safetytips } from '../Modals/General/Safetytips.js';
 import { Addedtowishlist, Notaddedtowishlist } from '../Modals/Pages/Products.js'; 
-import { Callbacksent, Callbacknotsent } from '../Modals/Pages/Callback.js';
 import { Buttonloader } from '../Modals/Loaders.js';
 import {Helmet} from 'react-helmet';
 import { TbCurrencyNaira } from 'react-icons/tb';
-import { MdCancel } from 'react-icons/md';
-import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 // import { Mediumadlink1, Mediumadlink2, Mediumadlink3, Smalladlink2,Smalladlink1, Smalladlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
 
 
