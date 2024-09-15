@@ -1376,7 +1376,7 @@ export const Yourproductscards = () => {
         }
       };
 
-      const productLink = `https://campusify.net/productpage/${Product._id}/${Product.title || Product.name}`;
+      const productLink = `https://campusify.net/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`;
 
       return (
         <div  className='product-card w-[40%] text-sm max-lg:w-[95%] flex justify-center items-center p-1 max-lg:m-0 max-lg:p-0' key={Product._id}>
@@ -1502,7 +1502,7 @@ export const Yourproductsmobilecards = () => {
         }
       };
 
-      const productLink = `https://campusify.net/productpage/${Product._id}/${Product.title || Product.name}`;
+      const productLink = `https://campusify.net/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`;
 
 
 

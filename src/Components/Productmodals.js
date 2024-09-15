@@ -123,8 +123,8 @@ export const Callbackmodals = ({ closeCallback, openCallbacksent, openCallbackno
 export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsent, closeMessagesent, closeMessagenotsent, closeSeller }) => {
   const navigate = useNavigate();
   const [message, setMessage] = useState('');
-  const ws = useRef(null);
-  const [buttonloading, setButtonloading] = useState(false);
+const [isButtonDisabled, setIsButtonDisabled] = useState(false); 
+const [buttonloading, setButtonloading] = useState(false);
 
   const MESSAGE_API_KEY = 'https://campusbuy.onrender.com/createmessage';
 
@@ -158,6 +158,7 @@ export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsen
   const sendMessage = async (e) => {
     e.preventDefault();
     setButtonloading(true);
+    setIsButtonDisabled(true);
 
     if (!accessedToken) {
       setTimeout(() => {
@@ -178,11 +179,7 @@ export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsen
           closeMessagesent();
         }, 4000);
 
-        // Send message through WebSocket
-        ws.current.send(JSON.stringify({
-          type: 'new_message',
-          data: response.data
-        }));
+        
 
       } catch (error) {
         if (error.response) {
@@ -197,6 +194,7 @@ export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsen
           }
         }
         setButtonloading(false); // Reset button loading state in case of error
+        setIsButtonDisabled(false);
       }
     }
   };
@@ -209,7 +207,7 @@ export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsen
           <MdCancel onClick={closeMessage} className="ml-auto w-[30px] h-[30px]" />
         </div>
         <textarea onChange={handleMessage} id="message" name="message" placeholder="type your message" className="border border-gray-600 container p-4 text-black" />
-        <button type="submit" className="border-2 bg-[#379B07] p-2 container m-2" disabled={buttonloading}>
+        <button type="submit" className="border-2 bg-[#379B07] p-2 container m-2" disabled={isButtonDisabled}>
           {buttonloading ? <Buttonloader /> : 'Send Message'}
         </button>
       </form>
@@ -220,8 +218,8 @@ export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsen
 export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessagenotsent, closeMessagesent, closeMessagenotsent, closeSeller }) => {
   const navigate = useNavigate();
   const [message, setMessage] = useState('');
-  const ws = useRef(null);
-  const [buttonloading, setButtonloading] = useState(false);
+const [isButtonDisabled, setIsButtonDisabled] = useState(false); 
+const [buttonloading, setButtonloading] = useState(false);
 
   const MESSAGE_API_KEY = 'https://campusbuy.onrender.com/createmessage';
 
@@ -255,6 +253,7 @@ export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessa
   const sendMessage = async (e) => {
     e.preventDefault();
     setButtonloading(true);
+    setIsButtonDisabled(true);
 
     if (!accessedToken) {
       setTimeout(() => {
@@ -275,11 +274,7 @@ export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessa
           closeMessagesent();
         }, 4000);
 
-        // Send message through WebSocket
-        ws.current.send(JSON.stringify({
-          type: 'new_message',
-          data: response.data
-        }));
+        
 
       } catch (error) {
         if (error.response) {
@@ -294,6 +289,7 @@ export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessa
           }
         }
         setButtonloading(false); // Reset button loading state in case of error
+        setIsButtonDisabled(false);
       }
     }
   };
@@ -306,7 +302,7 @@ export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessa
           <MdCancel onClick={closeMessage} className="ml-auto w-[30px] h-[30px]" />
         </div>
         <textarea onChange={handleMessage} id="message" name="message" placeholder="type your message" className="border border-gray-600 container p-4 text-black" />
-        <button type="submit" className="border-2 bg-[#379B07] p-2 container m-2" disabled={buttonloading}>
+        <button type="submit" className="border-2 bg-[#379B07] p-2 container m-2" disabled={isButtonDisabled}>
           {buttonloading ? <Buttonloader /> : 'Send Message'}
         </button>
       </form>

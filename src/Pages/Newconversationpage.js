@@ -132,7 +132,7 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
         const newMessage = {
           type: 'NEW_MESSAGE',
           payload: {
-            yourId: accessedToken.id,
+            yourId: accessedToken.id || accessedToken._id ,
             message,
             conversationId,
           },
@@ -167,19 +167,19 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
                       <div className="w-[100%] px-2">
                         <div
                           className="w-[100%] flex text-sm"
-                          style={conversations.sender === accessedToken.id ? senderChatStyle : receiverChatStyle}
+                          style={conversations.sender === accessedToken.id || accessedToken._id ? senderChatStyle : receiverChatStyle}
                         >
                           <div className="w-[100%]">
                             <div className="w-[90%] flex items-start">{conversations.message}</div>
                           </div>
-                          {conversations.sender === accessedToken.id ? (
+                          {conversations.sender === accessedToken.id || accessedToken._id ? (
                             <div className="w-[20%] flex justify-end items-end">
                               <img src={conversations.unread === true ? unreadIMG : readIMG} alt="." width={20} />
                             </div>
                           ) : null}
                         </div>
                         <div className="text-[8px] text-gray-700 w-[100%] flex justify-between items-start">
-                          {conversations.sender === accessedToken.id ? <strong>You</strong> : null}
+                          {conversations.sender === accessedToken.id || accessedToken._id ? <strong>You</strong> : null}
                           <strong>{formattedTime}</strong>
                         </div>
                       </div>
@@ -218,19 +218,19 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
                       <div className="w-[100%] px-2">
                         <div
                           className="w-[100%] flex text-sm"
-                          style={conversations.sender === accessedToken.id ? senderChatStyle : receiverChatStyle}
+                          style={conversations.sender === accessedToken.id || accessedToken._id ? senderChatStyle : receiverChatStyle}
                         >
                           <div className="w-[100%]">
                             <div className="w-[90%] flex items-start">{conversations.message}</div>
                           </div>
-                          {conversations.sender === accessedToken.id ? (
+                          {conversations.sender === accessedToken.id || accessedToken._id ? (
                             <div className="w-[20%] flex justify-end items-end">
                               <img src={conversations.unread === true ? unreadIMG : readIMG} alt="." width={20} />
                             </div>
                           ) : null}
                         </div>
                         <div className="text-[8px] text-gray-700 w-[100%] flex justify-between items-start">
-                          {conversations.sender === accessedToken.id ? <strong>You</strong> : null}
+                          {conversations.sender === accessedToken.id || accessedToken._id ? <strong>You</strong> : null}
                           <strong>{formattedTime}</strong>
                         </div>
                       </div>
