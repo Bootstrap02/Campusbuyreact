@@ -66,7 +66,7 @@ const Messages = () => {
         </div>
       </div>
     </div>
-    <div className="hidden max-lg:block w-[100%]">
+    <div className="hidden max-lg:block container">
       <div className="text-xl font-bold my-2">
         <div className="flex justify-between items-center w-[100%]">
           <strong className="text-[#FEBD69] text-lg">All Messages{`(${messageNotice})`}</strong>

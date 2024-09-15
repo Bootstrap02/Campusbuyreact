@@ -51,7 +51,7 @@ const Mystore = () => {
         </div>
       </div>
       
-      <div className='hidden max-lg:block'>
+      <div className='hidden max-lg:block container'>
         <div style={backgroundImageStyle} className='text-2xl text-bold my-4 text-center trending-products'>
           <strong>Seller's Store</strong>
         </div>
