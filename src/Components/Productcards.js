@@ -359,7 +359,7 @@ export const Latestproductscards = ({openLoginError, closeLoginError, openLoginM
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
         const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
         if (!accessedToken) {
-         openLoginError()
+         openLoginError();
         setTimeout(()=>{
             closeLoginError();
             openLoginModal();
@@ -494,7 +494,7 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
 
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
-            await localStorage.setItem('fullproduct', JSON.stringify(Product));
+              await localStorage.setItem('fullproduct', JSON.stringify(Product));
             await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
 
@@ -523,7 +523,7 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
       };
 
           return (
-            <div className='product-card flex m-2 w-[25%] border' key={Product._id}>
+            <div className='product-card flex m-2 w-[25%] border border-[#FFD700]' key={Product._id}>
               <div className='card p-2 justify-center items-center bg-[#222121]'>
     <div onClick={moveForward} className='card  bg-[#222121] '>
       <img src={Product.images[0]} className='card-img-top' alt='...' width={12} />

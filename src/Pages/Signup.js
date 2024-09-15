@@ -744,21 +744,49 @@ export const Signin = () => {
   const closeEmailValidation = () => setEmailValidation(false);
   const closePasswordValidation = () => setPasswordValidation(false);
 
+  // const handleChange = (e) => {
+  //   const { name, value } = e.target;
+  //   setFormData({ ...formData, [name]: value });
+
+  //   if (name === 'email') {
+  //     if (!value.includes('@')) {
+  //       handleEmailValidation();
+  //     } else {
+  //       closeEmailValidation();
+  //     }
+  //   }
+
+  //   if (name === 'password') {
+  //     const passwordPattern = /^[a-zA-Z0-9]*$/;
+  //     if (!passwordPattern.test(value)) {
+  //       handlePasswordValidation();
+  //     } else if (value.length < 8) {
+  //       handlePasswordValidation();
+  //     } else {
+  //       closePasswordValidation();
+  //     }
+  //   }
+  // };
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
-
+  
     if (name === 'email') {
-      if (!value.includes('@')) {
+      if (!value.includes('@') || value.includes(' ')) {
+        // Check for '@' and spaces
         handleEmailValidation();
       } else {
         closeEmailValidation();
       }
     }
-
+  
     if (name === 'password') {
       const passwordPattern = /^[a-zA-Z0-9]*$/;
-      if (!passwordPattern.test(value)) {
+  
+      if (value.includes(' ')) {
+        // Check for spaces in the password
+        handlePasswordValidation();
+      } else if (!passwordPattern.test(value)) {
         handlePasswordValidation();
       } else if (value.length < 8) {
         handlePasswordValidation();
@@ -767,6 +795,7 @@ export const Signin = () => {
       }
     }
   };
+  
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -902,7 +931,7 @@ export const Signin = () => {
                 className="p-2 rounded bg-[#F6BD63] text-black"
                 onChange={handleChange}
               />
-              {emailValidation && <strong className='text-xs mx-2 text-[#8B0000]'>Invalid email address!</strong>}
+              {emailValidation && <strong className='text-xs mx-2 text-[#8B0000]'>Invalid email address or space in email address!</strong>}
             </div>
 
             <div className='flex flex-col gap-1 m-2 p-2'>
@@ -920,7 +949,7 @@ export const Signin = () => {
                   {renderComponent()}
                 </div>
               </div>
-              {passwordValidation && <strong className='text-xs mx-2 text-[#8B0000]'>Password must be more than 8 characters and contain only letters and digits.</strong>}
+              {passwordValidation && <strong className='text-xs mx-2 text-[#8B0000]'>Password must be more than 8 characters and contain only letters and digits; No symbols or spaces allowed.</strong>}
             </div>
 
             <NavLink to="/forgotpassword" className="text-[10px]">Forgot Password?</NavLink>
@@ -1190,356 +1219,6 @@ export const Forgotpassword = () => {
     </div>
   );
 };
-
-// export const Resetpassword = ()=> {
-
-
-// const [loading, setLoading] = useState(false); // Add loading state
-// const [passwordVisibility, setPasswordVisibility] = useState(false);
-
-
-// const mainBG = {
-//   backgroundImage: 'url("https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png")',
-//   backgroundSize: 'cover', // or 'contain' based on your preference
-//   backgroundRepeat: 'no-repeat',
-//   backgroundPosition: 'center center',
-//   width: '100%',
-//   height: '100%'
-// };
-
-// const modal = {
-//     position: 'fixed',
-//     top: '10%',
-//     right: '5%',
-//     zIndex: '4000',
-//     width: '50%,'
-//   }
-
-
-
-
-
-// const showPassword = ()=> {
-// setPasswordVisibility(true)
-// }
-
-// const hidepassword = ()=> {
-// setPasswordVisibility(false)
-// }
-
-// const togglePassword =()=>{
-//       if (passwordVisibility === false){
-//         showPassword()
-//       }else{
-//         hidepassword()
-      
-//       }
-//     }
-
-//     const renderComponent = () => {
-//       switch (passwordVisibility) {
-//         case true:
-//           return <MdOutlineVisibilityOff />;
-//         case false:
-//           return <MdOutlineVisibility />;
-//         default:
-//           return null;
-//       }
-//     };
-
-
-
-//  const [activeTip, setActiveTip] = useState(null);
-
-
-
-
-// const closeTips = () => {
-//     setActiveTip(false);
-// };
-
-// const openLoading = () => {
-//     setLoading(true);
-// };
-// const closeLoading = () => {
-//     setLoading(false);
-// };
-
-
-// const tipsArray = ['Pricetips', 'Purchasetips', 'Bulkgoodstips'];
-// const getRandomTip = () => tipsArray[Math.floor(Math.random() * tipsArray.length)];const selectTips = Math.floor(Math.random() * 3); 
-// useEffect(() => {
-//     const displayRandomTip = () => {
-//       const randomTip = getRandomTip();
-//       setActiveTip(randomTip);
-//     };
-
-//     // Display a random tip 30 seconds after the page mounts
-//     const displayTipTimeout = setTimeout(() => {
-//       displayRandomTip();
-//     }, 50000);
-
-//     // Change the tip every 10 minutes
-//     const changeTipInterval = setInterval(() => {
-//       displayRandomTip();
-//     }, 600000);
-
-//     // Clear the interval when the component unmounts
-//     return () => {
-//       clearTimeout(displayTipTimeout);
-//       clearInterval(changeTipInterval);
-//     };
-//   }, []); // Empty dependency array ensures that this effect runs only once on mount
-
-// let tipComponent = null;
-
-//   if (activeTip === 'Pricetips') {
-//     tipComponent = <Pricetips closeTips={closeTips} />;
-//   } else if (activeTip === 'Purchasetips') {
-//     tipComponent = <Purchasetips closeTips={closeTips} />;
-//   } else if (activeTip === 'Bulkgoodstips') {
-//     tipComponent = <Bulkgoodstips closeTips={closeTips} />;
-//   }
-
-
-
-//     const navigate = useNavigate();
-//     const [loginModals, setLoginModals] = useState(false);
-//     const [resetPasswordModals, setResetPasswordModals] = useState(false);
-//     const parsedUserData = JSON.parse(localStorage.getItem('userData'));  
-    // const FINDUSER_API_KEY= 'https://campusbuy.onrender.com/finduser';  
-    // const RESETPASSWORD_API_KEY= 'https://campusbuy.onrender.com/resetpassword';  
-//     const openLoginModal = () => {
-//         setLoginModals(true);
-//     };
-//     const closeLoginModal = () => {
-//         setLoginModals(false);
-//     };
-//     const openResetPasswordModal = () => {
-//         setResetPasswordModals(true);
-//     };
-//     const closeResetPasswordModal = () => {
-//         setResetPasswordModals(false);
-//     };
-    
-//     console.log(parsedUserData);
-
-// const LoginSchema = Yup.object().shape({
-//   email: Yup.string().email('Invalid email').required('Email is required'),
-//   password: Yup.string()
-//     .matches(/^[A-Za-z0-9]+$/, 'Password can only contain letters and numbers')
-//     .min(8, 'Password must be at least 8 characters long')
-//     .required('Password is required')
-// });    
-
-//     const Login = async (values, { resetForm }) => {
-//       try {
-//           openLoading(); 
-//           // Making a POST request to find the user
-//           const userResponse = await axios.post(FINDUSER_API_KEY, values);
-          
-//           // Extracting the passwordResetToken from the user response
-//           const user = userResponse.data;
-//           console.log(user);
-//           const { resetToken } = user;
-          
-//           // Checking if passwordResetToken exists
-//           if (!resetToken) {
-//               throw new Error('Password reset token not found');
-//           }
-  
-//           // Making a PUT request to reset the password
-//           const response = await axios.put(`${RESETPASSWORD_API_KEY}/${resetToken}`, values);
-  
-//           if (response) {
-//               console.log(response.data);
-//               await openLoginModal();
-//               resetForm();
-  
-//               setTimeout(() => {
-//                   closeLoginModal();
-//                   navigate('/signin');
-//               }, 5000);
-//           }
-  
-//       } catch (error) {
-//           if (error.response) {
-//               if (error.response && error.response.status === 401) {
-//                   openResetPasswordModal(true);
-//                   setTimeout(() => {
-//                       closeResetPasswordModal();
-//                       navigate('/forgotpassword');
-//                   }, 4000);
-//               } else {
-//                   alert('Connection error. Please refresh your network');
-//                   console.error(error);
-//               }
-//           } else {
-//               alert('Connection error. Please refresh your network');
-//               console.error('Error Resetting your Password:', error);
-//           }
-//       } finally {
-//           closeLoading(); // Set loading to false after the request (whether success or failure)
-//       }
-//   };
-    
-//        return(
-//         <div className='' style={mainBG}>
-//         <Helmet>
-//     {/* Other meta tags */}
-//     <meta property="og:url" content="https://campusify.net/signin" />
-//     <meta property="og:title" content="Signin: Join the student market on campus" />
-//     <meta
-//       property="og:description"
-//       content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
-//     />
-//     <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
-//    {/* Add other Open Graph meta tags like og:site_name */}
- 
-//      <meta property="og:title" content="Campusify" />
-//      <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
-//      <meta property="og:image" content="" />
-//      <meta property="og:url" content="https://campusify.net/signin" />
-//      <meta property="og:type" content="website" />
- 
-     
-//      <meta name="twitter:card" content="summary_large_image" />
-//      <meta name="twitter:title" content="Campusify" />
-//      <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
-//      <meta name="twitter:image" content="" />
-//      </Helmet>
-//      <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-//    {tipComponent}
-//  </div>
-//         <div className=''><Secondheader/></div>
- 
-//  <div className='max-lg:hidden w-[100%]'>
-//  <div className='flex justify-between'>
-//  <div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem]'>
-//  <div className='flex justify-end items-center m-1 gap-20 mr-4'>
-//    <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={60} alt='logo'/></NavLink>
-//    <p className=' text-[12px] text-center'>Don't have an account? <NavLink to='/signup'><strong>Sign up</strong></NavLink></p>
-//  </div>
-//  <div className='text-center m-1'>
-//    <h1 className=' text-xl m-2'><strong>Welcome to Campusify</strong></h1>
-//    <p className=' text-sm'>Retrieve your password today and unlock a world of possiblities. Your adventure begins here.</p>
-//  </div>
-//  <div className='flex flex-col gap-1 justify-center items-center'>
-//  <Formik
-//                  initialValues={{ email: '', password: '' }}
-//                  validationSchema={LoginSchema}
-//                  onSubmit={Login}
-//                >
-//                  {({ isSubmitting }) => (
- 
-//   <Form  className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
-   
-//     <div className='flex flex-col gap-1  text-[12px] '>
-//       <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
-//       <Field type='text' name='email' autoComplete="off"   className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
-//          <ErrorMessage name='email'  component='div' className='text-red-500' />
-//     </div>
-//     <div className='flex flex-col gap-1  text-[12px]  '>
-//       <label className='text-bold' htmlFor='Password'><strong> Password</strong></label>
-//       <div className='relative rounded-[6px]  signup-border bg-[#F6BD63] text-black '>
-//       <Field type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password'/>
-//       <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
-//       </div>
-//       <ErrorMessage name='password' component='div' className='text-red-500' />
-//     </div>
-//     <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
- 
-//     <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
-//   </Form>
-//  )}
-//  </Formik>
-//   </div>
-//   <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
-//   </div>
-//   <div className='w-[50%] text-center p-2'>
-//     <div className=' text-white  '>
-//       <h1 className=' text-2xl m-4'><strong>Campusify</strong></h1>
-//       <p className='my-2'>For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc. Campusify is the place you need to be to find these things</p>
-//     </div>
-//     <img src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
-//   />
-//   </div>
-//   </div>
- 
- 
-//   <div  style={{position: "fixed", top: "50%", left:"50%"}}>
-//   {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
-//   <p style={{ color: 'white', marginTop: '10px' }}>Resetting password. Please wait...</p>
-//  <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader 
-//    /></div>
-//    </div>}
-//  </div>
-//   {loginModals && <div style={modal}><Resetpasswordsuccessful closeModal={closeLoginModal}/></div>}
-//   {resetPasswordModals && <div style={modal}><Resetpasswordlinkexpired closeModal={closeResetPasswordModal}/></div>}
-//   </div>
- 
-          
-//   <div className='hidden max-lg:block w-[100%]'>
-// <div className=''>
-// <div className='w-[100%] text-center p-2'>
-// <p style={{position: "fixed", top: "15%", left:"5%", zIndex:"3000" }} className='text-[10px] text-center text-white'>Don't have an account? <NavLink to='/signup'><strong className='text-[#F6BD63]'>Sign up</strong></NavLink></p>
-// <img className='mt-[8rem]' src='https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png' alt='model'
-// />
-//    <div className=' text-white'>
-//      <h1 className=' text-xl m-4'><strong>Campusify</strong></h1>
-//      <p className=' text-sm'>Retrieve your password today and unlock a world of possiblities. Your adventure begins here.</p>
-//      </div>
-//  </div>
-// <div className='bg-[#0C0908] w-[100%] py-[1rem] px-[2rem] text-white  '>
-
-// <div className='flex flex-col gap-1 justify-center items-center'>
-// <Formik
-//                 initialValues={{ email: '', password: '' }}
-//                 validationSchema={LoginSchema}
-//                 onSubmit={Login}
-//               >
-//                 {({ isSubmitting }) => (
-
-//  <Form  className='p-1  w-full flex flex-col gap-1.5 mt-[1rem]'>
-//    <div className='flex flex-col gap-1  text-[12px] '>
-//      <label className='text-bold' htmlFor='Email Address'><strong>Email Address</strong></label>
-//      <Field type='text' name='email' autoComplete="off"   className='p-2 rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Email Address'/>
-//        <ErrorMessage name='email' component='div' className='text-red-500' />
-//    </div>
-//    <div className='flex flex-col gap-1  text-[12px]  '>
-//      <label className='text-bold' htmlFor='Password'><strong> Password</strong></label>
-//      <div className='relative rounded-[6px]  signup-border bg-[#F6BD63] text-black '>
-//      <Field type={passwordVisibility? "text" : "password" } name='password' className='p-2 w-[100%] rounded-[6px] signup-border bg-[#F6BD63] text-black' required placeholder='Password'/>
-//      <div style={{left: "85%", top: "40%"}} className='absolute' onClick={togglePassword}>{renderComponent()}</div>
-//      </div>
-//      <ErrorMessage name='password' component='div' className='text-red-500' />
-//    </div>
-//    <NavLink to='/forgotpassword' disabled={isSubmitting} className='text-[12px]'>Forgot Password ?</NavLink>
-
-//    <button type="submit" className='p-2 inline-block w-full rounded-[6px] mt-2 bg-black border-2 border-[#FFD700] text-[#FFB04A]'>Submit</button>
-//  </Form>
-// )}
-// </Formik>
-//  </div>
-//  <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
-//  </div>
- 
-//  </div>
-//  <div  style={{position: "fixed", top: "50%", left:"50%"}}>
-//   {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
-//   <p style={{ color: 'white', marginTop: '10px' }}>Resetting password. Please wait...</p>
-//  <div className='w-[70%] my-[6rem]'><Bigloader 
-//    /></div>
-//    </div>}
-//  </div>
-//   {loginModals && <div style={modal}><Resetpasswordsuccessful closeModal={closeLoginModal}/></div>}
-//   {resetPasswordModals && <div style={modal}><Resetpasswordlinkexpired closeModal={closeResetPasswordModal}/></div>}
-//   <div><Footer/></div>
-//  </div>
-//       </div>
-//        )
-    
-//       }
 
 export const Resetpassword = () => {
   const mainBG = {

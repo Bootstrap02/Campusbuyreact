@@ -90,7 +90,7 @@ export const Yourreferrals = () => {
         </div>
       </div>
 
-      <div className='container text-white bg-black'>
+      <div className='w-[100%] text-white bg-black'>
         <div className='container'>
           <button onClick={openModal} className='p-2 rounded-md mr-auto bg-gray-500 border my-4 '>Request Payment</button>
 
@@ -101,11 +101,12 @@ export const Yourreferrals = () => {
             </div>
           ) : (
             Object.keys(groupedReferrals).map((monthYear, idx) => (
-              <div key={idx}>
+              <div >
                 {/* Monthly Bar */}
-                <div className='bg-[#FEBD69] flex  justify-between items-center text-center p-2 border text-black'>
-                  <strong>{monthYear}</strong>
+                <div className='bg-gray-500 flex max-lg:text-[12px]  justify-between items-center text-center p-2 border text-black'>
+                <strong>NGN70/REFERRAL</strong>
                   <strong>{groupedReferrals[monthYear].length} Users</strong>
+                  {groupedReferrals[monthYear].length > 14 ? <strong> Amount Earned: NGN{groupedReferrals[monthYear].length * 70}</strong> : null } 
                 </div>
 
                 {/* Referral list */}
