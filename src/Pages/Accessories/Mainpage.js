@@ -530,7 +530,7 @@ let tipComponent = null;
   if(storedUserData){
   return (
     <div className='w-[100%] max-lg:bg-black'>
-      <div className='max-lg:mb-[4rem] mb-[8rem]'><BlackSecondheader /></div>
+      <div className='max-lg:mb-[4rem] mb-[12rem]'><BlackSecondheader /></div>
       <div className='container'>
         <div className='row max-lg:hidden '>
         <div className='w-[20%] flex justify-center items-center  all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
