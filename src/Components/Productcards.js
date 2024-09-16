@@ -79,9 +79,9 @@ export const Trendingproductscards = ({openLoginError, closeLoginError, openLogi
           const truncatedDescription = truncateDescription(Product.description, 25);
 
           const moveForward = async () => {
-             localStorage.setItem('product', JSON.stringify(Product._id));
-             localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+             await localStorage.setItem('product', JSON.stringify(Product._id));
+             await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -222,9 +222,9 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
           const truncatedDescription = truncateDescription(Product.description, 25);
 
           const moveForward = async () => {
-             localStorage.setItem('product', JSON.stringify(Product._id));
-               localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+             await localStorage.setItem('product', JSON.stringify(Product._id));
+               await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -350,9 +350,9 @@ export const Latestproductscards = ({openLoginError, closeLoginError, openLoginM
           const truncatedDescription = truncateDescription(Product.description, 25);
 
           const moveForward = async () => {
-             localStorage.setItem('product', JSON.stringify(Product._id));
-             localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+             await localStorage.setItem('product', JSON.stringify(Product._id));
+             await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -493,9 +493,9 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
           const truncatedDescription = truncateDescription(Product.description, 25);
 
           const moveForward = async () => {
-             localStorage.setItem('product', JSON.stringify(Product._id));
-               localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+             await localStorage.setItem('product', JSON.stringify(Product._id));
+               await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -606,9 +606,9 @@ const Productcard = slicedProducts ? (
     const truncatedDescription = truncateDescription(Product.description, 25);
 
     const moveForward = async () => {
-       localStorage.setItem('product', JSON.stringify(Product._id));
-       localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+       await localStorage.setItem('product', JSON.stringify(Product._id));
+       await localStorage.setItem('mainproduct', JSON.stringify(Product));
+      await navigate(`/productpage/${Product._id}/${Product.title || Product.name}`);
     };
 
 
@@ -735,9 +735,9 @@ const Productcard = slicedProducts ? (
     const truncatedDescription = truncateDescription(Product.description, 25);
 
     const moveForward = async () => {
-       localStorage.setItem('product', JSON.stringify(Product._id));
-       localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+       await localStorage.setItem('product', JSON.stringify(Product._id));
+       await localStorage.setItem('mainproduct', JSON.stringify(Product));
+      await navigate(`/productpage/${Product._id}/${Product.title || Product.name}`);
     };
 
 
@@ -868,9 +868,9 @@ export const Productcardreuseable = ({openLoginError, closeLoginError, openLogin
           const truncatedDescription = truncateDescription(Product.description, 25);
 
           const moveForward = async () => {
-             localStorage.setItem('product', JSON.stringify(Product._id));
-            localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+             await localStorage.setItem('product', JSON.stringify(Product._id));
+            await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -1011,9 +1011,9 @@ export const Mobileproductcardreuseable = ({openLoginError, closeLoginError, ope
           const truncatedDescription = truncateDescription(Product.description, 25);
 
           const moveForward = async () => {
-             localStorage.setItem('product', JSON.stringify(Product._id));
-            localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+             await localStorage.setItem('product', JSON.stringify(Product._id));
+            await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
           const addWishlist = async (id) => {
@@ -1122,9 +1122,9 @@ export const Wishlistcards = () => {
     const truncatedDescription = truncateDescription(Product.description,25);
 
     const moveForward = async () => {
-             localStorage.setItem('product', JSON.stringify(Product._id));
-            localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+             await localStorage.setItem('product', JSON.stringify(Product._id));
+            await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
    const deleteWishlist = async (id) => {
@@ -1224,9 +1224,9 @@ export const Wishlistmobilecards = () => {
     const truncatedDescription = truncateDescription(Product.description,25);
 
     const moveForward = async () => {
-             localStorage.setItem('product', JSON.stringify(Product._id));
-            localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+             await localStorage.setItem('product', JSON.stringify(Product._id));
+            await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
 
    const deleteWishlist = async (id) => {
@@ -1376,7 +1376,7 @@ export const Yourproductscards = () => {
         }
       };
 
-      const productLink = `https://campusify.net/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`;
+      const productLink = `https://campusify.net/productpage/${Product._id}/${Product.title || Product.name}`;
 
       return (
         <div  className='product-card w-[40%] text-sm max-lg:w-[95%] flex justify-center items-center p-1 max-lg:m-0 max-lg:p-0' key={Product._id}>
@@ -1502,7 +1502,7 @@ export const Yourproductsmobilecards = () => {
         }
       };
 
-      const productLink = `https://campusify.net/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`;
+      const productLink = `https://campusify.net/productpage/${Product._id}/${Product.title || Product.name}`;
 
 
 
@@ -1749,9 +1749,9 @@ export const Mystorecard = () => {
       const truncatedDescription = truncateDescription(Product.description,25);
 
       const moveForward = async () => {
-         localStorage.setItem('product', JSON.stringify(Product._id));
-         localStorage.setItem('mainproduct', JSON.stringify(Product));
-        await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+         await localStorage.setItem('product', JSON.stringify(Product._id));
+         await localStorage.setItem('mainproduct', JSON.stringify(Product));
+        await navigate(`/productpage/${Product._id}/${Product.title || Product.name}`);
       };
   
 
@@ -1850,9 +1850,9 @@ const Productcard = searchedProducts ? (
     const truncatedDescription = truncateDescription(Product.description, 25);
 
     const moveForward = async () => {
-       localStorage.setItem('product', JSON.stringify(Product._id));
-       localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+       await localStorage.setItem('product', JSON.stringify(Product._id));
+       await localStorage.setItem('mainproduct', JSON.stringify(Product));
+      await navigate(`/productpage/${Product._id}/${Product.title || Product.name}`);
     };
 
 
@@ -1967,9 +1967,9 @@ return Productcard;
       const truncatedDescription = truncateDescription(Product.description, 25);
 
       const moveForward = async () => {
-             localStorage.setItem('product', JSON.stringify(Product._id));
-             localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+             await localStorage.setItem('product', JSON.stringify(Product._id));
+             await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
       const addWishlist = async (id) => {
       const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -2081,9 +2081,9 @@ return Productcard;
       const truncatedDescription = truncateDescription(Product.description, 25);
   
       const moveForward = async () => {
-         localStorage.setItem('product', JSON.stringify(Product._id));
-         localStorage.setItem('fullproduct', JSON.stringify(Product));
-        await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+         await localStorage.setItem('product', JSON.stringify(Product._id));
+         await localStorage.setItem('fullproduct', JSON.stringify(Product));
+        await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
       };
   
   
@@ -2210,9 +2210,9 @@ return Productcard;
       const truncatedDescription = truncateDescription(Product.description, 25);
   
       const moveForward = async () => {
-         localStorage.setItem('product', JSON.stringify(Product._id));
-         localStorage.setItem('fullproduct', JSON.stringify(Product));
-        await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+         await localStorage.setItem('product', JSON.stringify(Product._id));
+         await localStorage.setItem('fullproduct', JSON.stringify(Product));
+        await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
       };
   
       const addWishlist = async (id) => {

@@ -20,7 +20,7 @@ import{ Trendingproducts, Sellerproducts } from '../Components/Trendingproducts.
 
 
 export const Trendingproductpage = () => {
-  const {id, slug, title, name} = useParams();
+  const {id, title, name} = useParams();
   const navigate = useNavigate();
   const [buttonloading, setButtonloading] = useState(false);
   const [wishlist, setWishlist] = useState(false);
@@ -155,7 +155,7 @@ export const Trendingproductpage = () => {
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
-        navigate(`/trendingproductpage/${slug}/${id}/${title|| name}`);
+        navigate(`/trendingproductpage/${id}/${title||name}`);
         }
       } catch (error) {
         setNoProduct(true)
@@ -401,7 +401,7 @@ export const Trendingproductpage = () => {
     <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
       
     <Helmet>
-    <meta property="og:url" content={`https://campusify.net/trendingproductpage/${productState.slug}/${productState.id}/${productState.title || productState.name}`} />
+    <meta property="og:url" content={`https://campusify.net/trendingproductpage/${productState.id}/${productState.title || productState.name}`} />
     <meta property="og:title" content={productState.title || productState.name} />
     <meta property="og:description" content={productState.description} />
     <meta property="og:image" content={selectedImage} />
@@ -636,7 +636,7 @@ export const Trendingproductpage = () => {
 
 
 export const Productpage = () => {
-  const {id, slug, title, name} = useParams()
+  const {id, title, name} = useParams()
   const navigate= useNavigate();
   const [buttonloading, setButtonloading] = useState(false);
   const [wishlist, setWishlist] = useState(false);
@@ -772,7 +772,7 @@ export const Productpage = () => {
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
-        navigate(`/productpage/${slug}/${id}/${title|| name}`);
+        navigate(`/productpage/${id}/${title|| name}`);
         }
       } catch (error) {
         setNoProduct(true)
@@ -992,7 +992,7 @@ export const Productpage = () => {
     <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
       
       <Helmet>
-    <meta property="og:url" content={`https://campusify.net/productpage/${productState.slug}/${productState.id}/${productState.title || productState.name}`} />
+    <meta property="og:url" content={`https://campusify.net/productpage/${productState.id}/${productState.title || productState.name}`} />
     <meta property="og:title" content={productState.title || productState.name} />
     <meta property="og:description" content={productState.description} />
     <meta property="og:image" content={selectedImage} />
