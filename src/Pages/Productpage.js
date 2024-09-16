@@ -503,9 +503,9 @@ export const Trendingproductpage = () => {
 
           <div className="text-center text-bold text-[#FFD700] text-2xl m-2 p-2">
            <div> More products/services from this seller</div>
-        <div  className='w-[100%]'>
+        {/* <div  className='w-[100%]'>
         <Sellerproducts className=''/>
-      </div>
+      </div> */}
           </div>
         </div>
       </div>
@@ -601,9 +601,9 @@ export const Trendingproductpage = () => {
         </div>
         <div className="text-center text-bold text-[#FFD700] text-2xl m-2 p-2">
            <div> More products/services from this seller</div>
-        <div  className='w-[100%]'>
+        {/* <div  className='w-[100%]'>
         <Sellerproducts className=''/>
-      </div>
+      </div> */}
           </div>
          </div>
       {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
@@ -1094,9 +1094,9 @@ export const Productpage = () => {
 
           <div className="text-center text-bold text-[#FFD700] text-2xl m-2 p-2">
            <div> More products/services from this seller</div>
-        <div  className='w-[100%]'>
+        {/* <div  className='w-[100%]'>
         <Sellerproducts className=''/>
-      </div>
+      </div> */}
           </div>
         </div>
           {loginModal &&  <div className='w-[25%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
@@ -1193,9 +1193,9 @@ export const Productpage = () => {
         </div>
         <div className="text-center text-bold text-[#FFD700] text-2xl m-2 p-2">
            <div> More products/services from this seller</div>
-        <div  className='w-[100%]'>
+        {/* <div  className='w-[100%]'>
         <Sellerproducts className=''/>
-      </div>
+      </div> */}
           </div>
           <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
       {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
