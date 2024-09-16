@@ -141,13 +141,10 @@ export const Trendingproductpage = () => {
   const closeCallbacknotsent = () => {
     setCallbacknotsent(false);
   };
-
-  useEffect(() => {
+  
+  if(id !== productId){
     const Reload = async () => {
       try {
-        if(id !== productId)
-        {
-      
         const response = await axios.get(GET_PRODUCT_API_KEY);
         const productData = response.data;
         console.log(response.data)
@@ -156,15 +153,15 @@ export const Trendingproductpage = () => {
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
         navigate(`/trendingproductpage/${id}/${title||name}`);
+        } catch (error) {
+          setNoProduct(true)
+          console.error('Error fetching product data:', error);
         }
-      } catch (error) {
-        setNoProduct(true)
-        console.error('Error fetching product data:', error);
       }
-    };
-    Reload();
-  }, [id, navigate]);
-
+      Reload();
+    }
+    
+  
   //  const [Productimage, setProductImage] = useState({
   //   images: [],
   //   title: '',
