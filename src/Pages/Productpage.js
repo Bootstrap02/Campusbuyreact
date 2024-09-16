@@ -37,6 +37,8 @@ export const Trendingproductpage = () => {
   const [loginSuccessModal, setLoginSuccessModal] = useState(false);
   const [loginError, setLoginError] = useState(false);
   const [noProduct, setNoProduct] = useState(false);
+  const productId =   JSON.parse(localStorage.getItem('product'));
+
   const modals = {
     position: 'fixed',
     top: '10%',
@@ -143,13 +145,18 @@ export const Trendingproductpage = () => {
   useEffect(() => {
     const Reload = async () => {
       try {
+        if(id !== productId)
+        {
+      
         const response = await axios.get(GET_PRODUCT_API_KEY);
         const productData = response.data;
+        console.log(response.data)
         localStorage.setItem('fullproduct', JSON.stringify(productData));
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
         navigate(`/trendingproductpage/${slug}/${id}/${title|| name}`);
+        }
       } catch (error) {
         setNoProduct(true)
         console.error('Error fetching product data:', error);
@@ -158,37 +165,37 @@ export const Trendingproductpage = () => {
     Reload();
   }, [id, navigate]);
 
-   const [Productimage, setProductImage] = useState({
-    images: [],
-    title: '',
-    description: ''
-  });
+  //  const [Productimage, setProductImage] = useState({
+  //   images: [],
+  //   title: '',
+  //   description: ''
+  // });
 
-  const Getimage = async () => {
-    try {
-      const response = await axios.get(GET_PRODUCT_API_KEY);
-      const productData = response.data;
+  // const Getimage = async () => {
+  //   try {
+  //     const response = await axios.get(GET_PRODUCT_API_KEY);
+  //     const productData = response.data;
       
-      // Store images and other product data in state
-      setProductImage({
-        images: productData.images || [],
-        title: productData.title || title || name,
-        description: productData.description || 'Buy and sell anything on Campus'
-      });
+  //     // Store images and other product data in state
+  //     setProductImage({
+  //       images: productData.images || [],
+  //       title: productData.title || title || name,
+  //       description: productData.description || 'Buy and sell anything on Campus'
+  //     });
       
-      // Set the first image as selected image
-      if (productData.images.length > 0) {
-        setSelectedImage(productData.images[0]);
-      }
-    } catch (error) {
-      console.error('Error fetching product images:', error);
-    }
-  };
+  //     // Set the first image as selected image
+  //     if (productData.images.length > 0) {
+  //       setSelectedImage(productData.images[0]);
+  //     }
+  //   } catch (error) {
+  //     console.error('Error fetching product images:', error);
+  //   }
+  // };
 
-  // Fetch the product images when the component loads
-  useEffect(() => {
-    Getimage();
-  }, [id]);
+  // // Fetch the product images when the component loads
+  // useEffect(() => {
+  //   Getimage();
+  // }, [id]);
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
   const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
@@ -502,9 +509,6 @@ export const Trendingproductpage = () => {
       </div>
           </div>
         </div>
-        <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
-           <div> More Products/services like this</div>
-          </div>
       </div>
 
 
@@ -602,21 +606,7 @@ export const Trendingproductpage = () => {
         <Sellerproducts className=''/>
       </div>
           </div>
-          <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
-           <div> More Products/services like this</div>
-        <div  className='m-2'>
-
-      </div>
-          </div>
-          
          </div>
-         <div className='container'>
-        <div className='w-[100%] my-4 text-2xl text-[#FFD700] text-center max-lg:m-0 max-lg:text-xl '>
-        <h2 className='my-2'>Other products you might like</h2>
-        <div className='max-lg:hidden flex-wrap flex justify-center '><Otherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
-        <div className='hidden max-lg:flex flex-wrap  justify-center'><Mobileotherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
-      </div>     
-      </div>
       {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
   {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
   {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
@@ -665,7 +655,8 @@ export const Productpage = () => {
   const [noProduct, setNoProduct] = useState(false);
   const [productState, setProductState] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
-  
+  const productId =   JSON.parse(localStorage.getItem('product'));
+
   
 
   
@@ -772,6 +763,7 @@ export const Productpage = () => {
   useEffect(() => {
     const Reload = async () => {
       try {
+        if(id !== productId){
         const response = await axios.get(GET_PRODUCT_API_KEY);
         const productData = response.data;
         setProductState(productData);
@@ -781,6 +773,7 @@ export const Productpage = () => {
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
         navigate(`/productpage/${slug}/${id}/${title|| name}`);
+        }
       } catch (error) {
         setNoProduct(true)
         console.error('Error fetching product data:', error);
@@ -789,37 +782,37 @@ export const Productpage = () => {
     Reload();
   }, [id, navigate]);
 
-   const [Productimage, setProductImage] = useState({
-    images: [],
-    title: '',
-    description: ''
-  });
+  //  const [Productimage, setProductImage] = useState({
+  //   images: [],
+  //   title: '',
+  //   description: ''
+  // });
 
-  const Getimage = async () => {
-    try {
-      const response = await axios.get(GET_PRODUCT_API_KEY);
-      const productData = response.data;
+  // const Getimage = async () => {
+  //   try {
+  //     const response = await axios.get(GET_PRODUCT_API_KEY);
+  //     const productData = response.data;
       
-      // Store images and other product data in state
-      setProductImage({
-        images: productData.images || [],
-        title: productData.title || title || name,
-        description: productData.description || 'Buy and sell anything on Campus'
-      });
+  //     // Store images and other product data in state
+  //     setProductImage({
+  //       images: productData.images || [],
+  //       title: productData.title || title || name,
+  //       description: productData.description || 'Buy and sell anything on Campus'
+  //     });
       
-      // Set the first image as selected image
-      if (productData.images.length > 0) {
-        setSelectedImage(productData.images[0]);
-      }
-    } catch (error) {
-      console.error('Error fetching product images:', error);
-    }
-  };
+  //     // Set the first image as selected image
+  //     if (productData.images.length > 0) {
+  //       setSelectedImage(productData.images[0]);
+  //     }
+  //   } catch (error) {
+  //     console.error('Error fetching product images:', error);
+  //   }
+  // };
 
-  // Fetch the product images when the component loads
-  useEffect(() => {
-    Getimage();
-  }, [id]);
+  // // Fetch the product images when the component loads
+  // useEffect(() => {
+  //   Getimage();
+  // }, [id]);
 //   const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
 
 //   const closeAdslinkmedium = () => {
@@ -1107,9 +1100,6 @@ export const Productpage = () => {
       </div>
           </div>
         </div>
-        <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
-           <div> More Products/services like this</div>
-          </div>
           {loginModal &&  <div className='w-[25%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
   {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
   {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
@@ -1209,21 +1199,11 @@ export const Productpage = () => {
       </div>
           </div>
           <div className=" w-[100%] text-center text-bold text-[#FFD700] text-2xl  p-2">
-           <div> More Products/services like this</div>
-        
       {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
   {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
   {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
           </div>
          </div>
-      <div className='container'>
-        <div className='w-[100%] my-4 text-2xl text-[#FFD700] text-center max-lg:m-0 max-lg:text-xl '>
-        <h2 className='my-2'>Other products you might like</h2>
-        <div className='max-lg:hidden flex-wrap flex justify-center '><Otherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
-        <div className='hidden max-lg:flex flex-wrap  justify-center'><Mobileotherproductcard openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>
-      </div>   
-        
-      </div>
       {wishlist && <div style={modals}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
   {wishlistfailed && <div style={modals}><Notaddedtowishlist closeWishlistfailed={closeWishlistfailed}/></div>}
   {message && <div style={modals}><Messagemodals 

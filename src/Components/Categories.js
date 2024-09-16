@@ -253,8 +253,8 @@ const Categories = () => {
         {
 slicedProducts? slicedProducts.map((Product) => {
   const moveForward = async () => {
-            await localStorage.setItem('product', JSON.stringify(Product._id));
-            await localStorage.setItem('fullproduct', JSON.stringify(Product));
+           localStorage.setItem('product', JSON.stringify(Product._id));
+           localStorage.setItem('fullproduct', JSON.stringify(Product));
             await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
       const addWishlist = async (id) => {
@@ -382,8 +382,8 @@ slicedProducts? slicedProducts.map((Product) => {
           {
           slicedProducts? slicedProducts.map((Product) => {
             const moveForward = async () => {
-            await localStorage.setItem('product', JSON.stringify(Product._id));
-            await localStorage.setItem('fullproduct', JSON.stringify(Product));
+           localStorage.setItem('product', JSON.stringify(Product._id));
+           localStorage.setItem('fullproduct', JSON.stringify(Product));
             await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
           };
       const addWishlist = async (id) => {
