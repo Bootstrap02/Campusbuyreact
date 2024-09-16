@@ -253,9 +253,9 @@ const Categories = () => {
         {
 slicedProducts? slicedProducts.map((Product) => {
   const moveForward = async () => {
-           localStorage.setItem('product', JSON.stringify(Product._id));
-           localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+           await localStorage.setItem('product', JSON.stringify(Product._id));
+           await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
       const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -382,9 +382,9 @@ slicedProducts? slicedProducts.map((Product) => {
           {
           slicedProducts? slicedProducts.map((Product) => {
             const moveForward = async () => {
-           localStorage.setItem('product', JSON.stringify(Product._id));
-           localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+           await localStorage.setItem('product', JSON.stringify(Product._id));
+           await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product._id}/${Product.title || Product.name}`);
           };
       const addWishlist = async (id) => {
         const accessedToken=  await JSON.parse(localStorage.getItem('userData'));
