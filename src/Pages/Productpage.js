@@ -141,27 +141,29 @@ export const Trendingproductpage = () => {
   const closeCallbacknotsent = () => {
     setCallbacknotsent(false);
   };
-  
-  if(id !== productId){
+
+  useEffect(() => {
     const Reload = async () => {
       try {
+        if(id !== productId)
+        {
+      
         const response = await axios.get(GET_PRODUCT_API_KEY);
         const productData = response.data;
-        console.log(response.data)
         localStorage.setItem('fullproduct', JSON.stringify(productData));
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
         navigate(`/trendingproductpage/${id}/${title||name}`);
-        } catch (error) {
-          setNoProduct(true)
-          console.error('Error fetching product data:', error);
         }
+      } catch (error) {
+        setNoProduct(true)
+        console.error('Error fetching product data:', error);
       }
-      Reload();
-    }
-    
-  
+    };
+    Reload();
+  }, [id, navigate]);
+
   //  const [Productimage, setProductImage] = useState({
   //   images: [],
   //   title: '',
