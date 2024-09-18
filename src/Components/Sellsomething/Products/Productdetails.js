@@ -32,12 +32,10 @@ export const ProductDetailsForm = ({ productStore }) => {
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
                 <label className="mb-2"><h3><strong>Product Brand</strong></h3></label>
                 <Field name="brand" className="rounded-lg text-black w-[100%] p-2" type="text" placeholder="Your Product Brand" />
-                <ErrorMessage name="brand" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
                 <label className="mb-2"><h3><strong>Color</strong></h3></label>
                 <Field name="color" className="rounded-lg text-black w-[100%] p-2" type="text" placeholder="Your Product Color" />
-                <ErrorMessage name="color" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
                 <label className="mb-2"><h3><strong>Location</strong></h3></label>
@@ -52,7 +50,6 @@ export const ProductDetailsForm = ({ productStore }) => {
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
                 <label className="mb-2"><h3><strong>Product Additional Details</strong></h3></label>
                 <Field as="textarea" name="details" className="rounded-lg text-black w-[100%] p-2" placeholder="Any Additional Details" />
-                <ErrorMessage name="details" component="div" className="text-red-500" />
             </div>
         </>
     );
@@ -71,15 +68,12 @@ export const Productdetails = ({ setActiveComponent }) => {
 
     const validationSchema = Yup.object().shape({
         title: Yup.string()
-            .min(20, 'Product title must be at least 20 characters long')
+            .min(20, 'Product title must be at least 10 characters long')
             .required('Product title is required'),
-        brand: Yup.string().required('Product brand is required'),
-        color: Yup.string().required('Product color is required'),
         location: Yup.string().required('Product location is required'),
         description: Yup.string()
-        .min(30, 'Product description must be at least 30 characters long')
+        .min(30, 'Product description must be at least 20 characters long')
             .required('Product description is required'),
-        details: Yup.string().required('Product additional details are required')
     });
 
     const handleSubmit = async (values, { setSubmitting }) => {
