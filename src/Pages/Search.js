@@ -108,8 +108,12 @@ const Search = () => {
     const Reload = async()=> {
       const response = await axios.get(SEARCH_API_KEY);
       console.log(response.data);
+      console.log(university);
+      console.log(title);
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-        navigate(`/search/${university}/${title}`)
+       
+        // navigate(`/search/${university}/${title}`)
+        window.location.reload(); // Reload if no search value
     }
     Reload()
   }, [title]);
