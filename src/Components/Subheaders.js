@@ -43,7 +43,8 @@ const accessedToken = JSON.parse(localStorage.getItem('userData'));
 const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
 const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
 const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
- 
+const getSearchInputs = JSON.parse(localStorage.getItem("searchinputs"));
+
   
 
   const openLoading = ()=>{
@@ -162,10 +163,10 @@ useEffect(() => {
       setSelectedOption(newValue);
     }
   };
-
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
   const moveForward = async () => {
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    
     try {
       if(!searchValue){
         navigate("#")
@@ -183,6 +184,8 @@ useEffect(() => {
         
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
         navigate(`/search/${university.value}/${searchValue}`)
+        window.location.reload(); // Reload if no search value
+
       };
       
     } catch (error) {
@@ -192,27 +195,15 @@ useEffect(() => {
     }
   };
   useEffect(() => {
-  
-    const getSearchInputs = async () => {
-      try {
-        const response = await axios.get("https://campusbuy.onrender.com/getsearchinputs");
-        localStorage.setItem('searchinputs', JSON.stringify(response.data));
-        
-        if (searchValue && response.data) {
-          const filtered = response.data.filter(input =>
-            input.toLowerCase().includes(searchValue.toLowerCase())
-          );
-          setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
-        } else {
-          setFilteredInputs([]);
-        }
-      } catch (error) {
-        console.error("Error fetching search inputs:", error);
-      }
-    };
-  
-    getSearchInputs();
-  }, [searchValue]);
+    if (searchValue) {
+      const filtered = getSearchInputs.filter(input =>
+        input.toLowerCase().includes(searchValue.toLowerCase())
+      );
+      setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
+    } else {
+      setFilteredInputs([]);
+    }
+  }, [searchValue, getSearchInputs]);
   
  
  
@@ -553,6 +544,8 @@ export const BlackSecondheader = () => {
   const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
   const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
   const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));  
+  const getSearchInputs = JSON.parse(localStorage.getItem("searchinputs"));
+
    
     const openSignin = ()=>{
       setSignin(true)
@@ -706,27 +699,16 @@ export const BlackSecondheader = () => {
       }
     };
     useEffect(() => {
-      
-      const getSearchInputs = async () => {
-        try {
-          const response = await axios.get("https://campusbuy.onrender.com/getsearchinputs");
-          localStorage.setItem('searchinputs', JSON.stringify(response.data));
-          
-          if (searchValue && response.data) {
-            const filtered = response.data.filter(input =>
-              input.toLowerCase().includes(searchValue.toLowerCase())
-            );
-            setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
-          } else {
-            setFilteredInputs([]);
-          }
-        } catch (error) {
-          console.error("Error fetching search inputs:", error);
-        }
-      };
-    
-      getSearchInputs();
-    }, [searchValue]);
+      if (searchValue) {
+        const filtered = getSearchInputs.filter(input =>
+          input.toLowerCase().includes(searchValue.toLowerCase())
+        );
+        setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
+      } else {
+        setFilteredInputs([]);
+      }
+    }, [searchValue, getSearchInputs]);
+  
     
    
    
@@ -887,7 +869,7 @@ export const BlackSecondheader = () => {
         <div className='text-bold m-4 w-full'>
   <div className='flex items-center justify-center w-full search-bar'>
     <form onSubmit={moveForward} className='flex items-center w-[85%]'>
-      <Select
+    <Select
         className='search-input'
         value={selectedOption}
         options={filteredInputs}
@@ -1048,7 +1030,7 @@ export const BlackSecondheader = () => {
       </header> 
     {signin && <div className='  border p-4'><Tokenerrormodal/></div>}
     </div>
-  <div className='header-mobile w-[100%] hidden max-lg:block'><Mobileheader/></div>
+  <div className='header-mobile container hidden max-lg:block'><Mobileheader/></div>
     </div>
   )
 }
@@ -1448,23 +1430,6 @@ const accountNavigate = async () => {
     }
   };
 
-  const myStoreFunction = async (API, store) => {
-    try {
-      if (accessedToken) {
-        const response = await axiosInstance.get(API);
-        
-        await localStorage.setItem(store, JSON.stringify(response.data));
-        navigate(`/mystore/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
-      } else {
-        navigate('/signin');
-      }
-    } catch (error) {
-      console.error('Error navigating to Your Account:', error);
-    }
-  };
-
-  
-
   const [selectedOption, setSelectedOption] = useState(null);
 
 useEffect(() => {
@@ -1581,6 +1546,8 @@ const accessedToken = JSON.parse(localStorage.getItem('userData'));
 const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
 const Messagenotice = JSON.parse(localStorage.getItem("unreadmessage"));
 const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
+const getSearchInputs = JSON.parse(localStorage.getItem("searchinputs"));
+
  
   
 
@@ -1717,38 +1684,16 @@ useEffect(() => {
 
 
 
-const loggedinOrOut = async (API, store) => {
-  try {
-    if (accessedToken) {
-      const response = await axiosInstance.get(API);
-      await localStorage.setItem(store, JSON.stringify(response.data));
-      
-      // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id ? accessedToken.id : accessedToken._id) {
-        navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
-      } else {
-        console.error('Error navigating to Your Account: Invalid accessedToken');
-      }
-    } else {
-      await setSignin(true);
-      setTimeout(() => {
-      navigate('/signin')
-      setSignin(false);
-      }, 3000);
-    }
-  } catch (error) {
-    console.error('Error navigating to Your Account:', error);
-    if (error.response && error.response.status === 403) {
-      await setSignin(true);
-      setTimeout(() => {
-      navigate('/signin')
-      setSignin(false);
-      }, 3000);
-    }else{
-      alert('Connection error. Please refresh your network')
-    }
-  }
+const handleInputChange = (newValue) => {
+  setSearchValue(newValue);
 };
+
+const handleOptionSelect = (newValue) => {
+  setSearchValue(newValue?.label || '');
+  setSelectedOption(newValue);
+};
+
+
 
 const [filteredInputs, setFilteredInputs] = useState([]);
 
@@ -1761,12 +1706,10 @@ const [filteredInputs, setFilteredInputs] = useState([]);
     }
   };
 
-const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
-  const moveForward = async (e) => {
-    if (e) {
-      e.preventDefault(); // Prevents the default form submission
-    }
+  const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+  const moveForward = async () => {
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    
     try {
       if(!searchValue){
         navigate("#")
@@ -1781,8 +1724,11 @@ const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWO
         await sendSearchKeyword(searchValue);
         await localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
         
+        
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
         navigate(`/search/${university.value}/${searchValue}`)
+        window.location.reload(); // Reload if no search value
+
       };
       
     } catch (error) {
@@ -1791,26 +1737,17 @@ const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWO
       alert("No product found!")
     }
   };
- 
-
-const accountNavigate = async () => {
-  try {
-    if (accessedToken) {
-      // Check if 'id' property exists in accessedToken before navigating
-      if (accessedToken.id ? accessedToken.id : accessedToken._id) {
-        navigate(`/mainpage/${accessedToken.id ? accessedToken.id : accessedToken._id}`);
-      } else {
-        console.error('Error navigating to Your Account: Invalid accessedToken');
-      }
+  useEffect(() => {
+    if (searchValue) {
+      const filtered = getSearchInputs.filter(input =>
+        input.toLowerCase().includes(searchValue.toLowerCase())
+      );
+      setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
     } else {
-      navigate('/signin');
+      setFilteredInputs([]);
     }
-  } catch (error) {
-    console.error('Error navigating to Your Account:', error);
-  }
-};
-
-
+  }, [searchValue, getSearchInputs]);
+  
  const [selectedOption, setSelectedOption] = useState(null);
 
 useEffect(() => {
@@ -1818,13 +1755,6 @@ useEffect(() => {
     trendingProducts();
   }
 }, [selectedOption]);
-useEffect(() => {
-  const Getsearchinputs= async()=> {
-    const response = await axios.get("https://campusbuy.onrender.com/getsearchinputs");
-      localStorage.setItem('searchinputs', JSON.stringify(response.data));
-  }
-  Getsearchinputs();
-}, []);
 
 const trendingProducts = async () => {
   try {
@@ -1868,13 +1798,7 @@ const customStyles = {
     borderRadius: '0.375rem', // rounded-md equivalent
   }),
 };
-  const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendMessages = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendYourproducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendCallbacks = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
-  const sendMystore = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
+  
   return (
     <div className=" w-[100%] ">
         <header className='upper-mobile-nav w-[100%]  text-[12px] bg-black'>
@@ -1910,8 +1834,8 @@ const customStyles = {
         <div>
         <div className='text-bold  w-full'>
   <div className='flex items-center justify-center w-full search-bar'>
-    <form onSubmit={moveForward} className='flex items-center w-[85%] max-lg:text-[12px]'>
-      <Select
+    <form onSubmit={moveForward} className='flex text-black items-center w-[85%] max-lg:text-[12px]'>
+    <Select
         className='search-input'
         value={selectedOption}
         options={filteredInputs}

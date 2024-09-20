@@ -7,7 +7,7 @@ import * as Yup from 'yup';
 import { NavLink, Link} from 'react-router-dom';
 import {Secondheader} from '../Components/Subheaders';
 import Footer from '../Components/Footer'
-import { schools, states } from '../Constants/Universities';
+import { schools } from '../Constants/Universities';
 import {Minifooter} from '../Components/Subheaders';
 import { ColorRing  } from 'react-loader-spinner';
 import {Helmet} from 'react-helmet';
