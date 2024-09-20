@@ -43,7 +43,8 @@ const accessedToken = JSON.parse(localStorage.getItem('userData'));
 const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
 const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
 const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
- 
+const getSearchInputs = JSON.parse(localStorage.getItem("searchinputs"));
+
   
 
   const openLoading = ()=>{
@@ -164,20 +165,27 @@ useEffect(() => {
   };
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
   const moveForward = async () => {
+    const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    
     try {
       if(!searchValue){
         navigate("#")
       }else{
         openLoading()
+        const response = await axios.get(SEARCH_API_KEY);
         setSearchValue('');
         setSelectedOption(null);
+        if(response.data){
+          closeLoading()
+        }
         await sendSearchKeyword(searchValue);
         await localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
-        const searchKeyword = await JSON.parse(localStorage.getItem('searchkeyword'));
-        console.log(searchValue)
-        console.log(searchKeyword)
         
+        
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
         navigate(`/search/${university.value}/${searchValue}`)
+        window.location.reload(); // Reload if no search value
+
       };
       
     } catch (error) {
@@ -187,27 +195,15 @@ useEffect(() => {
     }
   };
   useEffect(() => {
-  
-    const getSearchInputs = async () => {
-      try {
-        const response = await axios.get("https://campusbuy.onrender.com/getsearchinputs");
-        localStorage.setItem('searchinputs', JSON.stringify(response.data));
-        
-        if (searchValue && response.data) {
-          const filtered = response.data.filter(input =>
-            input.toLowerCase().includes(searchValue.toLowerCase())
-          );
-          setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
-        } else {
-          setFilteredInputs([]);
-        }
-      } catch (error) {
-        console.error("Error fetching search inputs:", error);
-      }
-    };
-  
-    getSearchInputs();
-  }, [searchValue]);
+    if (searchValue) {
+      const filtered = getSearchInputs.filter(input =>
+        input.toLowerCase().includes(searchValue.toLowerCase())
+      );
+      setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
+    } else {
+      setFilteredInputs([]);
+    }
+  }, [searchValue, getSearchInputs]);
   
  
  
@@ -548,6 +544,8 @@ export const BlackSecondheader = () => {
   const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
   const Messagenotice = JSON.parse(localStorage.getItem('messagenotice'));
   const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));  
+  const getSearchInputs = JSON.parse(localStorage.getItem("searchinputs"));
+
    
     const openSignin = ()=>{
       setSignin(true)
@@ -701,27 +699,16 @@ export const BlackSecondheader = () => {
       }
     };
     useEffect(() => {
-      
-      const getSearchInputs = async () => {
-        try {
-          const response = await axios.get("https://campusbuy.onrender.com/getsearchinputs");
-          localStorage.setItem('searchinputs', JSON.stringify(response.data));
-          
-          if (searchValue && response.data) {
-            const filtered = response.data.filter(input =>
-              input.toLowerCase().includes(searchValue.toLowerCase())
-            );
-            setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
-          } else {
-            setFilteredInputs([]);
-          }
-        } catch (error) {
-          console.error("Error fetching search inputs:", error);
-        }
-      };
-    
-      getSearchInputs();
-    }, [searchValue]);
+      if (searchValue) {
+        const filtered = getSearchInputs.filter(input =>
+          input.toLowerCase().includes(searchValue.toLowerCase())
+        );
+        setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
+      } else {
+        setFilteredInputs([]);
+      }
+    }, [searchValue, getSearchInputs]);
+  
     
    
    
@@ -882,7 +869,7 @@ export const BlackSecondheader = () => {
         <div className='text-bold m-4 w-full'>
   <div className='flex items-center justify-center w-full search-bar'>
     <form onSubmit={moveForward} className='flex items-center w-[85%]'>
-      <Select
+    <Select
         className='search-input'
         value={selectedOption}
         options={filteredInputs}
@@ -1559,6 +1546,8 @@ const accessedToken = JSON.parse(localStorage.getItem('userData'));
 const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
 const Messagenotice = JSON.parse(localStorage.getItem("unreadmessage"));
 const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
+const getSearchInputs = JSON.parse(localStorage.getItem("searchinputs"));
+
  
   
 
@@ -1704,33 +1693,7 @@ const handleOptionSelect = (newValue) => {
   setSelectedOption(newValue);
 };
 
-const moveForward = async (e) => {
-  if (e) {
-    e.preventDefault(); // Prevents the default form submission
-  }
-  const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-  try {
-    if (!searchValue) {
-      navigate("#");
-    } else {
-      openLoading();
-      const response = await axios.get(SEARCH_API_KEY);
-      setSearchValue('');
-      setSelectedOption(null);
-      if (response.data) {
-        closeLoading();
-      }
-      await sendSearchKeyword(searchValue);
-      await localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
-      await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-      navigate(`/search/${university.value}/${searchValue}`);
-    }
-  } catch (error) {
-    closeLoading();
-    console.error('Error moving forward:', error);
-    alert("No product found!");
-  }
-};
+
 
 const [filteredInputs, setFilteredInputs] = useState([]);
 
@@ -1743,59 +1706,48 @@ const [filteredInputs, setFilteredInputs] = useState([]);
     }
   };
 
-const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
-  // const moveForward = async (e) => {
-  //   if (e) {
-  //     e.preventDefault(); // Prevents the default form submission
-  //   }
-  //   const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-  //   try {
-  //     if(!searchValue){
-  //       navigate("#")
-  //     }else{
-  //       openLoading()
-  //       const response = await axios.get(SEARCH_API_KEY);
-  //       setSearchValue('');
-  //       setSelectedOption(null);
-  //       if(response.data){
-  //         closeLoading()
-  //       }
-  //       await sendSearchKeyword(searchValue);
-  //       await localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
-        
-  //       await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-  //       navigate(`/search/${university.value}/${searchValue}`)
-  //     };
-      
-  //   } catch (error) {
-  //     closeLoading()
-  //     console.error('Error moving forward:', error);
-  //     alert("No product found!")
-  //   }
-  // };
-
- useEffect(() => {
-  const getSearchInputs = async () => {
+  const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+  const moveForward = async () => {
+    const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    
     try {
-      const response = await axios.get("https://campusbuy.onrender.com/getsearchinputs");
-      localStorage.setItem('searchinputs', JSON.stringify(response.data));
+      if(!searchValue){
+        navigate("#")
+      }else{
+        openLoading()
+        const response = await axios.get(SEARCH_API_KEY);
+        setSearchValue('');
+        setSelectedOption(null);
+        if(response.data){
+          closeLoading()
+        }
+        await sendSearchKeyword(searchValue);
+        await localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
+        
+        
+        await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+        navigate(`/search/${university.value}/${searchValue}`)
+        window.location.reload(); // Reload if no search value
 
-      if (searchValue && response.data) {
-        const filtered = response.data.filter(input =>
-          input.toLowerCase().includes(searchValue.toLowerCase())
-        );
-        setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
-      } else {
-        setFilteredInputs([]); // Clear if no search value
-      }
+      };
+      
     } catch (error) {
-      console.error("Error fetching search inputs:", error);
+      closeLoading()
+      console.error('Error moving forward:', error);
+      alert("No product found!")
     }
   };
-
-  getSearchInputs();
-}, [searchValue]); // Trigger on searchValue change
-
+  useEffect(() => {
+    if (searchValue) {
+      const filtered = getSearchInputs.filter(input =>
+        input.toLowerCase().includes(searchValue.toLowerCase())
+      );
+      setFilteredInputs(filtered.map(input => ({ value: input, label: input })));
+    } else {
+      setFilteredInputs([]);
+    }
+  }, [searchValue, getSearchInputs]);
+  
  const [selectedOption, setSelectedOption] = useState(null);
 
 useEffect(() => {
@@ -1882,18 +1834,18 @@ const customStyles = {
         <div>
         <div className='text-bold  w-full'>
   <div className='flex items-center justify-center w-full search-bar'>
-    <form onSubmit={moveForward} className='flex items-center w-[85%] max-lg:text-[12px]'>
+    <form onSubmit={moveForward} className='flex text-black items-center w-[85%] max-lg:text-[12px]'>
     <Select
-  className='search-input'
-  value={selectedOption} // Use selectedOption for the current selected value
-  options={filteredInputs} // Provide the filtered options
-  onInputChange={handleInputChange} // Handle input changes
-  onChange={handleOptionSelect} // Handle selecting an option
-  placeholder="Search for Products or Services"
-  isClearable
-  openMenuOnClick={false}
-  openMenuOnFocus={false}
-/>
+        className='search-input'
+        value={selectedOption}
+        options={filteredInputs}
+        onInputChange={handleSearchChange}
+        onChange={handleSearchChange}
+        placeholder="Search for Products or Services"
+        isClearable
+        openMenuOnClick={false}
+        openMenuOnFocus={false}
+      />
     </form>
     <button onClick={moveForward} type="submit" className='w-[15%] text-center px-[1rem] py-[0.6rem] sell-something-button bg-black' id='basic-addon2' disabled={!searchValue}>
     {loading ? (<div><Buttonloader /></div>) : (<BsSearch className='header-react-icons-add' />)}
