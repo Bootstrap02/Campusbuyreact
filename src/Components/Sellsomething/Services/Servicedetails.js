@@ -36,7 +36,6 @@ export const ServiceDetailsForm = ({ serviceStore }) => {
             <div className="w-[100%] flex flex-col gap-2 my-4  max-lg:my-2">
                 <label className="mb-2"><h3><strong>Terms And Conditions</strong></h3></label>
                 <Field as="textarea" name="terms" className="rounded-lg text-black w-[100%] p-2" placeholder="Terms And Conditions" />
-                <ErrorMessage name="terms" component="div" className="text-red-500" />
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4  max-lg:my-2">
                 <label className="mb-2"><h3><strong>Availability</strong></h3></label>
@@ -70,7 +69,7 @@ export const Servicedetails = ({ setActiveComponent }) => {
             .required('Service name is required'),
         address: Yup.string().required('Service address is required'),
         description: Yup.string()
-            .min(30, 'Service description must be at least 30 characters long')
+            .min(20, 'Service description must be at least 20 characters long')
             .required('Service description is required'),
         availability: Yup.string().required('Time of availability for your service is required'),
     });
