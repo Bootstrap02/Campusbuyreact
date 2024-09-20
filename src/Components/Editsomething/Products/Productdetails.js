@@ -68,11 +68,11 @@ export const Productdetails = ({ setActiveComponent }) => {
 
     const validationSchema = Yup.object().shape({
         title: Yup.string()
-            .min(20, 'Product title must be at least 10 characters long')
+            .min(10, 'Product title must be at least 10 characters long')
             .required('Product title is required'),
         location: Yup.string().required('Product location is required'),
         description: Yup.string()
-        .min(30, 'Product description must be at least 20 characters long')
+        .min(20, 'Product description must be at least 20 characters long')
             .required('Product description is required'),
     });
 
