@@ -319,15 +319,7 @@ const Search = () => {
     <div style={{zIndex:"4000"}} className='w-[25%]  max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-{/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
-  {adlinkmediumComponent}
-</div>
-<div style={{zIndex:"5000"}} className='w-[80%] hidden max-lg:block mobile-all-round-adslinkssmall  rounded-lg'>
-  {adlinksmallComponent}
-</div>
-<div style={{zIndex:"5000"}} className='w-[60%] hidden max-lg:block mobile-all-round-adslinks3  rounded-lg'>
-  {adlink3Component}
-</div> */}
+
   <Mobilesearch />
 </div>
 {loginModal &&  <div className='w-[25%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}

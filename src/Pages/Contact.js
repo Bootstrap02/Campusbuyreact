@@ -11,6 +11,7 @@ const Contact = () => {
   const [signin, setSignin] = useState(false);
   const [sendMessageModals, setSendMessageModals] = useState(false);
   const [sendMessageErrorModals, setSendMessageErrorModals] = useState(false);
+  const [sendMessageOrAds, setSendMessageOrAds] = useState(true);
   const [loading, setLoading] = useState(false); // Add loading state
   const [buttonLoading, setButtonLoading] = useState(false); // Add button loading state
   const SEND_MESSAGE_API_KEY = 'https://campusbuy.onrender.com/contactus';
@@ -64,88 +65,6 @@ const Contact = () => {
   if (storedUserData && storedUserData.accessToken){
     setAuthToken(storedUserData.accessToken);
   }
-
-
-//   const [activeAdslink1, setActiveAdslink1] = useState(null);
-
-// const closeAdslink1 = () => {
-//     setActiveAdslink1(false);
-// };
-
-// const adslink1Array = ['link1', 'link2', 'link3'];
-// const getRandomAdlink1 = () => adslink1Array[Math.floor(Math.random() * adslink1Array.length)];const selectAdslink1 = Math.floor(Math.random() * 3); 
-// useEffect(() => {
-//     const displayRandomAdlink1 = () => {
-//       const randomAdlink1 = getRandomAdlink1();
-//       setActiveAdslink1(randomAdlink1);
-//     };
-
-//     // Display a random tip 10 seconds after the page mounts
-//     const displayAdlink1Timeout = setTimeout(() => {
-//       displayRandomAdlink1();
-//     }, 10000);
-
-//     // Change the tip every 90 seconds
-//     const changeAdlink1Interval = setInterval(() => {
-//       displayRandomAdlink1();
-//     }, 600000);
-
-//     // Clear the interval when the component unmounts
-//     return () => {
-//       clearTimeout(displayAdlink1Timeout);
-//       clearInterval(changeAdlink1Interval);
-//     };
-//   }, []); // Empty dependency array ensures that this effect runs only once on mount
-
-// let adlink1Component = null;
-
-//   if (activeAdslink1 === 'link1') {
-//     adlink1Component = <Adlink1 closeAdslink={closeAdslink1} />;
-//   } else if (activeAdslink1 === 'link2') {
-//     adlink1Component = <Adlink2 closeAdslink={closeAdslink1} />;
-//   } else if (activeAdslink1 === 'link3') {
-//     adlink1Component = <Adlink3 closeAdslink={closeAdslink1} />;
-//   }
-//     const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
-
-//     const closeAdslinkmedium = () => {
-//         setActiveAdslinkmedium(false);
-//     };
-    
-//     const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
-//     const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
-//     useEffect(() => {
-//         const displayRandomAdlinkmedium = () => {
-//           const randomAdlinkmedium = getRandomAdlinkmedium();
-//           setActiveAdslinkmedium(randomAdlinkmedium);
-//         };
-    
-//         // Display a random tip 30 seconds after the page mounts
-//         const displayAdlinkmediumTimeout = setTimeout(() => {
-//           displayRandomAdlinkmedium();
-//         }, 30000);
-    
-//         // Change the tip every 90 seconds
-//         const changeAdlinkmediumInterval = setInterval(() => {
-//           displayRandomAdlinkmedium();
-//         }, 90000);
-    
-//         // Clear the interval when the component unmounts
-//         return () => {
-//           clearTimeout(displayAdlinkmediumTimeout);
-//           clearInterval(changeAdlinkmediumInterval);
-//         };
-//       }, []); // Empty dependency array ensures that this effect runs only once on mount
-    
-//     let adlinkmediumComponent = null;
-    
-//       if (activeAdslinkmedium === 'Studyabroad') {
-//         adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
-//       } else if (activeAdslinkmedium === 'Auctionedgoods') {
-//         adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
-//       } else if (activeAdslinkmedium === 'Boostsales') {
-//         adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
-//       }
 
   const sendMessage = async (e) => {
     e.preventDefault();
@@ -214,6 +133,11 @@ const Contact = () => {
     }
   };
 
+  const openAds = () => {
+    // Open the external ad link in a new tab using window.open()
+    setSendMessageOrAds(false)
+    window.open('https://psolsumoo.net/4/8022756', '_blank');
+  };
   return (
     <div className='w-[100] bg-black'>
       <Header className='mb-[2rem] bg-[#171717]'/>
@@ -228,15 +152,9 @@ const Contact = () => {
         
       </div>
       <div className='max-lg:hidden'>
-      {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
-  {adlinkmediumComponent}
-</div>
-<div style={{zIndex:"5000"}} className='w-[70%] all-round-adslinks1 max-lg:hidden rounded-lg'>
-  {adlink1Component}
-</div> */}
 
       <div className='bg-black p-4 flex justify-between'>
-        <form onSubmit={sendMessage} className='p-1  w-[30%] flex flex-col gap-[1.5rem] mt-[1rem]'>
+        <form onSubmit={sendMessageOrAds? openAds : sendMessage} className='p-1  w-[30%] flex flex-col gap-[1.5rem] mt-[1rem]'>
           <div className='flex flex-col gap-1 text-[12px]'>
             <input type='text' name='firstname' className='p-2 rounded-[4px] contact-border' required placeholder='Your Name'/>
           </div>
@@ -313,17 +231,9 @@ const Contact = () => {
 
 
       <div className='container hidden max-lg:block'>
-      {/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
-  {adlinkmediumComponent}
-</div>
-<div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
-  {adlinkmediumComponent}
-</div>
-<div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinks1 rounded-lg'>
-  {adlink1Component}
-</div> */}
+      
       <div className='bg-black p-4 flex flex-col '>
-        <form onSubmit={sendMessage} className='p-1  flex flex-col gap-[1.5rem] m-[1rem] items-start'>
+        <form onSubmit={sendMessageOrAds? openAds : sendMessage} className='p-1  flex flex-col gap-[1.5rem] m-[1rem] items-start'>
           <div className='flex flex-col gap-1 text-[12px] w-full'>
             <input type='text' name='firstname' className='p-2 rounded-[4px] contact-border' required placeholder='Your Name'/>
           </div>

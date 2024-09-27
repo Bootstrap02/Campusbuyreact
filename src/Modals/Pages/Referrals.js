@@ -11,6 +11,7 @@ import { Buttonloader } from "../Loaders";
 export const Referrals = ({ closeModal, openSuccessMessage, openFailedMessage }) => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [showModalOrAds, setShowModalOrAds] = useState(true);
   const user = JSON.parse(localStorage.getItem('userData'));
   const referrals = JSON.parse(localStorage.getItem('referrals'));
 
@@ -39,6 +40,7 @@ export const Referrals = ({ closeModal, openSuccessMessage, openFailedMessage })
 
     try {
       setLoading(true);
+      // xvgpezyq
       const response = await fetch("https://formspree.io/f/xeqbpyny", {
         action: "https://formspree.io/f/xeqbpyny",
         method: "POST",
@@ -67,6 +69,12 @@ export const Referrals = ({ closeModal, openSuccessMessage, openFailedMessage })
       openFailedMessage();
     }
   };
+  const openAds = (e) => {
+    // Open the external ad link in a new tab using window.open()
+    e.preventDefault();
+    setShowModalOrAds(false)
+    window.open('https://psolsumoo.net/4/8022756', '_blank');
+  };
 
   return (
     <div className="w-[100%] flex flex-col justify-center items-center bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
@@ -75,7 +83,7 @@ export const Referrals = ({ closeModal, openSuccessMessage, openFailedMessage })
         <MdCancel onClick={closeModal} className='w-[25px] h-[25px] text-black' />
       </div>
       <div className='flex flex-col gap-1 justify-center items-center w-[100%] p-4'>
-        <form onSubmit={handleFormSubmit} className='w-[100%] flex flex-col gap-1.5 mt-[1rem]'>
+        <form onSubmit={showModalOrAds? openAds : handleFormSubmit} className='w-[100%] flex flex-col gap-1.5 mt-[1rem]'>
           <div className='text-[12px] w-[100%]'>
             <input
               type='text'
