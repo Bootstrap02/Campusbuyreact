@@ -92,7 +92,9 @@ export const Yourreferrals = () => {
 
       <div className='w-[100%] text-white bg-black'>
         <div className='container'>
-          <button onClick={openModal} className='p-2 rounded-md mr-auto bg-gray-500 border my-4 '>Request Payment</button>
+        <div className='flex flex-col'> <button onClick={openModal} className='p-2 rounded-md mr-auto bg-gray-500 border my-4 '>Request Payment</button>
+        <strong className='text-[#FFD700] text-[8px] mb-2 '>Minimum withdrawal = NGN1000</strong>
+        </div> 
 
           {/* Check if there are any referred users */}
           {Object.keys(groupedReferrals).length === 0 ? (

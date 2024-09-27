@@ -76,37 +76,3 @@ function App() {
 }
 
 export default App;
-
-
-
-// CastError: Cast to ObjectId failed for value "undefined" (type string) at path "_id" for model "User"
-//     at ObjectId.cast (/opt/render/project/src/node_modules/mongoose/lib/schema/objectid.js:250:11)
-//     at SchemaType.applySetters (/opt/render/project/src/node_modules/mongoose/lib/schematype.js:1219:12)
-//     at SchemaType.castForQuery (/opt/render/project/src/node_modules/mongoose/lib/schematype.js:1631:15)
-//     at cast (/opt/render/project/src/node_modules/mongoose/lib/cast.js:375:32)
-//     at Query.cast (/opt/render/project/src/node_modules/mongoose/lib/query.js:4910:12)
-//     at Query._castConditions (/opt/render/project/src/node_modules/mongoose/lib/query.js:2232:10)
-//     at model.Query._findOneAndUpdate (/opt/render/project/src/node_modules/mongoose/lib/query.js:3304:8)
-//     at model.Query.exec (/opt/render/project/src/node_modules/mongoose/lib/query.js:4430:28)
-//     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-//     at async uploadImages (/opt/render/project/src/Controllers/usersCtrl.js:592:26) {
-//   stringValue: '"undefined"',
-//   messageFormat: undefined,
-//   kind: 'ObjectId',
-//   value: 'undefined',
-//   path: '_id',
-//   reason: BSONError: Argument passed in must be a string of 12 bytes or a string of 24 hex characters or an integer
-//       at new ObjectId (/opt/render/project/src/node_modules/bson/lib/bson.cjs:2055:23)
-//       at castObjectId (/opt/render/project/src/node_modules/mongoose/lib/cast/objectid.js:25:12)
-//       at ObjectId.cast (/opt/render/project/src/node_modules/mongoose/lib/schema/objectid.js:248:12)
-//       at SchemaType.applySetters (/opt/render/project/src/node_modules/mongoose/lib/schematype.js:1219:12)
-//       at SchemaType.castForQuery (/opt/render/project/src/node_modules/mongoose/lib/schematype.js:1631:15)
-//       at cast (/opt/render/project/src/node_modules/mongoose/lib/cast.js:375:32)
-//       at Query.cast (/opt/render/project/src/node_modules/mongoose/lib/query.js:4910:12)
-//       at Query._castConditions (/opt/render/project/src/node_modules/mongoose/lib/query.js:2232:10)
-//       at model.Query._findOneAndUpdate (/opt/render/project/src/node_modules/mongoose/lib/query.js:3304:8)
-//       at model.Query.exec (/opt/render/project/src/node_modules/mongoose/lib/query.js:4430:28),
-//   valueType: 'string',
-//   model: Model { User }
-// }
-// PUT /uploaduserimage/undefined 500 2298.132 ms - 35

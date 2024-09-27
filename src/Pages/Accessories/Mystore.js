@@ -6,6 +6,7 @@ import { Buttoncopy } from '../../Modals/Loaders';
 const Mystore = () => {
   const [link, setLink] = useState('');
   const [showModal, setShowModal] = useState(false);
+  const [showModalorAds, setShowModalOrAds] = useState(true);
 
   const storedUserData = JSON.parse(localStorage.getItem('userData')); 
 
@@ -23,7 +24,11 @@ const Mystore = () => {
       console.error('Failed to copy: ', err);
     });
   };
-
+  const openAds = () => {
+    // Open the external ad link in a new tab using window.open()
+    setShowModalOrAds(false)
+    window.open('https://psolsumoo.net/4/8022756', '_blank');
+  };
   const backgroundImageStyle = {
     backgroundImage: `url('https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png')`,
     backgroundSize: "cover",
@@ -39,7 +44,7 @@ const Mystore = () => {
       
       <div className='max-lg:hidden w-[100%]'>
         <div className=' trending-products flex items-center justify-start gap-[4rem]'>
-          <button onClick={handleStoreLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Store Link')}</button>
+          <button onClick={showModalorAds? openAds : handleStoreLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Store Link')}</button>
           <strong className='text-2xl'>Seller's Store</strong>
         </div>
         <div className='text-2xl text-bold my-4 text-center'>

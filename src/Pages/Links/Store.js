@@ -30,47 +30,7 @@ const GET_STORE_API_KEY= "https://campusbuy.onrender.com/getmystore";
         Getstore();
     },[])
   
-    // const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
-
-    // const closeAdslinkmedium = () => {
-    //     setActiveAdslinkmedium(false);
-    // };
     
-    // const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
-    // const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
-    // useEffect(() => {
-    //     const displayRandomAdlinkmedium = () => {
-    //       const randomAdlinkmedium = getRandomAdlinkmedium();
-    //       setActiveAdslinkmedium(randomAdlinkmedium);
-    //     };
-    
-    //     // Display a random tip 30 seconds after the page mounts
-    //     const displayAdlinkmediumTimeout = setTimeout(() => {
-    //       displayRandomAdlinkmedium();
-    //     }, 30000);
-    
-    //     // Change the tip every 90 seconds
-    //     const changeAdlinkmediumInterval = setInterval(() => {
-    //       displayRandomAdlinkmedium();
-    //     }, 90000);
-    
-    //     // Clear the interval when the component unmounts
-    //     return () => {
-    //       clearTimeout(displayAdlinkmediumTimeout);
-    //       clearInterval(changeAdlinkmediumInterval);
-    //     };
-    //   }, []); // Empty dependency array ensures that this effect runs only once on mount
-    
-    // let adlinkmediumComponent = null;
-    
-    //   if (activeAdslinkmedium === 'Studyabroad') {
-    //     adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
-    //   } else if (activeAdslinkmedium === 'Auctionedgoods') {
-    //     adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
-    //   } else if (activeAdslinkmedium === 'Boostsales') {
-    //     adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
-    //   }
-
 
   if(storeOwner){
   return (

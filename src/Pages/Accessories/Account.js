@@ -27,6 +27,7 @@ const [selectedOption, setSelectedOption] = useState(null);
 const storedUserData = JSON.parse(localStorage.getItem('userData')); 
 const [link, setLink] = useState('');
 const [showModal, setShowModal] = useState(false);
+const [showModalOrAds, setShowModalOrAds] = useState(false);
 
 
   useEffect(() => {
@@ -42,6 +43,11 @@ const [showModal, setShowModal] = useState(false);
     }).catch((err) => {
       console.error('Failed to copy: ', err);
     });
+  };
+  const openAds = () => {
+    // Open the external ad link in a new tab using window.open()
+    setShowModalOrAds(false)
+    window.open('https://psolsumoo.net/4/8022756', '_blank');
   };
 
 
@@ -260,8 +266,8 @@ const avatar= {
       <div className='max-lg:hidden '>
      <div className='flex justify-between ites-center w-[60%]'>
       <div>
-        <button onClick={AccountreferralLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Referral Link')}</button>
-        <button onClick={Referrals} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>Your Referrals</button>
+        <button onClick={ showModalOrAds? openAds : AccountreferralLink} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>{showModal ? (<div><Buttoncopy /></div>) : ('Referral Link')}</button>
+        <button onClick={showModalOrAds? openAds : Referrals} className='p-2 border-2 border-black bg-[#FDD700] rounded-lg text-sm text-black'>Your Referrals</button>
       </div>
      <div className="flex justify-center items-center relative">
   {storedUserData && storedUserData.image && storedUserData.image[0] ? (

@@ -20,6 +20,7 @@ export const Yourproductspage = () => {
     const [wishlist, setWishlist] = useState(false);
     const [wishlistfailed, setWishlistfailed] = useState(false);
     const [safety, setSafety] = useState(false);
+    const [addWishlistOrAds, setAddWishlistOrAds] = useState(true);
     const modalstyle = {
       position: 'fixed',
       top: '10%',
@@ -75,48 +76,6 @@ export const Yourproductspage = () => {
   if (accessedToken && accessedToken.accessToken){
     setAuthToken(accessedToken.accessToken);
   }  
-  // Now, you can use axiosInstance for your requests with the token included in the headers
-  
-    // const [activeAdslinkmedium, setActiveAdslinkmedium] = useState(null);
-
-    // const closeAdslinkmedium = () => {
-    //     setActiveAdslinkmedium(false);
-    // };
-    
-    // const adslinkmediumArray = ['Studyabroad', 'Auctionedgoods', 'Boostsales'];
-    // const getRandomAdlinkmedium = () => adslinkmediumArray[Math.floor(Math.random() * adslinkmediumArray.length)];const selectAdslinkmedium = Math.floor(Math.random() * 3); 
-    // useEffect(() => {
-    //     const displayRandomAdlinkmedium = () => {
-    //       const randomAdlinkmedium = getRandomAdlinkmedium();
-    //       setActiveAdslinkmedium(randomAdlinkmedium);
-    //     };
-    
-    //     // Display a random tip 30 seconds after the page mounts
-    //     const displayAdlinkmediumTimeout = setTimeout(() => {
-    //       displayRandomAdlinkmedium();
-    //     }, 30000);
-    
-    //     // Change the tip every 90 seconds
-    //     const changeAdlinkmediumInterval = setInterval(() => {
-    //       displayRandomAdlinkmedium();
-    //     }, 90000);
-    
-    //     // Clear the interval when the component unmounts
-    //     return () => {
-    //       clearTimeout(displayAdlinkmediumTimeout);
-    //       clearInterval(changeAdlinkmediumInterval);
-    //     };
-    //   }, []); // Empty dependency array ensures that this effect runs only once on mount
-    
-    // let adlinkmediumComponent = null;
-    
-    //   if (activeAdslinkmedium === 'Studyabroad') {
-    //     adlinkmediumComponent = <Mediumadlink1 closeAdslink={closeAdslinkmedium} />;
-    //   } else if (activeAdslinkmedium === 'Auctionedgoods') {
-    //     adlinkmediumComponent = <Mediumadlink2 closeAdslink={closeAdslinkmedium} />;
-    //   } else if (activeAdslinkmedium === 'Boostsales') {
-    //     adlinkmediumComponent = <Mediumadlink3 closeAdslink={closeAdslinkmedium} />;
-    //   }
       
     
     const productState = JSON.parse(localStorage.getItem('editproduct'));
@@ -180,6 +139,11 @@ export const Yourproductspage = () => {
         }
             }
           };
+          const openAds = () => {
+            // Open the external ad link in a new tab using window.open()
+            setAddWishlistOrAds(false)
+            window.open('https://psolsumoo.net/4/8022756', '_blank');
+          };
   
     return (
       <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
@@ -205,9 +169,6 @@ export const Yourproductspage = () => {
     <meta name="twitter:image" content="" />
     </Helmet>
       <div className="row max-lg:hidden">
-      {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
-  {adlinkmediumComponent}
-</div> */}
 
         <div className="col-3 flex flex-col gap-2 ">
         <div className="">
@@ -283,7 +244,7 @@ export const Yourproductspage = () => {
         </div>
         <div className="col-4 flex flex-col gap-4">
         <div className='flex gap-2'>
-        <button onClick={addWishlist}  className="btn btn-primary">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
+        <button onClick={addWishlistOrAds? openAds : addWishlist}  className="btn btn-primary">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
         <button onClick={openModals}  className="btn btn-warning">Edit Product</button>
         <button onClick={openSafety}  className="btn btn-primary">Safety tips</button>
         </div>
@@ -364,7 +325,7 @@ export const Yourproductspage = () => {
                 <div className="">{productState.title ? (
                   <div><strong>Fault: </strong> {productState.fault}</div>) : null}</div>   
                   <div className='flex gap-2 text-[8px]'>
-        <button onClick={addWishlist}  className="p-2 bg-[#0d6efd] rounded-sm ">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
+        <button onClick={addWishlistOrAds? openAds : addWishlist}  className="p-2 bg-[#0d6efd] rounded-sm ">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
         <button onClick={openModals}  className="btn btn-warning ">Edit Product</button>
         <button onClick={openSafety}  className="p-2 bg-[#0d6efd] rounded-sm ">Safety tips</button>
         </div>

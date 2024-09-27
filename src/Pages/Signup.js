@@ -17,7 +17,6 @@ import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 import { Bigloader } from '../Modals/Loaders';
 import { Useralreadyexists, Userdoesnotexist, Resetpasswordlinkexpired, Incorrectpassword,Loginsuccessful,
          Createaccountsuccessful, Resetpasswordemail, Resetpasswordsuccessful, Createaccountmobileerror, Createaccountmobile2error } from '../Modals/Pages/Signin';
-// import { Bigadlink1, Bigadlink2, Bigadlink3, Smalladlink2,Smalladlink1, Smalladlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
 
         
 
@@ -31,6 +30,7 @@ export const Signup = () => {
   const [loading, setLoading] = useState(false);
   const [passwordVisibility, setPasswordVisibility] = useState(false);
   const [activeTip, setActiveTip] = useState(null);
+  const [createAccountOrAds, setCreateAccountOrAds]= useState(true);
 
   const CREATE_USER_API_KEY = 'https://campusbuy.onrender.com/createuser';
 
@@ -193,133 +193,7 @@ export const Signup = () => {
     tipComponent = <Bulkgoodstips closeTips={() => setActiveTip(null)} />;
   }
 
-  // Ads Links setup starts here
-// const [activeAdslink1, setActiveAdslink1] = useState(null);
-
-// const closeAdslink1 = () => {
-//     setActiveAdslink1(false);
-// };
-
-// const adslink1Array = ['link1', 'link2', 'link3'];
-// const getRandomAdlink1 = () => adslink1Array[Math.floor(Math.random() * adslink1Array.length)];const selectAdslink1 = Math.floor(Math.random() * 3); 
-// useEffect(() => {
-//     const displayRandomAdlink1 = () => {
-//       const randomAdlink1 = getRandomAdlink1();
-//       setActiveAdslink1(randomAdlink1);
-//     };
-
-//     // Display a random tip 10 seconds after the page mounts
-//     const displayAdlink1Timeout = setTimeout(() => {
-//       displayRandomAdlink1();
-//     }, 10000);
-
-//     // Change the tip every 90 seconds
-//     const changeAdlink1Interval = setInterval(() => {
-//       displayRandomAdlink1();
-//     }, 600000);
-
-//     // Clear the interval when the component unmounts
-//     return () => {
-//       clearTimeout(displayAdlink1Timeout);
-//       clearInterval(changeAdlink1Interval);
-//     };
-//   }, []); // Empty dependency array ensures that this effect runs only once on mount
-
-// let adlink1Component = null;
-
-//   if (activeAdslink1 === 'link1') {
-//     adlink1Component = <Adlink1 closeAdslink={closeAdslink1} />;
-//   } else if (activeAdslink1 === 'link2') {
-//     adlink1Component = <Adlink2 closeAdslink={closeAdslink1} />;
-//   } else if (activeAdslink1 === 'link3') {
-//     adlink1Component = <Adlink3 closeAdslink={closeAdslink1} />;
-//   }
   
-
-//   const [activeAdslinkbig, setActiveAdslinkbig] = useState(null);
-
-// const closeAdslinkbig = () => {
-//     setActiveAdslinkbig(false);
-// };
-
-// const adslinkbigArray = ['Hotproducts', 'Yourwebsite', 'Importchina'];
-// const getRandomAdlinkbig = () => adslinkbigArray[Math.floor(Math.random() * adslinkbigArray.length)];const selectAdslinkbig = Math.floor(Math.random() * 3); 
-// useEffect(() => {
-//     const displayRandomAdlinkbig = () => {
-//       const randomAdlinkbig = getRandomAdlinkbig();
-//       setActiveAdslinkbig(randomAdlinkbig);
-//     };
-
-//     // Display a random tip 30 seconds after the page mounts
-//     const displayAdlinkbigTimeout = setTimeout(() => {
-//       displayRandomAdlinkbig();
-//     }, 10000);
-
-//     // Change the tip every 90 seconds
-//     const changeAdlinkbigInterval = setInterval(() => {
-//       displayRandomAdlinkbig();
-//     }, 600000);
-
-//     // Clear the interval when the component unmounts
-//     return () => {
-//       clearTimeout(displayAdlinkbigTimeout);
-//       clearInterval(changeAdlinkbigInterval);
-//     };
-//   }, []); // Empty dependency array ensures that this effect runs only once on mount
-
-// let adlinkbigComponent = null;
-
-//   if (activeAdslinkbig === 'Hotproducts') {
-//     adlinkbigComponent = <Bigadlink1 closeAdslink={closeAdslinkbig} className='w-full'/>;
-//   } else if (activeAdslinkbig === 'Yourwebsite') {
-//     adlinkbigComponent = <Bigadlink2 closeAdslink={closeAdslinkbig} className='w-full'/>;
-//   } else if (activeAdslinkbig === 'Importchina') {
-//     adlinkbigComponent = <Bigadlink3 closeAdslink={closeAdslinkbig} className='w-full' />;
-//   }
- 
-//   const [activeAdslinksmall, setActiveAdslinksmall] = useState(null);
-
-// const closeAdslinksmall = () => {
-//     setActiveAdslinksmall(false);
-// };
-
-// const adslinksmallArray = ['Freeairtime', 'Scholarship', 'Playgames'];
-// const getRandomAdlinksmall = () => adslinksmallArray[Math.floor(Math.random() * adslinksmallArray.length)];const selectAdslinksmall = Math.floor(Math.random() * 3); 
-// useEffect(() => {
-//     const displayRandomAdlinksmall = () => {
-//       const randomAdlinksmall = getRandomAdlinksmall();
-//       setActiveAdslinksmall(randomAdlinksmall);
-//     };
-
-//     // Display a random tip 30 seconds after the page mounts
-//     const displayAdlinksmallTimeout = setTimeout(() => {
-//       displayRandomAdlinksmall();
-//     }, 30000);
-
-//     // Change the tip every 90 seconds
-//     const changeAdlinksmallInterval = setInterval(() => {
-//       displayRandomAdlinksmall();
-//     }, 600000);
-
-//     // Clear the interval when the component unmounts
-//     return () => {
-//       clearTimeout(displayAdlinksmallTimeout);
-//       clearInterval(changeAdlinksmallInterval);
-//     };
-//   }, []); // Empty dependency array ensures that this effect runs only once on mount
-
-// let adlinksmallComponent = null;
-
-//   if (activeAdslinksmall === 'Freeairtime') {
-//     adlinksmallComponent = <Smalladlink1 closeAdslink={closeAdslinksmall} />;
-//   } else if (activeAdslinksmall === 'Scholarship') {
-//     adlinksmallComponent = <Smalladlink2 closeAdslink={closeAdslinksmall} />;
-//   } else if (activeAdslinksmall === 'Playgames') {
-//     adlinksmallComponent = <Smalladlink3 closeAdslink={closeAdslinksmall} />;
-//   }
-
-// Ads Links setup ends here
-
   const createAccount = async (values, { setSubmitting }) => {
     try {
       openLoading();
@@ -356,6 +230,13 @@ export const Signup = () => {
       setSubmitting(false);
     }
   };
+
+  const openAds = (e) => {
+    // Open the external ad link in a new tab using window.open()
+    setCreateAccountOrAds(false)
+    window.open('https://psolsumoo.net/4/8022756', '_blank');
+  };
+  
   
 
   const sexOptions = [
@@ -394,25 +275,6 @@ export const Signup = () => {
     <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
-{/* <div style={{zIndex:"5000"}} className='w-[70%] all-round-adslinks1 max-lg:hidden rounded-lg'>
-  {adlink1Component}
-</div>
-
-<div style={{zIndex:"8000"}} className='w-[70%] all-round-adslinksbig max-lg:hidden rounded-lg'>
-   {adlinkbigComponent}
-</div>
-        <div style={{zIndex:"6000"}} className='w-[70%] all-round-adslinkssmall max-lg:hidden rounded-lg'>
-  {adlinksmallComponent}
-</div>
-<div style={{zIndex:"8000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksbig rounded-lg'>
-   {adlinkbigComponent}
-</div>
-        <div style={{zIndex:"6000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinkssmall  rounded-lg'>
-  {adlinksmallComponent}
-</div>
-<div style={{zIndex:"5000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinks1 rounded-lg'>
-  {adlink1Component}
-</div> */}
        <div className=''><Secondheader/></div>
 
 <div className='max-lg:hidden w-[100%]'>
@@ -440,7 +302,7 @@ export const Signup = () => {
                 address: ''
               }}
               validationSchema={SignupSchema}
-              onSubmit={createAccount}
+              onSubmit={createAccountOrAds? openAds : createAccount}
             >
                 {({ isSubmitting }) => (
 
@@ -530,7 +392,7 @@ export const Signup = () => {
  <div className='text-xl text-center my-5'><Link  to='/contact'><strong>Send us a Message</strong></Link></div>
  </div>
  <div className='w-[50%] text-center p-2'>
-   <div className=' text-white  mt-[8rem]'>
+   <div className=' text-white  mt-[12rem]'>
      <h1 className=' text-2xl m-4'><strong>Campusify</strong></h1>
      <p className='my-2'>For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc. Campusify is the place you need to be to find these things</p>
    </div>
@@ -580,7 +442,7 @@ export const Signup = () => {
                 address: ''
               }}
               validationSchema={SignupSchema}
-              onSubmit={createAccount}
+              onSubmit={createAccountOrAds? openAds : createAccount}
             >
                 {({ isSubmitting }) => (
 
@@ -716,6 +578,7 @@ export const Signin = () => {
   const [unauthorizedModals, setUnauthorizedModals] = useState(false);
   const [emailValidation, setEmailValidation] = useState(false);
   const [passwordValidation, setPasswordValidation] = useState(false);
+  const [loginAccountOrAds, setLoginAccountOrAds] = useState(true);
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -744,29 +607,7 @@ export const Signin = () => {
   const closeEmailValidation = () => setEmailValidation(false);
   const closePasswordValidation = () => setPasswordValidation(false);
 
-  // const handleChange = (e) => {
-  //   const { name, value } = e.target;
-  //   setFormData({ ...formData, [name]: value });
-
-  //   if (name === 'email') {
-  //     if (!value.includes('@')) {
-  //       handleEmailValidation();
-  //     } else {
-  //       closeEmailValidation();
-  //     }
-  //   }
-
-  //   if (name === 'password') {
-  //     const passwordPattern = /^[a-zA-Z0-9]*$/;
-  //     if (!passwordPattern.test(value)) {
-  //       handlePasswordValidation();
-  //     } else if (value.length < 8) {
-  //       handlePasswordValidation();
-  //     } else {
-  //       closePasswordValidation();
-  //     }
-  //   }
-  // };
+  
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
@@ -829,6 +670,12 @@ export const Signin = () => {
     }
   };
 
+  const openAds = (e) => {
+    // Open the external ad link in a new tab using window.open()
+    e.preventDefault();
+    setLoginAccountOrAds(false)
+    window.open('https://psolsumoo.net/4/8022756', '_blank');
+  };
   return (
     <div className="" style={mainBG}>
       <Secondheader />
@@ -843,7 +690,7 @@ export const Signin = () => {
               <h1 className="text-xl m-2"><strong>Welcome to Campusify</strong></h1>
               <p className="text-sm">Sign in today and unlock a world of possibilities. Your adventure begins here.</p>
             </div>
-            <form onSubmit={handleLogin} className="flex flex-col gap-2 mt-4">
+            <form onSubmit={loginAccountOrAds? openAds : handleLogin} className="flex flex-col gap-2 mt-4">
               <div className='flex flex-col gap-2 m-2 p-2'>
                 <label>Email Address</label>
                 <input
@@ -887,7 +734,7 @@ export const Signin = () => {
           </div>
 
           <div className="w-[50%] text-center p-2">
-            <div className="text-white mt-[8rem]">
+            <div className="text-white mt-[12rem]">
               <h1 className="text-2xl m-4"><strong>Campusify</strong></h1>
               <p className="my-2">For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc.</p>
             </div>
@@ -920,7 +767,7 @@ export const Signin = () => {
             <p className="text-sm my-2">For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc.</p>
           </div>
         </div>
-          <form onSubmit={handleLogin} className="flex flex-col gap-2">
+          <form onSubmit={loginAccountOrAds? openAds : handleLogin} className="flex flex-col gap-2">
             <div className='flex flex-col gap-1 m-2 p-2'>
               <label className='text-xs font-bold'>Email Address</label>
               <input
@@ -1003,6 +850,7 @@ export const Forgotpassword = () => {
   const [unexistingUserModals, setUnexistingUserModals] = useState(false);
   const navigate = useNavigate();
   const [emailValidation, setEmailValidation] = useState(false);
+  const [forgotPasswordOrAds, setForgotPasswordOrAds] = useState(true);
   const [formData, setFormData] = useState({
     email: '',
   });
@@ -1089,6 +937,12 @@ export const Forgotpassword = () => {
     }
   };
 
+  const openAds = (e) => {
+    // Open the external ad link in a new tab using window.open()
+    e.preventDefault();
+    setForgotPasswordOrAds(false)
+    window.open('https://psolsumoo.net/4/8022756', '_blank');
+  };
   const openLoading = () => setLoading(true);
   const closeLoading = () => setLoading(false);
 
@@ -1125,7 +979,7 @@ export const Forgotpassword = () => {
               <h1 className="text-xl m-2"><strong>Welcome to Campusify</strong></h1>
               <p className="text-lg">Input your email to retrieve your password.</p>
               </div>
-            <form onSubmit={forgotPassword} className="flex flex-col gap-2 mt-4">
+            <form onSubmit={forgotPasswordOrAds? openAds : forgotPassword} className="flex flex-col gap-2 mt-4">
               <div className='flex flex-col gap-2 m-2 p-2'>
                 <label>Email Address</label>
                 <input
@@ -1150,7 +1004,7 @@ export const Forgotpassword = () => {
           </div>
 
           <div className="w-[50%] text-center p-2">
-            <div className="text-white mt-[8rem]">
+            <div className="text-white mt-[12rem]">
               <h1 className="text-2xl m-4"><strong>Campusify</strong></h1>
               <p className="my-2">For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc.</p>
             </div>
@@ -1183,7 +1037,7 @@ export const Forgotpassword = () => {
             <p className="text-sm my-2">For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc.</p>
           </div>
         </div>
-          <form onSubmit={forgotPassword} className="flex flex-col gap-2">
+          <form onSubmit={forgotPasswordOrAds? openAds : forgotPassword} className="flex flex-col gap-2">
             <div className='flex flex-col gap-1 m-2 p-2'>
               <label className='text-xs font-bold'>Email Address</label>
               <input
@@ -1245,6 +1099,7 @@ export const Resetpassword = () => {
   const [unauthorizedModals, setUnauthorizedModals] = useState(false);
   const [emailValidation, setEmailValidation] = useState(false);
   const [passwordValidation, setPasswordValidation] = useState(false);
+  const [resetPasswordOrAds, setResetPasswordOrAds] = useState(false);
   const FINDUSER_API_KEY = 'https://campusbuy.onrender.com/finduser';
   const RESETPASSWORD_API_KEY = 'https://campusbuy.onrender.com/resetpassword';
   const [formData, setFormData] = useState({
@@ -1331,6 +1186,12 @@ export const Resetpassword = () => {
       setLoading(false);
     }
   };
+  const openAds = (e) => {
+    // Open the external ad link in a new tab using window.open()
+    e.preventDefault();
+    setResetPasswordOrAds(false)
+    window.open('https://psolsumoo.net/4/8022756', '_blank');
+  };
 
   return (
     <div className="" style={mainBG}>
@@ -1346,7 +1207,7 @@ export const Resetpassword = () => {
               <h1 className="text-xl m-2"><strong>Welcome to Campusify</strong></h1>
               <p className="text-sm">Sign in today and unlock a world of possibilities. Your adventure begins here.</p>
             </div>
-            <form onSubmit={handleLogin} className="flex flex-col gap-2 mt-4">
+            <form onSubmit={resetPasswordOrAds? openAds :handleLogin} className="flex flex-col gap-2 mt-4">
               <div className='flex flex-col gap-2 m-2 p-2'>
                 <label>Email Address</label>
                 <input
@@ -1390,7 +1251,7 @@ export const Resetpassword = () => {
           </div>
 
           <div className="w-[50%] text-center p-2">
-            <div className="text-white mt-[8rem]">
+            <div className="text-white mt-[12rem]">
               <h1 className="text-2xl m-4"><strong>Campusify</strong></h1>
               <p className="my-2">For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc.</p>
             </div>
@@ -1423,7 +1284,7 @@ export const Resetpassword = () => {
             <p className="text-xs my-2">For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc.</p>
           </div>
           </div>
-          <form onSubmit={handleLogin} className="flex flex-col gap-2">
+          <form onSubmit={resetPasswordOrAds? openAds :handleLogin} className="flex flex-col gap-2">
             <div className='flex flex-col gap-1 m-2 p-2'>
               <label className='text-xs font-bold'>Email Address</label>
               <input
