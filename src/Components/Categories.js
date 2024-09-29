@@ -460,7 +460,7 @@ slicedProducts? slicedProducts.map((Product) => {
       </section>
       <div className='flex justify-end max-lg:hidden items-center gap-4 m-4'>
         <div className='flex justify-center items-center gap-4 '>
-          <button><IoChevronBack className='categories-react-icons-arrow' /></button>
+          <button onClick={() =>handleCategories(activeButtonIndex - 1, activeButtonIndex - 1)}><IoChevronBack className='categories-react-icons-arrow' /></button>
           <button
               onClick={() =>handleCategories('1', 1)}
               style={activeButtonIndex === '1' ? active : inactive}
@@ -515,8 +515,7 @@ slicedProducts? slicedProducts.map((Product) => {
             >
               9
             </button>
-          <button><IoChevronForwardOutline className='categories-react-icons-arrow' /></button>
-          <button><IoChevronForwardOutline className='categories-react-icons-arrow' /></button>
+          <button onClick={() =>handleCategories(activeButtonIndex + 1, activeButtonIndex + 1)}><IoChevronForwardOutline className='categories-react-icons-arrow' /></button>
         </div>
         <form onSubmit={searchPage} className='flex justify-center items-center gap-4 '>
           <p className='text-[8px] text-[#FEBD69]'>Go to page</p>
@@ -527,7 +526,7 @@ slicedProducts? slicedProducts.map((Product) => {
       
       <div className='hidden justify-between max-lg:flex items-center gap-1 my-2'>
         <div className='flex justify-start items-center gap-2 text-[8px] '>
-          <button><IoChevronBack className='categories-react-icons-arrow' /></button>
+          <button onClick={() =>handleCategories(activeButtonIndex - 1, activeButtonIndex - 1)}><IoChevronBack className='categories-react-icons-arrow' /></button>
           <button
               onClick={() => handleCategories('1', 1)}
               style={activeButtonIndex === '1' ? active : inactive}
@@ -582,7 +581,7 @@ slicedProducts? slicedProducts.map((Product) => {
             >
               9
             </button>
-          <button><IoChevronForwardOutline className='categories-react-icons-arrow' /></button>
+          <button onClick={() =>handleCategories(activeButtonIndex + 1, activeButtonIndex + 1)}><IoChevronForwardOutline className='categories-react-icons-arrow' /></button>
         </div>
         <form onSubmit={searchPage} className='flex justify-between items-center gap-1  '>
           <p className='text-[8px] text-[#FEBD69] w-[40%]'>Go to page</p>

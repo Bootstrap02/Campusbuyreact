@@ -97,7 +97,7 @@ const Footer = () => {
             <h4 className='text-2xl'>Contact Us</h4>
             <div className=' flex flex-col gap-2'>
               <h6 className='text-xl'>Campusbuy Office</h6>
-              <p>37b Aku street, Inside Red gate, Abule-ado, Satellite-town, Lagos, Nigeria. </p>
+              <p>37b Sabibatu estate, Inside Otubu Estate, Abule-ado, Satellite-town, Lagos, Nigeria. </p>
               <p>+2348164910957, +2347042380116, +2349069412463, +2348188317279</p>
               <p>campusify2@gmail.com.com, louisjoseph131@gmail.com, udegbueconfidence@gmail.com</p>
             <div className='social-media-links d-flex align-items-center'>
@@ -199,7 +199,7 @@ const Footer = () => {
             <h4 className='text-sm'>Contact Us</h4>
             <div className=' flex flex-col gap-1'>
               <h6 className='text-[10px]'>Campusbuy Office</h6>
-              <p>37b Aku street, Inside Red gate, Abule-ado, Satellite-town, Lagos, Nigeria. </p>
+              <p>37b Sabibatu estate, Inside Otubu Estate, Abule-ado, Satellite-town, Lagos, Nigeria. </p>
               <p>+2348164910957, +2347042380116, +2349069412463, +2348188317279</p>
               <p>campusify2@gmail.com.com, louisjoseph131@gmail.com, udegbueconfidence@gmail.com</p>
             <div className='social-media-links d-flex align-items-center'>
