@@ -485,8 +485,6 @@ export const Productpage = () => {
   const [loginError, setLoginError] = useState(false);
   const [noProduct, setNoProduct] = useState(false);
   const [addWishlistOrAds, setAddWishlistOrAds] = useState(true);
-  // const [productState, setProductState] = useState(null);
-  const [selectedImage, setSelectedImage] = useState(null);
   const productId =   JSON.parse(localStorage.getItem('product'));
 console.log(productId)
   
@@ -599,8 +597,6 @@ console.log(productId)
         const response = await axios.get(GET_PRODUCT_API_KEY);
         console.log(response.data)
         const productData = response.data;
-        // setProductState(productData);
-        setSelectedImage(productData.images ? productData.images[0] : null);
         localStorage.setItem('mainproduct', JSON.stringify(productData));
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
@@ -665,6 +661,8 @@ console.log(productId)
     window.open('https://psolsumoo.net/4/8022756', '_blank');
   };
 
+  const initialSelectedImage = productState ? productState.images[0] : null;
+  const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
   if (!productState) {
     return (
       <div>
