@@ -485,10 +485,10 @@ export const Productpage = () => {
   const [loginError, setLoginError] = useState(false);
   const [noProduct, setNoProduct] = useState(false);
   const [addWishlistOrAds, setAddWishlistOrAds] = useState(true);
-  const [productState, setProductState] = useState(null);
+  // const [productState, setProductState] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
   const productId =   JSON.parse(localStorage.getItem('product'));
-
+console.log(productId)
   
 
   
@@ -597,8 +597,9 @@ export const Productpage = () => {
       try {
         if(id !== productId){
         const response = await axios.get(GET_PRODUCT_API_KEY);
+        console.log(response.data)
         const productData = response.data;
-        setProductState(productData);
+        // setProductState(productData);
         setSelectedImage(productData.images ? productData.images[0] : null);
         localStorage.setItem('mainproduct', JSON.stringify(productData));
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
@@ -628,6 +629,7 @@ export const Productpage = () => {
   if (accessedToken && accessedToken.accessToken) {
     axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
   }
+  const productState = JSON.parse(localStorage.getItem('mainproduct'));
 
   const addWishlist = async () => {
     openButtonloading();

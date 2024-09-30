@@ -1954,10 +1954,7 @@ return Productcard;
       axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
     }
   
-    const trendingProduct = JSON.parse(localStorage.getItem('sellerstore')) || [];
-
-// Slice the array to get the first 15 products
-const trendingProducts = trendingProduct.slice(0, 15);
+    const trendingProducts = JSON.parse(localStorage.getItem('sellerstore'));
 
     if (!trendingProducts) {
       return null;
