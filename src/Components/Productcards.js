@@ -1955,7 +1955,7 @@ return Productcard;
     }
   
     const trendingProducts = JSON.parse(localStorage.getItem('sellerstore'));
-  
+
     if (!trendingProducts) {
       return null;
     }

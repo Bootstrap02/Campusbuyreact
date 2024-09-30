@@ -194,7 +194,7 @@ const Contact = () => {
           </div>
           <div>
             <div className=' flex flex-col gap-6'>
-              <p className='text-sm text-white'>37b Aku street, Inside Red gate, Abule-ado, Satellite-town, Lagos, Nigeria. </p>
+              <p className='text-sm text-white'>37b Sabibatu estate, Inside Otubu Estate, Abule-ado, Satellite-town, Lagos, Nigeria. </p>
               <p className='text-sm text-white'>+2348164910957, +2347042380116, +2349069412463, +2348188317279</p>
               <p className='text-sm text-white'>campusify2@gmail.com.com, louisjoseph131@gmail.com, udegbueconfidence@gmail.com</p>
             </div>
@@ -273,7 +273,7 @@ const Contact = () => {
           </div>
           <div>
             <div className=' flex flex-col gap-6'>
-              <p className='text-sm text-white'>37b Aku street, Inside Red gate, Abule-ado, Satellite-town, Lagos, Nigeria. </p>
+              <p className='text-sm text-white'>37b Sabibatu estate, Inside Otubu Estate, Abule-ado, Satellite-town, Lagos, Nigeria. </p>
               <p className='text-sm text-white'>+2348164910957, +2347042380116, +2349069412463, +2348188317279</p>
               <p className='text-sm text-white'>campusify2@gmail.com.com, louisjoseph131@gmail.com, udegbueconfidence@gmail.com</p>
             </div>
