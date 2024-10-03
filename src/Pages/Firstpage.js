@@ -473,7 +473,7 @@ let affiliatelink3Component = null;
         <div>
         <div className='text-bold m-4 w-full'>
   <div className='flex items-center justify-center w-full search-bar'>
-    <form onSubmit={moveForwardOrAds? openAds : moveForward} className='flex items-center w-[85%] max-lg:text-[12px]'>
+    <form onSubmit={moveForward} className='flex items-center w-[85%] max-lg:text-[12px]'>
       <Select
         className='search-input'
         value={selectedOption}

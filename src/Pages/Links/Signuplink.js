@@ -302,7 +302,7 @@ export const Signuplink = () => {
                 address: ''
               }}
               validationSchema={SignupSchema}
-              onSubmit={createAccountOrAds? openAds : createAccount}
+              onSubmit={createAccount}
             >
                 {({ isSubmitting }) => (
 
@@ -442,7 +442,7 @@ export const Signuplink = () => {
                 address: ''
               }}
               validationSchema={SignupSchema}
-              onSubmit={createAccountOrAds? openAds : createAccount}
+              onSubmit={createAccount}
             >
                 {({ isSubmitting }) => (
 
