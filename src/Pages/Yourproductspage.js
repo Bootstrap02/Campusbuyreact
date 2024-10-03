@@ -244,7 +244,7 @@ export const Yourproductspage = () => {
         </div>
         <div className="col-4 flex flex-col gap-4">
         <div className='flex gap-2'>
-        <button onClick={addWishlistOrAds? openAds : addWishlist}  className="btn btn-primary">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
+        <button onClick={ addWishlist}  className="btn btn-primary">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
         <button onClick={openModals}  className="btn btn-warning">Edit Product</button>
         <button onClick={openSafety}  className="btn btn-primary">Safety tips</button>
         </div>
@@ -325,7 +325,7 @@ export const Yourproductspage = () => {
                 <div className="">{productState.title ? (
                   <div><strong>Fault: </strong> {productState.fault}</div>) : null}</div>   
                   <div className='flex gap-2 text-[8px]'>
-        <button onClick={addWishlistOrAds? openAds : addWishlist}  className="p-2 bg-[#0d6efd] rounded-sm ">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
+        <button onClick={ addWishlist}  className="p-2 bg-[#0d6efd] rounded-sm ">{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}</button>
         <button onClick={openModals}  className="btn btn-warning ">Edit Product</button>
         <button onClick={openSafety}  className="p-2 bg-[#0d6efd] rounded-sm ">Safety tips</button>
         </div>

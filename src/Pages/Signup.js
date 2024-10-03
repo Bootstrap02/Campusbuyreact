@@ -302,7 +302,7 @@ export const Signup = () => {
                 address: ''
               }}
               validationSchema={SignupSchema}
-              onSubmit={createAccountOrAds? openAds : createAccount}
+              onSubmit={createAccount}
             >
                 {({ isSubmitting }) => (
 
@@ -442,7 +442,7 @@ export const Signup = () => {
                 address: ''
               }}
               validationSchema={SignupSchema}
-              onSubmit={createAccountOrAds? openAds : createAccount}
+              onSubmit={createAccount}
             >
                 {({ isSubmitting }) => (
 
@@ -690,7 +690,7 @@ export const Signin = () => {
               <h1 className="text-xl m-2"><strong>Welcome to Campusify</strong></h1>
               <p className="text-sm">Sign in today and unlock a world of possibilities. Your adventure begins here.</p>
             </div>
-            <form onSubmit={loginAccountOrAds? openAds : handleLogin} className="flex flex-col gap-2 mt-4">
+            <form onSubmit={handleLogin} className="flex flex-col gap-2 mt-4">
               <div className='flex flex-col gap-2 m-2 p-2'>
                 <label>Email Address</label>
                 <input
@@ -767,7 +767,7 @@ export const Signin = () => {
             <p className="text-sm my-2">For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc.</p>
           </div>
         </div>
-          <form onSubmit={loginAccountOrAds? openAds : handleLogin} className="flex flex-col gap-2">
+          <form onSubmit={handleLogin} className="flex flex-col gap-2">
             <div className='flex flex-col gap-1 m-2 p-2'>
               <label className='text-xs font-bold'>Email Address</label>
               <input
@@ -979,7 +979,7 @@ export const Forgotpassword = () => {
               <h1 className="text-xl m-2"><strong>Welcome to Campusify</strong></h1>
               <p className="text-lg">Input your email to retrieve your password.</p>
               </div>
-            <form onSubmit={forgotPasswordOrAds? openAds : forgotPassword} className="flex flex-col gap-2 mt-4">
+            <form onSubmit={forgotPassword} className="flex flex-col gap-2 mt-4">
               <div className='flex flex-col gap-2 m-2 p-2'>
                 <label>Email Address</label>
                 <input
@@ -1037,7 +1037,7 @@ export const Forgotpassword = () => {
             <p className="text-sm my-2">For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc.</p>
           </div>
         </div>
-          <form onSubmit={forgotPasswordOrAds? openAds : forgotPassword} className="flex flex-col gap-2">
+          <form onSubmit={forgotPassword} className="flex flex-col gap-2">
             <div className='flex flex-col gap-1 m-2 p-2'>
               <label className='text-xs font-bold'>Email Address</label>
               <input
@@ -1207,7 +1207,7 @@ export const Resetpassword = () => {
               <h1 className="text-xl m-2"><strong>Welcome to Campusify</strong></h1>
               <p className="text-sm">Sign in today and unlock a world of possibilities. Your adventure begins here.</p>
             </div>
-            <form onSubmit={resetPasswordOrAds? openAds :handleLogin} className="flex flex-col gap-2 mt-4">
+            <form onSubmit={handleLogin} className="flex flex-col gap-2 mt-4">
               <div className='flex flex-col gap-2 m-2 p-2'>
                 <label>Email Address</label>
                 <input
@@ -1284,7 +1284,7 @@ export const Resetpassword = () => {
             <p className="text-xs my-2">For all your campus needs; Utensils, Mattresses, Textbooks, Stationeries, Gadgets etc.</p>
           </div>
           </div>
-          <form onSubmit={resetPasswordOrAds? openAds :handleLogin} className="flex flex-col gap-2">
+          <form onSubmit={handleLogin} className="flex flex-col gap-2">
             <div className='flex flex-col gap-1 m-2 p-2'>
               <label className='text-xs font-bold'>Email Address</label>
               <input
