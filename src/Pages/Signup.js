@@ -35,7 +35,7 @@ export const Signup = () => {
   const CREATE_USER_API_KEY = 'https://campusbuy.onrender.com/createuser';
 
   const mainBG = {
-    backgroundImage: 'url("https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png")',
+    backgroundImage: '  url("https://res.cloudinary.com/dtthdh8tb/image/upload/v1728300443/Rectangle_242_k4pexq.png")   ',
     backgroundSize: 'cover',
     backgroundRepeat: 'no-repeat',
     backgroundPosition: 'center center',
@@ -257,7 +257,7 @@ export const Signup = () => {
      property="og:description"
      content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
    />
-   <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+   <meta property="og:image" content="https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298881/IMG-20240227-WA0015_wdparn.jpg" />
   {/* Add other Open Graph meta tags like og:site_name */}
 
     <meta property="og:title" content="Campusify" />
@@ -281,7 +281,7 @@ export const Signup = () => {
 <div className='flex justify-between'>
 <div className='bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem] '>
 <div className='flex justify-end items-center m-1 gap-20 mr-4'>
-  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={60} alt='logo'/></NavLink>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={60} alt='logo'/></NavLink>
   <p className=' text-[12px] text-center'>Already have an account? <NavLink to='/signin'><strong>Sign in</strong></NavLink></p>
 </div>
 <div className='text-center m-1'>
@@ -555,7 +555,7 @@ export const Signup = () => {
 
 export const Signin = () => {
   const mainBG = {
-    backgroundImage: 'url("https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png")',
+    backgroundImage: '  url("https://res.cloudinary.com/dtthdh8tb/image/upload/v1728300443/Rectangle_242_k4pexq.png")   ',
     backgroundSize: 'cover',
     backgroundRepeat: 'no-repeat',
     backgroundPosition: 'center center',
@@ -683,7 +683,7 @@ export const Signin = () => {
         <div className="flex justify-between">
           <div className="bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem]">
           <div className='flex justify-end items-center my-4 mr-[6rem] gap-20'>
-  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={60} alt='logo'/></NavLink>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={60} alt='logo'/></NavLink>
   <p className=' text-[12px] text-center'>Don't have an account? <NavLink to='/signup'><strong>Sign up</strong></NavLink></p>
 </div>
             <div className="text-center m-1">
@@ -748,7 +748,7 @@ export const Signin = () => {
       <div className='hidden max-lg:block w-full'>
         <div className='bg-[#0C0908] w-full py-4 px-4 text-white'>
           <div className='flex justify-between items-center mb-4 mt-[4rem]'>
-            <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={50} alt='logo'/></NavLink>
+            <NavLink to='/'><img src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={50} alt='logo'/></NavLink>
             <p className='text-[10px] text-center'>Don't have an account? <NavLink to='/signup'><strong className='text-[#F6BD63]'>Sign up</strong></NavLink></p>
           </div>
           
@@ -828,7 +828,7 @@ export const Signin = () => {
 
 export const Forgotpassword = () => {
   const mainBG = {
-    backgroundImage: 'url("https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png")',
+    backgroundImage: '  url("https://res.cloudinary.com/dtthdh8tb/image/upload/v1728300443/Rectangle_242_k4pexq.png")   ',
     backgroundSize: 'cover',
     backgroundRepeat: 'no-repeat',
     backgroundPosition: 'center center',
@@ -957,7 +957,7 @@ export const Forgotpassword = () => {
         />
         <meta
           property="og:image"
-          content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png"
+          content="https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298881/IMG-20240227-WA0015_wdparn.jpg"
         />
         <meta property="og:site_name" content="Campusify" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -972,7 +972,7 @@ export const Forgotpassword = () => {
         <div className="flex justify-between">
           <div className="bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem]">
           <div className='flex justify-end items-center my-4 mr-[6rem] gap-20'>
-  <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={60} alt='logo'/></NavLink>
+  <NavLink to='/'><img src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={60} alt='logo'/></NavLink>
   <p className=' text-[12px] text-center'>Don't have an account? <NavLink to='/signup'><strong>Sign up</strong></NavLink></p>
 </div>
             <div className="text-center m-1">
@@ -1018,7 +1018,7 @@ export const Forgotpassword = () => {
       <div className='hidden max-lg:block w-full'>
         <div className='bg-[#0C0908] w-full py-4 px-4 text-white'>
           <div className='flex justify-between items-center mb-4 mt-[4rem]'>
-            <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={50} alt='logo'/></NavLink>
+            <NavLink to='/'><img src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={50} alt='logo'/></NavLink>
             <p className='text-[10px] text-center'>Don't have an account? <NavLink to='/signup'><strong className='text-[#F6BD63]'>Sign up</strong></NavLink></p>
           </div>
           
@@ -1076,7 +1076,7 @@ export const Forgotpassword = () => {
 
 export const Resetpassword = () => {
   const mainBG = {
-    backgroundImage: 'url("https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png")',
+    backgroundImage: '  url("https://res.cloudinary.com/dtthdh8tb/image/upload/v1728300443/Rectangle_242_k4pexq.png")   ',
     backgroundSize: 'cover',
     backgroundRepeat: 'no-repeat',
     backgroundPosition: 'center center',
@@ -1200,7 +1200,7 @@ export const Resetpassword = () => {
         <div className="flex justify-between">
           <div className="bg-[#0C0908] w-[50%] py-[1rem] px-[2rem] text-white mt-[10rem]">
             <div className='flex justify-end items-center my-4 mr-[6rem] gap-20'>
-              <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={60} alt='logo'/></NavLink>
+              <NavLink to='/'><img src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={60} alt='logo'/></NavLink>
               <p className=' text-[12px] text-center'>Don't have an account? <NavLink to='/signup'><strong>Sign up</strong></NavLink></p>
             </div>
             <div className="text-center m-1">
@@ -1265,7 +1265,7 @@ export const Resetpassword = () => {
       <div className='hidden max-lg:block w-full'>
         <div className='bg-[#0C0908] w-full py-4 px-4 text-white'>
           <div className='flex justify-between items-center mb-4 mt-[4rem]'>
-            <NavLink to='/'><img src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={50} alt='logo'/></NavLink>
+            <NavLink to='/'><img src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={50} alt='logo'/></NavLink>
             <p className='text-[10px] text-center'>Don't have an account? <NavLink to='/signup'><strong className='text-[#F6BD63]'>Sign up</strong></NavLink></p>
           </div>
           

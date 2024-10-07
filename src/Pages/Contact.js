@@ -5,6 +5,14 @@ import axios from 'axios';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { Buttonloader } from '../Modals/Loaders';
 // import { Mediumadlink1, Mediumadlink2, Mediumadlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
+import { FaFacebook } from "react-icons/fa6";
+import { FaXTwitter } from "react-icons/fa6";
+import { FaLinkedin } from "react-icons/fa";
+import { FaInstagramSquare } from "react-icons/fa";
+import { FaWhatsappSquare } from "react-icons/fa";
+import { IoLogoGooglePlaystore } from "react-icons/io5";
+import { FaAppStoreIos } from "react-icons/fa6";
+
 
 const Contact = () => {
   const navigate = useNavigate();
@@ -176,21 +184,11 @@ const Contact = () => {
         </form>
         <div>
           <div className='flex items-center justify-between w-[60%] m-4'>
-            <Link>
-              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455019/Isioma_project/work/facebook_egls0e.png' alt='facebook' width={20}/>
-            </Link>
-            <Link>
-              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455239/Isioma_project/work/twitter_njn3rw.png' alt='twitter' width={20}/>
-            </Link>
-            <Link>
-              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/linkedin_zxht6a.png' alt='linkedIn' width={20}/>
-            </Link>
-            <Link>
-              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/instagram_gt63ic.png' alt='instagram' width={20}/>
-            </Link>
-            <Link>
-              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455241/Isioma_project/work/wow_s7fgmt.png' alt='anything' width={20}/>
-            </Link>
+          <Link className='navbar-react-icons'><FaFacebook /></Link>
+             <Link className='navbar-react-icons'><FaInstagramSquare /></Link>
+             <Link className='navbar-react-icons'><FaXTwitter /></Link>
+             <Link className='navbar-react-icons'><FaLinkedin /></Link>
+             <Link className='navbar-react-icons'><FaWhatsappSquare /></Link>
           </div>
           <div>
             <div className=' flex flex-col gap-6'>
@@ -203,7 +201,7 @@ const Contact = () => {
       </div>
       <div className='flex gap-4 items-center justify-center mt-4'>
         <div>
-          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={40} alt='logo'/></Link>
+          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={40} alt='logo'/></Link>
         </div>
         <div>
           <NavLink to='/about'><span className='text-white'>About</span></NavLink>
@@ -255,21 +253,11 @@ const Contact = () => {
         </form>
         <div className='container'>
           <div className='flex items-center justify-between m-4'>
-            <Link>
-              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455019/Isioma_project/work/facebook_egls0e.png' alt='facebook' width={20}/>
-            </Link>
-            <Link>
-              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455239/Isioma_project/work/twitter_njn3rw.png' alt='twitter' width={20}/>
-            </Link>
-            <Link>
-              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/linkedin_zxht6a.png' alt='linkedIn' width={20}/>
-            </Link>
-            <Link>
-              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/instagram_gt63ic.png' alt='instagram' width={20}/>
-            </Link>
-            <Link>
-              <img className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455241/Isioma_project/work/wow_s7fgmt.png' alt='anything' width={20}/>
-            </Link>
+          <Link className='navbar-react-icons'><FaFacebook /></Link>
+             <Link className='navbar-react-icons'><FaInstagramSquare /></Link>
+             <Link className='navbar-react-icons'><FaXTwitter /></Link>
+             <Link className='navbar-react-icons'><FaLinkedin /></Link>
+             <Link className='navbar-react-icons'><FaWhatsappSquare /></Link>
           </div>
           <div>
             <div className=' flex flex-col gap-6'>
@@ -282,7 +270,7 @@ const Contact = () => {
       </div>
       <div className='container flex gap-4 items-center justify-center mt-4'>
         <div>
-          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={40} alt='logo'/></Link>
+          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={40} alt='logo'/></Link>
         </div>
         <div>
           <NavLink to='/about'><span className='text-white'>About</span></NavLink>
