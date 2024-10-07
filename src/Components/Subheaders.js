@@ -23,6 +23,13 @@ import { IoMenu } from "react-icons/io5";
 import Loading from 'react-loading';
 import { BsSend } from "react-icons/bs";
 import { Noticemodal,AllNoticemodal, GeneralNoticemodal } from './Productmodals';
+import { FaFacebook } from "react-icons/fa6";
+import { FaXTwitter } from "react-icons/fa6";
+import { FaLinkedin } from "react-icons/fa";
+import { FaInstagramSquare } from "react-icons/fa";
+import { FaWhatsappSquare } from "react-icons/fa";
+import { IoLogoGooglePlaystore } from "react-icons/io5";
+import { FaAppStoreIos } from "react-icons/fa6";
 
 
 
@@ -405,7 +412,7 @@ const customStyles = {
     <header className={`second-header-upper w-[100%] pt-2 pb-1 text-[12px] max-lg:hidden ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
       <div className='flex justify-between items-center px-4'>
         <div>
-          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={40} alt='logo'/></Link>
+          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={40} alt='logo'/></Link>
         </div>
         <div className='flex justify-center gap-[1.5rem]'>
       <div>
@@ -910,7 +917,7 @@ export const BlackSecondheader = () => {
     <header className={`subheader-upper w-[100%] pt-2 pb-1 text-[12px] max-lg:hidden ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
       <div className='flex justify-between items-center px-4'>
         <div>
-          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={40} alt='logo'/></Link>
+          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={40} alt='logo'/></Link>
         </div>
         <div className='flex justify-center gap-[1.5rem]'>
       <div>
@@ -1184,12 +1191,12 @@ export const Minifooter= ()=> {
               <p>37b Sabibatu estate, Inside Otubu Estate, Abule-ado, Satellite-town, Lagos, Nigeria. </p>
               <p>+2348164910957, +2347042380116, +2349069412463, +2348188317279</p>
               <p>campusify2@gmail.com.com, louisjoseph131@gmail.com, udegbueconfidence@gmail.com</p>
-            <div className='social-media-links d-flex align-items-center'>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455019/Isioma_project/work/facebook_egls0e.png' alt='facebook' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455239/Isioma_project/work/twitter_njn3rw.png' alt='twitter' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/linkedin_zxht6a.png' alt='linkedIn' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/instagram_gt63ic.png' alt='instagram' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455241/Isioma_project/work/wow_s7fgmt.png' alt='anything' width={30}/></Link>
+              <div className='social-media-links d-flex align-items-center'>
+             <Link className='navbar-react-icons'><FaFacebook /></Link>
+             <Link className='navbar-react-icons'><FaInstagramSquare /></Link>
+             <Link className='navbar-react-icons'><FaXTwitter /></Link>
+             <Link className='navbar-react-icons'><FaLinkedin /></Link>
+             <Link className='navbar-react-icons'><FaWhatsappSquare /></Link>
             </div>
             </div>
           </div>
@@ -1239,8 +1246,8 @@ export const Minifooter= ()=> {
             <div className='text-[8px]'>
               <p>Download our app for convenience in finding products, contacting buyers and getting daily notifications on your favorite products.</p>
               <div className='social-media-links d-flex align-items-center'>
-             <Link><img className='footer-app-store-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1701484988/Campusbuy/app-store-6647240_1280_l5qexl.webp' alt='Applestore' width={150}/></Link>
-             <Link><img className='footer-app-store-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1701485419/Campusbuy/en_badge_web_generic_e1sd86.png' alt='Googleplay' width={150}/></Link>
+             <Link className='navbar-react-icons'><FaAppStoreIos /></Link>
+             <Link className='navbar-react-icons'><IoLogoGooglePlaystore /></Link>
             </div>
           </div>
           </div>
@@ -1828,7 +1835,7 @@ const customStyles = {
         <header className={`middle-mobile-nav w-[100%] text-[12px] ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
       <div className='flex justify-between items-center px-1'>
         <div>
-          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dneejvhch/image/upload/v1725437388/Campusbuy/CC_20240904_090628_xz8yqx.png' width={40} alt='logo'/></Link>
+          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={40} alt='logo'/></Link>
         </div>
         <div className=' w-[70%] search-for-schools '>
         <div>

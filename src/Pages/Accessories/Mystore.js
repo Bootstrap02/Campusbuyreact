@@ -30,7 +30,7 @@ const Mystore = () => {
     window.open('https://psolsumoo.net/4/8022756', '_blank');
   };
   const backgroundImageStyle = {
-    backgroundImage: `url('https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png')`,
+    backgroundImage: `url('https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298881/IMG-20240227-WA0015_wdparn.jpg')`,
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

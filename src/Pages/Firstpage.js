@@ -19,19 +19,19 @@ const navigate = useNavigate();
   const dispatch = useDispatch();
   const getSearchInputs = JSON.parse(localStorage.getItem("searchinputs"));
   const backgroundImages = [
-    'https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png',
-    'https://res.cloudinary.com/dneejvhch/image/upload/v1708949347/Campusbuy/Rectangle_308_zipoy3.png',
-    'https://res.cloudinary.com/dneejvhch/image/upload/v1708947285/Campusbuy/Rectangle_283_ivm0gu.png',
-    'https://res.cloudinary.com/dneejvhch/image/upload/v1708968076/Campusbuy/Group_220_zh2plc.png',
+    'https://res.cloudinary.com/dtthdh8tb/image/upload/v1728300443/Rectangle_242_k4pexq.png',
+    'https://res.cloudinary.com/dtthdh8tb/image/upload/v1728300435/Rectangle_244_ldzryy.png',
+    'https://res.cloudinary.com/dtthdh8tb/image/upload/v1728300434/Rectangle_243_duwlpv.png',
+    'https://res.cloudinary.com/dtthdh8tb/image/upload/v1728300434/Rectangle_245_1_kqcvnl.png',
   ];
 
   const [randomImage, setRandomImage] = useState('');
   const modelImages = [
-    'https://res.cloudinary.com/dneejvhch/image/upload/v1708947799/Campusbuy/Rectangle_309-removebg-preview_k64ihn.png',
+    'https://res.cloudinary.com/dtthdh8tb/image/upload/v1728301209/Rectangle_246-removebg-preview_hrc1nf.png',
     'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_318-removebg-preview_b9sdli.png',
     'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_316-removebg-preview_ryecai.png',
     'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425271/Default/Rectangle_310-removebg-preview_gd5maj.png',
-    'https://res.cloudinary.com/dneejvhch/image/upload/v1708947630/Campusbuy/Rectangle_311-removebg-preview_cvsott.png',
+    'https://res.cloudinary.com/dtthdh8tb/image/upload/v1728301209/Rectangle_247__1_-removebg-preview_uopuad.png',
     'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707425273/Default/Rectangle_303-removebg-preview_rph0lk.png',
   ];
 
@@ -437,7 +437,7 @@ let affiliatelink3Component = null;
     property="og:description"
     content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery."
   />
-  <meta property="og:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1708949354/Campusbuy/Group_220_opz2ug.png" />
+  <meta property="og:image" content="https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298881/IMG-20240227-WA0015_wdparn.jpg" />
   {/* Add other Open Graph meta tags like og:site_name */}
     <meta property="og:title" content="Campusify" />
     <meta property="og:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />

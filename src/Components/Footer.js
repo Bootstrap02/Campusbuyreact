@@ -10,7 +10,13 @@ import { TbPremiumRights } from "react-icons/tb";
 import { MdAddIcCall } from "react-icons/md";
 import { TbWorldCheck } from "react-icons/tb";
 import { FaQuestionCircle } from "react-icons/fa";
-
+import { FaFacebook } from "react-icons/fa6";
+import { FaXTwitter } from "react-icons/fa6";
+import { FaLinkedin } from "react-icons/fa";
+import { FaInstagramSquare } from "react-icons/fa";
+import { FaWhatsappSquare } from "react-icons/fa";
+import { IoLogoGooglePlaystore } from "react-icons/io5";
+import { FaAppStoreIos } from "react-icons/fa6";
 
 const Footer = () => {
 
@@ -101,11 +107,11 @@ const Footer = () => {
               <p>+2348164910957, +2347042380116, +2349069412463, +2348188317279</p>
               <p>campusify2@gmail.com.com, louisjoseph131@gmail.com, udegbueconfidence@gmail.com</p>
             <div className='social-media-links d-flex align-items-center'>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455019/Isioma_project/work/facebook_egls0e.png' alt='facebook' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455239/Isioma_project/work/twitter_njn3rw.png' alt='twitter' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/linkedin_zxht6a.png' alt='linkedIn' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/instagram_gt63ic.png' alt='instagram' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455241/Isioma_project/work/wow_s7fgmt.png' alt='anything' width={30}/></Link>
+             <Link className='navbar-react-icons'><FaFacebook /></Link>
+             <Link className='navbar-react-icons'><FaInstagramSquare /></Link>
+             <Link className='navbar-react-icons'><FaXTwitter /></Link>
+             <Link className='navbar-react-icons'><FaLinkedin /></Link>
+             <Link className='navbar-react-icons'><FaWhatsappSquare /></Link>
             </div>
             </div>
           </div>
@@ -155,8 +161,8 @@ const Footer = () => {
             <div>
               <p>Download our app for convenience in finding products, contacting buyers and getting daily notifications on your favorite products.</p>
               <div className='social-media-links d-flex align-items-center'>
-             <Link><img className='footer-app-store-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1701484988/Campusbuy/app-store-6647240_1280_l5qexl.webp' alt='Applestore' width={150}/></Link>
-             <Link><img className='footer-app-store-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1701485419/Campusbuy/en_badge_web_generic_e1sd86.png' alt='Googleplay' width={150}/></Link>
+             <Link className='navbar-react-icons'><FaAppStoreIos /></Link>
+             <Link className='navbar-react-icons'><IoLogoGooglePlaystore /></Link>
             </div>
           </div>
           </div>
@@ -203,11 +209,11 @@ const Footer = () => {
               <p>+2348164910957, +2347042380116, +2349069412463, +2348188317279</p>
               <p>campusify2@gmail.com.com, louisjoseph131@gmail.com, udegbueconfidence@gmail.com</p>
             <div className='social-media-links d-flex align-items-center'>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455019/Isioma_project/work/facebook_egls0e.png' alt='facebook' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455239/Isioma_project/work/twitter_njn3rw.png' alt='twitter' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/linkedin_zxht6a.png' alt='linkedIn' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455238/Isioma_project/work/instagram_gt63ic.png' alt='instagram' width={30}/></Link>
-             <Link><img className='footer-social-media-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1697455241/Isioma_project/work/wow_s7fgmt.png' alt='anything' width={30}/></Link>
+             <Link className='navbar-react-icons'><FaFacebook /></Link>
+             <Link className='navbar-react-icons'><FaInstagramSquare /></Link>
+             <Link className='navbar-react-icons'><FaXTwitter /></Link>
+             <Link className='navbar-react-icons'><FaLinkedin /></Link>
+             <Link className='navbar-react-icons'><FaWhatsappSquare /></Link>
             </div>
             </div>
           </div>
@@ -257,8 +263,8 @@ const Footer = () => {
             <div className='text-[8px]'>
               <p>Download our app for convenience in finding products, contacting buyers and getting daily notifications on your favorite products.</p>
               <div className='social-media-links d-flex align-items-center'>
-             <Link><img className='footer-app-store-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1701484988/Campusbuy/app-store-6647240_1280_l5qexl.webp' alt='Applestore' width={150}/></Link>
-             <Link><img className='footer-app-store-images' src='https://res.cloudinary.com/dneejvhch/image/upload/v1701485419/Campusbuy/en_badge_web_generic_e1sd86.png' alt='Googleplay' width={150}/></Link>
+             <Link className='navbar-react-icons'><FaAppStoreIos /></Link>
+             <Link className='navbar-react-icons'><IoLogoGooglePlaystore /></Link>
             </div>
           </div>
           </div>

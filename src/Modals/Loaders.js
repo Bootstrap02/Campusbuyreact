@@ -11,33 +11,33 @@ export const Pageloader = ()=> {
        return(   
            <div className=" w-[100%] text-bold bg-black text-white rounded-lg border-2 border-[#FFD700] py-[6rem] px-[2rem] ">
         <div className='flex flex-col items-center justify-center w-[100%] max-lg:hidden'>
-       <img  className='mb-[-10px] rounded-lg' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712307486/Campusbuy/Rectangle_322_xnb1so.png' width={600} height={70} alt='ball'/>
+       <img  className='mb-[-10px] rounded-lg' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728306284/Capture1_twuvgd.png' width={600} height={70} alt='ball'/>
        <div className='flex loader'>
-      <img className=' front' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250377/Campusbuy/Group_221_imejvm.png' width={55} height={55} alt='front'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250229/Campusbuy/Group_222_owexvh.png' width={55} height={55} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250235/Campusbuy/Group_223_jutas9.png' width={55} height={55} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250245/Campusbuy/Group_224_nr67hs.png' width={55} height={55} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250246/Campusbuy/Group_225_rkuv5t.png' width={55} height={55} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250247/Campusbuy/Group_226_omvdnl.png' width={55} height={55} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250247/Campusbuy/Group_227_v91opq.png' width={55} height={55} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250260/Campusbuy/Group_228_lhqakh.png' width={55} height={55} alt='ball'/>
-      <img  className=' back' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250261/Campusbuy/Group_229_twe4yf.png' width={55} height={55} alt='back'/>
+      <img className=' front' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330336/Group_126-removebg-preview_ndskid.png' width={55} height={55} alt='front'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330336/Group_127-removebg-preview_f4pykw.png' width={55} height={55} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330332/Group_128-removebg-preview_bpgoyq.png' width={55} height={55} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330336/Group_129-removebg-preview_zdrqrs.png' width={55} height={55} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330331/Group_130-removebg-preview_qfxntt.png' width={55} height={55} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330334/Group_131-removebg-preview_ib9zqp.png' width={55} height={55} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330332/Group_132-removebg-preview_q2qyvp.png' width={55} height={55} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330332/Group_133-removebg-preview_xasegu.png' width={55} height={55} alt='ball'/>
+      <img  className=' back' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330332/Group_134-removebg-preview_oxqaqz.png' width={55} height={55} alt='back'/>
     </div>
         </div>
 
 
         <div className='hidden max-lg:flex flex-col items-center justify-center w-[100%] pb-[12rem]'>
-       <img  className='mb-[-10px] rounded-lg' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712307486/Campusbuy/Rectangle_322_xnb1so.png' width={500} height={60} alt='ball'/>
+       <img  className='mb-[-10px] rounded-lg' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728306284/Capture1_twuvgd.png' width={500} height={60} alt='ball'/>
        <div className='flex loader'>
-      <img className=' front' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250377/Campusbuy/Group_221_imejvm.png' width={30} height={30} alt='front'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250229/Campusbuy/Group_222_owexvh.png' width={30} height={30} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250235/Campusbuy/Group_223_jutas9.png' width={30} height={30} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250245/Campusbuy/Group_224_nr67hs.png' width={30} height={30} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250246/Campusbuy/Group_225_rkuv5t.png' width={30} height={30} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250247/Campusbuy/Group_226_omvdnl.png' width={30} height={30} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250247/Campusbuy/Group_227_v91opq.png' width={30} height={30} alt='ball'/>
-      <img  className='' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250260/Campusbuy/Group_228_lhqakh.png' width={30} height={30} alt='ball'/>
-      <img  className=' back' src='https://res.cloudinary.com/dneejvhch/image/upload/v1712250261/Campusbuy/Group_229_twe4yf.png' width={30} height={30} alt='back'/>
+      <img className=' front' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330336/Group_126-removebg-preview_ndskid.png' width={30} height={30} alt='front'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330336/Group_127-removebg-preview_f4pykw.png' width={30} height={30} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330332/Group_128-removebg-preview_bpgoyq.png' width={30} height={30} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330336/Group_129-removebg-preview_zdrqrs.png' width={30} height={30} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330331/Group_130-removebg-preview_qfxntt.png' width={30} height={30} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330334/Group_131-removebg-preview_ib9zqp.png' width={30} height={30} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330332/Group_132-removebg-preview_q2qyvp.png' width={30} height={30} alt='ball'/>
+      <img  className='' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330332/Group_133-removebg-preview_xasegu.png' width={30} height={30} alt='ball'/>
+      <img  className=' back' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728330332/Group_134-removebg-preview_oxqaqz.png' width={30} height={30} alt='back'/>
     </div>
         </div>
       </div>
