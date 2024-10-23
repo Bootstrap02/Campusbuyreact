@@ -461,7 +461,7 @@ let affiliatelink3Component = null;
 
       </div>
       <div style={{zIndex: '3000'}} className='flex justify-between items-start mt-4 max-lg:items-center'>
-      <div className='w-[40%] max-lg:w-[70%] mt-[2rem] max-lg:mt-[1rem]'>
+      <div className='w-[40%] max-lg:w-[70%] mt-[2rem]'>
       <div className='mx-4 mt-[-2rem] flex flex-col gap-4 max-lg:gap-1 max-lg:mt-[10px] '>
           <span style={{fontFamily:"Roobert"}} className='text-[48px] max-lg:text-[16px] text-bold text-white'>
             Campus<span className='text-[#FEBD69]'> E-commerce</span> Platform.

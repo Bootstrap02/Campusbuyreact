@@ -267,16 +267,45 @@ const changeSchool = (selectedOption) => {
 const customStyles = {
   placeholder: (provided) => ({
     ...provided,
-    color: '#FEBD69',
-    fontWeight: 'bold',
+    color: '#FEBD69', // Soft initial color
+    fontWeight: 'normal', // Start with normal weight
+    fontSize: '16px', // Default size
+    animation: 'glow 2s ease-in-out infinite', // Add glow animation
   }),
   control: (provided) => ({
     ...provided,
     borderColor: 'black',
     borderWidth: 2,
-    borderRadius: '0.375rem', // rounded-md equivalent
+    borderRadius: '0.375rem',
   }),
 };
+
+// Add keyframes for subtle glowing effect
+const styles = `
+@keyframes glow {
+  0% {
+    text-shadow: 0 0 2px #FEBD69, 0 0 4px #FEBD69, 0 0 6px #FEBD69;
+    font-size: 16px;
+    font-weight: normal;
+  }
+  50% {
+    text-shadow: 0 0 10px #FEBD69, 0 0 15px #f4b400;
+    font-size: 17px;
+    font-weight: bold; // Gradually get bold
+  }
+  100% {
+    text-shadow: 0 0 2px #FEBD69, 0 0 4px #FEBD69, 0 0 6px #FEBD69;
+    font-size: 16px;
+    font-weight: normal;
+  }
+}`;
+
+// Append the styles to the head of the document
+const styleSheet = document.createElement("style");
+styleSheet.innerText = styles; // No need for 'type' attribute
+document.head.appendChild(styleSheet);
+
+
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendNotifications = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const sendAccount = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
