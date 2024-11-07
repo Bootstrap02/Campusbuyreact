@@ -218,7 +218,7 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
     return(   
      <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
      </div>
      <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <strong className=" text-md mb-2 text-[#8B0000] text-bold">Incorrect Password! Please try again.</strong>
@@ -231,7 +231,7 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
     return(   
      <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
      </div>
      <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <strong className=" text-md mb-2 text-[#379B07] text-bold">You have successfully signed in to your account.</strong>
@@ -244,7 +244,7 @@ export const Resetpasswordlinkexpired = ({closeModal})=> {
     return(   
      <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[8px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
      </div>
      <div className='flex flex-col justify-center items-center p-[1rem] max-lg:p-[0.5rem]'>
      <strong className=" text-md mb-2 text-[#379B07] text-bold">Your account has been successfully created.</strong>

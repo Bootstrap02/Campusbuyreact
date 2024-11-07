@@ -37,7 +37,7 @@ export const Verification = ({closeModal})=> {
        return(   
         <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
         <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-        <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+        <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
         </div>
         <div className='flex flex-col justify-center items-center'>
         <strong className=" text-md mb-2 text-black text-bold">Are you sure you want to delete this message.</strong>
@@ -53,7 +53,7 @@ export const Positivepopup = ({closeModal})=> {
        return(   
         <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
         <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-        <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+        <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
         </div>
         <div className='flex flex-col justify-center items-center'>
         <strong className=" text-md mb-2 text-[#379B07] text-bold">Your subscription was successful.</strong>
@@ -65,7 +65,7 @@ export const Negativepopup = ({closeModal})=> {
        return(   
         <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
         <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-        <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+        <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
         </div>
         <div className='flex flex-col justify-center items-center'>
         <strong className=" text-md mb-2 text-[#8B0000] text-bold">Your subscription was not successful.</strong>
@@ -83,7 +83,7 @@ export const Negativepopup = ({closeModal})=> {
         return(   
          <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
          <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-         <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+         <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
          </div>
          <div className='flex flex-col justify-center items-center'>
          <strong className=" text-md mb-2 text-[#379B07] text-bold">You have subscribed successfully.</strong>
@@ -95,7 +95,7 @@ export const Negativepopup = ({closeModal})=> {
         return(   
          <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
          <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-         <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
+         <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
          </div>
          <div className='flex flex-col justify-center items-center'>
          <strong className=" text-md mb-2 text-[#379B07] text-bold">You have already subscribed.</strong>
