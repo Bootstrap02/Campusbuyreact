@@ -86,7 +86,7 @@ export const Callbackmodals = ({ closeCallback, openCallbacksent, openCallbackno
   };
 
   return (
-    <div className="w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+    <div className="w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
         <div className="flex justify-center items-center gap-3 w-[100%]">
         <strong className='w-[100%] flex justify-between items-center rounded-lg text-center text-md text-black text-bold bg-[#FEBD69] p-2' >
         <h5>Input your details</h5>   
@@ -200,7 +200,7 @@ const [buttonloading, setButtonloading] = useState(false);
   };
 
   return (
-    <div className="w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+    <div className="w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
       <form onSubmit={sendMessage} className="w-[100%] flex flex-col justify-center items-center">
         <div className="flex w-[100%] justify-between items-center rounded-lg text-md text-black text-bold bg-[#FEBD69] p-2">
           <label htmlFor="message">Type your message:</label>
@@ -295,7 +295,7 @@ const [buttonloading, setButtonloading] = useState(false);
   };
 
   return (
-    <div className="w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+    <div className="w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
       <form onSubmit={sendMessage} className="w-[100%] flex flex-col justify-center items-center">
         <div className="flex w-[100%] justify-between items-center rounded-lg text-md text-black text-bold bg-[#FEBD69] p-2">
           <label htmlFor="message">Type your message:</label>

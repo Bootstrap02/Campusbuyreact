@@ -187,7 +187,7 @@ export const SuccessMessage = ({ closeMessage }) => {
   };
 
   return (
-    <div className="w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+    <div className="w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
       <div className="w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]">
         <MdCancel onClick={closeMessage} className="w-[25px] h-[25px] ml-[90%]" />
       </div>
@@ -205,7 +205,7 @@ export const SuccessMessage = ({ closeMessage }) => {
 
 export const FailedMessage = ({closeMessage})=> {
   return(   
-   <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+   <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
    <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
    <MdCancel onClick={closeMessage}  className='w-[25px] h-[25px] ml-[90%]' />
    </div>

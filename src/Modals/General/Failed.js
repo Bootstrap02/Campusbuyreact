@@ -6,7 +6,7 @@ import failed from '../../assets/failed.png'
 
 export const Networkissues = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
      Whoops Something went wrong!
      </div>
@@ -20,7 +20,7 @@ export const Networkissues = ({closeModal})=> {
  }
 export const Somethingwentwrong = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
      Whoops Something went wrong!
      </div>
@@ -35,7 +35,7 @@ export const Somethingwentwrong = ({closeModal})=> {
 
  export const Incorrectinformation = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
      Whoops! Something went wrong!
      </div>
@@ -50,7 +50,7 @@ export const Somethingwentwrong = ({closeModal})=> {
  
  export const Sessiontimeout = ({closeModal})=> {
    return(   
-    <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+    <div className=" w-[100%]  flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
     <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] px-4 py-2' >    
     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
     </div>

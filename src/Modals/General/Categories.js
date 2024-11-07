@@ -11,7 +11,7 @@ export const Categoriesmodal = ({ fetchCategories, closeModal }) => {
     }
 
     return (
-        <div className="w-[100%] h-[500px] flex pb-2 flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] relative rounded-lg border-2 border-black overflow-hidden">
+        <div className="w-[100%] h-[500px] flex pb-2 flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] relative rounded-lg border-2 border-black overflow-hidden">
             <div className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]'>
                 <MdCancel onClick={closeModal} className='w-[25px] h-[25px] ml-[90%]' />
             </div>
@@ -42,7 +42,7 @@ export const Createproductscategoriesmodal = ({ setCategory, closeModal }) => {
     
 
     return (
-        <div className="w-[100%] h-[500px] flex pb-2 flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] relative rounded-lg border-2 border-black overflow-hidden">
+        <div className="w-[100%] h-[500px] flex pb-2 flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] relative rounded-lg border-2 border-black overflow-hidden">
             <div className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]'>
                 <MdCancel onClick={closeModal} className='w-[25px] h-[25px] ml-[90%]' />
             </div>

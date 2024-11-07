@@ -7,7 +7,7 @@ import failed from '../../assets/failed.png'
 export const Accountdeleteverifcation = ({deleteAccount, closeAccountDelete})=> {
    
     return(   
-     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeAccountDelete}  className='w-[25px] h-[25px] ml-[90%]' />
      </div>
@@ -24,7 +24,7 @@ export const Accountdeleteverifcation = ({deleteAccount, closeAccountDelete})=> 
 
  export const Accountdeleted = ({closeAccountDeleted})=> {
     return(   
-     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeAccountDeleted}  className='w-[25px] h-[25px] ml-[90%]' />
      </div>
@@ -37,7 +37,7 @@ export const Accountdeleteverifcation = ({deleteAccount, closeAccountDelete})=> 
 
  export const Accountnotdeleted = ({closeAccountNotDeleted})=> {
     return(   
-     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeAccountNotDeleted}  className='w-[25px] h-[25px] ml-[90%]' />
      </div>
@@ -51,7 +51,7 @@ export const Accountdeleteverifcation = ({deleteAccount, closeAccountDelete})=> 
 export const Accountupdateverifcation = ({closeSaveVerification, updateUser})=> {
    
     return(   
-     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeSaveVerification}  className='w-[25px] h-[25px] ml-[90%]' />
      </div>
@@ -68,7 +68,7 @@ export const Accountupdateverifcation = ({closeSaveVerification, updateUser})=> 
 
  export const Accountupdated = ({closeModal})=> {
     return(   
-     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
      </div>
@@ -81,7 +81,7 @@ export const Accountupdateverifcation = ({closeSaveVerification, updateUser})=> 
 
  export const Accountnotupdated = ({closeModal})=> {
     return(   
-     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
      <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
      </div>

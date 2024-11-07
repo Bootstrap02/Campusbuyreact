@@ -6,7 +6,7 @@ import failed from '../../assets/failed.png'
 
 export const Subscribedsuccessful = ({closeModal})=> {
        return(   
-        <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+        <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
         <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
         Subscription Successful!
         </div>
@@ -20,7 +20,7 @@ export const Subscribedsuccessful = ({closeModal})=> {
     }
 export const Subscribedfailed = ({closeModal})=> {
        return(   
-        <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+        <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
         <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
         Subscription Not Successful!
         </div>
@@ -35,7 +35,7 @@ export const Subscribedfailed = ({closeModal})=> {
 
 export const Verification = ({closeModal})=> {
        return(   
-        <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+        <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
         <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
         <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
         </div>
@@ -51,7 +51,7 @@ export const Verification = ({closeModal})=> {
     }
 export const Positivepopup = ({closeModal})=> {
        return(   
-        <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+        <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
         <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
         <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
         </div>
@@ -63,7 +63,7 @@ export const Positivepopup = ({closeModal})=> {
     }
 export const Negativepopup = ({closeModal})=> {
        return(   
-        <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+        <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
         <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
         <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
         </div>
@@ -81,7 +81,7 @@ export const Negativepopup = ({closeModal})=> {
 
     export const Newslettersubscribed = ({closeModal})=> {
         return(   
-         <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+         <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
          <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
          <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
          </div>
@@ -93,7 +93,7 @@ export const Negativepopup = ({closeModal})=> {
      }
      export const Newsletteralreadysubscribed = ({closeModal})=> {
         return(   
-         <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+         <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
          <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
          <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
          </div>

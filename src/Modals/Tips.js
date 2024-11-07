@@ -8,7 +8,7 @@ export const Pricetips = ({closeTips})=> {
         <div onClick={closeTips} className='mr-auto pb-2'>
             <MdCancel className='w-[15px] h-[12px] max-lg:w-[15px] max-lg:h-[15px]' />
         </div>
-        <h1 className="text-center text-[10px] max-lg:text-[5px]">Please make sure your prices of products you post are cheap and affordable for Students. Remember that this is a student platform and if your prices are too high you may struggle to get attention.</h1>
+        <h1 className="text-center text-[10px] max-lg:text-[10px]">Please make sure your prices of products you post are cheap and affordable for Students. Remember that this is a student platform and if your prices are too high you may struggle to get attention.</h1>
     </div>
     
 
@@ -20,7 +20,7 @@ export const Purchasetips = ({closeTips})=> {
     <div onClick={closeTips} className='mr-auto pb-2 '>
         <MdCancel className='w-[15px] h-[15px] ' />
     </div>
-      <h1 className="text-center text-[10px] max-lg:text-[5px]">Please make sure you meet the seller of a product face to face and you see the product you are buying before exchanging money. We do not monitor or control trade and so cannot be liable for any fraud or illicit transaction in line with our Trade policy.</h1>
+      <h1 className="text-center text-[10px] max-lg:text-[10px]">Please make sure you meet the seller of a product face to face and you see the product you are buying before exchanging money. We do not monitor or control trade and so cannot be liable for any fraud or illicit transaction in line with our Trade policy.</h1>
 </div>
 
        )
@@ -32,7 +32,7 @@ export const Bulkgoodstips = ({closeTips})=> {
     <div onClick={closeTips} className='mr-auto pb-2 '>
         <MdCancel className='w-[15px] h-[15px] max-lg:w-[15px] max-lg:h-[15px] ' />
     </div>
-      <h1 className="text-center text-[10px] max-lg:text-[5px]">When posting bulk properties, please try as much as possible to upload th images of every item. put the items together and take pictures of them to give clear message to buyers.</h1>
+      <h1 className="text-center text-[10px] max-lg:text-[10px]">When posting bulk properties, please try as much as possible to upload th images of every item. put the items together and take pictures of them to give clear message to buyers.</h1>
 </div>
 
        )

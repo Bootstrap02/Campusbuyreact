@@ -7,9 +7,9 @@ import { MdAccountCircle } from "react-icons/md";
 
 export const Messagenotsent = ({closeMessagenotsent})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeMessagenotsent}  className='w-[25px] h-[25px] ml-[90%]' />
+     <MdCancel onClick={closeMessagenotsent}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
      <strong className=" text-xl mb-2 text-[#8B0000] text-bold">Message not sent! Please check your network.</strong>
@@ -20,9 +20,9 @@ export const Messagenotsent = ({closeMessagenotsent})=> {
 
 export const Messagesent = ({closeMessagesent})=> {
     return(   
-     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeMessagesent}  className='w-[25px] h-[25px] ml-[90%]' />
+     <MdCancel onClick={closeMessagesent}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
      <strong className=" text-xl mb-2 text-[#379B07] text-bold">Message sent successfully.</strong>
@@ -34,9 +34,9 @@ export const Messagesent = ({closeMessagesent})=> {
 
  export const Messagenotdeleted = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
+     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
      <strong className=" text-xl mb-2 text-[#8B0000] text-bold">Message not deleted! Please check your network.</strong>
@@ -47,9 +47,9 @@ export const Messagesent = ({closeMessagesent})=> {
 
 export const Messagedeleted = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
+     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
      <strong className=" text-xl mb-2 text-[#379B07] text-bold">Message deleted successfully.</strong>
@@ -60,9 +60,9 @@ export const Messagedeleted = ({closeModal})=> {
 
 export const Messagedeleteverifcation = ({closeModal})=> {
     return(   
-     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+     <div className=" w-[40%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
      <div  className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-[1rem]' >    
-     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[90%]' />
+     <MdCancel onClick={closeModal}  className='w-[25px] h-[25px] ml-[97%]' />
      </div>
      <div className='flex flex-col justify-center items-center'>
      <strong className=" text-xl mb-2 text-[#8B0000] text-bold">Are you sure you want to delete this conversation?.</strong>
@@ -80,11 +80,11 @@ export const Messagedeleteverifcation = ({closeModal})=> {
    const avatar= {
       borderRadius: '50%',
       border: "2px solid #5D1523",
-      width: "50%",
+      width: "100%",
     }
 
    return(   
-    <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[5px] text-white relative rounded-lg border-2 border-black">
+    <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
     <strong className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
     Contact Seller
     </strong>
