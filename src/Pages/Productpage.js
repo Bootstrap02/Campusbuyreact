@@ -141,7 +141,6 @@ export const Trendingproductpage = () => {
   const closeCallbacknotsent = () => {
     setCallbacknotsent(false);
   };
-
   useEffect(() => {
     const Reload = async () => {
       try {
@@ -155,6 +154,10 @@ export const Trendingproductpage = () => {
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
         navigate(`/trendingproductpage/${slug}/${id}/${title||name}`);
+        }else{
+          const Product= JSON.parse(localStorage.getItem('fullproduct'));
+          const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${Product.sellerId}`);
+          await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products));
         }
       } catch (error) {
         setNoProduct(true)
@@ -602,6 +605,10 @@ console.log(productId)
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
         navigate(`/productpage/${slug}/${id}/${title|| name}`);
+        }else{
+          const Product= JSON.parse(localStorage.getItem('mainproduct'));
+          const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${Product.sellerId}`);
+          await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products));
         }
       } catch (error) {
         setNoProduct(true)
