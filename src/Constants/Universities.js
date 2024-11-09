@@ -1,5 +1,6 @@
 
 export const universities = [
+    { title: "All Universities"},
     { title: "University of Benin, Benin-city"},
     { title: "Abia State University, Uturu"},
     { title: "Adamawa State University, Mubi"},
@@ -661,6 +662,10 @@ export const universities = [
 ]
 
 export const schools = [
+    {
+     label: "All Universities",
+     value: "All Universities",
+    },
     {
      label: "University of Benin, Benin-city",
      value: "University of Benin, Benin-city",

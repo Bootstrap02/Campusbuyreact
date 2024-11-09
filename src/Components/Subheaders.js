@@ -65,9 +65,9 @@ let university = JSON.parse(localStorage.getItem("universities"));
 
   if (!university) {
       university = {
-          label: "University of Benin, Benin-city",
-          value: "University of Benin, Benin-city"
-      };
+        label: "All Universities",
+        value: "All Universities",
+       };
       localStorage.setItem("universities", JSON.stringify(university));
   }
   
@@ -173,13 +173,14 @@ useEffect(() => {
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
   const moveForward = async () => {
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    
+    const SEARCH_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchValue}`;
+
     try {
       if(!searchValue){
         navigate("#")
       }else{
         openLoading()
-        const response = await axios.get(SEARCH_API_KEY);
+        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEY : SEARCH_API_KEYS);
         setSearchValue('');
         setSelectedOption(null);
         if(response.data){
@@ -311,11 +312,13 @@ useEffect(() => {
 const trendingProducts = async () => {
   try {
     const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+    const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy.onrender.com/getpremiumlatestproducts';
 
-    const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+    const response = await axios.get(selectedOption.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
     
     if (response.data) {
-      localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+     await localStorage.setItem('trendingproducts', JSON.stringify(response.data.data? response.data.data : response.data)); 
+        console.log(response.data)
        window.location.reload(); // Reload the page after updating localStorage
     }
   } catch (error) {
@@ -332,7 +335,10 @@ const changeSchool = (selectedOption) => {
     setSelectedOption(selectedOption);
     localStorage.setItem("universities", JSON.stringify(selectedOption));
   } else {
-    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+    localStorage.setItem("universities", JSON.stringify({
+      label: "All Universities",
+      value: "All Universities",
+     },));
   }
 };
 
@@ -571,9 +577,9 @@ export const BlackSecondheader = () => {
   
     if (!university) {
         university = {
-            label: "University of Benin, Benin-city",
-            value: "University of Benin, Benin-city"
-        };
+          label: "All Universities",
+          value: "All Universities",
+         };
         localStorage.setItem("universities", JSON.stringify(university));
     }  
   
@@ -679,13 +685,13 @@ export const BlackSecondheader = () => {
     const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
     const moveForward = async () => {
       const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-      
+      const SEARCH_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchValue}`;
       try {
         if(!searchValue){
           navigate("#")
         }else{
           openLoading()
-          const response = await axios.get(SEARCH_API_KEY);
+          const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEY : SEARCH_API_KEYS);
           setSearchValue('');
           setSelectedOption(null);
           if(response.data){
@@ -820,7 +826,8 @@ export const BlackSecondheader = () => {
       const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
       
       if (response.data) {
-        localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+        // localStorage.setItem('trendingproducts', JSON.stringify(response.data.data)); 
+          console.log(response.data)
          window.location.reload(); // Reload the page after updating localStorage
       }
     } catch (error) {
@@ -837,7 +844,10 @@ export const BlackSecondheader = () => {
       setSelectedOption(selectedOption);
       localStorage.setItem("universities", JSON.stringify(selectedOption));
     } else {
-      localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+      localStorage.setItem("universities", JSON.stringify({
+        label: "All Universities",
+        value: "All Universities",
+       }));
     }
   };
   
@@ -1053,9 +1063,9 @@ export const Miniheader = ()=> {
 
   if (!university) {
       university = {
-          label: "University of Benin, Benin-city",
-          value: "University of Benin, Benin-city"
-      };
+        label: "All Universities",
+        value: "All Universities",
+       };
       localStorage.setItem("universities", JSON.stringify(university));
   }
   
@@ -1288,9 +1298,9 @@ export const Firstheader= ()=> {
 
   if (!university) {
       university = {
-          label: "University of Benin, Benin-city",
-          value: "University of Benin, Benin-city"
-      };
+        label: "All Universities",
+        value: "All Universities",
+       };
       localStorage.setItem("universities", JSON.stringify(university));
   }
   
@@ -1351,11 +1361,13 @@ useEffect(() => {
   const moveForward = async (e) => {
     e.preventDefault();
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    const SEARCH_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchValue}`;
+
     try {
       if(!searchValue){
         navigate("#")
       }else{
-        const response = await axios.get(SEARCH_API_KEY);
+        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEY : SEARCH_API_KEYS);
         await sendSearchKeyword(searchValue);
         await localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
         
@@ -1448,11 +1460,13 @@ useEffect(() => {
 const trendingProducts = async () => {
   try {
     const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+    const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy.onrender.com/getpremiumlatestproducts';
 
-    const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+    const response = await axios.get(selectedOption.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
     
     if (response.data) {
-      localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+     await localStorage.setItem('trendingproducts', JSON.stringify(response.data.data? response.data.data : response.data)); 
+        console.log(response.data)
        window.location.reload(); // Reload the page after updating localStorage
     }
   } catch (error) {
@@ -1469,7 +1483,10 @@ const changeSchool = (selectedOption) => {
     setSelectedOption(selectedOption);
     localStorage.setItem("universities", JSON.stringify(selectedOption));
   } else {
-    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+    localStorage.setItem("universities", JSON.stringify({
+      label: "All Universities",
+      value: "All Universities",
+     }));
   }
 };
 
@@ -1575,9 +1592,9 @@ let university = JSON.parse(localStorage.getItem("universities"));
 
   if (!university) {
       university = {
-          label: "University of Benin, Benin-city",
-          value: "University of Benin, Benin-city"
-      };
+        label: "All Universities",
+        value: "All Universities",
+       };
       localStorage.setItem("universities", JSON.stringify(university));
   }
 
@@ -1716,13 +1733,13 @@ const [filteredInputs, setFilteredInputs] = useState([]);
   const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
   const moveForward = async () => {
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    
+    const SEARCH_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchValue}`;
     try {
       if(!searchValue){
         navigate("#")
       }else{
         openLoading()
-        const response = await axios.get(SEARCH_API_KEY);
+        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEY : SEARCH_API_KEYS);
         setSearchValue('');
         setSelectedOption(null);
         if(response.data){
@@ -1766,11 +1783,13 @@ useEffect(() => {
 const trendingProducts = async () => {
   try {
     const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+    const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy.onrender.com/getpremiumlatestproducts';
 
-    const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+    const response = await axios.get(selectedOption.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
     
     if (response.data) {
-      localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+     await localStorage.setItem('trendingproducts', JSON.stringify(response.data.data? response.data.data : response.data)); 
+        console.log(response.data)
        window.location.reload(); // Reload the page after updating localStorage
     }
   } catch (error) {
@@ -1787,7 +1806,10 @@ const changeSchool = (selectedOption) => {
     setSelectedOption(selectedOption);
     localStorage.setItem("universities", JSON.stringify(selectedOption));
   } else {
-    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+    localStorage.setItem("universities", JSON.stringify({
+      label: "All Universities",
+      value: "All Universities",
+     }));
   }
 };
 

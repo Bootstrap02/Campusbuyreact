@@ -1,28 +1,33 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Categories from '../Components/Categories.js';
-import { Trendingproducts, Latestproducts } from '../Components/Trendingproducts.js';
+import { Trendingproducts,  Latestproducts } from '../Components/Trendingproducts.js';
 
 const Home = () => {
   let universities = JSON.parse(localStorage.getItem("universities"));
 
   if (!universities) {
     universities = {
-      label: "University of Benin, Benin-city",
-      value: "University of Benin, Benin-city"
-    };
+      label: "All Universities",
+      value: "All Universities",
+     };
     localStorage.setItem("universities", JSON.stringify(universities));
   }
 
   useEffect(() => {
     const trendingProducts = async () => {
       try {
-        const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`
-        const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+        const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`;
+          const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy.onrender.com/getpremiumlatestproducts';
+      
+          const response = await axios.get(universities.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
         const CLOTHES_API_KEY= `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Clothes`
-        const categoriesResponse = await axios.get(CLOTHES_API_KEY);
+        const CLOTHES_API_KEYS= `https://campusbuy.onrender.com/searchproducts?search=Clothes`
+
+        const categoriesResponse = await axios.get(universities.value === "All Universities" ? CLOTHES_API_KEY : CLOTHES_API_KEYS);
         if (response.data) {
-          localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+          await localStorage.setItem('trendingproducts', JSON.stringify(response.data.data? response.data.data : response.data)); 
+          console.log(response.data)
         }
         if (categoriesResponse.data) {
           localStorage.setItem('categoriescard', JSON.stringify(categoriesResponse.data.data));
