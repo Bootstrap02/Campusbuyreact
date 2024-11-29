@@ -26,7 +26,7 @@ const Home = () => {
 
         const categoriesResponse = await axios.get(universities.value === "All Universities" ? CLOTHES_API_KEY : CLOTHES_API_KEYS);
         if (response.data) {
-          await localStorage.setItem('trendingproducts', JSON.stringify(response.data.data? response.data.data : response.data)); 
+          await localStorage.setItem('trendingproducts', JSON.stringify(response.data.data)); 
           console.log(response.data)
         }
         if (categoriesResponse.data) {

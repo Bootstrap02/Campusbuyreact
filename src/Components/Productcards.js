@@ -23,7 +23,7 @@ const truncateDescription = (description, wordLimit) => {
   return description;
 };
 
-export const Trendingproductscards = ({openLoginError, closeLoginError, openLoginModal}) => {
+export const Trendingproductscards = ({openLoginError, closeLoginError, openLoginModal,  trendingProducts}) => {
   const navigate = useNavigate();
   const [buttonloading, setButtonloading]= useState('');
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -66,7 +66,7 @@ export const Trendingproductscards = ({openLoginError, closeLoginError, openLogi
     axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
   }
 
-  const trendingProducts = JSON.parse(localStorage.getItem('trendingproducts'));
+
 
   if (!trendingProducts) {
     return null;
@@ -166,7 +166,7 @@ export const Trendingproductscards = ({openLoginError, closeLoginError, openLogi
 };
 
 
-export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, openLoginModal}) => {
+export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, openLoginModal, trendingProducts}) => {
   const navigate = useNavigate();
   const [buttonloading, setButtonloading]= useState('');
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
@@ -209,7 +209,7 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
     axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
   }
 
-  const trendingProducts = JSON.parse(localStorage.getItem('trendingproducts'));
+
 
   if (!trendingProducts) {
     return null;

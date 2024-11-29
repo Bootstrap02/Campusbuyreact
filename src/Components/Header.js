@@ -245,7 +245,7 @@ const trendingProducts = async () => {
     const response = await axios.get(selectedOption.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
     
     if (response.data) {
-     await localStorage.setItem('trendingproducts', JSON.stringify(response.data.data? response.data.data : response.data)); 
+     await localStorage.setItem('trendingproducts', JSON.stringify(response.data.data)); 
         console.log(response.data)
        window.location.reload(); // Reload the page after updating localStorage
     }
