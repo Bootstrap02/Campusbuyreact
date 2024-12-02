@@ -68,6 +68,7 @@ export const Productdetails = ({ setActiveComponent }) => {
 
     const validationSchema = Yup.object().shape({
         title: Yup.string()
+            .matches(/^[a-zA-Z0-9\s]+$/, 'Product title can only contain letters, numbers, and spaces. NO SYMBOLS ALLOWED!!')
             .min(10, 'Product title must be at least 10 characters long')
             .required('Product title is required'),
         location: Yup.string().required('Product location is required'),

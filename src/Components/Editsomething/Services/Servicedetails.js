@@ -64,6 +64,7 @@ export const Servicedetails = ({ setActiveComponent }) => {
 
     const validationSchema = Yup.object().shape({
         name: Yup.string()
+            .matches(/^[a-zA-Z0-9\s]+$/, 'Service title can only contain letters, numbers, and spaces. NO SYMBOLS ALLOWED!!')
             .min(10, 'Service name must be at least 10 characters long')
             .required('Service name is required'),
         address: Yup.string().required('Service address is required'),

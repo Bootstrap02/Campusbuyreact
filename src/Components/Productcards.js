@@ -81,7 +81,8 @@ export const Trendingproductscards = ({openLoginError, closeLoginError, openLogi
           const moveForward = async () => {
              await localStorage.setItem('product', JSON.stringify(Product._id));
              await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
+            window.location.reload(); // Reload if no search value
           };
 
           const addWishlist = async (id) => {
@@ -222,9 +223,11 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
           const truncatedDescription = truncateDescription(Product.description, 25);
 
           const moveForward = async () => {
+            await console.log(Product)
              await localStorage.setItem('product', JSON.stringify(Product._id));
-               await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+             await localStorage.setItem('fullproduct', JSON.stringify(Product));
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
+            window.location.reload(); // Reload if no search value
           };
 
           const addWishlist = async (id) => {
@@ -352,7 +355,7 @@ export const Latestproductscards = ({openLoginError, closeLoginError, openLoginM
           const moveForward = async () => {
              await localStorage.setItem('product', JSON.stringify(Product._id));
              await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
           };
 
           const addWishlist = async (id) => {
@@ -495,7 +498,7 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
           const moveForward = async () => {
              await localStorage.setItem('product', JSON.stringify(Product._id));
                await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
           };
 
           const addWishlist = async (id) => {
@@ -608,7 +611,7 @@ const Productcard = slicedProducts ? (
     const moveForward = async () => {
        await localStorage.setItem('product', JSON.stringify(Product._id));
        await localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+      await navigate(`/productpage/${Product.slug}/${Product._id}`);
     };
 
 
@@ -737,7 +740,7 @@ const Productcard = slicedProducts ? (
     const moveForward = async () => {
        await localStorage.setItem('product', JSON.stringify(Product._id));
        await localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+      await navigate(`/productpage/${Product.slug}/${Product._id}`);
     };
 
 
@@ -812,279 +815,6 @@ const Productcard = slicedProducts ? (
 
 return Productcard;
 };
-export const Productcardreuseable = ({openLoginError, closeLoginError, openLoginModal}) => {
-  const navigate = useNavigate();
-  const [buttonloading, setButtonloading]= useState('');
-  const accessedToken = JSON.parse(localStorage.getItem('userData'));
-
-  const settings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 4,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 3000,
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 1,
-        },
-      },
-      {
-        breakpoint: 576,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 1,
-        },
-      },
-    ],
-  };
-
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
-  const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  });
-
-  if (accessedToken && accessedToken.accessToken) {
-    axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
-  }
-
-  const trendingProduct = JSON.parse(localStorage.getItem('searchedproducts'));
-  const trendingProducts = trendingProducts.slice(0, 10);
-
-  if (!trendingProduct) {
-    return null;
-  }
-
-  return (
-    <div className="slider-wrapper">
-      <Slider {...settings} className='w-[100%]'>
-        {trendingProducts.map((Product) => {
-          const truncatedDescription = truncateDescription(Product.description, 25);
-
-          const moveForward = async () => {
-             await localStorage.setItem('product', JSON.stringify(Product._id));
-            await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
-          };
-
-          const addWishlist = async (id) => {
-        const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
-        if (!accessedToken) {
-         openLoginError();
-        setTimeout(()=>{
-            closeLoginError();
-            openLoginModal();
-          }, 3000)
-        } else {
-          setButtonloading(id);
-          
-          try {
-            const formData = new FormData();
-            formData.append('productId', Product._id);
-            const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-            setButtonloading(false)
-            alert('Added to wishlist!');
-          } catch (error) {
-            console.error('Error adding to wishlist:', error);
-          }
-        }
-      };
-
-          return (
-            <div className='product-card flex m-3 w-[25%] border-2 border-[#FFD700]' key={Product._id}>
-              <div className='card p-2 justify-center items-center bg-[#222121]'>
-                <div onClick={moveForward}>
-                  <img src={Product.images[0]} className='card-img-top' alt='...' width={70} />
-                  <div className='card-body text-sm text-white bg-[#222121] text-center'>
-                    <h5 className='card-title'>
-                      <strong>{Product.title || Product.name}</strong>
-                    </h5>
-                    {Product.title ? (
-                      <div className='product-price d-flex gap-1 align-items-center justify-center'>
-                        <TbCurrencyNaira className='naira' />
-                        <h3 className='card-price-text text-lg'>{Product.price}</h3>
-                      </div>
-                    ) : null}
-                    <div className='flex my-1 justify-between items-center text-sm'>
-                      <p className='card-location'>
-                        <strong>{Product.location || Product.coverage}</strong>
-                      </p>
-                      <p>
-                        <strong>{Product.person || Product.status}</strong>
-                      </p>
-                    </div>
-                    {Product.title ? (
-                      <div className='flex my-1 justify-between items-center text-sm'>
-                        <p className='card-brand'>
-                          <strong>{Product.brand}</strong>
-                        </p>
-                        <p className='card-brand text-[#98FB98]'>
-                          <strong>{Product.condition}</strong>
-                        </p>
-                      </div>
-                    ) : (
-                      <div className='flex my-1 justify-between items-center text-sm'>
-                        <div className='text-[8px] flex flex-col gap-1'>
-                          {Product.price1} {Product.service1}
-                        </div>
-                        <div className='text-[8px] flex flex-col gap-1'>
-                          {Product.price2} {Product.service2}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-                <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
-                {buttonloading===Product._id ? (<div><Buttonloader/></div>) : ('Add to Wishlist')}
-                 <FaHeart className='wishlist-react-icons' />
-                </NavLink>
-              </div>
-            </div>
-          );
-        })}
-      </Slider>
-    </div>
-  );
-};
-
-
-export const Mobileproductcardreuseable = ({openLoginError, closeLoginError, openLoginModal}) => {
-  const navigate = useNavigate();
-  const [buttonloading, setButtonloading]= useState('');
-  const accessedToken = JSON.parse(localStorage.getItem('userData'));
-
-  const settings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 4,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 3000,
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 1,
-        },
-      },
-      {
-        breakpoint: 576,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 1,
-        },
-      },
-    ],
-  };
-
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
-  const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  });
-
-  if (accessedToken && accessedToken.accessToken) {
-    axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
-  }
-
-  const trendingProduct = JSON.parse(localStorage.getItem('searchedproducts'));
-  const trendingProducts = trendingProducts.slice(0, 10);
-
-  if (!trendingProduct) {
-    return null;
-  }
-
-  return (
-    <div className="slider-wrapper">
-      <Slider {...settings} className='w-[100%]'>
-        {trendingProducts.map((Product) => {
-          const truncatedDescription = truncateDescription(Product.description, 25);
-
-          const moveForward = async () => {
-             await localStorage.setItem('product', JSON.stringify(Product._id));
-            await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
-          };
-
-          const addWishlist = async (id) => {
-        const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
-        if (!accessedToken) {
-         openLoginError()
-        setTimeout(()=>{
-            closeLoginError();
-            openLoginModal();
-          }, 3000)
-        } else {
-          setButtonloading(id);
-          
-          try {
-            const formData = new FormData();
-            formData.append('productId', Product._id);
-            const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-            setButtonloading(false)
-            alert('Added to wishlist!');
-          } catch (error) {
-            console.error('Error adding to wishlist:', error);
-          }
-        }
-      };
-
-          return (
-            <div className='product-card flex m-2 w-[25%] border border-[#FFD700]' key={Product._id}>
-              <div className='card p-2 justify-center items-center bg-[#222121]'>
-    <div onClick={moveForward} className='card  bg-[#222121] '>
-      <img src={Product.images[0]} className='card-img-top' alt='...' width={12} />
-      <div className='card-body w-[100%] text-[9px] text-white bg-[#222121] text-center'>
-        <h5 className='card-title'>
-          <strong>{Product.title || Product.name}</strong>
-        </h5>
-        <div className='product-price d-flex gap-1 align-items-center justify-center w-full'>
-          <TbCurrencyNaira className='mobile-naira' />
-          <h3 className='card-price-text '>{Product.price}</h3>
-        </div>
-        <div className='my-1 justify-between items-center '>
-          <p className='card-location'>
-            <strong>{Product.location || Product.coverage}</strong> 
-          </p>
-          <p className=''>
-            <strong>{Product.person || Product.status}</strong> 
-          </p>
-        </div>
-        <div className='flex my-1 justify-between items-center '>
-          <p className='card-brand'>
-            <strong>{Product.brand}</strong> 
-          </p>
-          <p className='card-brand text-[#98FB98]'>
-            <strong>{Product.condition}</strong> 
-          </p>
-        </div>
-      </div>
-    </div>
-                <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
-                {buttonloading===Product._id ? (<div><Buttonloader/></div>) : ('Add to Wishlist')}
-                 <FaHeart className='wishlist-react-icons' />
-                </NavLink>
-              </div>
-            </div>
-          );
-        })}
-      </Slider>
-    </div>
-  );
-};
 
 export const Wishlistcards = () => {
   const wishlistCard = JSON.parse(localStorage.getItem('wishlistcard'));
@@ -1126,7 +856,7 @@ export const Wishlistcards = () => {
     const moveForward = async () => {
              await localStorage.setItem('product', JSON.stringify(Product._id));
             await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
           };
 
    const deleteWishlist = async (id) => {
@@ -1228,7 +958,7 @@ export const Wishlistmobilecards = () => {
     const moveForward = async () => {
              await localStorage.setItem('product', JSON.stringify(Product._id));
             await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
           };
 
    const deleteWishlist = async (id) => {
@@ -1347,7 +1077,7 @@ export const Yourproductscards = ({products}) => {
       const moveForward = async () => {
         await localStorage.setItem('editproduct', JSON.stringify(Product));
         
-        await navigate(`/yourproductspage/${Product._id}/${Product.title || Product.name}`);
+        await navigate(`/yourproductspage/${Product._id}`);
       };
 
       const deleteProduct = async (id) => {
@@ -1377,7 +1107,7 @@ export const Yourproductscards = ({products}) => {
         }
       };
 
-      const productLink = `https://campusify.net/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`;
+      const productLink = `https://campusify.net/productpage/${Product.slug}/${Product._id}`;
 
       return (
         <div  className='product-card w-[40%] text-sm max-lg:w-[95%] flex justify-center items-center p-1 max-lg:m-0 max-lg:p-0' key={Product._id}>
@@ -1472,7 +1202,7 @@ export const Yourproductsmobilecards = ({products}) => {
       const moveForward = async () => {
         await localStorage.setItem('editproduct', JSON.stringify(Product));
         
-        await navigate(`/yourproductspage/${Product._id}/${Product.title || Product.name}`);
+        await navigate(`/yourproductspage/${Product._id}`);
       };
 
       const deleteProduct = async (id) => {
@@ -1502,7 +1232,7 @@ export const Yourproductsmobilecards = ({products}) => {
         }
       };
 
-      const productLink = `https://campusify.net/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`;
+      const productLink = `https://campusify.net/productpage/${Product.slug}/${Product._id}`;
 
 
 
@@ -1751,7 +1481,7 @@ export const Mystorecard = () => {
       const moveForward = async () => {
          await localStorage.setItem('product', JSON.stringify(Product._id));
          await localStorage.setItem('mainproduct', JSON.stringify(Product));
-        await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+        await navigate(`/productpage/${Product.slug}/${Product._id}`);
       };
   
 
@@ -1852,7 +1582,7 @@ const Productcard = searchedProducts ? (
     const moveForward = async () => {
        await localStorage.setItem('product', JSON.stringify(Product._id));
        await localStorage.setItem('mainproduct', JSON.stringify(Product));
-      await navigate(`/productpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+      await navigate(`/productpage/${Product.slug}/${Product._id}`);
     };
 
 
@@ -1966,7 +1696,8 @@ export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginMo
           const moveForward = async () => {
             await localStorage.setItem('product', JSON.stringify(Product._id));
             await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
+            window.location.reload(); // Reload if no search value
           };
 
           const addWishlist = async (id) => {
@@ -2082,7 +1813,7 @@ export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginMo
       const moveForward = async () => {
          await localStorage.setItem('product', JSON.stringify(Product._id));
          await localStorage.setItem('fullproduct', JSON.stringify(Product));
-        await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+        await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
       };
   
   
@@ -2211,7 +1942,7 @@ export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginMo
       const moveForward = async () => {
          await localStorage.setItem('product', JSON.stringify(Product._id));
          await localStorage.setItem('fullproduct', JSON.stringify(Product));
-        await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+        await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
       };
   
       const addWishlist = async (id) => {
