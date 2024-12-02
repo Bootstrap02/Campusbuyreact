@@ -2,8 +2,9 @@
 
 const initstate = {
     university : {
-        label: "University of Benin, Benin-city",
-        value: "University of Benin, Benin-city"}
+        label: "All Universities",
+        value: "All Universities",
+       }
                   }
   
   

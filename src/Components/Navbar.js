@@ -46,9 +46,9 @@ let university = JSON.parse(localStorage.getItem("universities"));
 
   if (!university) {
       university = {
-          label: "University of Benin, Benin-city",
-          value: "University of Benin, Benin-city"
-      };
+        label: "All Universities",
+        value: "All Universities",
+       };
       localStorage.setItem("universities", JSON.stringify(university));
   }
 
@@ -156,11 +156,13 @@ useEffect(() => {
 const trendingProducts = async () => {
   try {
     const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+    const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy.onrender.com/getpremiumlatestproducts';
 
-    const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+    const response = await axios.get(selectedOption.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
     
     if (response.data) {
-      localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+     await localStorage.setItem('trendingproducts', JSON.stringify(response.data.data)); 
+        console.log(response.data)
        window.location.reload(); // Reload the page after updating localStorage
     }
   } catch (error) {
@@ -177,7 +179,7 @@ const changeSchool = (selectedOption) => {
     setSelectedOption(selectedOption);
     localStorage.setItem("universities", JSON.stringify(selectedOption));
   } else {
-    localStorage.setItem("universities", JSON.stringify({label:"University of Benin, Benin-city", value:"University of Benin, Benin-city"}));
+    localStorage.setItem("universities", JSON.stringify({label:"All Universities", value:"All Universities"}));
   }
 };
 

@@ -28,9 +28,9 @@ function App() {
 
   if (!university) {
       university = {
-          label: "University of Benin, Benin-city",
-          value: "University of Benin, Benin-city"
-      };
+        label: "All Universities",
+        value: "All Universities",
+       };
       localStorage.setItem("universities", JSON.stringify(university));
   }
  

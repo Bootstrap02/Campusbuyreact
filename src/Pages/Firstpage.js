@@ -46,9 +46,9 @@ const navigate = useNavigate();
 
   if (!university) {
     university = {
-      label: "University of Benin, Benin-city",
-      value: "University of Benin, Benin-city"
-    };
+      label: "All Universities",
+      value: "All Universities",
+     };
     localStorage.setItem("universities", JSON.stringify(university));
   }
     const openNav = ()=>{
@@ -184,12 +184,14 @@ const navigate = useNavigate();
       e.preventDefault(); // Prevents the default form submission
     }
     const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    const SEARCH_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchValue}`;
     try {
       if(!searchValue){
         navigate("#")
       }else{
         openLoading()
-        const response = await axios.get(SEARCH_API_KEY);
+        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEYS : SEARCH_API_KEY);
+        console.log(response)
         setSearchValue('');
         setSelectedOption(null);
         if(response.data){

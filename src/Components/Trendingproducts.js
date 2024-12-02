@@ -2,7 +2,7 @@ import React, {useState, useEffect} from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux'; 
 import axios from 'axios';
-import { Trendingproductscards, Mobiletrendingproductscards, Latestproductscards, Mobilelatestproductscards, Sellerproductcard, Otherproductcard } from './Productcards.js';
+import {  Trendingproductscards, Mobiletrendingproductscards, Latestproductscards, Mobilelatestproductscards, Sellerproductcard, Otherproductcard } from './Productcards.js';
 import { Tokenerrormodal, Signedinmodal } from '../Modals/Forms.js';
 import { Loginmodal } from '../Modals/Pages/Signin.js';
 
@@ -13,14 +13,14 @@ export const Trendingproducts = () => {
     const [loginModal, setLoginModal] = useState(false);
     const [loginSuccessModal, setLoginSuccessModal] = useState(false);
     const [loginError, setLoginError] = useState(false);
-  
+    const [trendingProducts, setTrendingProducts] = useState([])
     let universities = JSON.parse(localStorage.getItem("universities"));
   
     if (!universities) {
       universities = {
-        label: "University of Benin, Benin-city",
-        value: "University of Benin, Benin-city"
-      };
+        label: "All Universities",
+        value: "All Universities",
+       };
       localStorage.setItem("universities", JSON.stringify(universities));
     }
   
@@ -47,10 +47,12 @@ export const Trendingproducts = () => {
       const fetchTrendingProducts = async () => {
         try {
           const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`;
-          const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
+          const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy.onrender.com/getpremiumlatestproducts';
+      
+          const response = await axios.get(universities.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
           
           if (response.data) {
-            localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
+            await setTrendingProducts(response.data.data); 
           }
         } catch (error) {
           if (error.response && error.response.status === 404) {
@@ -70,11 +72,11 @@ export const Trendingproducts = () => {
     return (
       <div>
         <section className='container product-listings max-lg:hidden'>
-            <Trendingproductscards openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} />
+            <Trendingproductscards openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} trendingProducts={trendingProducts}/>
         </section>
         <section className='product-listings flex-col justify-start items-center hidden max-lg:block'>
           <div className='w-[100%] justify-center max-lg:flex-col'>
-            <Mobiletrendingproductscards openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} />
+            <Mobiletrendingproductscards openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal} trendingProducts={trendingProducts}/>
           </div>
         </section>
       {loginModal &&  <div className='w-[25%] max-lg:w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
@@ -92,9 +94,9 @@ export const Latestproducts = () => {
   
     if (!universities) {
       universities = {
-        label: "University of Benin, Benin-city",
-        value: "University of Benin, Benin-city"
-      };
+        label: "All Universities",
+        value: "All Universities",
+       };
       localStorage.setItem("universities", JSON.stringify(universities));
     }
   
@@ -116,15 +118,17 @@ export const Latestproducts = () => {
   const closeLoginSuccessModal= ()=>{
     setLoginSuccessModal(false)
   };
-
+  const trending= JSON.parse(localStorage.getItem("latestproductscard"))
     useEffect(() => {
       const fetchLatestProducts = async () => {
         try {
           const LATEST_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getlatestproducts?university=${universities.value}`;
-          const response = await axios.get(LATEST_PRODUCTS_API_KEY);
+          const ALL_LATEST_PRODUCTS_API_KEY = 'https://campusbuy.onrender.com/getpremiumlatestproducts';
+      
+          const response = await axios.get(universities.value === "All Universities" ? ALL_LATEST_PRODUCTS_API_KEY : LATEST_PRODUCTS_API_KEY);
           
           if (response.data) {
-            localStorage.setItem('latestproductscard', JSON.stringify(response.data));
+            localStorage.setItem('latestproductscard', JSON.stringify(response.data.data));
           }
         } catch (error) {
           if (error.response && error.response.status === 404) {
@@ -167,9 +171,9 @@ export const Sellerproducts = () => {
   
     if (!universities) {
       universities = {
-        label: "University of Benin, Benin-city",
-        value: "University of Benin, Benin-city"
-      };
+        label: "All Universities",
+        value: "All Universities",
+       };
       localStorage.setItem("universities", JSON.stringify(universities));
     }
   
@@ -192,26 +196,7 @@ export const Sellerproducts = () => {
     setLoginSuccessModal(false)
   };
 
-    useEffect(() => {
-      const fetchTrendingProducts = async () => {
-        try {
-          const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`;
-          const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
-          
-          if (response.data) {
-            localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
-          }
-        } catch (error) {
-          if (error.response && error.response.status === 404) {
-            localStorage.removeItem('trendingproducts');
-          } else {
-            console.error('Error fetching trending products:', error);
-          }
-        }
-      };
-  
-      fetchTrendingProducts();
-    }, [universities.value]);
+    
   
     
   
@@ -244,9 +229,9 @@ export const Otherproducts = () => {
   
     if (!universities) {
       universities = {
-        label: "University of Benin, Benin-city",
-        value: "University of Benin, Benin-city"
-      };
+        label: "All Universities",
+        value: "All Universities",
+       };
       localStorage.setItem("universities", JSON.stringify(universities));
     }
   
@@ -269,27 +254,7 @@ export const Otherproducts = () => {
     setLoginSuccessModal(false)
   };
 
-    useEffect(() => {
-      const fetchTrendingProducts = async () => {
-        try {
-          const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`;
-          const response = await axios.get(TRENDING_PRODUCTS_API_KEY);
-          
-          if (response.data) {
-            localStorage.setItem('trendingproducts', JSON.stringify(response.data.data));
-          }
-        } catch (error) {
-          if (error.response && error.response.status === 404) {
-            localStorage.removeItem('trendingproducts');
-          } else {
-            console.error('Error fetching trending products:', error);
-          }
-        }
-      };
-  
-      fetchTrendingProducts();
-    }, [universities.value]);
-  
+   
     
   
   
