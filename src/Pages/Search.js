@@ -96,17 +96,25 @@ const Search = () => {
   }
 
   const NEW_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=new`;
+  const NEW_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchKeyword}&condition=new`;
   const REFURBISHED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=refurbished`;
+  const REFURBISHED_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchKeyword}&condition=refurbished`;
   const USED_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&condition=used`;
+  const USED_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchKeyword}&condition=used`;
   const NEWEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=createdAt`;
+  const NEWEST_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchKeyword}&sort=createdAt`;
   const OLDEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-createdAt`;
+  const OLDEST_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchKeyword}&sort=-createdAt`;
   const CHEAPEST_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=price`;
+  const CHEAPEST_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchKeyword}&sort=price`;
   const MOST_EXPENSIVE_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=${searchKeyword}&sort=-price`;
+  const MOST_EXPENSIVE_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchKeyword}&sort=-price`;
   const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university}&search=${title}`;
+  const SEARCH_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${title}`;
 
   useEffect(() => {
     const Reload = async()=> {
-      const response = await axios.get(SEARCH_API_KEY);
+      const response = await axios.get(universities.value === "All Universities" ? SEARCH_API_KEYS : SEARCH_API_KEY);
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
        
         navigate(`/search/${university}/${title}`)
@@ -219,15 +227,15 @@ const Search = () => {
         <div className='bg-[#f5f5f5] shadow-sm my-2'>
           <div className='bg-black text-white text-xl p-1 text-center '><h2>Condition </h2></div>
           <div className='flex gap-2 flex-col'>
-           <div onClick={()=>Filterproducts(NEW_API_KEY)} className='border flex  gap-1 p-2'>
+           <div onClick={()=>Filterproducts(universities.value === "All Universities" ? NEW_API_KEYS : NEWEST_API_KEY)} className='border flex  gap-1 p-2'>
           <input type='radio' />
            <label>- New</label>
            </div>
-           <div onClick={()=>Filterproducts(REFURBISHED_API_KEY)} className='border flex  gap-1 p-2'>
+           <div onClick={()=>Filterproducts(universities.value === "All Universities" ? REFURBISHED_API_KEYS : REFURBISHED_API_KEY)} className='border flex  gap-1 p-2'>
           <input type='radio' />
            <label>- Refurbished</label>
            </div>
-           <div onClick={()=>Filterproducts(USED_API_KEY)} className='border flex  gap-1 p-2'>
+           <div onClick={()=>Filterproducts(universities.value === "All Universities" ? USED_API_KEYS : USED_API_KEY)} className='border flex  gap-1 p-2'>
           <input type='radio' />
            <label>- Used</label>
            </div>
@@ -238,10 +246,10 @@ const Search = () => {
         <div className='flex justify-center items-center'>
           <div className='flex px-1 py-3 shadow-lg items-center text-white'>
           <div>Sort by:</div>
-          <button onClick={()=>Filterproducts(NEWEST_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Newest</button>
-          <button onClick={()=>Filterproducts(OLDEST_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Oldest</button>
-          <button onClick={()=>Filterproducts(CHEAPEST_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Cheapest</button>
-          <button onClick={()=>Filterproducts(MOST_EXPENSIVE_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Most Expensive</button>
+          <button onClick={()=>Filterproducts(universities.value === "All Universities" ? NEWEST_API_KEYS : NEWEST_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Newest</button>
+          <button onClick={()=>Filterproducts(universities.value === "All Universities" ? OLDEST_API_KEYS : OLDEST_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Oldest</button>
+          <button onClick={()=>Filterproducts(universities.value === "All Universities" ? CHEAPEST_API_KEYS : CHEAPEST_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Cheapest</button>
+          <button onClick={()=>Filterproducts(universities.value === "All Universities" ? MOST_EXPENSIVE_API_KEYS : MOST_EXPENSIVE_API_KEY)} className='bg-black text-white rounded-sm border-2 border-[#FFD700] p-2 m-2'>Most Expensive</button>
           </div>
         </div>
         <div className='flex-wrap flex justify-center'><Productcard slicedProducts={slicedProducts} openLoginError={openLoginError} closeLoginError={closeLoginError} openLoginModal={openLoginModal}/></div>

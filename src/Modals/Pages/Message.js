@@ -96,12 +96,44 @@ export const Messagedeleteverifcation = ({closeModal})=> {
       <MdAccountCircle className="w-[50%] " />
   )}
 </div>
-    <strong className=" text-xl my-2 text-[#FEBD69]">{productState.seller}</strong>
-    <div className='text-black'>{productState.mobile}/{productState.mobile2}</div>
-    <div className='flex justify-between p-4 my-2 '>
+    <strong className=" text-xl my-2 text-[#FEBD69]">{productState.seller? productState.seller: null }</strong>
+    <div className='text-black'>{productState.mobile? productState.mobile: null}/{productState.mobile2 ? productState.mobile2: null}</div>
+    {/* <div className='flex justify-between p-4 my-2 '>
         <button className='p-2 rounded-sm bg-[#379B07] text-white' onClick={openMessage}>Send Message</button>
         <button className='p-2 rounded-sm border border-[#379B07] text-black' onClick={openCallback}>Request Call</button>
-        </div>
+        </div> */}
+    </div>
+    <button className="p-2 mb-2 bg-[#FEBD69] text-black text-bold rounded-lg" onClick={closeSeller}>Close</button>
+</div>
+   )
+}
+ export const SearchedContactSeller = ({closeSeller, openMessage, openCallback})=> {
+   const productState = JSON.parse(localStorage.getItem('mainproduct'));
+   const avatar= {
+      borderRadius: '50%',
+      border: "2px solid #5D1523",
+      width: "100%",
+    }
+
+   return(   
+    <div className=" w-[100%] flex flex-col justify-center items-center gap-2 bg-white max-lg:text-[10px] text-white relative rounded-lg border-2 border-black">
+    <strong className='w-[100%] rounded-lg text-center text-xl text-black text-bold bg-[#FEBD69] p-2' >
+    Contact Seller
+    </strong>
+    <div className='flex flex-col gap-2 justify-center items-center'>
+    <div className="flex justify-center items-center relative">
+  {productState && productState.sellerImage ? (
+      <img src={productState.sellerImage} alt="Avatar" style={avatar} />     
+  ) : (
+      <MdAccountCircle className="w-[50%] " />
+  )}
+</div>
+    <strong className=" text-xl my-2 text-[#FEBD69]">{productState.seller? productState.seller: null }</strong>
+    <div className='text-black'>{productState.mobile? productState.mobile: null}/{productState.mobile2 ? productState.mobile2: null}</div>
+    {/* <div className='flex justify-between p-4 my-2 '>
+        <button className='p-2 rounded-sm bg-[#379B07] text-white' onClick={openMessage}>Send Message</button>
+        <button className='p-2 rounded-sm border border-[#379B07] text-black' onClick={openCallback}>Request Call</button>
+        </div> */}
     </div>
     <button className="p-2 mb-2 bg-[#FEBD69] text-black text-bold rounded-lg" onClick={closeSeller}>Close</button>
 </div>

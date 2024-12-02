@@ -5,7 +5,7 @@ import { Loginmodal } from '../Modals/Pages/Signin.js';
 import { Tokenerrormodal, Signedinmodal } from '../Modals/Forms.js';
 import axios from 'axios';
 import { Callbackmodals, Messagemodals, Trendingmessagemodals } from '../Components/Productmodals';
-import { ContactSeller, Messagesent, Messagenotsent } from '../Modals/Pages/Message.js';
+import { ContactSeller,SearchedContactSeller, Messagesent, Messagenotsent } from '../Modals/Pages/Message.js';
 import { Safetytips } from '../Modals/General/Safetytips.js';
 import { Addedtowishlist, Notaddedtowishlist } from '../Modals/Pages/Products.js'; 
 import { Callbacksent, Callbacknotsent } from '../Modals/Pages/Callback.js';
@@ -489,7 +489,7 @@ export const Productpage = () => {
   const [noProduct, setNoProduct] = useState(false);
   const [addWishlistOrAds, setAddWishlistOrAds] = useState(true);
   const productId =   JSON.parse(localStorage.getItem('product'));
-console.log(productId)
+
   
 
   
@@ -889,7 +889,7 @@ console.log(productId)
   /></div>}
   {safety && <div style={modals}><Safetytips closeSafety={closeSafety}/></div>}
   {seller && <div style={modals}>
-  <ContactSeller closeSeller={closeSeller} openMessage={openMessage} 
+  <SearchedContactSeller closeSeller={closeSeller} openMessage={openMessage} 
   openCallback={openCallback}   
   />
   {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}

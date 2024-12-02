@@ -190,7 +190,8 @@ const navigate = useNavigate();
         navigate("#")
       }else{
         openLoading()
-        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEY : SEARCH_API_KEYS);
+        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEYS : SEARCH_API_KEY);
+        console.log(response)
         setSearchValue('');
         setSelectedOption(null);
         if(response.data){

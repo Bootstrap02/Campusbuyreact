@@ -2,11 +2,18 @@ import React from "react";
 import { MdCancel } from "react-icons/md";
 import { Categories } from "../../Constants/Universities";
 
-export const Categoriesmodal = ({ fetchCategories, closeModal }) => {
+export const Categoriesmodal = ({ fetchCategories, closeModal, setPageNumber }) => {
     let universities = JSON.parse(localStorage.getItem("universities"));
     const SAMPLE_API_KEY= `https://campusbuy.onrender.com/searchproducts?university=${universities.value}`;
+    const ALL_SAMPLE_API_KEY= 'https://campusbuy.onrender.com/searchproducts?';
     const moveForward= async(subcategory)=>{
         await fetchCategories(subcategory, `${SAMPLE_API_KEY}&search=${subcategory}`)
+        await setPageNumber(1)
+        await closeModal()
+    }
+    const allMoveForward= async(subcategory)=>{
+        await fetchCategories(subcategory, `${ALL_SAMPLE_API_KEY}search=${subcategory}`)
+        await setPageNumber(1)
         await closeModal()
     }
 
@@ -22,7 +29,7 @@ export const Categoriesmodal = ({ fetchCategories, closeModal }) => {
                             <summary><strong className='text-[15px] my-2 max-lg:text-[12px]'>{category.name}</strong></summary>
                             {category.items.map((subcategory, subcategoryIndex) => (
                                 <div key={subcategoryIndex} className='flex flex-col gap-2 justify-center items-center text-black'
-                                onClick={()=> {moveForward(subcategory)}}>
+                                onClick={()=> {universities.value === "All Universities" ? allMoveForward(subcategory) : moveForward(subcategory)}}>
                                     <p className='text-[12px] max-lg:text-[10px]'>{subcategory}</p>
                                 </div>
                             ))}

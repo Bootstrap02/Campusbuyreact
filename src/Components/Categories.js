@@ -19,6 +19,7 @@ const Categories = () => {
   const navigate = useNavigate();
   const [activeButtonIndex, setActiveButtonIndex] = useState('1');
   const [category, setCategory] = useState('Clothes');
+  const [categoryState, setCategoryState] = useState([])
   const [loader, setLoader] = useState(false);
   const [loginModal, setLoginModal] = useState(false);
   const [loginSuccessModal, setLoginSuccessModal] = useState(false);
@@ -163,12 +164,11 @@ const Categories = () => {
     try {
       setCategory(category);
       const response = await axios.get(categoryApi);
-      await localStorage.setItem('categoriescard', JSON.stringify(response.data.data));
-      const categories = await JSON.parse(localStorage.getItem('categoriescard'));
-      if(start.length > categories.length) {
+      await setCategoryState(response.data.data);
+        if(start.length > categoryState.length) {
        await setNoProducts(true);
       }else{
-        await setSlicedProducts(categories.slice(start, end));
+        await setSlicedProducts(categoryState.slice(start, end));
       }
       closeLoader();
     } catch (error) {
@@ -183,11 +183,10 @@ const Categories = () => {
     const start = end - 15;
     await setActiveButtonIndex(null);
     await setPageNumber(e.target.value);
-    const categories = await JSON.parse(localStorage.getItem('categoriescard'));
-    if(start.length > categories.length) {
+    if(start.length > categoryState.length) {
      await setNoProducts(true);
     }else{
-      await setSlicedProducts(categories.slice(start, end));
+      await setSlicedProducts(categoryState.slice(start, end));
     }
   }
   const handleCategories= async(index, num) => {
@@ -195,11 +194,10 @@ const Categories = () => {
     const start = end - 15;
     await setActiveButtonIndex(index);
     await setPageNumber(num);
-    const categories = await JSON.parse(localStorage.getItem('categoriescard'));
-    if(start.length > categories.length) {
+    if(start.length > categoryState.length) {
      await setNoProducts(true);
     }else{
-      await setSlicedProducts(categories.slice(start, end));
+      await setSlicedProducts(categoryState.slice(start, end));
     }
   }
 
@@ -207,15 +205,14 @@ const Categories = () => {
     const getApis = async () => {
       try {        
           const getCategories = await axios.get(universities.value === "All Universities" ?
-            `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Clothes` :
-           "https://campusbuy.onrender.com/searchproducts?search=Clothes");
-          console.log(getCategories.data.data)
-          await localStorage.setItem('categoriescard', JSON.stringify(getCategories.data.data));
-          const categories = await JSON.parse(localStorage.getItem('categoriescard'));
-           if(!categories) {
+            "https://campusbuy.onrender.com/searchproducts?search=Clothes" :
+           `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Clothes` );
+          await setCategoryState(getCategories.data.data)
+          await console.log(getCategories.data.data)
+           if(!getCategories.data.data) {
      await setNoProducts(true);
     }else{
-      await setSlicedProducts(categories.slice(0, 15));
+      await setSlicedProducts(getCategories.data.data.slice(0, 15));
     }
       } catch (error) {
         console.error('Error getting APIs:', error);
@@ -352,7 +349,7 @@ slicedProducts? slicedProducts.map((Product) => {
   }
   </div>
 
-        {categories &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'10%', right:'0', zIndex:'4000'}}> <Categoriesmodal closeModal={closeCategories} fetchCategories={fetchCategories}/></div>}
+        {categories &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'10%', right:'0', zIndex:'4000'}}> <Categoriesmodal closeModal={closeCategories} fetchCategories={fetchCategories} setPageNumber={setPageNumber} /></div>}
         {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
         {loader &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'60%', left:'50%', zIndex:'5000'}}> <Mediumloaders /></div>}
       </section>
@@ -477,7 +474,7 @@ slicedProducts? slicedProducts.map((Product) => {
   : null
           }
  </div>
- {categories &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000', height: '500px', width: '100%'}}> <Categoriesmodal closeModal={closeCategories} fetchCategories={fetchCategories}/></div>}
+ {categories &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000', height: '500px', width: '100%'}}> <Categoriesmodal closeModal={closeCategories} fetchCategories={fetchCategories} setPageNumber={setPageNumber} /></div>}
  {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', left:'5', zIndex:'4000'}}> <Tokenerrormodal /></div>}
         {loader &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'30%', left:'0', zIndex:'5000'}}> <Mediumloaders /></div>}
       </section>

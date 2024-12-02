@@ -180,7 +180,7 @@ useEffect(() => {
         navigate("#")
       }else{
         openLoading()
-        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEY : SEARCH_API_KEYS);
+        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEYS : SEARCH_API_KEY);
         setSearchValue('');
         setSelectedOption(null);
         if(response.data){
@@ -691,7 +691,7 @@ export const BlackSecondheader = () => {
           navigate("#")
         }else{
           openLoading()
-          const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEY : SEARCH_API_KEYS);
+          const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEYS : SEARCH_API_KEY);
           setSearchValue('');
           setSelectedOption(null);
           if(response.data){
@@ -1367,7 +1367,7 @@ useEffect(() => {
       if(!searchValue){
         navigate("#")
       }else{
-        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEY : SEARCH_API_KEYS);
+        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEYS : SEARCH_API_KEY);
         await sendSearchKeyword(searchValue);
         await localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
         
@@ -1739,7 +1739,7 @@ const [filteredInputs, setFilteredInputs] = useState([]);
         navigate("#")
       }else{
         openLoading()
-        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEY : SEARCH_API_KEYS);
+        const response = await axios.get(university.value === "All Universities"? SEARCH_API_KEYS : SEARCH_API_KEY);
         setSearchValue('');
         setSelectedOption(null);
         if(response.data){
