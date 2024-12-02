@@ -441,6 +441,10 @@ export const Trendingproductpage = () => {
       </div>
           </div>
          </div>
+         <br />
+      <h2 className=' header text-xl my-4 text-white'><strong>More Products like this</strong></h2>
+      <Trendingproducts className='mb-4'/>
+
       {loginModal &&  <div className='w-[60%] rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Loginmodal closeModal={closeLoginModal} closeLoginSuccessModal={closeLoginSuccessModal} openLoginSuccessModal={openLoginSuccessModal}/></div>}
   {loginSuccessModal &&  <div className=' rounded-md flex justify-center ' style={{position:'fixed', top:'10%', left:'0', zIndex:'4000',}}> <Signedinmodal /></div>}
   {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
@@ -456,7 +460,7 @@ export const Trendingproductpage = () => {
   /></div>}
   {safety && <div style={modals}><Safetytips closeSafety={closeSafety}/></div>}
   {seller && <div style={modals}>
-  <ContactSeller closeSeller={closeSeller} openMessage={openMessage} 
+  <TrendingContactSeller closeSeller={closeSeller} openMessage={openMessage} 
   openCallback={openCallback}   
   />
   </div>}
@@ -877,6 +881,11 @@ export const Productpage = () => {
   {loginError &&  <div className='container rounded-md flex justify-center ' style={{position:'fixed', top:'0', right:'20', zIndex:'4000'}}> <Tokenerrormodal /></div>}
           </div>
          </div>
+         <br />
+      <h2 className=' header text-xl my-4 text-white'><strong>More Products like this</strong></h2>
+      <Productcardreuseable className='mb-4 max-lg:hidden'/>
+      <Mobileproductcardreuseable className='mb-4 hidden max-lg:block'/>
+
       {wishlist && <div style={modals}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
   {wishlistfailed && <div style={modals}><Notaddedtowishlist closeWishlistfailed={closeWishlistfailed}/></div>}
   {message && <div style={modals}><Messagemodals 

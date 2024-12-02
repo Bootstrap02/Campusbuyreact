@@ -855,9 +855,10 @@ export const Productcardreuseable = ({openLoginError, closeLoginError, openLogin
     axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
   }
 
-  const trendingProducts = JSON.parse(localStorage.getItem('searchedproducts'));
+  const trendingProduct = JSON.parse(localStorage.getItem('searchedproducts'));
+  const trendingProducts = trendingProducts.slice(0, 10);
 
-  if (!trendingProducts) {
+  if (!trendingProduct) {
     return null;
   }
 
@@ -998,9 +999,10 @@ export const Mobileproductcardreuseable = ({openLoginError, closeLoginError, ope
     axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
   }
 
-  const trendingProducts = JSON.parse(localStorage.getItem('searchedproducts'));
+  const trendingProduct = JSON.parse(localStorage.getItem('searchedproducts'));
+  const trendingProducts = trendingProducts.slice(0, 10);
 
-  if (!trendingProducts) {
+  if (!trendingProduct) {
     return null;
   }
 
@@ -1909,134 +1911,6 @@ const Productcard = searchedProducts ? (
 return Productcard;
 };
 
-//   export const Sellerproductcard = ({openLoginError, closeLoginError, openLoginModal}) => {
-//     const navigate = useNavigate();
-//     const [buttonloading, setButtonloading]= useState('');
-//     const accessedToken = JSON.parse(localStorage.getItem('userData'));
-  
-//     const settings = {
-//       dots: true,
-//       infinite: true,
-//       speed: 500,
-//       slidesToShow: 2, // Number of slides to show at a time
-//       slidesToScroll: 1, // Number of slides to scroll
-//       autoplay: true, // Add this line
-//       autoplaySpeed: 3000,
-//       responsive: [
-//         {
-//           breakpoint: 768,
-//           settings: {
-//             slidesToShow: 2,
-//             slidesToScroll: 1,
-//           },
-//         },
-//         {
-//           breakpoint: 576,
-//           settings: {
-//             slidesToShow: 2,
-//             slidesToScroll: 1,
-//           },
-//         },
-//       ],
-//     };
-  
-//     const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
-//     const axiosInstance = axios.create({
-//       baseURL: 'https://campusbuy.onrender.com',
-//       headers: {
-//         'Content-Type': 'application/json',
-//       },
-//     });
-  
-//     if (accessedToken && accessedToken.accessToken) {
-//       axiosInstance.defaults.headers.common['Authorization'] = `Bearer ${accessedToken.accessToken}`;
-//     }
-  
-//     const trendingProducts = JSON.parse(localStorage.getItem('sellerstore'));
-
-//     if (!trendingProducts) {
-//       return null;
-//     }
-  
-//     return (
-//       <div className="slider-wrapper">
-//   <Slider {...settings} className='w-[100%]'>
-//     {trendingProducts.map((Product) => {
-//       const truncatedDescription = truncateDescription(Product.description, 25);
-
-//       const moveForward = async () => {
-//              await localStorage.setItem('product', JSON.stringify(Product._id));
-//              await localStorage.setItem('fullproduct', JSON.stringify(Product));
-//             await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
-//           };
-//       const addWishlist = async (id) => {
-//       const accessedToken = JSON.parse(localStorage.getItem('userData'));
-//       const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
-//       if (!accessedToken) {
-//        openLoginError()
-//       setTimeout(()=>{
-//           closeLoginError();
-//           openLoginModal();
-//         }, 3000)
-//       } else {
-//         setButtonloading(id);
-        
-//         try {
-//           const formData = new FormData();
-//           formData.append('productId', Product._id);
-//           const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
-//           setButtonloading(false)
-//           alert('Added to wishlist!');
-//         } catch (error) {
-//           console.error('Error adding to wishlist:', error);
-//         }
-//       }
-//     };
-
-//       return (
-//         <div className='product-card flex gap-2 w-[25%] max-lg:w-[95%] max-lg:flex-col border-2 border-[#FFD700]' key={Product._id}>
-//           <div className='card p-2 justify-center items-center bg-[#222121]'>
-//             <div onClick={moveForward}>
-//               <img src={Product.images[0]} className='card-img-top' alt='...' width={40} />
-//               <div className='text-[8px] text-white bg-[#222121] text-center'>
-//                 <p className='card-title text-[8px]'>
-//                   <strong>{Product.title || Product.name}</strong>
-//                 </p>
-//                 <div className='product-price d-flex gap-1 align-items-center justify-center'>
-//                   <TbCurrencyNaira className='naira' />
-//                   <p className='card-price-text text-sm'>{Product.price}</p>
-//                 </div>
-//                 <div className='flex justify-between items-center text-[8px]'>
-//                   <p className='card-location'>
-//                     <strong>{Product.location || Product.coverage}</strong> 
-//                   </p>
-//                   <p>
-//                     <strong>{Product.person || Product.status}</strong> 
-//                   </p>
-//                 </div>
-//                 <div className='flex justify-between items-center text-[8px]'>
-//                   <p className='card-brand'>
-//                     <strong>{Product.brand}</strong> 
-//                   </p>
-//                   <p className='card-brand text-[#98FB98]'>
-//                     <strong>{Product.condition}</strong> 
-//                   </p>
-//                 </div>
-//               </div>
-//             </div>
-//             <NavLink onClick={addWishlist} className='btn btn-secondary text-[10px] flex gap-1'>
-//               <p>{buttonloading ? (<div><Buttonloader/></div>) : ('Add Wishlist')}
-//               </p> <FaHeart className='wishlist-react-icons' />
-//             </NavLink>
-//           </div>
-//         </div>
-//       );
-//     })}
-//   </Slider>
-// </div>
-
-//     );
-//   };
 export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginModal }) => {
   const navigate = useNavigate();
   const [buttonloading, setButtonloading] = useState('');
