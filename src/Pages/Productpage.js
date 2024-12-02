@@ -19,7 +19,7 @@ import{ Trendingproducts, Sellerproducts } from '../Components/Trendingproducts.
 
 
 export const Trendingproductpage = () => {
-  const {slug, id, title, name} = useParams();
+  const {slug, id} = useParams();
   const navigate = useNavigate();
   const [buttonloading, setButtonloading] = useState(false);
   const [wishlist, setWishlist] = useState(false);
@@ -153,7 +153,7 @@ export const Trendingproductpage = () => {
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
-        navigate(`/trendingproductpage/${slug}/${id}/${title||name}`);
+        navigate(`/trendingproductpage/${slug}/${id}`);
         }else{
           const Product= JSON.parse(localStorage.getItem('fullproduct'));
           const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${Product.sellerId}`);
@@ -460,7 +460,7 @@ export const Trendingproductpage = () => {
   /></div>}
   {safety && <div style={modals}><Safetytips closeSafety={closeSafety}/></div>}
   {seller && <div style={modals}>
-  <TrendingContactSeller closeSeller={closeSeller} openMessage={openMessage} 
+  <ContactSeller closeSeller={closeSeller} openMessage={openMessage} 
   openCallback={openCallback}   
   />
   </div>}
@@ -474,7 +474,7 @@ export const Trendingproductpage = () => {
 
 
 export const Productpage = () => {
-  const {slug, id, title, name} = useParams()
+  const {slug, id} = useParams()
   const navigate= useNavigate();
   const [buttonloading, setButtonloading] = useState(false);
   const [wishlist, setWishlist] = useState(false);
@@ -602,13 +602,12 @@ export const Productpage = () => {
       try {
         if(id !== productId){
         const response = await axios.get(GET_PRODUCT_API_KEY);
-        console.log(response.data)
         const productData = response.data;
         localStorage.setItem('mainproduct', JSON.stringify(productData));
         localStorage.setItem('sellerproduct', JSON.stringify(productData));
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data.sellerId}`);  
         await localStorage.setItem('sellerstore', JSON.stringify(sellerStore.data.products)); 
-        navigate(`/productpage/${slug}/${id}/${title|| name}`);
+        navigate(`/productpage/${slug}/${id}`);
         }else{
           const Product= JSON.parse(localStorage.getItem('mainproduct'));
           const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${Product.sellerId}`);
@@ -883,8 +882,7 @@ export const Productpage = () => {
          </div>
          <br />
       <h2 className=' header text-xl my-4 text-white'><strong>More Products like this</strong></h2>
-      <Productcardreuseable className='mb-4 max-lg:hidden'/>
-      <Mobileproductcardreuseable className='mb-4 hidden max-lg:block'/>
+      <Trendingproducts className='mb-4 '/>
 
       {wishlist && <div style={modals}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
   {wishlistfailed && <div style={modals}><Notaddedtowishlist closeWishlistfailed={closeWishlistfailed}/></div>}

@@ -75,7 +75,7 @@ export const Messagedeleteverifcation = ({closeModal})=> {
     )
  }
 
- export const TrendingContactSeller = ({closeSeller, openMessage, openCallback})=> {
+ export const ContactSeller = ({closeSeller, openMessage, openCallback})=> {
    const productState = JSON.parse(localStorage.getItem('fullproduct'));
    const avatar= {
       borderRadius: '50%',
@@ -107,7 +107,6 @@ export const Messagedeleteverifcation = ({closeModal})=> {
 </div>
    )
 }
-
  export const SearchedContactSeller = ({closeSeller, openMessage, openCallback})=> {
    const productState = JSON.parse(localStorage.getItem('mainproduct'));
    const avatar= {
@@ -129,8 +128,7 @@ export const Messagedeleteverifcation = ({closeModal})=> {
       <MdAccountCircle className="w-[50%] " />
   )}
 </div>
-
-    <strong className=" text-xl my-2 text-[#FEBD69]">{productState.seller }</strong>
+    <strong className=" text-xl my-2 text-[#FEBD69]">{productState.seller}</strong>
     <div className='text-black'>{productState.mobile}/{productState.mobile2}</div>
     {/* <div className='flex justify-between p-4 my-2 '>
         <button className='p-2 rounded-sm bg-[#379B07] text-white' onClick={openMessage}>Send Message</button>
@@ -141,4 +139,4 @@ export const Messagedeleteverifcation = ({closeModal})=> {
 </div>
    )
 }
-
+// npx update-browserslist-db@latest

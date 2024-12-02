@@ -208,7 +208,6 @@ const Categories = () => {
             "https://campusbuy.onrender.com/searchproducts?search=Clothes" :
            `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Clothes` );
           await setCategoryState(getCategories.data.data)
-          await console.log(getCategories.data.data)
            if(!getCategories.data.data) {
      await setNoProducts(true);
     }else{
@@ -275,7 +274,7 @@ slicedProducts? slicedProducts.map((Product) => {
   const moveForward = async () => {
            await localStorage.setItem('product', JSON.stringify(Product._id));
            await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
           };
       const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
