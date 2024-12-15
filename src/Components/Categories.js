@@ -403,7 +403,7 @@ slicedProducts? slicedProducts.map((Product) => {
             const moveForward = async () => {
            await localStorage.setItem('product', JSON.stringify(Product._id));
            await localStorage.setItem('fullproduct', JSON.stringify(Product));
-            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}/${Product.title || Product.name}`);
+            await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
           };
       const addWishlist = async (id) => {
         const accessedToken=  await JSON.parse(localStorage.getItem('userData'));
