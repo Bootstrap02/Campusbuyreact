@@ -68,12 +68,12 @@ const Pricing = ({ setActiveComponent }) => {
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-4">
                             <label className="mb-2"><h3><strong>Promo Price</strong></h3></label>
-                            <Field name="promoPrice" className="rounded-lg text-black w-[90%] p-2" placeholder="Promo Prices" />
+                            <Field name="promoPrice" className="rounded-lg text-black w-[90%] p-2" placeholder="(Optional)" />
                             <ErrorMessage name="promoPrice" component="div" className="text-red-500" />
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-4">
                             <label className="mb-2"><h3><strong>Promo Quantity</strong></h3></label>
-                            <Field name="promoQuantity" className="rounded-lg text-black w-[90%] p-2" placeholder="Promo Quantity" />
+                            <Field name="promoQuantity" className="rounded-lg text-black w-[90%] p-2" placeholder="(Optional)" />
                         </div>
                         <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>
                             <strong>Next</strong>
@@ -107,12 +107,12 @@ const Pricing = ({ setActiveComponent }) => {
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-2">
                             <label className="mb-2"><h3><strong>Promo Price</strong></h3></label>
-                            <Field name="promoPrice" className="rounded-lg text-black w-[90%] p-2" placeholder="Promo Prices" />
+                            <Field name="promoPrice" className="rounded-lg text-black w-[90%] p-2" placeholder="(Optional)" />
                             <ErrorMessage name="promoPrice" component="div" className="text-red-500" />
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-2">
                             <label className="mb-2"><h3><strong>Promo Quantity</strong></h3></label>
-                            <Field name="promoQuantity" className="rounded-lg text-black w-[90%] p-2" placeholder="Promo Quantity" />
+                            <Field name="promoQuantity" className="rounded-lg text-black w-[90%] p-2" placeholder="(Optional)" />
                         </div>
                         <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>
                             <strong>Next</strong>

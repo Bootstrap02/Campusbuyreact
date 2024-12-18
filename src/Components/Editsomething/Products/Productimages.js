@@ -166,6 +166,7 @@ const Productimages = ({ setActiveComponent }) => {
                             <label className="mb-2"><h3><strong>2nd</strong></h3></label>
                             <input
                                 type="file"
+                                placeholder='(Optional)'
                                 name="images"
                                 accept="image/*"
                                 className="rounded-lg w-[90%] p-2"
@@ -177,6 +178,7 @@ const Productimages = ({ setActiveComponent }) => {
                             <label className="mb-2"><h3><strong>3rd</strong></h3></label>
                             <input
                                 type="file"
+                                placeholder='(Optional)'
                                 name="images"
                                 accept="image/*"
                                 className="rounded-lg w-[90%] p-2"
@@ -188,6 +190,7 @@ const Productimages = ({ setActiveComponent }) => {
                             <label className="mb-2"><h3><strong>4th</strong></h3></label>
                             <input
                                 type="file"
+                                placeholder='(Optional)'
                                 name="images"
                                 accept="image/*"
                                 className="rounded-lg w-[90%] p-2"
@@ -231,6 +234,7 @@ const Productimages = ({ setActiveComponent }) => {
                             <input
                                 type="file"
                                 name="images"
+                                placeholder='(Optional)'
                                 accept="image/*"
                                 className="rounded-lg w-[90%] p-2"
                                 onChange={(e) => handleChange(e, setFieldValue)}
@@ -242,6 +246,7 @@ const Productimages = ({ setActiveComponent }) => {
                             <input
                                 type="file"
                                 name="images"
+                                placeholder='(Optional)'
                                 accept="image/*"
                                 className="rounded-lg w-[90%] p-2"
                                 onChange={(e) => handleChange(e, setFieldValue)}
@@ -253,6 +258,7 @@ const Productimages = ({ setActiveComponent }) => {
                             <input
                                 type="file"
                                 name="images"
+                                placeholder='(Optional)'
                                 accept="image/*"
                                 className="rounded-lg w-[90%] p-2"
                                 onChange={(e) => handleChange(e, setFieldValue)}
