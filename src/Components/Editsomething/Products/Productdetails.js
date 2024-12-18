@@ -49,7 +49,7 @@ export const ProductDetailsForm = ({ productStore }) => {
             </div>
             <div className="w-[100%] flex flex-col gap-2 my-4 max-lg:my-2">
                 <label className="mb-2"><h3><strong>Product Additional Details</strong></h3></label>
-                <Field as="textarea" name="details" className="rounded-lg text-black w-[100%] p-2" placeholder="Any Additional Details" />
+                <Field as="textarea" name="details" className="rounded-lg text-black w-[100%] p-2" placeholder="(Optional)" />
             </div>
         </>
     );

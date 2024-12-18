@@ -107,7 +107,7 @@ const Contactinformation = ({ setActiveComponent }) => {
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-4">
                             <label className="mb-2"><h3><strong>Phone Number 2</strong></h3></label>
-                            <Field name="mobile2" className="rounded-lg text-black w-[90%] p-2" placeholder="Your Phone Number 2" />
+                            <Field name="mobile2" className="rounded-lg text-black w-[90%] p-2" placeholder="(Optional)" />
                         </div>
 
                         <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>
@@ -171,7 +171,7 @@ const Contactinformation = ({ setActiveComponent }) => {
                         </div>
                         <div className="w-[100%] flex flex-col gap-2 my-2">
                             <label className="mb-2"><h3><strong>Phone Number 2</strong></h3></label>
-                            <Field name="mobile2" className="rounded-lg text-black w-[90%] p-2" placeholder="Your Phone Number 2" />
+                            <Field name="mobile2" className="rounded-lg text-black w-[90%] p-2" placeholder="(Optional)" />
                         </div>
 
                         <button type="submit" className='py-2 px-4 border bg-[#FEBD69] rounded-lg ml-[100%] text-black' disabled={isSubmitting}>
