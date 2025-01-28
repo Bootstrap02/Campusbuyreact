@@ -14,37 +14,6 @@ const Home = () => {
     localStorage.setItem("universities", JSON.stringify(universities));
   }
 
-  // useEffect(() => {
-  //   const trendingProducts = async () => {
-  //     try {
-  //       const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${universities.value}&premiumServices=true`;
-  //         const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy.onrender.com/getpremiumlatestproducts';
-      
-  //         const response = await axios.get(universities.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
-  //       const CLOTHES_API_KEY= `https://campusbuy.onrender.com/searchproducts?university=${universities.value}&search=Clothes`
-  //       const CLOTHES_API_KEYS= `https://campusbuy.onrender.com/searchproducts?search=Clothes`
-
-  //       const categoriesResponse = await axios.get(universities.value === "All Universities" ? CLOTHES_API_KEY : CLOTHES_API_KEYS);
-  //       if (response.data) {
-  //         await localStorage.setItem('trendingproducts', JSON.stringify(response.data.data)); 
-  //         console.log(response.data)
-  //       }
-  //       if (categoriesResponse.data) {
-  //         localStorage.setItem('categoriescard', JSON.stringify(categoriesResponse.data.data));
-  //       }
-       
-  //     } catch (error) {
-  //       if (error.response && error.response.status === 404) {
-  //         localStorage.removeItem('trendingproducts');
-  //       } else {
-  //         console.error('Error fetching trending products:', error);
-  //       }
-  //     }
-  //   };
-
-  //   trendingProducts();
-  // }, []);
-
   
 
   return (
