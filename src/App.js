@@ -5,6 +5,7 @@ import './App.css';
 import axios from 'axios';
 import Layout from './Components/Layout';
 import {About} from './Pages/About';
+import {Privacy} from './Pages/Privacy';
 import {Yourreferrals} from './Pages/Accessories/Yourreferrals';
 import Contact from './Pages/Contact';
 import {Signup, Signin, Forgotpassword, Resetpassword} from './Pages/Signup';
@@ -64,6 +65,7 @@ function App() {
         <Route path='/forgotpassword' element= {<Forgotpassword />}/>
         <Route path='/resetpassword' element= {<Resetpassword />}/>
         <Route path='/about' element= {<About />}/>
+        <Route path='/privacy' element= {<Privacy />}/>
         <Route path='/yourreferrals' element= {<Yourreferrals />}/>
         <Route path='/contact' element= {<Contact />}/>
         <Route path='/faqs' element= {<FAQs />}/>

@@ -1108,7 +1108,6 @@ export const Resetpassword = () => {
   });
 
   const navigate = useNavigate();
-  const LOGIN_API_KEY = 'https://campusbuy.onrender.com/login';
 
   const showPassword = () => setPasswordVisibility(true);
   const hidePassword = () => setPasswordVisibility(false);
