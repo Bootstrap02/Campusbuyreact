@@ -22,7 +22,7 @@ const Contact = () => {
   const [sendMessageOrAds, setSendMessageOrAds] = useState(true);
   const [loading, setLoading] = useState(false); // Add loading state
   const [buttonLoading, setButtonLoading] = useState(false); // Add button loading state
-  const SEND_MESSAGE_API_KEY = 'https://campusbuy.onrender.com/contactus';
+  const SEND_MESSAGE_API_KEY = 'https://campusbuy-backend.onrender.com/contactus';
 
   const openLoading = () => {
     setLoading(true);

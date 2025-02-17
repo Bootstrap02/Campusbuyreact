@@ -15,10 +15,10 @@ const Productimages = ({ setActiveComponent }) => {
     const [loading, setLoading] = useState(false);
     const [viewProduct, setViewProduct] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
-    const UPLOAD_IMAGES_API_KEY = 'https://campusbuy.onrender.com/uploadproductimage';
+    const UPLOAD_IMAGES_API_KEY = 'https://campusbuy-backend.onrender.com/uploadproductimage';
     const { id } = useParams();
     const productStore = JSON.parse(localStorage.getItem('editproduct'));
-    const UPDATE_PRODUCT_API_KEY = `https://campusbuy.onrender.com/updateproduct/${productStore._id}`;
+    const UPDATE_PRODUCT_API_KEY = `https://campusbuy-backend.onrender.com/updateproduct/${productStore._id}`;
     const updatedProductStore = useSelector((state) => state.editProduct.editProduct);
 
 

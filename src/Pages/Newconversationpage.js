@@ -73,7 +73,7 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
   if (accessedToken && accessedToken.accessToken) {
     setAuthToken(accessedToken.accessToken);
   }
-  const READ_CONVERSATION_API_KEY = `https://campusbuy.onrender.com/createreadmessages/${conversationId}`;
+  const READ_CONVERSATION_API_KEY = `https://campusbuy-backend.onrender.com/createreadmessages/${conversationId}`;
 
   const scrollToBottom = () => {
     if (chatContainerRef.current) {

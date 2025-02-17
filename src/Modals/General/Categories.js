@@ -4,8 +4,8 @@ import { Categories } from "../../Constants/Universities";
 
 export const Categoriesmodal = ({ fetchCategories, closeModal, setPageNumber }) => {
     let universities = JSON.parse(localStorage.getItem("universities"));
-    const SAMPLE_API_KEY= `https://campusbuy.onrender.com/searchproducts?university=${universities.value}`;
-    const ALL_SAMPLE_API_KEY= 'https://campusbuy.onrender.com/searchproducts?';
+    const SAMPLE_API_KEY= `https://campusbuy-backend.onrender.com/searchproducts?university=${universities.value}`;
+    const ALL_SAMPLE_API_KEY= 'https://campusbuy-backend.onrender.com/searchproducts?';
     const moveForward= async(subcategory)=>{
         await fetchCategories(subcategory, `${SAMPLE_API_KEY}&search=${subcategory}`)
         await setPageNumber(1)

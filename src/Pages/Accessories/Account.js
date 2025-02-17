@@ -131,9 +131,9 @@ const avatar= {
     window.open('/yourreferrals', '_blank');
   }
 
-  const GET_ACCOUNT_API_KEY= 'https://campusbuy.onrender.com/getuser';  
-  const UPDATE_ACCOUNT_API_KEY = 'https://campusbuy.onrender.com/updateuser'
-  const UPDATE_AVATAR_API_KEY = 'https://campusbuy.onrender.com/uploaduserimage'
+  const GET_ACCOUNT_API_KEY= 'https://campusbuy-backend.onrender.com/getuser';  
+  const UPDATE_ACCOUNT_API_KEY = 'https://campusbuy-backend.onrender.com/updateuser'
+  const UPDATE_AVATAR_API_KEY = 'https://campusbuy-backend.onrender.com/uploaduserimage'
 
   useEffect(() => {
     const getAccount = async () => {

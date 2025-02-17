@@ -15,8 +15,8 @@ const Productimages = ({ setActiveComponent }) => {
     const [loading, setLoading] = useState(false);
     const [viewProduct, setViewProduct] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
-    const CREATE_PRODUCT_API_KEY = 'https://campusbuy.onrender.com/createproduct';
-    const UPLOAD_IMAGES_API_KEY = 'https://campusbuy.onrender.com/uploadproductimage';
+    const CREATE_PRODUCT_API_KEY = 'https://campusbuy-backend.onrender.com/createproduct';
+    const UPLOAD_IMAGES_API_KEY = 'https://campusbuy-backend.onrender.com/uploadproductimage';
     const { id } = useParams();
     const productStore = useSelector((state) => state.createProduct.createProduct);
 

@@ -189,7 +189,7 @@ export const Mobilenewproductpage = () => {
   const navigate = useNavigate();
   const {id, title} = useParams()
     const newProduct = JSON.parse(localStorage.getItem('newproduct'));
-  const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
+  const GET_PRODUCT_API_KEY = `https://campusbuy-backend.onrender.com/getproduct/${id}`;
 
   useEffect(() => {
     const Reload = async()=> {

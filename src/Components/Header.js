@@ -82,17 +82,17 @@ let university = JSON.parse(localStorage.getItem("universities"));
   }  
   // Now, you can use axiosInstance for your requests with the token included in the headers
   
-const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
-const GET_NOTIFICATIONS_API_KEY= "https://campusbuy.onrender.com/getnotification";
-const GET_MESSAGES_API_KEY= "https://campusbuy.onrender.com/getconversations";
-const GET_CALLBACK_API_KEY= "https://campusbuy.onrender.com/getcallback";
-const GET_YOURPRODUCTS_API_KEY= "https://campusbuy.onrender.com/getyourproduct";  
+const GET_WISHLIST_API_KEY= "https://campusbuy-backend.onrender.com/getwishlist";  
+const GET_NOTIFICATIONS_API_KEY= "https://campusbuy-backend.onrender.com/getnotification";
+const GET_MESSAGES_API_KEY= "https://campusbuy-backend.onrender.com/getconversations";
+const GET_CALLBACK_API_KEY= "https://campusbuy-backend.onrender.com/getcallback";
+const GET_YOURPRODUCTS_API_KEY= "https://campusbuy-backend.onrender.com/getyourproduct";  
   
 useEffect(() => {
   const getApis = async () => {
     try {
       if (accessedToken && accessedToken.accessToken) {
-        const yourReferrals = await axiosInstance.get("https://campusbuy.onrender.com/getyourreferrals");
+        const yourReferrals = await axiosInstance.get("https://campusbuy-backend.onrender.com/getyourreferrals");
         localStorage.setItem('referrals', JSON.stringify(yourReferrals.data));
       }
     } catch (error) {
@@ -231,7 +231,7 @@ useEffect(() => {
 }, [selectedOption]);
 useEffect(() => {
   const Getsearchinputs= async()=> {
-    const response = await axios.get("https://campusbuy.onrender.com/getsearchinputs");
+    const response = await axios.get("https://campusbuy-backend.onrender.com/getsearchinputs");
       localStorage.setItem('searchinputs', JSON.stringify(response.data));
   }
   Getsearchinputs();
@@ -239,8 +239,8 @@ useEffect(() => {
 const trendingProducts = async () => {
   try {
     console.log(universities)
-    const TRENDING_PRODUCTS_API_KEY = `https://campusbuy.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
-    const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy.onrender.com/getpremiumlatestproducts';
+    const TRENDING_PRODUCTS_API_KEY = `https://campusbuy-backend.onrender.com/getproducts?university=${selectedOption.value}&premiumServices=true`;
+    const ALL_TRENDING_PRODUCTS_API_KEY = 'https://campusbuy-backend.onrender.com/getpremiumlatestproducts';
 
     const response = await axios.get(selectedOption.value === "All Universities" ? ALL_TRENDING_PRODUCTS_API_KEY : TRENDING_PRODUCTS_API_KEY);
     

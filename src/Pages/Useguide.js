@@ -37,8 +37,8 @@ const EmploymentForm = () => {
     setSignin(false);
   };
 
-  const CREATE_EMPLOYEE_API_KEY = 'https://campusbuy.onrender.com/createemployee';  
-  const CREATE_AVATAR_API_KEY = 'https://campusbuy.onrender.com/uploadprofileimage';
+  const CREATE_EMPLOYEE_API_KEY = 'https://campusbuy-backend.onrender.com/createemployee';  
+  const CREATE_AVATAR_API_KEY = 'https://campusbuy-backend.onrender.com/uploadprofileimage';
 
   const moveForward = async (e) => {
     e.preventDefault();
