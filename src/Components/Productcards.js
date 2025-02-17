@@ -54,7 +54,7 @@ export const Trendingproductscards = ({openLoginError, closeLoginError, openLogi
     ],
   };
 
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com',
     headers: {
@@ -87,7 +87,7 @@ export const Trendingproductscards = ({openLoginError, closeLoginError, openLogi
 
           const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+        const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
         if (!accessedToken) {
          openLoginError();
         setTimeout(()=>{
@@ -198,7 +198,7 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
     ],
   };
 
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com',
     headers: {
@@ -232,7 +232,7 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
 
           const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+        const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
         if (!accessedToken) {
          openLoginError()
         setTimeout(()=>{
@@ -328,7 +328,7 @@ export const Latestproductscards = ({openLoginError, closeLoginError, openLoginM
     ],
   };
 
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com',
     headers: {
@@ -360,7 +360,7 @@ export const Latestproductscards = ({openLoginError, closeLoginError, openLoginM
 
           const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+        const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
         if (!accessedToken) {
          openLoginError();
         setTimeout(()=>{
@@ -471,7 +471,7 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
     ],
   };
 
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com',
     headers: {
@@ -503,7 +503,7 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
 
           const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+        const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
         if (!accessedToken) {
          openLoginError()
         setTimeout(()=>{
@@ -575,7 +575,7 @@ export const Productcard = ({slicedProducts,openLoginError, closeLoginError, ope
   const [buttonloading, setButtonloading] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
     headers: {
@@ -617,7 +617,7 @@ const Productcard = slicedProducts ? (
 
     const addWishlist = async (id) => {
       const accessedToken = JSON.parse(localStorage.getItem('userData'));
-      const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+      const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
       if (!accessedToken) {
        openLoginError()
       setTimeout(()=>{
@@ -704,7 +704,7 @@ export const Mobileproductcard = ({slicedProducts,openLoginError, closeLoginErro
   const [buttonloading, setButtonloading] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
     headers: {
@@ -746,7 +746,7 @@ const Productcard = slicedProducts ? (
 
     const addWishlist = async (id) => {
       const accessedToken = JSON.parse(localStorage.getItem('userData'));
-      const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+      const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
       if (!accessedToken) {
        openLoginError()
       setTimeout(()=>{
@@ -820,8 +820,8 @@ export const Wishlistcards = () => {
   const wishlistCard = JSON.parse(localStorage.getItem('wishlistcard'));
   const navigate= useNavigate();
   const [buttonloading, setButtonloading] = useState('');
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
-  const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
+  const GET_WISHLIST_API_KEY= "https://campusbuy-backend.onrender.com/getwishlist";  
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   const dispatch = useDispatch();
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
@@ -922,8 +922,8 @@ export const Wishlistmobilecards = () => {
   const wishlistCard = JSON.parse(localStorage.getItem('wishlistcard'));
   const navigate= useNavigate();
   const [buttonloading, setButtonloading] = useState('');
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
-  const GET_WISHLIST_API_KEY= "https://campusbuy.onrender.com/getwishlist";  
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
+  const GET_WISHLIST_API_KEY= "https://campusbuy-backend.onrender.com/getwishlist";  
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   const dispatch = useDispatch();
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
@@ -1071,8 +1071,8 @@ export const Yourproductscards = ({products}) => {
   if (products && products.length > 0) {
     return products.map((Product) => {
       const truncatedDescription = truncateDescription(Product.description, 25);
-      const DELETE_PRODUCT_API_KEY = `https://campusbuy.onrender.com/deleteproduct/${Product._id}`;
-      const GET_YOURPRODUCTS_API_KEY = "https://campusbuy.onrender.com/getyourproduct";
+      const DELETE_PRODUCT_API_KEY = `https://campusbuy-backend.onrender.com/deleteproduct/${Product._id}`;
+      const GET_YOURPRODUCTS_API_KEY = "https://campusbuy-backend.onrender.com/getyourproduct";
 
       const moveForward = async () => {
         await localStorage.setItem('editproduct', JSON.stringify(Product));
@@ -1196,8 +1196,8 @@ export const Yourproductsmobilecards = ({products}) => {
   if (products && products.length > 0) {
     return products.map((Product) => {
       const truncatedDescription = truncateDescription(Product.description, 25);
-      const DELETE_PRODUCT_API_KEY = `https://campusbuy.onrender.com/deleteproduct/${Product._id}`;
-      const GET_YOURPRODUCTS_API_KEY = "https://campusbuy.onrender.com/getyourproduct";
+      const DELETE_PRODUCT_API_KEY = `https://campusbuy-backend.onrender.com/deleteproduct/${Product._id}`;
+      const GET_YOURPRODUCTS_API_KEY = "https://campusbuy-backend.onrender.com/getyourproduct";
 
       const moveForward = async () => {
         await localStorage.setItem('editproduct', JSON.stringify(Product));
@@ -1342,9 +1342,9 @@ export const Conversations = ({setChatRoom}) => {
 
       const truncatedDescription = truncateDescription(conversations?.conversation[0].message || '', 6);
       const formattedDate = formatDate(conversations?.createdAt || '');
-      const DELETE_CONVERSATION_API_KEY = `https://campusbuy.onrender.com/deleteconversation/${conversations._id}`;
-      const READ_CONVERSATION_API_KEY = `https://campusbuy.onrender.com/createreadmessages/${conversations._id}`;
-      const GET_CONVERSATIONS_API_KEY = "https://campusbuy.onrender.com/getconversations";
+      const DELETE_CONVERSATION_API_KEY = `https://campusbuy-backend.onrender.com/deleteconversation/${conversations._id}`;
+      const READ_CONVERSATION_API_KEY = `https://campusbuy-backend.onrender.com/createreadmessages/${conversations._id}`;
+      const GET_CONVERSATIONS_API_KEY = "https://campusbuy-backend.onrender.com/getconversations";
 
       const moveForward = async (conversations) => {
         await setChatRoom(conversations);
@@ -1445,7 +1445,7 @@ export const Mystorecard = () => {
   const wishlistButton= {border: "1px solid #FEBD69", borderRadius: "5px"}
 
   
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
     headers: {
@@ -1547,7 +1547,7 @@ export const Mobilemystorecard = () => {
   const [buttonloading, setButtonloading] = useState('');
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
     headers: {
@@ -1666,7 +1666,7 @@ export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginMo
     ],
   };
 
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com',
     headers: {
@@ -1776,7 +1776,7 @@ export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginMo
     const [buttonloading, setButtonloading] = useState('');
     const accessedToken =   JSON.parse(localStorage.getItem('userData'));
     
-    const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+    const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
     const axiosInstance = axios.create({
       baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
       headers: {
@@ -1819,7 +1819,7 @@ export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginMo
   
       const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+        const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
         if (!accessedToken) {
          openLoginError()
         setTimeout(()=>{
@@ -1906,7 +1906,7 @@ export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginMo
     const [buttonloading, setButtonloading] = useState('');
     const accessedToken =   JSON.parse(localStorage.getItem('userData'));
     
-    const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+    const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
     const axiosInstance = axios.create({
       baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
       headers: {
@@ -1947,7 +1947,7 @@ export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginMo
   
       const addWishlist = async (id) => {
         const accessedToken = JSON.parse(localStorage.getItem('userData'));
-        const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+        const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
         if (!accessedToken) {
          openLoginError()
         setTimeout(()=>{

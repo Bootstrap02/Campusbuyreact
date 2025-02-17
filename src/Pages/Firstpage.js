@@ -89,7 +89,7 @@ const navigate = useNavigate();
     const getApis = async () => {
       try {
         if (accessedToken && accessedToken.accessToken) {
-          const wishlist = await axiosInstance.get("https://campusbuy.onrender.com/getwishlist");
+          const wishlist = await axiosInstance.get("https://campusbuy-backend.onrender.com/getwishlist");
           localStorage.setItem('wishlistcard', JSON.stringify(wishlist.data));
         }
       } catch (error) {
@@ -103,7 +103,7 @@ const navigate = useNavigate();
     const getApis = async () => {
       try {
         if (accessedToken && accessedToken.accessToken) {
-          const notifications = await axiosInstance.get("https://campusbuy.onrender.com/getnotification");
+          const notifications = await axiosInstance.get("https://campusbuy-backend.onrender.com/getnotification");
           localStorage.setItem('notificationscard', JSON.stringify(notifications.data));
           localStorage.setItem('unreadnotification', JSON.stringify(true));
         }
@@ -118,7 +118,7 @@ const navigate = useNavigate();
     const getApis = async () => {
       try {
         if (accessedToken && accessedToken.accessToken) {
-          const conversations = await axiosInstance.get("https://campusbuy.onrender.com/getconversations");
+          const conversations = await axiosInstance.get("https://campusbuy-backend.onrender.com/getconversations");
           localStorage.setItem('conversationscard', JSON.stringify(conversations.data));
           localStorage.setItem('unreadmessage', JSON.stringify(true));
         }
@@ -133,7 +133,7 @@ const navigate = useNavigate();
     const getApis = async () => {
       try {
         if (accessedToken && accessedToken.accessToken) {
-          const callback = await axiosInstance.get("https://campusbuy.onrender.com/getcallback");
+          const callback = await axiosInstance.get("https://campusbuy-backend.onrender.com/getcallback");
           localStorage.setItem('callbackcard', JSON.stringify(callback.data));
           localStorage.setItem('unreadcallback', JSON.stringify(true));
         }
@@ -148,7 +148,7 @@ const navigate = useNavigate();
     const getApis = async () => {
       try {
         if (accessedToken && accessedToken.accessToken) {
-          const yourproducts = await axiosInstance.get("https://campusbuy.onrender.com/getyourproduct");
+          const yourproducts = await axiosInstance.get("https://campusbuy-backend.onrender.com/getyourproduct");
           localStorage.setItem('yourproductscard', JSON.stringify(yourproducts.data));
         }
       } catch (error) {
@@ -183,8 +183,8 @@ const navigate = useNavigate();
     if (e) {
       e.preventDefault(); // Prevents the default form submission
     }
-    const SEARCH_API_KEY = `https://campusbuy.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    const SEARCH_API_KEYS = `https://campusbuy.onrender.com/searchproducts?search=${searchValue}`;
+    const SEARCH_API_KEY = `https://campusbuy-backend.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+    const SEARCH_API_KEYS = `https://campusbuy-backend.onrender.com/searchproducts?search=${searchValue}`;
     try {
       if(!searchValue){
         navigate("#")

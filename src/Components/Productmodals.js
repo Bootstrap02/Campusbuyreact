@@ -6,7 +6,7 @@ import { Buttonloader } from "../Modals/Loaders";
 
 export const Callbackmodals = ({ closeCallback, openCallbacksent, openCallbacknotsent, closeCallbacksent , closeCallbacknotsent, closeSeller }) => {
   const navigate = useNavigate();
-  const CALLBACK_API_KEY = 'https://campusbuy.onrender.com/requestcallback';
+  const CALLBACK_API_KEY = 'https://campusbuy-backend.onrender.com/requestcallback';
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
   const productState = JSON.parse(localStorage.getItem('fullproduct'));
   const [fullname, setFullname] = useState('');
@@ -126,7 +126,7 @@ export const Messagemodals = ({ closeMessage, openMessagesent, openMessagenotsen
 const [isButtonDisabled, setIsButtonDisabled] = useState(false); 
 const [buttonloading, setButtonloading] = useState(false);
 
-  const MESSAGE_API_KEY = 'https://campusbuy.onrender.com/createmessage';
+  const MESSAGE_API_KEY = 'https://campusbuy-backend.onrender.com/createmessage';
 
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
@@ -221,7 +221,7 @@ export const Trendingmessagemodals = ({ closeMessage, openMessagesent, openMessa
 const [isButtonDisabled, setIsButtonDisabled] = useState(false); 
 const [buttonloading, setButtonloading] = useState(false);
 
-  const MESSAGE_API_KEY = 'https://campusbuy.onrender.com/createmessage';
+  const MESSAGE_API_KEY = 'https://campusbuy-backend.onrender.com/createmessage';
 
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 

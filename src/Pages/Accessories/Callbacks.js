@@ -15,8 +15,8 @@ const Callbacks = () => {
   const user = JSON.parse(localStorage.getItem('userData'));
   const Callback = JSON.parse(localStorage.getItem('callbackcard'));
 
-  const DELETE_CALLBACK_API_KEY = 'https://campusbuy.onrender.com/deletecallback';  
-  const GET_CALLBACK_API_KEY = 'https://campusbuy.onrender.com/getcallback'; 
+  const DELETE_CALLBACK_API_KEY = 'https://campusbuy-backend.onrender.com/deletecallback';  
+  const GET_CALLBACK_API_KEY = 'https://campusbuy-backend.onrender.com/getcallback'; 
 
   useEffect(()=> {
      localStorage.setItem("unreadcallback", JSON.stringify(false));

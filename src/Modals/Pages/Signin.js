@@ -15,7 +15,7 @@ export const Loginmodal = ({ closeModal, openLoginSuccessModal, closeLoginSucces
   const [loginModals, setLoginModals] = useState(false);
   const [unexistingUserModals, setUnexistingUserModals] = useState(false);
   const [unauthorizedModals, setUnauthorizedModals] = useState(false);
-  const LOGIN_API_KEY = 'https://campusbuy.onrender.com/login';
+  const LOGIN_API_KEY = 'https://campusbuy-backend.onrender.com/login';
 
   const togglePassword = () => {
     setPasswordVisibility(prevState => !prevState);

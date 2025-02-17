@@ -26,7 +26,7 @@ export const Newproduct = () => {
     zIndex: '4000',
     width: '40%'
   }
-  const GET_PRODUCT_API_KEY = `https://campusbuy.onrender.com/getproduct/${id}`;
+  const GET_PRODUCT_API_KEY = `https://campusbuy-backend.onrender.com/getproduct/${id}`;
 
   const openButtonloading = () => {
     setButtonloading(true);
@@ -66,7 +66,7 @@ export const Newproduct = () => {
 
   const accessedToken =   JSON.parse(localStorage.getItem('userData'));
   
-  const WISHLIST_API_KEY = 'https://campusbuy.onrender.com/addwishlist';
+  const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
     headers: {
