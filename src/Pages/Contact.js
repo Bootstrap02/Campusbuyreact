@@ -1,17 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
 import axios from 'axios';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { Buttonloader } from '../Modals/Loaders';
-// import { Mediumadlink1, Mediumadlink2, Mediumadlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
 import { FaFacebook } from "react-icons/fa6";
 import { FaXTwitter } from "react-icons/fa6";
 import { FaLinkedin } from "react-icons/fa";
 import { FaInstagramSquare } from "react-icons/fa";
 import { FaWhatsappSquare } from "react-icons/fa";
-import { IoLogoGooglePlaystore } from "react-icons/io5";
-import { FaAppStoreIos } from "react-icons/fa6";
+import Nav from '../Modals/General/Nav';
 
 
 const Contact = () => {
@@ -23,6 +21,7 @@ const Contact = () => {
   const [loading, setLoading] = useState(false); // Add loading state
   const [buttonLoading, setButtonLoading] = useState(false); // Add button loading state
   const SEND_MESSAGE_API_KEY = 'https://campusbuy-backend.onrender.com/contactus';
+    const [nav, setNav] = useState(false);
 
   const openLoading = () => {
     setLoading(true);
@@ -30,7 +29,12 @@ const Contact = () => {
   const closeLoading = () => {
     setLoading(false);
   };
-
+  const openNav = () => {
+    setNav(true);
+  };
+  const closeNav = () => {
+    setNav(false);
+  };
   const openSignin = () => {
     setSignin(true);
   };
@@ -148,9 +152,9 @@ const Contact = () => {
   };
   return (
     <div className='w-[100] bg-black'>
-      <Header className='mb-[2rem] bg-[#171717]'/>
+      <Header className='mb-[2rem] bg-[#171717]' openNav={openNav} closeNav={closeNav}/>
       <div className='w-[100%] bg-[#171717] p-4'>
-        <div className='my-[2rem] py-[2rem] text-white '>
+        <div className='my-[2rem] max-lg:mt-[4rem] py-[2rem] text-white '>
           <div className=' text-2xl text-center mb-6'> <p><strong>Contact</strong></p></div>
           <div className=' flex justify-center gap-2'>
             <NavLink to='/'>Home ||</NavLink> 
@@ -268,32 +272,23 @@ const Contact = () => {
           </div>
         </div>
       </div>
-      <div className='container flex gap-4 items-center justify-center mt-4'>
+      <div className=' mt-4'>
+        <div className=" flex gap-4 items-center justify-center">
         <div>
           <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={40} alt='logo'/></Link>
         </div>
         <div>
           <NavLink to='/about'><span className='text-white'>About</span></NavLink>
         </div>
-        |
         <div>
           <NavLink to='/contact'><span className='text-white'>Contact</span></NavLink>
         </div>
-        <div className='flex p-4 m-4 w-[60%] gap-2 items-center justify-center'>
-          <div className=''>
-            <div className='footer-top-data d-flex align-items-center justify-content-center'>
-              <p className='text-white'>Sign Up for Newsletter</p>
-            </div>
-          </div>
-          <div className='w-[60%]'>
-            <form className='bg-white footer-top-newsletter d-flex align-items-center'>
-              <input className='input' placeholder='Enter Your Email' type='text' />
-              <button className='bg-[#FFD700]'><strong>Subscribe</strong></button>
-            </form>
-          </div>
-        </div>
+        </div>        
       </div>
       </div>
+      <div className={`nav-slide ${nav ? 'open' : ''}`}>
+  <Nav closeModal={closeNav} setSignin={setSignin}/>
+</div>
       <div><Footer/></div>
     </div>
   );

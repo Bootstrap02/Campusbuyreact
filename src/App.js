@@ -2,8 +2,6 @@ import React, { useEffect, lazy, Suspense} from 'react';
 import { Pageloader } from "./Modals/Loaders";
 import { BrowserRouter, Routes, Route,  } from 'react-router-dom';
 import './App.css';
-import axios from 'axios';
-import Layout from './Components/Layout';
 import {About} from './Pages/About';
 import {Privacy} from './Pages/Privacy';
 import {Deleteaccount} from './Pages/Deleteaccount';
@@ -49,13 +47,10 @@ function App() {
             </Suspense>
           }
         />
-        <Route path="/" element={<Layout />}>
 <Route path='/trendingproductpage/:slug/:id' element={<Trendingproductpage />}/>
 <Route path='/productpage/:slug/:id' element={<Productpage />}/>
 <Route path='/yourproductspage/:title/:id' element={<Yourproductspage />}/>
 <Route path='/newproduct/:title/:id' element={<Newproduct />}/>
-{/* <Route path='/mystore/:id' element= {<Mystore />}/> */}
-        </Route>
         <Route path='/store/:id' element={<Store />}/>
         <Route path='/signuplink/:id' element={<Signuplink />}/>
         <Route path='/editproductpage/:id/:title' element={<Editproductpage />}/>

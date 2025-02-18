@@ -1,17 +1,16 @@
-import React, {useState, useEffect} from 'react';
-import {Link, NavLink, useNavigate} from 'react-router-dom'
+import React, {useState} from 'react';
+import { NavLink, useNavigate} from 'react-router-dom'
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
-import { MdCancel } from "react-icons/md";
-import { IoMdCloudDone } from "react-icons/io";
-// import { Mediumadlink1, Mediumadlink2, Mediumadlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
+import Nav from '../Modals/General/Nav';
 
 
 
 export const About= ()=> {
     const navigate = useNavigate();
     const accessedToken =   JSON.parse(localStorage.getItem('userData'));
-
+const [signin, setSignin] = useState(false);
+  const [nav, setNav] = useState(false);
 
     const postProduct = ()=> {
       if(accessedToken){
@@ -21,11 +20,16 @@ export const About= ()=> {
       }
   
     }
-
+    const openNav = () => {
+        setNav(true);
+      };
+      const closeNav = () => {
+        setNav(false);
+      };
 
 return(
     <div className=' w-[100%] '>
-        <Header className='mb-[2rem] bg-black'/>
+        <Header className='mb-[2rem] bg-black'  openNav={openNav} closeNav={closeNav}/>
         
       <div className='w-[100%] bg-black p-4'>
 <div className='my-[6rem] max-lg:m-[3rem]  text-white '>
@@ -85,6 +89,9 @@ Campusify.Inc, launched this month, is a pioneering business-to-business platfor
     </div>
     </div>
    </div>
+   <div className={`nav-slide ${nav ? 'open' : ''}`}>
+  <Nav closeModal={closeNav} setSignin={setSignin}/>
+</div>
     <div><Footer/></div>
 
 </div>

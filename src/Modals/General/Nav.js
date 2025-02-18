@@ -5,6 +5,7 @@ import axios from 'axios';
 import { Noticemodal, AllNoticemodal } from '../../Components/Productmodals';
 import { Link, NavLink, useNavigate } from "react-router-dom";
 
+
 const Nav = ({ closeModal, setSignin }) => {
   const dispatch= useDispatch();
   const navigate= useNavigate();
