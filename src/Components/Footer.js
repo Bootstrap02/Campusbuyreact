@@ -118,7 +118,7 @@ const Footer = () => {
           <div className='col-2 flex flex-col gap-2'>
           <h4 className='text-2xl'>Our Policy</h4>
             <div className='flex flex-col gap-2'>
-             <p> <Link className='text-white' href = '#'>Privacy policy</Link></p>
+            <p> <NavLink className='text-white' to = '/privacy'>Privacy policy</NavLink></p>
              <p> <Link className='text-white' href = '#'>Shipping policy</Link></p>
              <p> <Link className='text-white' href = '#'>Payment policy</Link></p>
              <p> <Link className='text-white' href = '#'>Cookie policy</Link></p>
@@ -220,7 +220,7 @@ const Footer = () => {
           <div className='col-2 flex flex-col gap-1'>
           <h4 className='text-sm'>Our Policy</h4>
             <div className='flex flex-col gap-1 text-[8px]'>
-             <p> <Link className='text-white' href = '#'>Privacy policy</Link></p>
+             <p> <NavLink className='text-white' to = '/privacy'>Privacy policy</NavLink></p>
              <p> <Link className='text-white' href = '#'>Shipping policy</Link></p>
              <p> <Link className='text-white' href = '#'>Payment policy</Link></p>
              <p> <Link className='text-white' href = '#'>Cookie policy</Link></p>

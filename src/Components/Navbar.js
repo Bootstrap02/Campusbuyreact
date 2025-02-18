@@ -12,14 +12,13 @@ import { useNavigate } from 'react-router-dom';
 import Select from 'react-select';
 import { universities } from "../Constants/Universities";
 import { GeneralNoticemodal } from './Productmodals';
-import Nav from "../Modals/General/Nav";
 import { Tokenerrormodal } from "../Modals/Forms";
 
-const Navbar = () => {
+
+const Navbar = ({openNav, closeNav}) => {
   const [scrollDirection, setScrollDirection] = useState('up');
 const [prevScrollPos, setPrevScrollPos] = useState(0);
 const [signin, setSignin] = useState(false);
-const [nav, setNav] = useState(false);
 const [loading, setLoading] = useState(false);
 const navigate = useNavigate();
 const dispatch = useDispatch();
@@ -29,12 +28,7 @@ const Messagenotice = JSON.parse(localStorage.getItem('unreadmessage'));
 const unreadcallback = JSON.parse(localStorage.getItem("unreadcallback"));
   const unreadnotification = JSON.parse(localStorage.getItem("unreadnotification"));
  
-  const openNav = ()=>{
-    setNav(true)
-  }
-  const closeNav = ()=>{
-    setNav(false)
-  }
+  
   const openLoading = ()=>{
     setLoading(true)
   }
@@ -203,8 +197,8 @@ const customStyles = {
   return (
     <div className=" w-[100%] ">
         <header className='upper-mobile-nav w-[100%] flex items-center justify-between text-[12px] gap-2 bg-black'>
-        <div className='flex justify-between items-center justify-between  py-2 w-[100%]'>
-          <div className='flex text-[8px] text-[#FEBD69] text-bold justify-between mx-[1rem] items-center w-[50%] '>
+        <div className='flex justify-between items-center justify-between py-2 px-4 w-[100%]'>
+          <div className='flex text-[8px] text-[#FEBD69] text-bold justify-between  items-center w-[50%] '>
             <NavLink to= ""><span>Logistics</span></NavLink>
             <NavLink to='/'><span>  Excro Payment</span></NavLink>
             <NavLink to='/'><span>  Premium Services</span></NavLink>
@@ -243,7 +237,7 @@ const customStyles = {
       </div>
       </header>
       {signin && <div className='  border p-4'> <Tokenerrormodal/></div>}
-      <div className='w-[40%] rounded-md ' style={{position:'fixed', top:'10%', left:'60%', zIndex:'4000'}}>{nav && <Nav closeModal={closeNav} setSignin={setSignin}/>}</div>
+
       <div  style={{position: "fixed", top: "40%", left:"40%"}}>
  {loading && <div className='loading-modal flex flex-col justify-center items-center'><Loading type="spin" color="#FFFFFF" height={30} width={30} />
     <p style={{ color: 'white', marginTop: '8px' }}>Please wait...</p>

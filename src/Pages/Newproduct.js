@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, Link, useNavigate, useParams } from 'react-router-dom';
-import {  useDispatch, useSelector } from 'react-redux';
+import { useNavigate, useParams } from 'react-router-dom';
+import {  useDispatch, } from 'react-redux';
 import axios from 'axios';
 import { Safetytips } from '../Modals/General/Safetytips.js';
 import { Addedtowishlist, Notaddedtowishlist } from '../Modals/Pages/Products.js'; 
 import { Buttonloader } from '../Modals/Loaders.js';
 import {Helmet} from 'react-helmet';
 import { TbCurrencyNaira } from 'react-icons/tb';
+import Nav from '../Modals/General/Nav.js';
+import Header from '../Components/Header.js';
+import Footer from '../Components/Footer.js';
 
 
 export const Newproduct = () => {
@@ -17,8 +20,9 @@ export const Newproduct = () => {
   const [wishlist, setWishlist] = useState(false);
   const [wishlistfailed, setWishlistfailed] = useState(false);
   const [addWishlistOrAds, setAddWishlistOrAds] = useState(true);
-  const [modals, setModals] = useState(false);
   const [safety, setSafety] = useState(false);
+   const [signin, setSignin] = useState(false);
+    const [nav, setNav] = useState(false);
   const modalstyle = {
     position: 'fixed',
     top: '10%',
@@ -52,7 +56,18 @@ export const Newproduct = () => {
   const closeSafety = () => {
     setSafety(false);
   };
-  
+  const openNav = () => {
+    setNav(true);
+  };
+  const closeNav = () => {
+    setNav(false);
+  };
+  const openLoginModal= ()=>{
+    setSignin(true)
+  };
+  const closeLoginModal= ()=>{
+    setSignin(false)
+  };
 
 
   useEffect(() => {
@@ -162,6 +177,8 @@ export const Newproduct = () => {
 
   return (
     <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
+    <Header className='mb-[2rem] ' openNav={openNav} closeNav={closeNav}/>
+
       <Helmet>
   {/* Other meta tags */}
   <meta property="og:url" content="https://campusify.net/home" />
@@ -356,6 +373,7 @@ export const Newproduct = () => {
       {wishlist && <div style={modalstyle}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
   {wishlistfailed && <div style={modalstyle}><Notaddedtowishlist closeWishlistfailed={closeWishlistfailed}/></div>} 
   {safety && <div style={modalstyle}><Safetytips closeSafety={closeSafety}/></div>}
+  <div> <Footer/></div>
     </div>
   );
 };

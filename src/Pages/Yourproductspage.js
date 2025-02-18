@@ -1,14 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import {  useDispatch, useSelector } from 'react-redux';
-import { useParams, NavLink, useNavigate } from 'react-router-dom';
+import React, { useState, } from 'react';
+import {  useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import { TbCurrencyNaira } from 'react-icons/tb';
 import axios from "axios";
 import { Safetytips } from '../Modals/General/Safetytips.js';
 import { Addedtowishlist, Notaddedtowishlist } from '../Modals/Pages/Products.js'; 
-import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 import { Buttonloader } from '../Modals/Loaders.js';
 import {Helmet} from 'react-helmet';
-// import { Mediumadlink1, Mediumadlink2, Mediumadlink3 } from '../Modals/Adslinks.js';
+import Nav from '../Modals/General/Nav.js';
+import Header from '../Components/Header.js';
+import Footer from '../Components/Footer.js';
 
 
 
@@ -21,6 +22,8 @@ export const Yourproductspage = () => {
     const [wishlistfailed, setWishlistfailed] = useState(false);
     const [safety, setSafety] = useState(false);
     const [addWishlistOrAds, setAddWishlistOrAds] = useState(true);
+     const [signin, setSignin] = useState(false);
+      const [nav, setNav] = useState(false);
     const modalstyle = {
       position: 'fixed',
       top: '10%',
@@ -52,6 +55,12 @@ export const Yourproductspage = () => {
     };
     const closeSafety = () => {
       setSafety(false);
+    };
+    const openNav = () => {
+      setNav(true);
+    };
+    const closeNav = () => {
+      setNav(false);
     };
 
     const accessedToken =   JSON.parse(localStorage.getItem('userData'));
@@ -147,6 +156,7 @@ export const Yourproductspage = () => {
   
     return (
       <div className=" w-[100%] pt-[6rem] px-4 bg-[#0C0908]">
+     <Header className='mb-[2rem] ' openNav={openNav} closeNav={closeNav}/>
       <Helmet>
   {/* Other meta tags */}
   <meta property="og:url" content="https://campusify.net/home" />
@@ -338,6 +348,7 @@ export const Yourproductspage = () => {
       {wishlist && <div style={modalstyle}><Addedtowishlist closeWishlist={closeWishlist}/></div>}
   {wishlistfailed && <div style={modalstyle}><Notaddedtowishlist closeWishlistfailed={closeWishlistfailed}/></div>}
   {safety && <div style={modalstyle}><Safetytips closeSafety={closeSafety}/></div>}
+  <div> <Footer/></div>
     </div>
     );
   };

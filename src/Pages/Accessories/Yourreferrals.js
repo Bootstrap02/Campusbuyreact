@@ -1,17 +1,18 @@
-import React, { useState, useEffect } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { NavLink } from 'react-router-dom';
 import Header from '../../Components/Header';
 import Footer from '../../Components/Footer';
 import Avatarsample from '../../assets/Avatarsample.jpg';
 import { FailedMessage, Referrals, SuccessMessage } from '../../Modals/Pages/Referrals';
+import Nav from '../../Modals/General/Nav';
 
 export const Yourreferrals = () => {
-  const navigate = useNavigate();
   const [modal, setModal] = useState(false);
   const [successMessage, setSuccessMessage] = useState(false);
   const [failedMessage, setFailedMessage] = useState(false);
-  const accessedToken = JSON.parse(localStorage.getItem('userData'));
   const referrals = JSON.parse(localStorage.getItem('referrals'));
+  const [signin, setSignin] = useState(false);
+  const [nav, setNav] = useState(false);
 
   const avatar = {
     borderRadius: '50%',
@@ -34,6 +35,13 @@ export const Yourreferrals = () => {
   const closeModal = () => {
     setModal(false);
   };
+  const openNav = () => {
+    setNav(true);
+  };
+  const closeNav = () => {
+    setNav(false);
+  };
+  
 
   const openSuccessMessage = () => {
     setSuccessMessage(true);
@@ -77,7 +85,7 @@ export const Yourreferrals = () => {
 
   return (
     <div className='w-[100%]'>
-      <Header className='mb-[2rem] bg-black' />
+      <Header className='mb-[2rem] bg-black' openNav={openNav} closeNav={closeNav}/>
       <div className='w-[100%] bg-black p-4'>
         <div className='my-[6rem] max-lg:m-[3rem] text-white'>
           <div className='text-2xl text-center mb-6'>
@@ -132,6 +140,9 @@ export const Yourreferrals = () => {
       {modal && <div style={modals}><Referrals closeModal={closeModal} openSuccessMessage={openSuccessMessage} openFailedMessage={openFailedMessage} /></div>}
       {successMessage && <div style={modals}><SuccessMessage closeMessage={closeSuccessMessage}  /></div>}
       {failedMessage && <div style={modals}><FailedMessage closeMessage={closeFailedMessage}  /></div>}
+      <div className={`nav-slide ${nav ? 'open' : ''}`}>
+  <Nav closeModal={closeNav} setSignin={setSignin}/>
+</div>
       <Footer />
     </div>
   );

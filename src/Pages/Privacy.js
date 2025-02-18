@@ -1,12 +1,23 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { NavLink } from 'react-router-dom';
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
+import Nav from '../Modals/General/Nav';
 
 export const Privacy = () => {
+  const [signin, setSignin] = useState(false);
+    const [nav, setNav] = useState(false);
+
+    const openNav = () => {
+      setNav(true);
+    };
+    const closeNav = () => {
+      setNav(false);
+    };
+
   return (
     <div className='w-[100%]'>
-      <Header className='mb-[2rem] bg-black' />
+      <Header className='mb-[2rem] bg-black' openNav={openNav} closeNav={closeNav}/>
 
       <div className='w-[100%] bg-black p-4'>
         <div className='my-[6rem] max-lg:my-[3rem] text-white'>
@@ -93,7 +104,9 @@ export const Privacy = () => {
           </div>
         </div>
       </div>
-
+      <div className={`nav-slide ${nav ? 'open' : ''}`}>
+  <Nav closeModal={closeNav} setSignin={setSignin}/>
+</div>
       <Footer />
     </div>
   );

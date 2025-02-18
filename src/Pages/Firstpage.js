@@ -12,6 +12,7 @@ import Home from './Home';
 import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
 import {Helmet} from "react-helmet";
 import { IoIosAdd } from "react-icons/io";
+import Nav from "../Modals/General/Nav";
 // import { Bigadlink1, Bigadlink2, Bigadlink3, Smalladlink2,Smalladlink1, Smalladlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
 
 const Firstpage = () => {
@@ -454,10 +455,10 @@ let affiliatelink3Component = null;
     </Helmet>
 
 <div style={mainBG} className=''>
-  <Header className='mb-[2rem] ' openNav={openNav}/>
+  <Header className='mb-[2rem] ' openNav={openNav} closeNav={closeNav}/>
 
       <div className='flex  justify-between items-center  p-4 '>
-      <div className='w-[15%]  max-lg:w-[20%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+      <div className='w-[15%]   max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
   {tipComponent}
 </div>
 
@@ -506,6 +507,9 @@ let affiliatelink3Component = null;
       <div>
         <Home/>
       </div>
+      <div className={`nav-slide ${nav ? 'open' : ''}`}>
+  <Nav closeModal={closeNav} setSignin={setSignin}/>
+</div>
       <div >{signin && <div className='  border p-4'><Tokenerrormodal/></div>}</div>
       <div> <Footer/></div>
           </div>

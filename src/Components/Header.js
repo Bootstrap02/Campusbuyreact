@@ -22,7 +22,7 @@ import { Noticemodal, GeneralNoticemodal } from './Productmodals';
 
 
 
-const Header = () => {
+const Header = ({openNav, closeNav}) => {
   const [scrollDirection, setScrollDirection] = useState('up');
 const [prevScrollPos, setPrevScrollPos] = useState(0);
 const [signin, setSignin] = useState(false);
@@ -461,7 +461,7 @@ const customStyles = {
       </header>
     
    <header className='header-mobile  hidden max-lg:block'>
-    <Navbar/>
+    <Navbar openNav={openNav} closeNav={closeNav}/>
     </header>  
     {signin && <div className='  border p-4'><Tokenerrormodal/></div>}
     <div  style={{position: "fixed", top: "50%", left:"50%"}}>
