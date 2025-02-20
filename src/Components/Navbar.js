@@ -182,7 +182,7 @@ const customStyles = {
     ...provided,
     color: '#FEBD69', // Soft initial color
     fontWeight: 'bold', // Start with normal weight
-    fontSize: '8px', // Default size
+    fontSize: '10px', // Default size
   }),
   control: (provided) => ({
     ...provided,
@@ -198,7 +198,7 @@ const customStyles = {
     <div className=" w-[100%] ">
         <header className='upper-mobile-nav w-[100%] flex items-center justify-between text-[12px] gap-2 bg-black'>
         <div className='flex justify-between items-center justify-between py-2 px-4 w-[100%]'>
-          <div className='flex text-[8px] text-[#FEBD69] text-bold justify-between  items-center w-[50%] '>
+          <div className='flex text-[8px] text-[#FEBD69] text-bold justify-between  items-center w-[70%] '>
             <NavLink to= ""><span>Logistics</span></NavLink>
             <NavLink to='/'><span>  Excro Payment</span></NavLink>
             <NavLink to='/'><span>  Premium Services</span></NavLink>

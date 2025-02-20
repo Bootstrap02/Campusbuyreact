@@ -433,7 +433,7 @@ slicedProducts? slicedProducts.map((Product) => {
       <div className='container text-center text-white'><p>No more available products in this category</p></div>
       )}else{
       return (
-        <div className='mobile-product-card w-[100%] border w-[30%]' key={Product._id}>
+        <div className='mobile-product-card  border w-[48%]' key={Product._id}>
   <div onClick={moveForward} className='card  bg-[#222121] '>
       <img src={Product.images? Product.images[0]: null} className='card-img-top' alt='...' width={12} />
       <div className='card-body w-[100%] text-[9px] text-white bg-[#222121] text-center'>
