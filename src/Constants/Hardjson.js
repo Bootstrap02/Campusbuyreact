@@ -1,7 +1,3 @@
-const universities = localStorage.getItem('university');
-const universityValue = universities ? universities.value : 'University of Benin, Benin-city';
-
-
 export const Products = [
 {
     _id: 'ghbhg66t88',
@@ -112,141 +108,60 @@ export const Products = [
 export const Mobile = [
     {
         title: 'Apartment',
-        image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1697455063/Isioma_project/work/houseBA_vlm1yz.jpg',
+        image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/6879751_xbhcsd.png',
         API:    'https://campusbuy-backend.onrender.com/getproducts?',
     },
     
     {
         title: 'Cars',
-        image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1697455235/Isioma_project/work/houseX_cfyuwm.jpg',
-        API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-        title: 'Roommates',
-        image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1701853272/Campusbuy/how-to-find-a-roommate_cvmgz7.png',
+        image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/744465_mlwhnj.png',
         API:    'https://campusbuy-backend.onrender.com/getproducts?',
     },
     {
         title: 'Furnitures',
-        image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1701887451/Campusbuy/modern-bedframe-6x6ft-36680873148659_govqml.webp',
+        image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/10001869_zqxjus.png',
         API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-        title: 'Tutorials',
-        image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1701853271/Campusbuy/seminar_IMG_1950-scaled_4x3-1024x768_uy8emd.jpg',
-        API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-        title: 'Services',
-        image: 'https://res.cloudinary.com/dneejvhch/image/upload/v1701939750/Campusbuy/managed_services_pgouga.jpg',
-        API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-    
-    title: "Pot",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051087/Default/images_36_ewzafy.jpg',
-    API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-    
-    title: "Dishes",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051087/Default/images_35_vwhetv.jpg',
-    API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-    
-    title: "Plates",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051076/Default/images_34_waudlr.jpg',
-    API:    'https://campusbuy-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Watches",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707071938/Default/image_file__37283_zga26k.jpg',
-    API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-    
-    title: "Playstation",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051075/Default/images_32_j1dim3.jpg',
+    image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/9098010_nlgbu5.png',
     API:    'https://campusbuy-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Games",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051071/Default/images_31_ti0ucl.jpg',
+    image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740074864/5930147_bxnfab.png',
     API:    'https://campusbuy-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Generator",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051071/Default/images_30_jeuqqf.jpg',
+    image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/5673405_qknri5.png',
     API:    'https://campusbuy-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Tv",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051071/Default/images_29_hbabmq.jpg',
-    API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-    
-    title: "Gotv",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051067/Default/images_28_ln9dox.jpg',
-    API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-    
-    title: "Dstv",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051066/Default/images_27_gana70.jpg',
-    API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-    
-    title: "Tricycle",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051066/Default/images_26_a5ir2l.jpg',
-    API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-    
-    title: "Cars",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051066/Default/images_25_pbjr9m.jpg',
+    image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/1170586_wgreti.png',
     API:    'https://campusbuy-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Electronics",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051062/Default/images_24_qka8rt.jpg',
-    API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-    
-    title: "Electric appliances",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051061/Default/images_23_q5weop.jpg',
-    API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-    
-    title: "Home appliances",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051061/Default/images_22_gxfud4.jpg',
+    image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/1555401_wqnwya.png',
     API:    'https://campusbuy-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Beds",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051057/Default/images_21_eayk7z.jpg',
+    image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/8948962_twhnq0.png',
     API:    'https://campusbuy-backend.onrender.com/getproducts?',
     },
     {
     
     title: "Clothes",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051057/Default/images_20_dh9h13.jpg',
-    API:    'https://campusbuy-backend.onrender.com/getproducts?',
-    },
-    {
-    
-    title: "Furnitures",
-    image: 'https://res.cloudinary.com/djj8xwuzn/image/upload/v1707051057/Default/images_19_gjqrrd.jpg',
+    image: 'https://res.cloudinary.com/dtthdh8tb/image/upload/v1740073930/925072_pvzb2y.png',
     API:    'https://campusbuy-backend.onrender.com/getproducts?',
     },
     {
