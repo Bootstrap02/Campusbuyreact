@@ -271,7 +271,7 @@ export const Trendingproductpage = () => {
     <meta name="twitter:image" content={selectedImage} />
   </Helmet>
 
-      <div className="row max-lg:hidden ">
+      <div className="container row max-lg:hidden mt-[5rem]">
         <div className="col-3 flex flex-col gap-2 ">
         <div className="">
             <img src={selectedImage} alt="big_image" width={500} />
@@ -715,7 +715,7 @@ export const Productpage = () => {
     <meta name="twitter:image" content={selectedImage} />
   </Helmet>
 
-      <div className="row max-lg:hidden">
+      <div className="container row max-lg:hidden mt-[5rem]">
 
         <div className="col-3 flex flex-col gap-2 ">
         <div className="">

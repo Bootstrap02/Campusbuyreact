@@ -176,7 +176,7 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
     dots: true,
     infinite: true,
     speed: 500,
-    slidesToShow: 4,
+    slidesToShow: 2,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
@@ -184,14 +184,14 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
       {
         breakpoint: 768,
         settings: {
-          slidesToShow: 3,
+          slidesToShow: 2,
           slidesToScroll: 1,
         },
       },
       {
         breakpoint: 576,
         settings: {
-          slidesToShow: 3,
+          slidesToShow: 2,
           slidesToScroll: 1,
         },
       },
@@ -255,7 +255,7 @@ export const Mobiletrendingproductscards = ({openLoginError, closeLoginError, op
       };
 
           return (
-            <div className='product-card flex m-2 w-[25%] border border-[#FFD700]' key={Product._id}>
+            <div className='product-card flex m-2 w-[45%] border border-[#FFD700]' key={Product._id}>
               <div className='card p-2 justify-center items-center bg-[#222121]'>
     <div onClick={moveForward} className='card  bg-[#222121] '>
       <img src={Product.images[0]} className='card-img-top' alt='...' width={12} />
@@ -449,7 +449,7 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
     dots: true,
     infinite: true,
     speed: 500,
-    slidesToShow: 4,
+    slidesToShow: 3,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
@@ -457,14 +457,14 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
       {
         breakpoint: 768,
         settings: {
-          slidesToShow: 3,
+          slidesToShow: 2,
           slidesToScroll: 1,
         },
       },
       {
         breakpoint: 576,
         settings: {
-          slidesToShow: 3,
+          slidesToShow: 2,
           slidesToScroll: 1,
         },
       },
@@ -526,7 +526,7 @@ export const Mobilelatestproductscards = ({openLoginError, closeLoginError, open
       };
 
           return (
-            <div className='product-card flex m-2 w-[25%] border border-[#FFD700]' key={Product._id}>
+            <div className='product-card flex m-2 w-[45%] border border-[#FFD700]' key={Product._id}>
               <div className='card p-2 justify-center items-center bg-[#222121]'>
     <div onClick={moveForward} className='card  bg-[#222121] '>
       <img src={Product.images[0]} className='card-img-top' alt='...' width={12} />
@@ -641,7 +641,7 @@ const Productcard = slicedProducts ? (
 
     
     return (
-      <div className='product-card  flex m-3 w-[25%] max-lg:w-[95%] max-lg:flex-col border-2 border-[#FFD700] ' key={Product._id}>
+      <div className='product-card  flex m-3 w-[25%]  border-2 border-[#FFD700] ' key={Product._id}>
         <div  className='card p-2 justify-center items-center bg-[#222121] '>
         <div onClick={moveForward}>
                 <img src={Product.images[0]} className='card-img-top' alt='...' width={70} />
@@ -770,7 +770,7 @@ const Productcard = slicedProducts ? (
 
     
     return (
-      <div className='product-card flex m-1 w-[30%] border-2 border-[#FFD700]' key={Product._id}>
+      <div className='product-card flex m-1 w-[45%] border-2 border-[#FFD700]' key={Product._id}>
       <div className='card p-2 justify-center items-center bg-[#222121]'>
 <div onClick={moveForward} className='card  bg-[#222121] '>
 <img src={Product.images[0]} className='card-img-top' alt='...' width={12} />

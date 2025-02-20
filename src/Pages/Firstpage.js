@@ -489,7 +489,7 @@ let affiliatelink3Component = null;
         openMenuOnFocus={false}
       />
     </form>
-    <button style={{zIndex:"2000"}} onClick={moveForward} type="submit" className='w-[15%] text-center px-[1rem] py-[0.6rem] sell-something-button bg-black' id='basic-addon2' disabled={!searchValue}>
+    <button style={{zIndex:"1000"}} onClick={moveForward} type="submit" className='w-[15%] text-center px-[1rem] py-[0.6rem] sell-something-button bg-black' id='basic-addon2' disabled={!searchValue}>
     {loading ? (<div><Buttonloader /></div>) : (<BsSearch className='header-react-icons-add' />)}
     </button>
   </div>

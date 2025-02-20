@@ -21,7 +21,7 @@ const Home = () => {
      
       <div className='max-lg:hidden'>
   <h2 className='header text-xl my-4 text-white'><strong>Categories</strong></h2>
-  <div style={{ height: '500px', overflowY: 'auto' }} className='container mb-4 max-lg:hidden'>
+  <div style={{ height: '500px', overflowY: 'auto' }} className='container mb-4 '>
     <Categories className="" />
   </div>
  
@@ -33,7 +33,7 @@ const Home = () => {
       <Latestproducts className='mb-4' />  
       </div>
       <div className='container hidden max-lg:block '>
-      <h2 className=' header text-xl my-4 text-white'><strong>Categories</strong></h2>
+      <h2 className=' header text-xl my-2 text-white'><strong>Categories</strong></h2>
       <div className='w-[100%] mb-4 '>
           <Categories className="" />
       </div>

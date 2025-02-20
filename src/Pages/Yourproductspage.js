@@ -178,7 +178,7 @@ export const Yourproductspage = () => {
     <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
     <meta name="twitter:image" content="" />
     </Helmet>
-      <div className="row max-lg:hidden">
+      <div className="container row max-lg:hidden mt-[5rem]">
 
         <div className="col-3 flex flex-col gap-2 ">
         <div className="">

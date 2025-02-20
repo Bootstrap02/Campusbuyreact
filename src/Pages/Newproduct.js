@@ -200,7 +200,7 @@ export const Newproduct = () => {
     <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
     <meta name="twitter:image" content="" />
     </Helmet>
-      <div className="row max-lg:hidden">
+      <div className="container row max-lg:hidden mt-[5rem]">
       {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
   {adlinkmediumComponent}
 </div> */}
