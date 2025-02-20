@@ -770,7 +770,7 @@ const Productcard = slicedProducts ? (
 
     
     return (
-      <div className='product-card flex m-1 w-[45%] border-2 border-[#FFD700]' key={Product._id}>
+      <div className='product-card flex m-1 w-[48%] border-2 border-[#FFD700]' key={Product._id}>
       <div className='card p-2 justify-center items-center bg-[#222121]'>
 <div onClick={moveForward} className='card  bg-[#222121] '>
 <img src={Product.images[0]} className='card-img-top' alt='...' width={12} />

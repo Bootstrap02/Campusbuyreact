@@ -134,7 +134,7 @@ const Mobilesearch = ()=> {
       <div className="w-[100%]"><Mobileheader/></div>
 
             <div className='container mt-[5rem]'>
-          <div className='bg-black text-white text-xl p-2 m-1 text-center w-[100%]'><h2>Check out Products in other Search</h2></div>
+          <div className='bg-black text-white text-xl p-2 m-1 text-center w-[100%]'><h2>Check out Products in other Categories</h2></div>
           <div className='w-[100%] '><Searchmobilecategories/></div>
         </div>
         <div>
