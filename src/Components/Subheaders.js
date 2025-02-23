@@ -1305,7 +1305,7 @@ export const Minifooter = () => {
         </div>
       </footer>
       <footer className='mobile-footer w-[100%] hidden max-lg:block bg-[#232f3e] shadow-md shadow-[#3b4149]'>
-        <div className="upper-mobile-links flex gap-2 m-2 p-2 justify-between items-center">
+        <div className="upper-mobile-links flex gap-2 m-2 p-1 justify-between items-center">
           <div><NavLink to='/' className='flex  flex-col gap-1 justify-center items-center'><MdHome className='mobile-footer-react-icons' />  <span className='text-white text-[10px]'>  Home</span></NavLink></div>
           <div><NavLink to='/faqs' className='flex  flex-col gap-1 justify-center items-center'><BsFillQuestionCircleFill className='mobile-footer-react-icons' />  <span className='text-white text-[10px]'>  FAQs</span></NavLink></div>
           <div><NavLink to='/about' className='flex  flex-col gap-1 justify-center items-center'><TbWorld className='mobile-footer-react-icons' />  <span className='text-white text-[10px]'>  About</span></NavLink></div>
