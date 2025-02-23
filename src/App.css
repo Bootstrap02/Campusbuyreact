@@ -7,6 +7,7 @@
 :root {
   --color-Fancyblack: #424242;
   --color-Fancygray: #3b4149;
+  --color-Fancygreen: #1bfc06;
   --color-Fancyyellow: #febd69;
   --color-FancyNavyblue: #232f3e;
   --color-Fancyharsh: #FFECEF;
@@ -24,8 +25,8 @@ body {
 }
 
 
-.sell-product-response{
-position: fixed;
+.sell-product-response {
+  position: fixed;
 }
 
 /* Custom CSS to remove the dropdown arrow */
@@ -33,27 +34,29 @@ position: fixed;
   display: none;
 }
 
-.sell-product-modal{
+.sell-product-modal {
   position: absolute;
   padding: 2rem 0 2rem 0;
- z-index: 3000;
-  top:0;
+  z-index: 3000;
+  top: 0;
   background-color: rgba(14, 13, 13, 0.938);
-  width:100%;
+  width: 100%;
 }
 
-.sell-product-cancel-button{
-  color:white;
+.sell-product-cancel-button {
+  color: white;
 }
 
 
-a, .nav-link {
+a,
+.nav-link {
   text-decoration: none;
   display: inline-block;
   transition: opacity 0.3s ease-in-out;
 }
 
-a:hover, .nav-link:hover {
+a:hover,
+.nav-link:hover {
   opacity: 0.8;
 }
 
@@ -61,8 +64,10 @@ a:hover, .nav-link:hover {
 .nav-slide {
   position: fixed;
   top: 5%;
-  right: -100%; /* Initially hidden */
-  width: 200px; /* Adjust width as needed */
+  right: -100%;
+  /* Initially hidden */
+  width: 200px;
+  /* Adjust width as needed */
   height: 100vh;
   transition: right 0.5s ease-in-out;
   z-index: 6000;
@@ -71,7 +76,8 @@ a:hover, .nav-link:hover {
 
 /* When Nav is Open */
 .nav-slide.open {
-  right: -4%; /* Slides into view */
+  right: -4%;
+  /* Slides into view */
 }
 
 
@@ -82,17 +88,20 @@ a:hover, .nav-link:hover {
   position: fixed;
   z-index: 3000;
 }
+
 .header-upper {
   position: sticky;
   top: 8%;
   z-index: 2000;
 }
+
 .subheader-upper {
   position: fixed;
   background-color: #272829;
   top: 12%;
   z-index: 2000;
 }
+
 .subheader-top-strip {
   background-color: black;
   position: fixed;
@@ -104,54 +113,61 @@ a:hover, .nav-link:hover {
 .sell-something-button {
   border: 1px solid #FEBD69;
 }
+
 .ps {
   position: relative;
   overflow: hidden !important;
 }
 
 .header-react-icons {
-  width:20px;
-  height:20px;
-  font-weight:bold;
+  width: 20px;
+  height: 20px;
+  font-weight: bold;
   color: white;
 }
+
 .navbar-react-icons {
-  width:30px;
-  height:30px;
-  font-weight:bold;
+  width: 30px;
+  height: 30px;
+  font-weight: bold;
   color: white;
 }
+
 .header-react-icons-add {
-  width:20px;
-  height:20px;
-  font-weight:bold;
+  width: 20px;
+  height: 20px;
+  font-weight: bold;
   color: #FEBD69;
 }
+
 .wishlist-react-icons {
-  width:15px;
-  height:15px;
-  font-weight:bold;
+  width: 15px;
+  height: 15px;
+  font-weight: bold;
   color: red;
 }
+
 .categories-react-icons-arrow {
-  width:20px;
-  height:20px;
-  font-weight:bold;
+  width: 20px;
+  height: 20px;
+  font-weight: bold;
   color: #646161;
 }
+
 .mobile-header-react-icons {
-  width:20px;
-  height:20px;
-  font-weight:bold;
+  width: 20px;
+  height: 20px;
+  font-weight: bold;
   color: white;
 }
 
 .mobile-footer-react-icons {
-  width:20px;
-  height:20px;
-  font-weight:bold;
+  width: 20px;
+  height: 20px;
+  font-weight: bold;
   color: white;
 }
+
 /* Add this CSS to your stylesheet or in a style tag within your component */
 
 /* Sticky header */
@@ -160,19 +176,23 @@ a:hover, .nav-link:hover {
   z-index: 3000;
 }
 
-.product-message-modal{
+.product-message-modal {
   position: fixed;
   z-index: 3000;
   border-radius: 20px;
   top: 0;
-  left: 43%;  
+  left: 43%;
   background-color: rgba(0, 0, 0, 0.884);
   display: flex;
   align-items: center;
-  justify-content: center; /* Optional: If you want to center horizontally */
-  color: #00ff00; /* Bright green color */
-  padding: 20px; /* Adjust the padding value as needed */
+  justify-content: center;
+  /* Optional: If you want to center horizontally */
+  color: #00ff00;
+  /* Bright green color */
+  padding: 20px;
+  /* Adjust the padding value as needed */
 }
+
 .button-loading {
   display: flex;
   justify-content: center;
@@ -184,15 +204,19 @@ a:hover, .nav-link:hover {
   z-index: 3000;
   border-radius: 20px;
   top: 0;
-  left: 43%;  
+  left: 43%;
   background-color: rgba(0, 0, 0, 0.884);
   display: flex;
   align-items: center;
-  justify-content: center; /* Optional: If you want to center horizontally */
-  color: #00ff00; /* Bright green color */
-  padding: 20px; /* Adjust the padding value as needed */
+  justify-content: center;
+  /* Optional: If you want to center horizontally */
+  color: #00ff00;
+  /* Bright green color */
+  padding: 20px;
+  /* Adjust the padding value as needed */
 }
-.second-header-upper  {
+
+.second-header-upper {
   border-top: 1px solid #FFD700;
 }
 
@@ -203,10 +227,11 @@ a:hover, .nav-link:hover {
 }
 
 /* Hide upper and bottom header on scroll down */
-.header-upper.scrolled-down{
+.header-upper.scrolled-down {
   transform: translateY(-150%);
   transition: transform 0.3s ease-in-out;
 }
+
 /* Hide upper and bottom header on scroll down */
 
 .header-bottom.scrolled-down {
@@ -238,6 +263,7 @@ a:hover, .nav-link:hover {
   top: 8%;
   z-index: 1000;
 }
+
 .mobile-footer {
   position: fixed;
   bottom: 0;
@@ -255,6 +281,7 @@ a:hover, .nav-link:hover {
   transform: translateY(0);
   transition: transform 0.3s ease-in-out;
 }
+
 .mobile-footer.scrolled-down {
   transform: translateY(0);
   transition: transform 0.3s ease-in-out;
@@ -268,7 +295,7 @@ a:hover, .nav-link:hover {
 
 
 /* Adjust padding for the main content when header is sticky */
-.mobile-sell-product-button{
+.mobile-sell-product-button {
   position: fixed;
   z-index: 2000;
   top: 60%;
@@ -293,6 +320,7 @@ a:hover, .nav-link:hover {
   background-color: var(--color-FancyNavyblue);
   border-bottom: 1px solid var(--color-Fancygray);
 }
+
 .mini-header-upper {
   background-color: var(--color-Fancyblack);
   border-bottom: 1px solid var(--color-Fancygray);
@@ -303,39 +331,45 @@ a:hover, .nav-link:hover {
   border-bottom: 1px solid var(--color-Fancygray);
 }
 
-.header-top-strip .dropdown-menu{
+.header-top-strip .dropdown-menu {
   background-color: var(--color-Fancyblack);
-  width:100%;
+  width: 100%;
   border-bottom: 1px solid #131921;
 }
-.header-upper .dropdown-menu{
+
+.header-upper .dropdown-menu {
   background-color: var(--color-Fancyblack);
-  width:100%;
-   
+  width: 100%;
+
 }
- .dropdown-menu{
+
+.dropdown-menu {
   background-color: var(--color-Fancyblack);
-  width:100%;
-   
+  width: 100%;
+
 }
-.header-top-strip .dropdown-menu .dropdown-item{
+
+.header-top-strip .dropdown-menu .dropdown-item {
   color: white;
   border-bottom: 1px solid wheat;
-  padding:10px;
+  padding: 10px;
 }
-.header-upper .dropdown-menu .dropdown-item{
+
+.header-upper .dropdown-menu .dropdown-item {
   color: white;
   border-bottom: 1px solid wheat;
-  padding:10px;
+  padding: 10px;
 }
- .dropdown-menu .dropdown-item{
+
+.dropdown-menu .dropdown-item {
   color: white;
   border-bottom: 1px solid wheat;
-  padding:10px;
+  padding: 10px;
 }
 
 .dropdown-toggle[data-bs-toggle]::after {
-  color: white; /* Set your desired color */
+  color: white;
+  /* Set your desired color */
 }
 
 
@@ -343,45 +377,50 @@ a:hover, .nav-link:hover {
 /* Header part ends here */
 
 /* Footer Part */
-Footer{
-  background-color: black; 
-}
-
-Footer:not(:first-child){
-  border-top: 1px solid var(--color-Fancygray);
-}
-.footer-top-newsletter .input{
-  border:none;
-  width: 100%;
-  padding:4px;
-  margin:2px;
-}
-.footer-top-newsletter button{
-  padding:4px;
-  margin: 3px;
-  color: white;
-  border-radius: 5px;
-  border:1px solid var(--color-Fancyblack);
+Footer {
   background-color: black;
 }
 
-.footer-top-newsletter{
-  border-radius: 5px;
-  width:100%;
+Footer:not(:first-child) {
+  border-top: 1px solid var(--color-Fancygray);
 }
 
-.footer-top-data{
-  gap:10px;
+.footer-top-newsletter .input {
+  border: none;
+  width: 100%;
+  padding: 4px;
+  margin: 2px;
 }
-.footer-top-data .sender{
+
+.footer-top-newsletter button {
+  padding: 4px;
+  margin: 3px;
+  color: white;
+  border-radius: 5px;
+  border: 1px solid var(--color-Fancyblack);
+  background-color: black;
+}
+
+.footer-top-newsletter {
+  border-radius: 5px;
+  width: 100%;
+}
+
+.footer-top-data {
+  gap: 10px;
+}
+
+.footer-top-data .sender {
   width: 30px;
   height: 30px;
   font-weight: bold;
 }
-.social-media-links{
-  gap:10px;
+
+.social-media-links {
+  gap: 10px;
 }
-.social-media-links .footer-social-media-images{
+
+.social-media-links .footer-social-media-images {
   background-color: rgba(255, 255, 255, 0.171);
   border-radius: 50%;
 }
@@ -389,14 +428,14 @@ Footer:not(:first-child){
 /* Footer Part ends here   */
 
 /* Homepage */
-.loading-modal{
+.loading-modal {
   position: fixed;
   top: 0;
   left: 0;
   padding: 2rem 0 2rem 0;
   z-index: 3000;
   background-color: rgba(14, 13, 13, 0.938);
-  width:100%;
+  width: 100%;
   padding: 1rem;
   border-radius: 12px;
 }
@@ -404,39 +443,45 @@ Footer:not(:first-child){
 .categories-container {
   height: 700px;
   overflow-y: scroll;
-  border: 1px solid #ccc; /* Optional: to visualize the container */
+  border: 1px solid #ccc;
+  /* Optional: to visualize the container */
 }
+
 aside summary::marker {
-  font-size: 1.8em; /* Make the arrow larger */
-  color: black; /* Change the arrow color to black */
+  font-size: 1.8em;
+  /* Make the arrow larger */
+  color: black;
+  /* Change the arrow color to black */
 }
 
 /* Optionally, if you want to ensure that the text inside the summary isn't affected */
 aside summary {
-  color: inherit; /* Ensure the text color remains unchanged */
-  font-size: inherit; /* Ensure the text size remains unchanged */
+  color: inherit;
+  /* Ensure the text color remains unchanged */
+  font-size: inherit;
+  /* Ensure the text size remains unchanged */
 }
 
-.all-round-tips{
+.all-round-tips {
   position: fixed;
   top: 20%;
   left: 80%;
   z-index: 5000;
 }
-.mobile-all-round-tips{
+
+.mobile-all-round-tips {
   position: fixed;
   top: 10%;
   left: 67%;
   z-index: 5000;
 }
 
-.homepage-hot-categories
-{
+.homepage-hot-categories {
   border-bottom: 1px solid silver;
   padding: 5px;
 }
 
-.guidesvideos{
+.guidesvideos {
   position: fixed;
   z-index: 1000;
 }
@@ -448,7 +493,8 @@ aside summary {
 }
 
 .search-input {
-  width: 100%; /* Adjust width as needed */
+  width: 100%;
+  /* Adjust width as needed */
   flex: 1;
 }
 
@@ -464,87 +510,112 @@ aside summary {
   display: none;
 }
 
-.product-card{
+.product-card {
   background-color: white;
   color: black;
 }
 
-.product-card .card-price-text{
-  color:var(--color-Fancyyellow);
+.product-card .card-price-text {
+  color: var(--color-Fancygreen);
   font-weight: bold;
 }
 
-.product-card .naira{
+.product-card .card-condition-text {
+  color: var(--color-Fancyyellow);
+  font-weight: bold;
+}
+.mobile-product-card .card-condition-text {
+  color: var(--color-Fancyyellow);
+  font-weight: bold;
+}
+
+.product-card .naira {
   width: 30px;
   height: 30px;
+  color: var(--color-Fancygreen);
 }
-.product-card .mobile-naira{
+
+.product-card .mobile-naira {
+  width: 15px;
+  height: 15px;
+  color: var(--color-Fancygreen);
+}
+
+.product-card .wishlist-naira {
   width: 15px;
   height: 15px;
 }
-.product-card .wishlist-naira{
-  width: 15px;
-  height: 15px;
-}
-.mobile-product-card{
+
+.mobile-product-card {
   background-color: white;
   color: black;
 }
 
-.mobile-product-card .card-price-text{
-  color:var(--color-Fancyyellow);
+.mobile-product-card .card-price-text {
+  color: var(--color-Fancygreen);
   font-weight: bold;
 }
+.mobile-product-card .mobile-naira {
+  width: 15px;
+  height: 15px;
+  color: var(--color-Fancygreen);
+}
 
-.mobile-product-card .naira{
+.mobile-product-card .naira {
   width: 12px;
   height: 12px;
 }
-.mobile-product-card .wishlist-naira{
-  width: 7px;
-  height: 7px;
+
+.mobile-product-card .wishlist-naira {
+  width: 9px;
+  height: 9px;
+  color: var(--color-Fancygreen);
 }
 
-.product-card .card-person{
+.product-card .card-person {
   background-color: greenyellow;
-  border-radius:10px;
+  border-radius: 10px;
   padding: 5px;
-  position:absolute;
-  top:5px;
-  right:5px;
-}
-.product-card .mobile-card-person{
-  background-color: greenyellow;
-  border-radius:10px;
-  padding: 5px;
-  position:absolute;
-  top:5px;
-  left:5px;
-}
-.product-card .card-person-button{
-  position:absolute;
-  bottom:5px;
-  right:5px;
-}
-.product-card .mobile-card-person-button{
-  position:absolute;
-  bottom:5px;
-  left:5px;
+  position: absolute;
+  top: 5px;
+  right: 5px;
 }
 
- .trending-products{
-  color:#FFD700;
-  background-color:var(--color-Fancyblack);
+.product-card .mobile-card-person {
+  background-color: greenyellow;
+  border-radius: 10px;
+  padding: 5px;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+.product-card .card-person-button {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+}
+
+.product-card .mobile-card-person-button {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+}
+
+.trending-products {
+  color: #FFD700;
+  background-color: var(--color-Fancyblack);
   display: block;
   padding: 10px;
 }
 
-.signup-border{
-border: 1px solid #FFB04A;
+.signup-border {
+  border: 1px solid #FFB04A;
 }
-.contact-border{
-border-bottom: 1px solid white;
-padding: 5px;
+
+.contact-border {
+  border-bottom: 1px solid white;
+  padding: 5px;
 }
 
 .mainpage-components {
@@ -552,6 +623,7 @@ padding: 5px;
   padding: 0.5rem;
   width: 100%
 }
+
 .hidden-input {
   display: none;
 }
@@ -562,6 +634,7 @@ padding: 5px;
   color: #007bff;
   text-decoration: underline;
 }
+
 .mobile-file-label {
   display: inline-block;
   cursor: pointer;
@@ -569,9 +642,11 @@ padding: 5px;
   text-decoration: underline;
 }
 
-.contact-button{
+.contact-button {
   border: 1px solid #FFD700
-};
+}
+
+;
 
 .overlay-modal {
   position: fixed;
@@ -607,39 +682,44 @@ padding: 5px;
 
 @keyframes fadeIn {
   from {
-      opacity: 0;
+    opacity: 0;
   }
+
   to {
-      opacity: 1;
+    opacity: 1;
   }
 }
 
 @keyframes scaleIn {
   from {
-      transform: scale(0.8);
+    transform: scale(0.8);
   }
+
   to {
-      transform: scale(1);
+    transform: scale(1);
   }
 }
 
 @keyframes fadeOut {
   from {
-      opacity: 1;
+    opacity: 1;
   }
+
   to {
-      opacity: 0;
+    opacity: 0;
   }
 }
 
 @keyframes scaleOut {
   from {
-      transform: scale(1);
+    transform: scale(1);
   }
+
   to {
-      transform: scale(0.8);
+    transform: scale(0.8);
   }
 }
+
 .overlay-modal.closing {
   animation: fadeOut 0.5s ease-out forwards;
 }
@@ -657,7 +737,9 @@ padding: 5px;
   background-color: rgba(0, 0, 0, 0.5);
 }
 
-.ps__rail-y:hover, .ps__rail-y:focus, .ps__rail-y:active {
+.ps__rail-y:hover,
+.ps__rail-y:focus,
+.ps__rail-y:active {
   background-color: rgba(0, 0, 0, 0.1);
 }
 
@@ -668,7 +750,8 @@ padding: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 400px; /* Adjust width as needed */
+  width: 400px;
+  /* Adjust width as needed */
 }
 
 .front {
@@ -683,12 +766,15 @@ padding: 5px;
   0% {
     transform: translateX(0) translateY(0) rotate(0deg);
   }
+
   25% {
     transform: translateX(0) translateY(0) rotate(45deg);
   }
+
   50% {
     transform: translateX(0) translateY(0) rotate(0deg);
   }
+
   100% {
     transform: translateX(0) translateY(0) rotate(0deg);
   }
@@ -698,12 +784,15 @@ padding: 5px;
   0% {
     transform: translateX(0) translateY(0) rotate(0deg);
   }
+
   50% {
     transform: translateX(0) translateY(0) rotate(0deg);
   }
+
   75% {
     transform: translateX(0) translateY(0) rotate(-45deg);
   }
+
   100% {
     transform: translateX(0) translateY(0) rotate(0deg);
   }
