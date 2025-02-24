@@ -422,7 +422,7 @@ const Categories = () => {
                 )
               } else {
                 return (
-                  <div className='mobile-product-card p-2 justify-center items-center bg-[#222121] border w-[48%]' key={Product._id}>
+                  <div className='mobile-product-card p-2 justify-center items-center bg-[#222121] border w-[45%]' key={Product._id}>
                      <div onClick={moveForward} className='card  bg-[#222121] '>
                                       <img src={Product.images[0]} className='card-img-top' alt='...' width={14} />
                                       <div className=' w-[100%] text-[9px] text-white bg-[#222121]'>
