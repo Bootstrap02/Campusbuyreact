@@ -269,14 +269,15 @@ const Categories = () => {
                 const accessedToken = JSON.parse(localStorage.getItem('userData'));
                 const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
                 if (!accessedToken) {
-                  openLoginError()
+                  setButtonloading(false)
+                  openLoginError();
                   setTimeout(() => {
                     closeLoginError();
                     openLoginModal();
                   }, 3000)
                 } else {
                   setButtonloading(id);
-
+    
                   try {
                     const formData = new FormData();
                     formData.append('productId', Product._id);
@@ -284,6 +285,14 @@ const Categories = () => {
                     setButtonloading(false)
                     alert('Added to wishlist!');
                   } catch (error) {
+                    if (error.response.status === 403) {
+                      setButtonloading(false)
+                      openLoginError();
+                      setTimeout(() => {
+                        closeLoginError();
+                        openLoginModal();
+                      }, 3000)
+                    }
                     console.error('Error adding to wishlist:', error);
                   }
                 }
@@ -394,23 +403,33 @@ const Categories = () => {
                 await navigate(`/trendingproductpage/${Product.slug}/${Product._id}`);
               };
               const addWishlist = async (id) => {
-                const accessedToken = await JSON.parse(localStorage.getItem('userData'));
+                const accessedToken = JSON.parse(localStorage.getItem('userData'));
                 const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
                 if (!accessedToken) {
-                  openLoginError()
+                  setButtonloading(false)
+                  openLoginError();
                   setTimeout(() => {
                     closeLoginError();
                     openLoginModal();
                   }, 3000)
                 } else {
                   setButtonloading(id);
+    
                   try {
                     const formData = new FormData();
-                    formData.append('productId', Product._id)
+                    formData.append('productId', Product._id);
                     const response = await axiosInstance.put(WISHLIST_API_KEY, formData);
                     setButtonloading(false)
                     alert('Added to wishlist!');
                   } catch (error) {
+                    if (error.response.status === 403) {
+                      setButtonloading(false)
+                      openLoginError();
+                      setTimeout(() => {
+                        closeLoginError();
+                        openLoginModal();
+                      }, 3000)
+                    }
                     console.error('Error adding to wishlist:', error);
                   }
                 }
@@ -444,7 +463,7 @@ const Categories = () => {
                                         </div>
                                       </div>
                                     </div>
-                    <NavLink onClick={() => { addWishlist(Product._id) }} className=' mx-4 btn btn-secondary text-[10px] flex gap-1'>
+                    <NavLink onClick={() => { addWishlist(Product._id) }} className=' mx-2 btn btn-secondary text-[10px] flex gap-1'>
                       <p>{buttonloading === Product._id ? <Buttonloader /> : 'Add Wishlist'}</p> <FaHeart className='wishlist-react-icons' />
                     </NavLink>
                     {loginModal && <div className='w-[60%] rounded-md flex justify-center ' style={{ position: 'fixed', top: '10%', left: '0', zIndex: '4000' }}> <Loginmodal closeModal={closeLoginModal} closeSuccessModal={closeLoginSuccessModal} setLoginSuccessModal={setLoginSuccessModal} set /></div>}
