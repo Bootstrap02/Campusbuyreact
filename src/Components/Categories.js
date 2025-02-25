@@ -302,6 +302,9 @@ const Categories = () => {
                   <div className='container text-center text-white'><p>No more available products in this category</p></div>
                 )
               } else {
+                if (!Product.images[0]) {
+                  return null;
+                }
                 return (
                   <div className='product-card max-lg:hidden flex m-3 w-[25%]  border-2 border-[#FFD700]' key={Product._id}>
                     <div className='card p-2 justify-center items-center bg-[#222121]'>
@@ -440,6 +443,9 @@ const Categories = () => {
                   <div className='container text-center text-white'><p>No more available products in this category</p></div>
                 )
               } else {
+                if (!Product.images[0]) {
+                  return null;
+                }
                 return (
                   <div className='mobile-product-card p-2 justify-center items-center bg-[#222121] border w-[45%]' key={Product._id}>
                      <div onClick={moveForward} className='card  bg-[#222121] '>
