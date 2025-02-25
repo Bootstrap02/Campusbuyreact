@@ -206,6 +206,7 @@ export const Trendingproductpage = () => {
     const accessedToken = JSON.parse(localStorage.getItem('userData'));
     openButtonloading();
     if (!accessedToken) {
+      closeButtonloading();
       setTimeout(() => {
        openLoginModal();
       }, 3000);
@@ -223,8 +224,10 @@ export const Trendingproductpage = () => {
       } catch (error){
         if(error.response){
           if (error.response.status === 403) {
+            closeButtonloading();
             openLoginModal();
             }else {
+          closeButtonloading();
           openWishlistfailed();
           setTimeout(() => {
         closeWishlistfailed();
@@ -309,7 +312,7 @@ export const Trendingproductpage = () => {
                 <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
                 {productState.title ? (
                   <div className='flex justify-between'>
-                <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[6px] text-gray-400'>{productState.promoQuantity}</div></div></div>
+                {productState.promoPrice ? <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[6px] text-gray-400'>{productState.promoQuantity}</div></div></div> : null } 
                   <div className='flex gap-2'><strong>Price: </strong><div className="text-2xl flex gap-1 text-[#FFD700]">
                     <TbCurrencyNaira className="naira" />
                     <h3 className="card-price-text text-2xl">{productState.price}</h3>
@@ -400,7 +403,7 @@ export const Trendingproductpage = () => {
                 <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
                 {productState.title ? (
                   <div className='flex justify-between'>
-                <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[3px] text-gray-400'>{productState.promoQuantity}</div></div></div>
+                {productState.promoPrice ? <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[3px] text-gray-400'>{productState.promoQuantity}</div></div></div> : null }
                   <div className='flex gap-2'><strong>Price: </strong><div className="text-sm flex gap-1 text-[#FFD700]">
                     <TbCurrencyNaira className="naira" />
                     <h3 className="card-price-text text-sm">{productState.price}</h3>
@@ -659,6 +662,7 @@ export const Productpage = () => {
   const addWishlist = async () => {
     openButtonloading();
     if (!accessedToken) {
+      closeButtonloading();
       setTimeout(() =>openLoginModal(), 3000);
     } else {
       try {
@@ -672,8 +676,10 @@ export const Productpage = () => {
       }, 4000);
       } catch (error) {
         if (error.response && error.response.status === 403) {
+          closeButtonloading();
          openLoginModal();
         } else {
+          closeButtonloading();
           openWishlistfailed();
           setTimeout(() => {
         closeWishlistfailed();
@@ -754,7 +760,7 @@ export const Productpage = () => {
                 <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
                 {productState.title ? (
                   <div className='flex justify-between'>
-                <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[6px] text-gray-400'>{productState.promoQuantity}</div></div></div>
+                {productState.promoPrice ? <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[6px] text-gray-400'>{productState.promoQuantity}</div></div></div> : null }
                   <div className='flex gap-2'><strong>Price: </strong><div className="text-2xl flex gap-1 text-[#FFD700]">
                     <TbCurrencyNaira className="naira" />
                     <h3 className="card-price-text text-2xl">{productState.price}</h3>
@@ -847,7 +853,7 @@ export const Productpage = () => {
                 <div className=""><strong>{productState.title ? "Brand: ": "Availability "} </strong> {productState.brand || productState.availability}</div>
                 {productState.title ? (
                   <div className='flex justify-between'>
-                <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[3px] text-gray-400'>{productState.promoQuantity}</div></div></div>
+                {productState.promoPrice ? <div className=""><strong>Discount Price: </strong> <div className='flex flex-col gap-1'>{productState.promoPrice} <div className='text-[3px] text-gray-400'>{productState.promoQuantity}</div></div></div> : null }
                   <div className='flex gap-2'><strong>Price: </strong><div className="text-sm flex gap-1 text-[#FFD700]">
                     <TbCurrencyNaira className="naira" />
                     <h3 className="card-price-text text-sm">{productState.price}</h3>
