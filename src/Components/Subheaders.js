@@ -1847,7 +1847,7 @@ export const Mobileheader = () => {
       ...provided,
       color: '#FEBD69',
       fontWeight: 'bold',
-      fontSize: '8px',
+      fontSize: '12px',
     }),
     control: (provided) => ({
       ...provided,
@@ -1859,12 +1859,12 @@ export const Mobileheader = () => {
 
   return (
     <div className=" w-[100%] ">
-      <header className='upper-mobile-nav w-[100%]  text-[12px] bg-black'>
+      <header className='container upper-mobile-nav text-[12px] bg-black'>
         <div className='flex justify-between items-center  py-2 w-[100%]'>
           <button onClick={postProduct} className='text-[8px] text-[#FEBD69] py-2 rounded-sm sell-something-button text-bold text-[#FEBD69]'>Sell Something</button>
-          <div className="search-container flex w-[55%] text-[8px] text-[#FEBD69]">
+          <div className="search-container flex w-[55%] text-[12px]">
             <Select
-              className='w-[100%] rounded-md border-2 border-black'
+              className='w-[100%] rounded-md border-2 border-white'
               value={selectedOption ? selectedOption : university.value}
               onChange={changeSchool}
               options={universities.map((university) => ({
@@ -1883,7 +1883,7 @@ export const Mobileheader = () => {
           </div>
         </div>
       </header>
-      <header className={`middle-mobile-nav w-[100%] text-[12px] ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
+      <header className={`container middle-mobile-nav w-[100%] text-[12px] ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
         <div className='flex justify-between items-center px-1'>
           <div>
             <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={40} alt='logo' /></Link>

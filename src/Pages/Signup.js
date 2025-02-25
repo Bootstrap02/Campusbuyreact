@@ -48,7 +48,7 @@ export const Signup = () => {
     top: '10%',
     right: '5%',
     zIndex: '4000',
-    width: '50%,'
+    width: '60%,'
   }
 
   const customStyles = {
@@ -535,7 +535,7 @@ export const Signup = () => {
  </div>
 
 
- <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+ <div  style={{position: "fixed", top: "30%", left:"50%"}}>
   {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
   <p style={{ color: 'white', marginTop: '10px' }}>Creating account. Please wait...</p>
  <div className='w-[70%] my-[6rem]'><Bigloader /></div>
@@ -568,7 +568,7 @@ export const Signin = () => {
     top: '10%',
     right: '5%',
     zIndex: '4000',
-    width: '100%',
+    width: '60%',
   };
 
   const [passwordVisibility, setPasswordVisibility] = useState(false);
@@ -811,7 +811,7 @@ export const Signin = () => {
         </div>
       </div>
       {loading && (
-        <div className="fixed w-[60%] top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
+        <div className="fixed w-[60%] top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
           <div className="loading-modal flex flex-col items-center">
             <p className="text-white mb-2">Logging in. Please wait...</p>
             <Bigloader />
@@ -841,7 +841,7 @@ export const Forgotpassword = () => {
     top: '10%',
     right: '5%',
     zIndex: '4000',
-    width: '50%',
+    width: '60%',
   };
 
   const [loading, setLoading] = useState(false); // Loading state
@@ -1061,7 +1061,7 @@ export const Forgotpassword = () => {
           </form>
         </div>
       </div>
-      <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+      <div  style={{position: "fixed", top: "30%", left:"50%"}}>
    {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
    <p style={{ color: 'white', marginTop: '10px' }}>Sending email. Please wait...</p>
   <div className='w-[70%] my-[6rem] ml-[6rem]'><Bigloader  /></div>
@@ -1089,7 +1089,7 @@ export const Resetpassword = () => {
     top: '10%',
     right: '5%',
     zIndex: '4000',
-    width: '100%',
+    width: '60%',
   };
 
   const [passwordVisibility, setPasswordVisibility] = useState(false);
@@ -1328,7 +1328,7 @@ export const Resetpassword = () => {
       </div>
 
       {/* Modals */}
-      <div  style={{position: "fixed", top: "50%", left:"50%"}}>
+      <div  style={{position: "fixed", top: "30%", left:"50%"}}>
    {loading && <div className='loading-modal flex flex-col justify-center items-center'>    
    <p style={{ color: 'white', marginTop: '10px' }}>Resetting password. Please wait...</p>
   <div className='w-[70%] my-[6rem]'><Bigloader 
