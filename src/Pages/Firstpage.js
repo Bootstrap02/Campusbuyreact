@@ -9,7 +9,7 @@ import axios from 'axios';
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
 import Home from './Home';
-import { Pricetips, Purchasetips, Bulkgoodstips } from '../Modals/Tips';
+import { Pricetips, Purchasetips, Bulkgoodstips, DownloadModal } from '../Modals/Tips';
 import {Helmet} from "react-helmet";
 import { IoIosAdd } from "react-icons/io";
 import Nav from "../Modals/General/Nav";
@@ -43,6 +43,7 @@ const navigate = useNavigate();
   const [signin, setSignin] = useState(false);
   const [nav, setNav] = useState(false);
   const [moveForwardOrAds, setMoveForwardOrAds] = useState(true);
+  const [showDownloadModal, setShowDownloadModal] = useState(false);
   let university = JSON.parse(localStorage.getItem("universities"));
 
   if (!university) {
@@ -65,6 +66,13 @@ const navigate = useNavigate();
     setLoading(false);
   }
 
+  const handleDownloadClick = () => {
+    setShowDownloadModal(true);
+  };
+
+  const closeDownloadModal = () => {
+    setShowDownloadModal(false);
+  };
 
   const axiosInstance = axios.create({
     baseURL: 'https://campusbuy.onrender.com',
@@ -86,6 +94,11 @@ const navigate = useNavigate();
     setAuthToken(accessedToken.accessToken);
   }
 
+  useEffect(()=>{
+    setTimeout(()=>{
+      handleDownloadClick()
+    }, 15000)
+  },[])
   useEffect(() => {
     const getApis = async () => {
       try {
@@ -507,6 +520,7 @@ let affiliatelink3Component = null;
       <div>
         <Home/>
       </div>
+    {showDownloadModal &&  <DownloadModal closeModal={closeDownloadModal} />}
       <div className={`nav-slide ${nav ? 'open' : ''}`}>
   <Nav closeModal={closeNav} setSignin={setSignin}/>
 </div>
