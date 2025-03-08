@@ -19,9 +19,14 @@ import { IoLogoGooglePlaystore } from "react-icons/io5";
 import { FaAppStoreIos } from "react-icons/fa6";
 
 const Footer = () => {
-
+  const handleNavigation = () => {
+    window.open(
+      "https://play.google.com/store/apps/details?id=com.bootstrap131.appcampusify",
+      "_blank"
+    );
+  };
   const [categories, setCategories]= useState([]);
-  const university = JSON.parse(localStorage.getItem('universities'));
+
 
   const API_KEY=[
    {APARTMENTS_API_KEY : 'https://campusbuy-backend.onrender.com/getproducts?category=Apartments'},
@@ -162,7 +167,7 @@ const Footer = () => {
               <p>Download our app for convenience in finding products, contacting buyers and getting daily notifications on your favorite products.</p>
               <div className='social-media-links d-flex align-items-center'>
              <Link className='navbar-react-icons'><FaAppStoreIos /></Link>
-             <Link className='navbar-react-icons'><IoLogoGooglePlaystore /></Link>
+             <Link onClick={handleNavigation} className='navbar-react-icons'><IoLogoGooglePlaystore /></Link>
             </div>
           </div>
           </div>
@@ -264,7 +269,7 @@ const Footer = () => {
               <p>Download our app for convenience in finding products, contacting buyers and getting daily notifications on your favorite products.</p>
               <div className='social-media-links d-flex align-items-center'>
              <Link className='navbar-react-icons'><FaAppStoreIos /></Link>
-             <Link className='navbar-react-icons'><IoLogoGooglePlaystore /></Link>
+             <Link onClick={handleNavigation} className='navbar-react-icons'><IoLogoGooglePlaystore /></Link>
             </div>
           </div>
           </div>
