@@ -62,7 +62,7 @@ export const DownloadModal = ({ closeModal }) => {
     };
   
     return (
-      <div className="fixed inset-0 hidden max-lg:flex items-center justify-center bg-black bg-opacity-50">
+      <div style={{zIndex: 8000}} className="fixed inset-0 hidden max-lg:flex items-center justify-center bg-black bg-opacity-50">
         <div className="bg-white text-black p-4 rounded-lg shadow-lg max-w-sm w-full relative border-2 border-[#FEBD69]">
           {/* Close Icon */}
           <button onClick={closeModal} className="absolute top-2 right-2">
