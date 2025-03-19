@@ -15,41 +15,6 @@ export const Pricetips = ({closeTips})=> {
 
        )
     }
-   
-
-// export const DownloadModal = ({ closeModal }) => {
-//   return (
-//     <div className="fixed inset-0 hidden max-lg:flex items-center justify-center bg-black bg-opacity-50">
-//       <div className="bg-white text-black p-4 rounded-lg shadow-lg max-w-sm w-full relative border-2 border-[#FEBD69]">
-//         {/* Close Icon */}
-//         <button onClick={closeModal} className="absolute top-2 right-2">
-//           <MdCancel className="w-6 h-6 text-gray-600 hover:text-red-500" />
-//         </button>
-
-//         {/* Modal Content */}
-//         <h1 className="text-center text-lg font-semibold">
-//           Campusify Works Better on Our Mobile App
-//         </h1>
-//         <p className="text-center text-sm mt-2">
-//           Download our mobile app from Google Play Store.
-//         </p>
-
-//         {/* Google Play Store Button */}
-//         <div className="flex justify-center mt-4">
-//           <a
-//             href="https://play.google.com/store/apps/details?id=com.bootstrap131.appcampusify" // Replace with your app's Play Store link
-//             target="_blank"
-//             rel="noopener noreferrer"
-//             className="flex items-center gap-2 bg-[#FEBD69] px-4 py-2 rounded-md hover:bg-[#e0a850] transition"
-//           >
-//             <IoLogoGooglePlaystore  className='w-5 h-5'/>
-//             <span className="text-sm font-medium">Get it on Google Play</span>
-//           </a>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
 
 export const DownloadModal = ({ closeModal }) => {
     // Function to handle navigation
