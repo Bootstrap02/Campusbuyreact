@@ -200,11 +200,7 @@ export const Newproduct = () => {
     <meta name="twitter:description" content="The largest student-to-student online marketplace in Nigeria. Buy and sell anything from your fellow students. Textbooks, electronics, clothes, and more! Safe and secure platform with guaranteed delivery." />
     <meta name="twitter:image" content="" />
     </Helmet>
-      <div className="container row max-lg:hidden mt-[5rem]">
-      {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
-  {adlinkmediumComponent}
-</div> */}
-
+      <div className="container row max-lg:hidden mt-[5rem]">    
         <div className="col-3 flex flex-col gap-2 ">
         <div className="">
             <img src={selectedImage} alt="big_image" width={500} />
@@ -288,9 +284,6 @@ export const Newproduct = () => {
 
 
       <div className="container hidden max-lg:block text-[8px]">
-      {/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
-  {adlinkmediumComponent}
-</div> */}
         <div className='flex gap 2 justify-center items-start'>
 <div className="w-[45%] flex flex-col gap-2 ">
         <div className="">
