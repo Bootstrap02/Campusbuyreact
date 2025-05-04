@@ -8,6 +8,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Avatarsample from '../assets/Avatarsample.jpg';
+import Productsample from '../assets/Productsample.png';
 import unreadIMG from '../assets/unreadIMG.png';
 import readIMG from '../assets/readIMG.png';
 import { Buttonloader, Buttoncopy } from '../Modals/Loaders';
@@ -114,15 +115,12 @@ export const Trendingproductscards = ({ openLoginError, closeLoginError, openLog
               }
             }
           };
-          if (!Product.images[0]) {
-            return null;
-          }
 
           return (
             <div className='product-card flex m-3 w-[25%] border-2 border-[#FFD700]' key={Product._id}>
               <div className='card p-2 justify-center items-center bg-[#222121]'>
                 <div onClick={moveForward}>
-                  <img src={Product.images[0]} className='card-img-top' alt='...' width={80} />
+                  <img src={Product.images[0]? Product.images[0] : Productsample} className='card-img-top' alt='...' width={80} />
                   <div className=' text-sm text-white bg-[#222121]'>
                     <div className='flex my-1 justify-between items-center'>
                       {Product.title ? (
@@ -266,14 +264,12 @@ export const Mobiletrendingproductscards = ({ openLoginError, closeLoginError, o
               }
             }
           };
-          if (!Product.images[0]) {
-            return null;
-          }
+         
           return (
             <div className='product-card flex m-2 w-[45%] border border-[#FFD700]' key={Product._id}>
               <div className='card p-2 justify-center items-center bg-[#222121]'>
                 <div onClick={moveForward} className='card  bg-[#222121] '>
-                  <img src={Product.images[0]} className='card-img-top' alt='...' width={14} />
+                  <img src={Product.images[0]? Product.images[0] : Productsample} className='card-img-top' alt='...' width={14} />
                   <div className=' w-[100%] text-[9px] text-white bg-[#222121]'>
                     <div className='flex my-1 justify-between'>
                       <div className='product-price flex gap-1 align-items-center w-full'>
@@ -398,14 +394,11 @@ export const Latestproductscards = ({ openLoginError, closeLoginError, openLogin
             }
           };
 
-          if (!Product.images[0]) {
-            return null;
-          }
           return (
             <div className='product-card flex m-3 w-[25%] border-2 border-[#FFD700]' key={Product._id}>
               <div className='card p-2 justify-center items-center bg-[#222121]'>
                 <div onClick={moveForward}>
-                  <img src={Product.images[0]} className='card-img-top' alt='...' width={80} />
+                  <img src={Product.images[0]? Product.images[0] : Productsample} className='card-img-top' alt='...' width={80} />
                   <div className=' text-sm text-white bg-[#222121]'>
                     <div className='flex my-1 justify-between items-center'>
                       {Product.title ? (
@@ -546,14 +539,12 @@ export const Mobilelatestproductscards = ({ openLoginError, closeLoginError, ope
               }
             }
           };
-          if (!Product.images[0]) {
-            return null;
-          }
+    
           return (
             <div className='product-card flex m-2 w-[45%] border border-[#FFD700]' key={Product._id}>
               <div className='card p-2 justify-center items-center bg-[#222121]'>
                 <div onClick={moveForward} className='card  bg-[#222121] '>
-                  <img src={Product.images[0]} className='card-img-top' alt='...' width={14} />
+                  <img src={Product.images[0]? Product.images[0] : Productsample} className='card-img-top' alt='...' width={14} />
                   <div className=' w-[100%] text-[9px] text-white bg-[#222121]'>
                     <div className='flex my-1 justify-between'>
                       <div className='product-price flex gap-1 align-items-center w-full'>
@@ -664,14 +655,11 @@ export const Productcard = ({ slicedProducts, openLoginError, closeLoginError, o
         }
       };
 
-      if (!Product.images[0]) {
-        return null;
-      }
       return (
         <div className='product-card  flex m-3 w-[25%]  border-2 border-[#FFD700] ' key={Product._id}>
           <div className='card p-2 justify-center items-center bg-[#222121] '>
             <div onClick={moveForward}>
-              <img src={Product.images[0]} className='card-img-top' alt='...' width={80} />
+              <img src={Product.images[0]? Product.images[0] : Productsample} className='card-img-top' alt='...' width={80} />
               <div className=' text-sm text-white bg-[#222121]'>
                 <div className='flex my-1 justify-between items-center'>
                   {Product.title ? (
@@ -798,15 +786,12 @@ export const Mobileproductcard = ({ slicedProducts, openLoginError, closeLoginEr
           }
         }
       };
-      if (!Product.images[0]) {
-        return null;
-      }
 
       return (
         <div className='product-card flex m-1 w-[45%] border-2 ' key={Product._id}>
           <div className='card p-2 justify-center items-center bg-[#222121]'>
             <div onClick={moveForward} className='card  bg-[#222121] '>
-              <img src={Product.images[0]} className='card-img-top' alt='...' width={14} />
+              <img src={Product.images[0]? Product.images[0] : Productsample} className='card-img-top' alt='...' width={14} />
               <div className=' w-[100%] text-[9px] text-white bg-[#222121]'>
                 <div className='flex my-1 justify-between'>
                   <div className='product-price flex gap-1 align-items-center w-full'>
@@ -922,7 +907,7 @@ export const Wishlistcards = () => {
       return (
         <div className='product-card w-[40%] text-sm max-lg:w-[95%] flex justify-center items-center  p-1 max-lg:m-0 max-lg:p-0' key={Product._id}>
           <div className='w-[50%]' onClick={moveForward}>
-            <img src={Product.images[0]} className="card-img-top" alt="image" />
+            <img src={Product.images[0]? Product.images[0] : Productsample} className="card-img-top" alt="image" />
           </div>
           <div className="card-body">
             <h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
@@ -1032,7 +1017,7 @@ export const Wishlistmobilecards = () => {
       return (
         <div className='product-card w-[49%] text-[8px]  flex justify-center  items-center my-1 ' key={Product._id}>
           <div className='w-[50%]' onClick={moveForward}>
-            <img src={Product.images[0]} className="card-img-top" alt="image" />
+            <img src={Product.images[0]? Product.images[0] : Productsample} className="card-img-top" alt="image" />
           </div>
           <div className="card-body ">
             <h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
@@ -1151,7 +1136,7 @@ export const Yourproductscards = ({ products }) => {
       return (
         <div className='product-card w-[40%] text-sm max-lg:w-[95%] flex justify-center items-center p-1 max-lg:m-0 max-lg:p-0' key={Product._id}>
           <div className='w-[50%]' onClick={moveForward} >
-            <img src={Product.images[0]} className="card-img-top" alt="Product" />
+            <img src={Product.images[0]? Product.images[0] : Productsample} className="card-img-top" alt="Product" />
           </div>
           <div className="card-body" >
             <div onClick={moveForward}>
@@ -1278,7 +1263,7 @@ export const Yourproductsmobilecards = ({ products }) => {
       return (
         <div className='product-card w-[49%] text-[8px]  flex justify-center  items-center my-1 ' key={Product._id}>
           <div className='w-[50%]' onClick={moveForward}>
-            <img src={Product.images[0]} className="card-img-top" alt="image" />
+            <img src={Product.images[0]? Product.images[0] : Productsample} className="card-img-top" alt="image" />
           </div>
           <div className="card-body ">
             <div onClick={moveForward}>
@@ -1556,7 +1541,7 @@ export const Mystorecard = () => {
       return (
         <div className='product-card w-[40%] text-sm max-lg:w-[95%] flex justify-center items-center  p-1 max-lg:m-0 max-lg:p-0' key={Product._id}>
           <div className='w-[50%]' onClick={moveForward}>
-            <img src={Product.images[0]} className="card-img-top" alt="image" />
+            <img src={Product.images[0]? Product.images[0] : Productsample} className="card-img-top" alt="image" />
           </div>
           <div className="card-body">
             <h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
@@ -1666,7 +1651,7 @@ export const Mobilemystorecard = () => {
       return (
         <div className='product-card w-[49%] text-[8px]  flex justify-center  items-center my-1 ' key={Product._id}>
           <div className='w-[50%]' onClick={moveForward}>
-            <img src={Product.images[0]} className="card-img-top" alt="image" />
+            <img src={Product.images[0]? Product.images[0] : Productsample} className="card-img-top" alt="image" />
           </div>
           <div className="card-body ">
             <h5 className="card-title"><strong>{Product.title || Product.name}</strong></h5>
@@ -1790,7 +1775,7 @@ export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginMo
             <div className="product-card flex gap-2 w-[25%] max-lg:w-[95%] max-lg:flex-col border-2 border-[#FFD700]" key={Product._id}>
               <div className="card p-2 justify-center items-center bg-[#222121]">
                 <div onClick={moveForward}>
-                  <img src={Product.images[0]} className="card-img-top" alt="..." width={40} />
+                  <img src={Product.images[0]? Product.images[0] : Productsample} className="card-img-top" alt="..." width={40} />
                   <div className="text-[8px] text-white bg-[#222121] text-center">
                     <p className="card-title text-[8px]">
                       <strong>{Product.title || Product.name}</strong>
@@ -1920,7 +1905,7 @@ export const Otherproductcard = ({ openLoginError, closeLoginError, openLoginMod
         <div className='product-card  flex m-3 w-[25%] max-lg:w-[95%] max-lg:flex-col border-2 border-[#FFD700] ' key={Product._id}>
           <div className='card p-2 justify-center items-center bg-[#222121] '>
             <div onClick={moveForward}>
-              <img src={Product.images[0]} className='card-img-top' alt='...' width={70} />
+              <img src={Product.images[0]? Product.images[0] : Productsample} className='card-img-top' alt='...' width={70} />
               <div className='card-body text-sm text-white bg-[#222121] text-center'>
                 <h5 className='card-title'>
                   <strong>{Product.title || Product.name}</strong>
@@ -2059,7 +2044,7 @@ export const Mobileotherproductcard = ({ openLoginError, closeLoginError, openLo
         <div className='product-card flex m-1 w-[40%] border-2 border-[#FFD700]' key={Product._id}>
           <div className='card p-2 justify-center items-center bg-[#222121]'>
             <div onClick={moveForward} className='card  bg-[#222121] '>
-              <img src={Product.images[0]} className='card-img-top' alt='...' width={12} />
+              <img src={Product.images[0]? Product.images[0] : Productsample} className='card-img-top' alt='...' width={12} />
               <div className='card-body w-[100%] text-[9px] text-white bg-[#222121] text-center'>
                 <h5 className='card-title'>
                   <strong>{Product.title || Product.name}</strong>

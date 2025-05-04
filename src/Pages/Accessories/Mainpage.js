@@ -372,7 +372,7 @@ let tipComponent = null;
       <div className='container'>
         <div className='row max-lg:hidden '>
         <div className='w-[20%] flex justify-center items-center  all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
+   
 </div>
         
 
@@ -504,7 +504,7 @@ let tipComponent = null;
       <div className=' hidden max-lg:block p-2 container text-white'>
         <div className=''>
         <div style={{zIndex:"4000"}} className='w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
+   
 </div>
         
 <div className='flex justify-between items-center my-4 '>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink, Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Tokenerrormodal } from '../Modals/Forms';
 import Select from 'react-select';
@@ -472,12 +472,12 @@ let affiliatelink3Component = null;
 
       <div className='flex  justify-between items-center  p-4 '>
       <div className='w-[15%]   max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
+   
 </div>
 
       </div>
       <div style={{zIndex: '3000'}} className='flex justify-between items-start mt-4 max-lg:items-center'>
-      <div className='w-[40%] max-lg:w-[70%] mt-[2rem]'>
+      <div className='w-[40%] max-lg:w-[90%] mt-[2rem]'>
       <div className='mx-4 mt-[-2rem] flex flex-col gap-4 max-lg:gap-1 max-lg:mt-[10px] '>
           <span style={{fontFamily:"Roobert"}} className='text-[48px] max-lg:text-[16px] text-bold text-white'>
             Campus<span className='text-[#FEBD69]'> E-commerce</span> Platform.
@@ -489,7 +489,7 @@ let affiliatelink3Component = null;
         <div>
         <div className='text-bold m-4 w-full'>
   <div className='flex items-center justify-center w-full search-bar'>
-    <form onSubmit={moveForward} className='flex items-center w-[85%] max-lg:text-[12px]'>
+    <form onSubmit={moveForward} className='flex items-center w-[95%] max-lg:text-[20px]'>
       <Select
         className='search-input'
         value={selectedOption}
@@ -502,7 +502,7 @@ let affiliatelink3Component = null;
         openMenuOnFocus={false}
       />
     </form>
-    <button style={{zIndex:"1000"}} onClick={moveForward} type="submit" className='w-[15%] text-center px-[1rem] py-[0.6rem] sell-something-button bg-black' id='basic-addon2' disabled={!searchValue}>
+    <button style={{zIndex:"1000"}} onClick={moveForward} type="submit" className='w-[15%] text-center px-[1rem] py-[1.4rem] bg-black' id='basic-addon2' disabled={!searchValue}>
     {loading ? (<div><Buttonloader /></div>) : (<BsSearch className='header-react-icons-add' />)}
     </button>
   </div>
@@ -510,7 +510,7 @@ let affiliatelink3Component = null;
   </div>
 <button onClick={postProduct} className='flex w-full mx-4 py-2 rounded-sm items-center justify-center sell-something-button text-bold text-[#FEBD69]'><span>Sell Something</span><IoIosAdd className='header-react-icons-add'/> </button>
       </div>
-      <div className='w-[40%] max-lg:w-[30%] '><img src={randomModelImage} alt='random model' /></div>
+      <div className='w-[40%] max-lg:hidden '><img src={randomModelImage} alt='random model' /></div>
     </div>
       </div>
       <div style={mobileBG} className='hidden max-lg:block'>

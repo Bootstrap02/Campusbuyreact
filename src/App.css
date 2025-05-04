@@ -66,9 +66,9 @@ a:hover,
   top: 5%;
   right: -100%;
   /* Initially hidden */
-  width: 200px;
+  width: 250px;
   /* Adjust width as needed */
-  height: 100vh;
+  height: 200vh;
   transition: right 0.5s ease-in-out;
   z-index: 6000;
   padding: 20px;
@@ -76,7 +76,7 @@ a:hover,
 
 /* When Nav is Open */
 .nav-slide.open {
-  right: -4%;
+  right: -8%;
   /* Slides into view */
 }
 
@@ -120,8 +120,8 @@ a:hover,
 }
 
 .header-react-icons {
-  width: 20px;
-  height: 20px;
+  width: 30px;
+  height: 30px;
   font-weight: bold;
   color: white;
 }

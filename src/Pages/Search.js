@@ -1,6 +1,6 @@
 import React, { useState, useEffect} from 'react';
 import axios from 'axios';
-import { NavLink, Link, useNavigate, useParams } from 'react-router-dom';
+import {useNavigate, useParams } from 'react-router-dom';
 import {Searchcategories} from '../Components/Mobilecategories.js';
 import { Helmet } from 'react-helmet';
 import { Productcard } from '../Components/Productcards.js';
@@ -12,7 +12,6 @@ import { IoChevronBack } from "react-icons/io5";
 import Footer from '../Components/Footer.js'; 
 import { Loginmodal } from '../Modals/Pages/Signin.js';
 import { Tokenerrormodal, Signedinmodal } from '../Modals/Forms.js';
-// import { Mediumadlink1, Mediumadlink2, Mediumadlink3, Smalladlink2,Smalladlink1, Smalladlink3, Adlink1, Adlink2, Adlink3 } from '../Modals/Adslinks.js';
 
 
 
@@ -22,7 +21,7 @@ const Search = () => {
   const navigate =  useNavigate();
   const [activeButtonIndex, setActiveButtonIndex] = useState('1');
   const [pageNumber, setPageNumber] = useState(1);
-  const [search, setSearch] = useState(false);
+  const [targetValue, setTargetValue] = useState('');
   const [noProducts, setNoProducts] = useState(false);
   const [loginModal, setLoginModal] = useState(false);
   const [loginSuccessModal, setLoginSuccessModal] = useState(false);
@@ -68,20 +67,28 @@ const Search = () => {
     setLoginSuccessModal(false)
   };
 
-  
-  const searchPage= async(e) => {
+  const handleChange = (e) => {
+    setTargetValue(e.target.value); // Update state with input value
+  };
+  const searchPage = async (e) => {
     e.preventDefault();
-    const end = e.target.value * 15;
+  
+    const pageValueNum = Number(targetValue); // explicitly convert to number
+    const end = pageValueNum * 15;
     const start = end - 15;
+    
     await setActiveButtonIndex(null);
-    await setPageNumber(e.target.value);
-    if(start.length > searchedProducts.length) {
-     await setNoProducts(true);
-    await console.log(noProducts)
-    }else{
+    await setPageNumber(pageValueNum);
+  
+    if (start >= searchedProducts.length) {
+      await setNoProducts(true);
+      console.log(noProducts); // this will likely still show the old value due to async state
+    } else {
       await setSlicedProducts(searchedProducts.slice(start, end));
+      await setNoProducts(false); // just to be safe
     }
-  }
+  };
+  
   const handleSearch= async(index, num) => {
     const end = num * 15;
     const start = end - 15;
@@ -204,7 +211,7 @@ const Search = () => {
     </Helmet>
       <div className='w-[100%] flex flex-col gap-2 max-lg:hidden'>
       <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
+   
 </div>
 <div className='mb-[7rem]'><Secondheader/></div>
 
@@ -313,11 +320,16 @@ const Search = () => {
           <button><IoChevronForwardOutline className='categories-react-icons-arrow' /></button>
           <button><IoChevronForwardOutline className='categories-react-icons-arrow' /></button>
         </div>
-        <form onSubmit={searchPage} className='flex justify-center items-center gap-4 '>
-          <p className='text-[8px] text-[#FEBD69]'>Go to page</p>
-          <input className='p-2 rounded-md w-[12%] ' type='num' />
-          <button className='bg-white p-2 rounded-md '>Go</button>
-        </form>
+        <form className='flex justify-center items-center gap-4' onSubmit={searchPage}>
+      <p className='text-[8px] text-[#FEBD69]'>Go to page</p>
+      <input
+        className='p-2 rounded-md w-[12%]'
+        type="number"
+        value={targetValue} // Bind state to the input value
+        onChange={handleChange} // Update state on input change
+      />
+      <button type="submit" className='bg-white p-2 rounded-md'>Go</button>
+    </form>
       </div>
         </div>
       </div>
@@ -325,7 +337,7 @@ const Search = () => {
     </div>
     <div className='hidden max-lg:block'>
     <div style={{zIndex:"4000"}} className='w-[25%]  max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
+   
 </div>
 
   <Mobilesearch />
