@@ -39,7 +39,7 @@ export const DownloadModal = ({ closeModal }) => {
             Campusify Works Better on Our Mobile App
           </h1>
           <p className="text-center text-sm mt-2">
-            Download our mobile app from Google Play Store.
+            Download our mobile app from Google PlayStore.
           </p>
   
           {/* Google Play Store Button */}
