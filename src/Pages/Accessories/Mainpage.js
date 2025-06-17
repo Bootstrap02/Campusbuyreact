@@ -150,7 +150,7 @@ const GET_MESSAGES_API_KEY= "https://campusbuy-backend.onrender.com/getconversat
 const GET_CALLBACK_API_KEY= "https://campusbuy-backend.onrender.com/getcallback";
 const GET_YOURPRODUCTS_API_KEY= "https://campusbuy-backend.onrender.com/getyourproduct";
 const GET_YOURREFERRALS_API_KEY= "https://campusbuy-backend.onrender.com/getyourreferrals";
-const UPDATE_AVATAR_API_KEY = 'https://campusbuy-backend.onrender.com/uploaduserimage'
+const UPDATE_AVATAR_API_KEY = 'https://campusbuy-backend.onrender.com/uploaduserimage';
 const DELETE_USER_API_KEY = 'https://campusbuy-backend.onrender.com/deleteuser'
 
 const axiosInstance = axios.create({
