@@ -19,6 +19,9 @@ import Mainpage from  './Pages/Accessories/Mainpage';
 import {Trendingproductpage, Productpage } from   './Pages/Productpage';
 import Store from './Pages/Links/Store';
 import { Signuplink } from './Pages/Links/Signuplink';
+import { Sellerregistration } from './Pages/Links/Sellerregistration';
+import Webstore from './Pages/Links/Website/Webstore';
+import Productpages from './Pages/Links/Website/Components/Products/Productpage';
 
 const Firstpage = lazy(() => import("./Pages/Firstpage"));
 
@@ -52,6 +55,9 @@ function App() {
 <Route path='/yourproductspage/:title/:id' element={<Yourproductspage />}/>
 <Route path='/newproduct/:title/:id' element={<Newproduct />}/>
         <Route path='/store/:id' element={<Store />}/>
+        <Route path='/webcreate' element={<Sellerregistration />}/>
+        <Route path='/webstore/:webname' element={<Webstore />}/>
+        <Route path='/webproductpage/:title' element={<Productpages />}/>
         <Route path='/signuplink/:id' element={<Signuplink />}/>
         <Route path='/editproductpage/:id/:title' element={<Editproductpage />}/>
         <Route path='/search/:university/:title' element= {<Search />}/>          

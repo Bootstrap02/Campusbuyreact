@@ -12,6 +12,7 @@ import { Buttonloader } from '../Modals/Loaders';
 import { IoMdArrowDropdown } from "react-icons/io";
 import { Loginmodal } from '../Modals/Pages/Signin.js';
 import { Tokenerrormodal, Signedinmodal } from '../Modals/Forms.js';
+import Productsample from '../assets/Productsample.png';
 
 
 const truncateDescription = (description, wordLimit) => {
@@ -23,13 +24,13 @@ const truncateDescription = (description, wordLimit) => {
 };
 
 const Categories = () => {
-  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [activeButtonIndex, setActiveButtonIndex] = useState('1');
   const [category, setCategory] = useState('Clothes');
   const [categoryState, setCategoryState] = useState([])
   const [loader, setLoader] = useState(false);
   const [loginModal, setLoginModal] = useState(false);
+  const [targetValue, setTargetValue] = useState('');
   const [loginSuccessModal, setLoginSuccessModal] = useState(false);
   const [loginError, setLoginError] = useState(false);
   const [categories, setCategories] = useState(false);
@@ -185,18 +186,28 @@ const Categories = () => {
       closeLoader();
     }
   };
+  const handleChange = (e) => {
+    setTargetValue(e.target.value); // Update state with input value
+  };
   const searchPage = async (e) => {
     e.preventDefault();
-    const end = e.target.value * 15;
+  
+    const pageValueNum = Number(targetValue); // explicitly convert to number
+    const end = pageValueNum * 15;
     const start = end - 15;
+      
     await setActiveButtonIndex(null);
-    await setPageNumber(e.target.value);
-    if (start.length > categoryState.length) {
+    await setPageNumber(pageValueNum);
+  
+    if (start >= categoryState.length) {
       await setNoProducts(true);
+      console.log(noProducts); // this will likely still show the old value due to async state
     } else {
       await setSlicedProducts(categoryState.slice(start, end));
+      await setNoProducts(false); // just to be safe
     }
-  }
+  };
+
   const handleCategories = async (index, num) => {
     const end = num * 15;
     const start = end - 15;
@@ -302,14 +313,12 @@ const Categories = () => {
                   <div className='container text-center text-white'><p>No more available products in this category</p></div>
                 )
               } else {
-                if (!Product.images[0]) {
-                  return null;
-                }
+                
                 return (
                   <div className='product-card max-lg:hidden flex m-3 w-[25%]  border-2 border-[#FFD700]' key={Product._id}>
                     <div className='card p-2 justify-center items-center bg-[#222121]'>
                       <div onClick={moveForward}>
-                        <img src={Product.images[0]} className='card-img-top' alt='...' width={80} />
+                        <img src={Product.images[0]? Product.images[0] : Productsample} className='card-img-top' alt='...' width={80} />
                         <div className=' text-sm text-white bg-[#222121]'>
                           <div className='flex my-1 justify-between items-center'>
                             {Product.title ? (
@@ -397,7 +406,7 @@ const Categories = () => {
           </div>
 
         </div>
-        <div className='w-[100%] flex-wrap flex justify-between items-center '>
+        <div className='container flex-wrap flex justify-center gap-2 items-center '>
           {
             slicedProducts ? slicedProducts.map((Product) => {
               const moveForward = async () => {
@@ -443,13 +452,11 @@ const Categories = () => {
                   <div className='container text-center text-white'><p>No more available products in this category</p></div>
                 )
               } else {
-                if (!Product.images[0]) {
-                  return null;
-                }
+                
                 return (
-                  <div className='mobile-product-card p-2 justify-center items-center bg-[#222121] border w-[45%]' key={Product._id}>
+                  <div className='mobile-product-card p-1  bg-[#222121]  w-[48%]' key={Product._id}>
                      <div onClick={moveForward} className='card  bg-[#222121] '>
-                                      <img src={Product.images[0]} className='card-img-top' alt='...' width={14} />
+                                      <img src={Product.images[0]? Product.images[0] : Productsample} className='card-img-top' alt='...' width={14} />
                                       <div className=' w-[100%] text-[9px] text-white bg-[#222121]'>
                                         <div className='flex my-1 justify-between'>
                                           <div className='product-price flex gap-1 align-items-center w-full'>
@@ -546,8 +553,8 @@ const Categories = () => {
         </div>
         <form onSubmit={searchPage} className='flex justify-center items-center gap-4 '>
           <p className='text-[8px] text-[#FEBD69]'>Go to page</p>
-          <input className='p-2 rounded-md w-[12%] ' type='num' />
-          <button className='bg-white p-2 rounded-md '>Go</button>
+          <input className='p-2 rounded-md w-[12%] ' type='number' onChange={handleChange}/>
+          <button type="submit" className='bg-white p-2 rounded-md '>Go</button>
         </form>
       </div>
 
@@ -612,8 +619,8 @@ const Categories = () => {
         </div>
         <form onSubmit={searchPage} className='flex justify-between items-center gap-1  '>
           <p className='text-[8px] text-[#FEBD69] w-[40%]'>Go to page</p>
-          <input className='px-2 py-1 rounded-md w-[30%] ' type='num' />
-          <button className='bg-white p-1 rounded-md '>Go</button>
+          <input className='px-2 py-1 rounded-md w-[30%] ' type='number' onChange={handleChange} />
+          <button type="submit" className='bg-white p-1 rounded-md '>Go</button>
         </form>
 
       </div>

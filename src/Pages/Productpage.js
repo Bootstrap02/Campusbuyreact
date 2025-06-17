@@ -15,6 +15,7 @@ import{ Trendingproducts, Sellerproducts } from '../Components/Trendingproducts.
 import Header from '../Components/Header.js';
 import Footer from '../Components/Footer.js';
 import Nav from '../Modals/General/Nav.js';
+import Productsample from "../assets/Productsample.png"
 
 
 export const Trendingproductpage = () => {
@@ -247,7 +248,7 @@ export const Trendingproductpage = () => {
         };
   
   
-  const initialSelectedImage = productState ? productState.images[0] : null;
+  const initialSelectedImage = productState.images[0] ? productState.images[0] : null;
   const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
   
   if (!productState) {
@@ -277,7 +278,7 @@ export const Trendingproductpage = () => {
       <div className="container row max-lg:hidden mt-[5rem]">
         <div className="col-3 flex flex-col gap-2 ">
         <div className="">
-            <img src={selectedImage} alt="big_image" width={500} />
+            <img src={selectedImage? selectedImage : Productsample} alt="big_image" width={500} />
             </div>
             <div className=" w-[100%] flex gap-2 ">
           {Object.values(productState.images).map((image, index) => (
@@ -368,7 +369,7 @@ export const Trendingproductpage = () => {
         <div className='flex gap 2 justify-center items-start'>
 <div className="w-[45%] flex flex-col gap-2 ">
         <div className="">
-            <img src={selectedImage} alt="big_image" width={160} />
+            <img src={selectedImage? selectedImage : Productsample} alt="big_image" width={160} />
             </div>
             <div className=" w-[100%] flex gap-2 ">
           {Object.values(productState.images).map((image, index) => (
@@ -696,7 +697,7 @@ export const Productpage = () => {
     window.open('https://psolsumoo.net/4/8022756', '_blank');
   };
 
-  const initialSelectedImage = productState ? productState.images[0] : null;
+  const initialSelectedImage = productState.images[0] ? productState.images[0] : null;
   const [selectedImage, setSelectedImage] = useState(initialSelectedImage);
   if (!productState) {
     return (
@@ -725,7 +726,7 @@ export const Productpage = () => {
 
         <div className="col-3 flex flex-col gap-2 ">
         <div className="">
-            <img src={selectedImage} alt="big_image" width={500} />
+            <img src={selectedImage? selectedImage : Productsample} alt="big_image" width={500} />
             </div>
             <div className=" w-[100%] flex gap-2 ">
           {Object.values(productState.images).map((image, index) => (
@@ -818,7 +819,7 @@ export const Productpage = () => {
         <div className='flex gap 2 justify-center items-start'>
 <div className="w-[45%] flex flex-col gap-2 ">
         <div className="">
-            <img src={selectedImage} alt="big_image" width={160} />
+            <img src={selectedImage? selectedImage : Productsample} alt="big_image" width={160} />
             </div>
             <div className=" w-[100%] flex gap-2 ">
           {Object.values(productState.images).map((image, index) => (

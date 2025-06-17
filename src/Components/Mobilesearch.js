@@ -19,7 +19,7 @@ const Mobilesearch = ()=> {
   const navigate =  useNavigate();
   const [activeButtonIndex, setActiveButtonIndex] = useState('1');
   const [pageNumber, setPageNumber] = useState(1);
-  const [search, setSearch] = useState(false);
+  const [targetValue, setTargetValue] = useState('');
   const [noProducts, setNoProducts] = useState(false);
   const [loginModal, setLoginModal] = useState(false);
   const [loginSuccessModal, setLoginSuccessModal] = useState(false);
@@ -65,18 +65,30 @@ const Mobilesearch = ()=> {
     setLoginSuccessModal(false)
   };
 
-  const searchPage= async(e) => {
+  const handleChange = (e) => {
+    setTargetValue(e.target.value); // Update state with input value
+  };
+  const searchPage = async (e) => {
     e.preventDefault();
-    const end = e.target.value * 15;
+  
+    const pageValueNum = Number(targetValue); // explicitly convert to number
+    const end = pageValueNum * 15;
     const start = end - 15;
+      
     await setActiveButtonIndex(null);
-    await setPageNumber(e.target.value);
-    if(start.length > searchedProducts.length) {
-     await setNoProducts(true);
-    }else{
+    await setPageNumber(pageValueNum);
+  
+    if (start >= searchedProducts.length) {
+      await setNoProducts(true);
+      console.log(noProducts); // this will likely still show the old value due to async state
+    } else {
       await setSlicedProducts(searchedProducts.slice(start, end));
+      await setNoProducts(false); // just to be safe
     }
-  }
+  };
+  
+
+  
   const handleSearch= async(index, num) => {
     const end = num * 15;
     const start = end - 15;
@@ -215,8 +227,8 @@ const Mobilesearch = ()=> {
         </div>
         <form onSubmit={searchPage} className='flex justify-center items-center gap-2 '>
           <p className='text-[8px] text-[#FEBD69]'>Go to page</p>
-          <input className='p-2 rounded-md w-[25%] ' type='num' />
-          <button className='bg-white p-1 rounded-md '>Go</button>
+          <input className='p-2 rounded-md w-[25%] ' type='number' onChange={handleChange}/>
+          <button type='submit' className='bg-white p-1 rounded-md '>Go</button>
         </form>
         
       </div>

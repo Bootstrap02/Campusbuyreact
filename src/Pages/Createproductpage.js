@@ -135,7 +135,7 @@ let tipComponent = null;
       <div className='w-[100%]'>
          <div className="w-[100%] max-lg:hidden flex flex-col justify-center bg-[#0C0908]">
         <div className='w-[20%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
+   
 </div>
 {/* <div style={{zIndex:"7000"}} className='w-[70%] all-round-adslinksmedium max-lg:hidden rounded-lg'>
   {adlinkmediumComponent}
@@ -154,7 +154,7 @@ let tipComponent = null;
 
         <div className="w-[100%] hidden max-lg:flex flex-col justify-center bg-[#0C0908]">
         <div className='w-[20%]  max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
+   
 </div>
 {/* <div style={{zIndex:"7000"}} className='w-[100%] hidden max-lg:block mobile-all-round-adslinksmedium  rounded-lg'>
   {adlinkmediumComponent}

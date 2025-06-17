@@ -272,7 +272,7 @@ export const Signuplink = () => {
     <meta name="twitter:image" content="" />
     </Helmet>
     <div className='w-[15%]  max-lg:w-[20%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
+   
 </div>
 
        <div className=''><Secondheader/></div>

@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "1ce5f47a-78c4-4b21-a173-0f374e4fa542"
+      }
+    },
+    "android": {
+      "package": "com.bootstrap131.reactcampusbuy"
+    }
+  }
+}

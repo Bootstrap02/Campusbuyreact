@@ -109,14 +109,14 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy-backend.onrender.com/getyourp
   const sendMystore = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
   return (
-    <div className="container">
+    <div className="container ">
       <nav className="flex flex-col text-white text-center  bg-slate-950 p-1 border-2 border-[#d4af37]">
         <button className="ml-auto m-2 p-1" onClick={handleCloseClick}>
         <MdCancel onClick={closeModal}  className='w-[25px] h-[25px]  text-white ' />
         </button>
         <ul>
           <li
-              className='text-[12px] p-1'
+              className='text-[20px] p-1 m-4'
               style={{borderBottom: '1px solid gray'}}
               onClick={() => {
                 accountNavigate();
@@ -126,7 +126,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy-backend.onrender.com/getyourp
               Account
           </li>
           <li
-              className='text-[11px] p-1'
+              className='text-[20px] p-1 m-4'
               style={{borderBottom: '1px solid gray'}}
               onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, "conversationscard") 
               sendMessages('Messages')}}
@@ -135,7 +135,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy-backend.onrender.com/getyourp
             
           </li>
           <li
-              className='text-[12px] p-1'
+              className='text-[20px] p-1 m-4'
               style={{borderBottom: '2px solid gray'}}
               onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
               sendYourproducts('Yourproducts')}}
@@ -143,7 +143,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy-backend.onrender.com/getyourp
               My Products
           </li>
           <li
-              className='text-[12px] p-1'
+              className='text-[20px] p-1 m-4'
               style={{borderBottom: '2px solid gray'}}
               onClick={() => {  loggedinOrOut(GET_CALLBACK_API_KEY, "callbackcard") 
               sendCallbacks('Callbacks')}}
@@ -152,7 +152,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy-backend.onrender.com/getyourp
               
           </li>
           <li
-              className='text-[12px] p-1'
+              className='text-[20px] p-1 m-4'
               style={{borderBottom: '2px solid gray'}}
               onClick={() =>{ loggedinOrOut(GET_NOTIFICATIONS_API_KEY, "notificationscard")
              sendNotifications('Notifications')
@@ -162,7 +162,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy-backend.onrender.com/getyourp
              
           </li>
           <li
-              className='text-[12px] p-1'
+              className='text-[20px] p-1 m-4'
               style={{borderBottom: '2px solid gray'}}
               onClick={() => {  loggedinOrOut(GET_WISHLIST_API_KEY, "wishlistcard") 
             sendWishlist('Wishlist')}}
@@ -171,7 +171,7 @@ const GET_YOURPRODUCTS_API_KEY= "https://campusbuy-backend.onrender.com/getyourp
           </li>
           
           <li
-              className='text-[12px] p-1'
+              className='text-[20px] p-1 m-4'
               style={{borderBottom: '2px solid gray'}}
               onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
                 sendMystore   ('Mystore')}}

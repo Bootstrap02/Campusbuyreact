@@ -1,6 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux'; 
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import {  Trendingproductscards, Mobiletrendingproductscards, Latestproductscards, Mobilelatestproductscards, Sellerproductcard, Otherproductcard } from './Productcards.js';
 import { Tokenerrormodal, Signedinmodal } from '../Modals/Forms.js';

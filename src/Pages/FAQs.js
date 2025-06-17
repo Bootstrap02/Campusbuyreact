@@ -104,7 +104,7 @@ const Mainpage = () => {
       <Header className='mb-[2rem] bg-black' openNav={openNav} closeNav={closeNav}/>
       <div className='w-[100%] bg-black p-4'>
       <div className='w-[25%]  max-lg:w-[30%] all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
+   
 </div>
 
 <div className='my-[6rem] py=[2rem] text-white '>
@@ -172,7 +172,7 @@ const Mainpage = () => {
      <div className='w-[100%] hidden max-lg:block'>
      <div className='row '>
      <div className='w-[25%]  max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-  {tipComponent}
+   
 </div>
         <div className='w-[20%]  flex flex-col gap-2 justify-start items-center text-sm '>
           <NavLink

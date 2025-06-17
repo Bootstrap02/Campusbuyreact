@@ -191,7 +191,7 @@ const Footer = () => {
           <div className='col-5'>
             <div className='footer-top-data d-flex  align-items-center justify-content-center '>
               <BsSend className= 'text-white sender'/>
-              <h4 className='text-white text-sm'>Sign Up for Newsletter</h4>
+              <h4 className='text-white text-[10px]'>Sign Up for Newsletter</h4>
             </div>
           </div>
           <div className='col-6 text-[8px]'>
@@ -206,13 +206,15 @@ const Footer = () => {
     <footer className='py-4 hidden max-lg:block text-white p-2 '>
       <div className='container'>
         <div className='row'>
-          <div className='col-3 flex flex-col gap-1 text-[8px]'>
-            <h4 className='text-sm'>Contact Us</h4>
+          <div className='col-3 flex flex-col gap-1 text-[6px]'>
+            <h4 className='text-[10px]'>Contact Us</h4>
             <div className=' flex flex-col gap-1'>
               <h6 className='text-[10px]'>Campusbuy Office</h6>
               <p>37b Sabibatu estate, Inside Otubu Estate, Abule-ado, Satellite-town, Lagos, Nigeria. </p>
               <p>+2348164910957, +2347042380116, +2349069412463, +2348188317279</p>
-              <p>campusify2@gmail.com.com, louisjoseph131@gmail.com, udegbueconfidence@gmail.com</p>
+              <p>campusify2@gmail.com.com</p>
+              <p>louisjoseph131@gmail.com</p>
+              <p>udegbueconfidence@gmail.com</p>
             <div className='social-media-links d-flex align-items-center'>
              <Link className='navbar-react-icons'><FaFacebook /></Link>
              <Link className='navbar-react-icons'><FaInstagramSquare /></Link>
@@ -223,7 +225,7 @@ const Footer = () => {
             </div>
           </div>
           <div className='col-2 flex flex-col gap-1'>
-          <h4 className='text-sm'>Our Policy</h4>
+          <h4 className='text-[10px]'>Our Policy</h4>
             <div className='flex flex-col gap-1 text-[8px]'>
              <p> <NavLink className='text-white' to = '/privacy'>Privacy policy</NavLink></p>
              <p> <Link className='text-white' href = '#'>Shipping policy</Link></p>
@@ -235,7 +237,7 @@ const Footer = () => {
           </div>
           </div>
           <div className='col-2 flex flex-col gap-1'>
-          <h4 className='text-sm'>Account</h4>
+          <h4 className='text-[10px]'>Account</h4>
             <div className='flex flex-col gap-1 text-[8px]'>
               <p><NavLink className='text-white' href = '#'>Search</NavLink></p>
               <p><NavLink className='text-white' href = '#'>About Us</NavLink></p>
@@ -245,7 +247,7 @@ const Footer = () => {
           </div>
           </div>
           <div className='col-2 flex flex-col gap-1'>
-          <h4 className='text-sm'>Quick Links</h4>
+          <h4 className='text-[10px]'>Quick Links</h4>
             <div className='flex flex-col gap-1 text-[8px]'>
               <p><NavLink onClick={()=>{fetchCategories(API_KEY[0].APARTMENTS_API_KEY)  
               }} className='text-white' href = '#'>Apartments</NavLink></p>
@@ -264,7 +266,7 @@ const Footer = () => {
           </div>
           </div>
           <div className='col-3 flex flex-col gap-1'>
-          <h4 className='text-sm'>Our App</h4>
+          <h4 className='text-[10px]'>Our App</h4>
             <div className='text-[8px]'>
               <p>Download our app for convenience in finding products, contacting buyers and getting daily notifications on your favorite products.</p>
               <div className='social-media-links d-flex align-items-center'>
