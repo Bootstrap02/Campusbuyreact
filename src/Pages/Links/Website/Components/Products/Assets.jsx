@@ -6,7 +6,7 @@ const Assets = ({data}) => {
 
   return (
     <div className=" text-white">
-      <div className="p-3">
+      <div className="">
       <div className="max-lg:hidden">
       <Productcard data={data} />
       </div>

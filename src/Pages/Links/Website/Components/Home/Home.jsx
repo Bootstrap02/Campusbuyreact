@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import TextChange from "../TextChange";
-import home from "../../assets/home.png"
+import home from "../../assets/home.jpg"
 
 
 
@@ -13,10 +13,12 @@ const Home = ({data}) => {
 
   return (
     <div
-      id="home"
-      className='text-white flex w-full justify-between items-start p-10 md:p-20 bg-cover bg-center'
-      style={{ backgroundImage: `url(${data.image? data.image[0] : home})` }}
-    >
+  id="home"
+  className='text-white flex w-full justify-between items-start p-10 md:p-20 bg-center '
+  style={{ backgroundImage: `url(${ home})` }}
+>
+
+
       <div className="md:w-2/4 md:pt-10 bg-black/50 p-5 rounded-lg">
         <h1 className="text-xl md:text-6xl font-bold flex leading-normal tracking-tighter">
           <TextChange firstname={data.firstname} />

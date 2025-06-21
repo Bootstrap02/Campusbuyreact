@@ -166,10 +166,10 @@ export const Sellerregistration = () => {
         );
   
         // Overwrite with updated user data containing avatar info
-        localStorage.setItem('webData', JSON.stringify(uploadResponse.data));
+        localStorage.setItem('userData', JSON.stringify(uploadResponse.data));
       } else {
         // Store the original response if no avatar is uploaded
-        localStorage.setItem('webData', JSON.stringify(userData));
+        localStorage.setItem('userData', JSON.stringify(userData));
       }
   
       // Step 3: Show modal and navigate
@@ -302,7 +302,7 @@ export const Sellerregistration = () => {
                       <ErrorMessage name='address' component='div' className='text-red-500' />
                     </div>
                     <div className='flex flex-col gap-1 text-[12px]'>
-  <label htmlFor='avatar'><strong>One Background Image (optional)</strong></label>
+  <label htmlFor='avatar'><strong>Logo (optional)</strong></label>
   <input 
     type='file' 
     accept='image/*' 
@@ -403,7 +403,7 @@ export const Sellerregistration = () => {
                       <ErrorMessage name='address' component='div' className='text-red-500' />
                     </div>
                     <div className='flex flex-col gap-1 text-[12px]'>
-  <label htmlFor='avatar'><strong>One Background Image (optional)</strong></label>
+  <label htmlFor='avatar'><strong>Logo (optional)</strong></label>
   <input 
     type='file' 
     accept='image/*' 
