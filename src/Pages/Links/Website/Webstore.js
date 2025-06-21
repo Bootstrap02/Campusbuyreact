@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import Home from "./Components/Home/Home";
 import Navbar from "./Components/Navbar/Navbar";
 import Products from "./Components/Products/Products";
+import Footer from "../../../Components/Footer";
 
 const Webstore = () => {
   const { webname } = useParams(); // extract the webname param from the URL
@@ -20,10 +21,8 @@ const Webstore = () => {
       try {
         const response = await axios.get(`${GET_WEBSITE}/${webname}`);
         setWebsiteData(response.data);
-        console.log(response.data)
         const sellerStore = await axios.get(`${GET_MYSTORE_API_KEY}/${response.data._id}`);  
         setProductsData(sellerStore.data);
-        console.log(sellerStore.data)
         setLoading(false);
       } catch (err) {
         console.error("Failed to fetch website data:", err);
@@ -49,6 +48,7 @@ const Webstore = () => {
       <div id="products">
         <Products data={productsData} />
       </div>
+      <Footer/>
     </div>
   );
 };

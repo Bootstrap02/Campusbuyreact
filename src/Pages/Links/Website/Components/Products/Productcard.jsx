@@ -17,20 +17,20 @@ export const Productcard = ({data}) => {
     await navigate(`/webproductpage/${id}`);
   };
   return (
-    <div className="flex  flex-wrap items-center justify-center ">
+    <div className="container flex  flex-wrap items-center justify-center ">
       {data.products.map((product) => {
         const truncatedDescription = truncateDescription(product.description, 10); // Ensure truncation
         return (
-          <div key={product._id} className="w-[35%]">
+          <div key={product._id} className="w-[40%]">
             {/* Large Screen */}
             <div className="flex ">
               <div
                 onClick={() => moveForward(product, product.title)}
-                className=" flex m-3 w- border-2 border-[#FFD700]"
+                className=" flex m-3"
               >
                 <div className="card p-2 justify-center items-center bg-[#222121]">
                   <div onClick={() => moveForward(product, product.title)} className="flex">
-                    <img src={product.images[0]} className="card-img-top" alt="Product" width={200} />
+                    <div className="w-[60%]"><img src={product.images[0]} className="card-img-top" alt="Product" /></div>
                     <div className="text-sm text-white bg-[#222121]">
                       <div className="flex my-1 justify-between items-center">
                         {product.title && (
@@ -67,21 +67,21 @@ export const Mobileproductcard = ({data}) => {
   };
 
   return (
-    <div className="flex  flex-wrap items-center justify-center">
+    <div className="container flex  flex-wrap items-center justify-center">
       {data.products.map((product) => {
         const truncatedDescription = truncateDescription(product.description, 10); // Ensure truncation
         return (
-          <div key={product._id} className="w-[45%]">
+          <div key={product._id} className="w-[50%]">
             {/* Large Screen */}
             <div className="">
               <div
                 onClick={() => moveForward(product, product.title)}
-                className=" m-2 border border-[#FFD700]"
+                className=" m-1 "
               >
                 <div className="card p-2 justify-center items-center bg-[#222121]">
                   <div onClick={() => moveForward(product, product.title)} className="bg-[#222121]">
-                    <img src={product.image} className="card-img-top" alt="Product" width={140} />
-                    <div className="w-full text-[9px] text-white bg-[#222121]">
+                  <div className=""><img src={product.images[0]} className="card-img-top" alt="Product" /></div>
+                  <div className="w-full text-[9px] text-white bg-[#222121]">
                       <div className="flex my-1 justify-between">
                         <div className="product-price flex gap-1 items-center w-full font-bold text-[#FFD700]">
                           <TbCurrencyNaira style={{width: 30, height: 30}} />
