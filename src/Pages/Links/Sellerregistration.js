@@ -24,7 +24,7 @@ export const Sellerregistration = () => {
 
 
 
-  const REFER_USERS_API_KEY = 'https://campusbuy-backend.onrender.com/createuser';
+  const REFER_USERS_API_KEY = 'https://campusbuy-backend.onrender.com/createwebuser';
 
   const mainBG = {
     backgroundImage: '  url("https://res.cloudinary.com/dtthdh8tb/image/upload/v1728300443/Rectangle_242_k4pexq.png")   ',
