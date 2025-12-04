@@ -22,7 +22,7 @@ const Unreadnotification = JSON.parse(localStorage.getItem('unreadnotification')
 
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here

@@ -75,7 +75,7 @@ const navigate = useNavigate();
   };
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -526,6 +526,9 @@ let affiliatelink3Component = null;
 </div>
       <div >{signin && <div className='  border p-4'><Tokenerrormodal/></div>}</div>
       <div> <Footer/></div>
+      {/* <!-- Start of HubSpot Embed Code --> */}
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/147038645.js"></script>
+{/* <!-- End of HubSpot Embed Code --> */}
           </div>
     
   );

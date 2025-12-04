@@ -48,7 +48,7 @@ const Callbacks = () => {
     setNotdeleted(false)
   }
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },

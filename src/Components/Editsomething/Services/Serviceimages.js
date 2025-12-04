@@ -30,7 +30,7 @@
 //     }, [serviceStore]);
 
 //     const axiosInstance = axios.create({
-//         baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+//         baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
 //     });
     
 //     const setAuthToken = (token) => {
@@ -301,7 +301,7 @@ const Serviceimages = ({ setActiveComponent }) => {
 
    
     const axiosInstance = axios.create({
-        baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+        baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     });
     
     const setAuthToken = (token) => {

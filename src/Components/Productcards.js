@@ -54,7 +54,7 @@ export const Trendingproductscards = ({ openLoginError, closeLoginError, openLog
   };
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -202,7 +202,7 @@ export const Mobiletrendingproductscards = ({ openLoginError, closeLoginError, o
   };
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -333,7 +333,7 @@ export const Latestproductscards = ({ openLoginError, closeLoginError, openLogin
   };
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -480,7 +480,7 @@ export const Mobilelatestproductscards = ({ openLoginError, closeLoginError, ope
   };
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -584,7 +584,7 @@ export const Productcard = ({ slicedProducts, openLoginError, closeLoginError, o
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -716,7 +716,7 @@ export const Mobileproductcard = ({ slicedProducts, openLoginError, closeLoginEr
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -837,7 +837,7 @@ export const Wishlistcards = () => {
   const dispatch = useDispatch();
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -946,7 +946,7 @@ export const Wishlistmobilecards = () => {
   const dispatch = useDispatch();
   const sendWishlist = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -1057,7 +1057,7 @@ export const Yourproductscards = ({ products }) => {
   const sendYourProducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -1182,7 +1182,7 @@ export const Yourproductsmobilecards = ({ products }) => {
   const sendYourProducts = (activePage) => dispatch({ type: 'GET_ACTIVEPAGE', activePage });
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -1316,7 +1316,7 @@ export const Conversations = ({ setChatRoom }) => {
   };
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -1471,7 +1471,7 @@ export const Mystorecard = () => {
 
   const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -1580,7 +1580,7 @@ export const Mobilemystorecard = () => {
 
   const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -1706,7 +1706,7 @@ export const Sellerproductcard = ({ openLoginError, closeLoginError, openLoginMo
 
   const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -1826,7 +1826,7 @@ export const Otherproductcard = ({ openLoginError, closeLoginError, openLoginMod
 
   const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -1967,7 +1967,7 @@ export const Mobileotherproductcard = ({ openLoginError, closeLoginError, openLo
 
   const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here

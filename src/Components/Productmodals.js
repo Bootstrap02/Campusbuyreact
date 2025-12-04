@@ -16,7 +16,7 @@ export const Callbackmodals = ({ closeCallback, openCallbacksent, openCallbackno
 
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -131,7 +131,7 @@ const [buttonloading, setButtonloading] = useState(false);
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -226,7 +226,7 @@ const [buttonloading, setButtonloading] = useState(false);
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
