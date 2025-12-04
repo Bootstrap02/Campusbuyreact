@@ -154,7 +154,7 @@ const UPDATE_AVATAR_API_KEY = 'https://campusbuy-backend.onrender.com/uploaduser
 const DELETE_USER_API_KEY = 'https://campusbuy-backend.onrender.com/deleteuser'
 
 const axiosInstance = axios.create({
-  baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+  baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
 });
 
 // Function to set JWT token in the headers

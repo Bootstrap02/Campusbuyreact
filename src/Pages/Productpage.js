@@ -179,7 +179,7 @@ export const Trendingproductpage = () => {
   
   const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com', // Replace with your API base URL
+    baseURL: 'https://campusbuy-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -649,7 +649,7 @@ export const Productpage = () => {
   const WISHLIST_API_KEY = 'https://campusbuy-backend.onrender.com/addwishlist';
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },

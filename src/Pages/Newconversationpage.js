@@ -56,7 +56,7 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy.onrender.com',
+    baseURL: 'https://campusbuy-backend.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -91,7 +91,7 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
   }, [chatRoom.conversation]);
 
   useEffect(() => {
-    ws.current = new WebSocket('https://campusbuy.onrender.com');
+    ws.current = new WebSocket('https://campusbuy-backend.onrender.com');
 
     ws.current.onopen = () => {
       console.log('WebSocket Client Connected');
