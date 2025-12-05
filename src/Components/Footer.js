@@ -29,13 +29,13 @@ const Footer = () => {
 
 
   const API_KEY=[
-   {APARTMENTS_API_KEY : 'https://campusbuy-backend.onrender.com/getproducts?category=Apartments'},
-  {PHONES_API_KEY :'https://campusbuy-backend.onrender.com/getproducts?category=Phones'},
-  {LAPTOPS_API_KEY: 'https://campusbuy-backend.onrender.com/getproducts?category=Laptops'},
-  {BAGS_API_KEY: 'https://campusbuy-backend.onrender.com/getproducts?category=Bags'},
-  {ACCESSORIES_API_KEY: 'https://campusbuy-backend.onrender.com/getproducts?category=Accessories'},
-  {HAIRS_AND_WIGS_API_KEY: 'https://campusbuy-backend.onrender.com/getproducts?category=Hairs and Wigs'},
-  {CLOTHES_API_KEY: 'https://campusbuy-backend.onrender.com/getproducts?category=Clothes'},
+   {APARTMENTS_API_KEY : 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Apartments'},
+  {PHONES_API_KEY :'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Phones'},
+  {LAPTOPS_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Laptops'},
+  {BAGS_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Bags'},
+  {ACCESSORIES_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Accessories'},
+  {HAIRS_AND_WIGS_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Hairs and Wigs'},
+  {CLOTHES_API_KEY: 'https://campusbuy-backend-nkmx.onrender.com/getproducts?category=Clothes'},
   ]
 
   const dispatch = useDispatch()

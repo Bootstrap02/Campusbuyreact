@@ -8,7 +8,7 @@ const Messages = () => {
   const storedUserData = JSON.parse(localStorage.getItem('userData')); 
   const messageNotice = JSON.parse(localStorage.getItem('messagenotice'));
   const conversation = JSON.parse(localStorage.getItem('conversationscard'));
-  const CONVERSATIONS_API_KEY = 'https://campusbuy-backend.onrender.com/getconversations';
+  const CONVERSATIONS_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/getconversations';
   const [chatRoom, setChatRoom] = useState(conversation[0]);
 
   const avatar= {
@@ -18,7 +18,7 @@ const Messages = () => {
   }
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend.onrender.com',
+    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },

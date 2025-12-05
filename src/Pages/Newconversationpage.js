@@ -56,7 +56,7 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
   const accessedToken = JSON.parse(localStorage.getItem('userData'));
 
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend.onrender.com',
+    baseURL: 'https://campusbuy-backend-nkmx.onrender.com',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -73,7 +73,7 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
   if (accessedToken && accessedToken.accessToken) {
     setAuthToken(accessedToken.accessToken);
   }
-  const READ_CONVERSATION_API_KEY = `https://campusbuy-backend.onrender.com/createreadmessages/${conversationId}`;
+  const READ_CONVERSATION_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/createreadmessages/${conversationId}`;
 
   const scrollToBottom = () => {
     if (chatContainerRef.current) {
@@ -91,7 +91,7 @@ export const Newconversationpage = ({ chatRoom, setChatRoom }) => {
   }, [chatRoom.conversation]);
 
   useEffect(() => {
-    ws.current = new WebSocket('https://campusbuy-backend.onrender.com');
+    ws.current = new WebSocket('https://campusbuy-backend-nkmx.onrender.com');
 
     ws.current.onopen = () => {
       console.log('WebSocket Client Connected');
