@@ -13,8 +13,8 @@ const Webstore = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const GET_WEBSITE = "https://campusbuy-backend.onrender.com/getwebsite";
-  const GET_MYSTORE_API_KEY = 'https://campusbuy-backend.onrender.com/getmystore';
+  const GET_WEBSITE = "https://campusbuy-backend-nkmx.onrender.com/getwebsite";
+  const GET_MYSTORE_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/getmystore';
 
   useEffect(() => {
     const fetchWebsiteData = async () => {

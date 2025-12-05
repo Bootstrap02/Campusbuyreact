@@ -32,7 +32,7 @@ export const Signup = () => {
   const [activeTip, setActiveTip] = useState(null);
   const [createAccountOrAds, setCreateAccountOrAds]= useState(true);
 
-  const CREATE_USER_API_KEY = 'https://campusbuy-backend.onrender.com/createuser';
+  const CREATE_USER_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/createuser';
 
   const mainBG = {
     backgroundImage: '  url("https://res.cloudinary.com/dtthdh8tb/image/upload/v1728300443/Rectangle_242_k4pexq.png")   ',
@@ -585,7 +585,7 @@ export const Signin = () => {
   });
 
   const navigate = useNavigate();
-  const LOGIN_API_KEY = 'https://campusbuy-backend.onrender.com/login';
+  const LOGIN_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/login';
 
   const showPassword = () => setPasswordVisibility(true);
   const hidePassword = () => setPasswordVisibility(false);
@@ -912,7 +912,7 @@ export const Forgotpassword = () => {
       // const userData = {};
       // formData.forEach((value, key) => (userData[key] = value));
 
-      const response = await axios.post('https://campusbuy-backend.onrender.com/forgotpassword', formData);
+      const response = await axios.post('https://campusbuy-backend-nkmx.onrender.com/forgotpassword', formData);
 
       if (response.data) {
         openForgotPasswordModal();
@@ -1100,8 +1100,8 @@ export const Resetpassword = () => {
   const [emailValidation, setEmailValidation] = useState(false);
   const [passwordValidation, setPasswordValidation] = useState(false);
   const [resetPasswordOrAds, setResetPasswordOrAds] = useState(false);
-  const FINDUSER_API_KEY = 'https://campusbuy-backend.onrender.com/finduser';
-  const RESETPASSWORD_API_KEY = 'https://campusbuy-backend.onrender.com/resetpassword';
+  const FINDUSER_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/finduser';
+  const RESETPASSWORD_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/resetpassword';
   const [formData, setFormData] = useState({
     email: '',
     password: '',
