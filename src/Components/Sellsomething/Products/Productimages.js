@@ -16,7 +16,7 @@ const Productimages = ({ setActiveComponent }) => {
     const [viewProduct, setViewProduct] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
     const CREATE_PRODUCT_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/createproduct';
-    const UPLOAD_IMAGES_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreatenewseventsimage';
+    const UPLOAD_IMAGES_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/uploadproductsimage';
     const { id } = useParams();
     const productStore = useSelector((state) => state.createProduct.createProduct);
 
@@ -64,7 +64,7 @@ const Productimages = ({ setActiveComponent }) => {
             for (const [key, value] of formData.entries()) {
             }
 
-            const uploadImages = await axios.put(`${UPLOAD_IMAGES_API_KEY}/${response.data._id}`, formData);
+            const uploadImages = await axiosInstance.post(`${UPLOAD_IMAGES_API_KEY}/${response.data._id}`, formData);
 
             localStorage.setItem('newproduct', JSON.stringify(uploadImages.data));
 
