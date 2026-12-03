@@ -269,17 +269,36 @@ const changeSchool = (selectedOption) => {
 };
 
 const customStyles = {
-  placeholder: (provided) => ({
+  control: (provided, state) => ({
     ...provided,
-    color: '#FEBD69', // Soft initial color
-    fontWeight: 'bold', // Start with normal weight
-    fontSize: '16px', // Default size
+    minHeight: 40,
+    background: 'rgba(255,255,255,0.05)',
+    borderColor: state.isFocused ? '#FEBD69' : 'rgba(255,240,215,0.2)',
+    borderWidth: 1,
+    borderRadius: 999,
+    boxShadow: 'none',
+    cursor: 'pointer',
+    ':hover': { borderColor: '#FEBD69' },
   }),
-  control: (provided) => ({
+  placeholder: (provided) => ({ ...provided, color: '#FBF3E4', fontWeight: 500, fontSize: '14px' }),
+  singleValue: (provided) => ({ ...provided, color: '#FBF3E4', fontSize: '14px' }),
+  input: (provided) => ({ ...provided, color: '#FBF3E4' }),
+  indicatorSeparator: () => ({ display: 'none' }),
+  dropdownIndicator: (provided) => ({ ...provided, color: '#B9B0A3' }),
+  clearIndicator: (provided) => ({ ...provided, color: '#B9B0A3' }),
+  menu: (provided) => ({
     ...provided,
-    borderColor: 'black',
-    borderWidth: 2,
-    borderRadius: '0.375rem',
+    background: '#232026',
+    border: '1px solid rgba(255,240,215,0.2)',
+    borderRadius: 16,
+    overflow: 'hidden',
+    zIndex: 4000,
+  }),
+  option: (provided, state) => ({
+    ...provided,
+    cursor: 'pointer',
+    color: state.isFocused ? '#FEBD69' : '#FBF3E4',
+    background: state.isFocused ? 'rgba(254,189,105,0.14)' : 'transparent',
   }),
 };
 
@@ -299,167 +318,86 @@ const customStyles = {
   
   return (
     <>
-    <header className='w-[100%] header-top-strip  max-lg:hidden'>
-      <div className='container-xxl'>
-        <div className='flex justify-between items-center py-2'>
-          <div className='flex text-[10px] text-[#FEBD69] text-bold gap-[2rem] mx-[1.5rem] items-center '>
-            <button onClick={postProduct} className ='flex gap-1 justify-center items-center bg-black p-1.5 rounded-md sell-something-button'>
-            <span>Sell on Campus</span> <IoIosAdd className='header-react-icons-add' /></button>
-            <div className=' text-center'>
-            <NavLink to= "">
-            <span>Logistics</span></NavLink>
-          </div>
-          <div className=' text-center'>
-            <NavLink to='/'>
-              <span>  Excro Payment</span></NavLink>
-          </div>
-          <div className=' text-center'>
-            <NavLink to='/'>
-             <span>  Premium Services</span></NavLink>
-          </div>
-          </div>
-          <div className='col-md-3 search-for-schools '>
-          <div className="search-container flex w-[100%]">
-          <Select
-  className='w-[100%] rounded-md border-2 border-black'
-  value={selectedOption? selectedOption : university.value}
-  onChange={changeSchool}
-  options={universities.map((university) => ({
-    value: university.title,
-    label: university.title,
-  }))}
-  placeholder={selectedOption? selectedOption : university.value}
-    isClearable 
-    styles={customStyles}
-/>
+    <header className='cb-header max-lg:hidden'>
+      <div className='cb-header-inner'>
+        <Link to='/' className='cb-brand' aria-label='Campusify home'>
+          <img src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' alt='' />
+          <span>Campusify</span>
+        </Link>
 
-</div>
+        <nav className='cb-links' aria-label='Main'>
+          <NavLink to='/' end>Home</NavLink>
+          <NavLink to='/about'>About us</NavLink>
+          <NavLink to='/contact'>Contact</NavLink>
+          <NavLink to='/faqs'>FAQs</NavLink>
+        </nav>
+
+        <div className='cb-actions'>
+          <div className='cb-school'>
+            <Select
+              classNamePrefix='cb-school-select'
+              aria-label='Choose your school'
+              value={selectedOption ? selectedOption : university.value}
+              onChange={changeSchool}
+              options={universities.map((university) => ({
+                value: university.title,
+                label: university.title,
+              }))}
+              placeholder={selectedOption ? selectedOption : university.value}
+              isClearable
+              styles={customStyles}
+            />
           </div>
+
+          <button onClick={postProduct} className='sell-something-button' type='button'>
+            <IoIosAdd className='header-react-icons-add' aria-hidden='true' />
+            <span>Sell</span>
+          </button>
+
+          <a
+            className='cb-icon-btn'
+            role='button'
+            tabIndex={0}
+            aria-label='Notifications'
+            onClick={() => {
+              loggedinOrOut(GET_NOTIFICATIONS_API_KEY, 'notificationscard');
+              sendNotifications('Notifications');
+            }}
+          >
+            <IoMdNotifications />
+          </a>
+
+          <div className='dropdown'>
+            <button
+              className='cb-icon-btn dropdown-toggle dropdown-toggle-no-caret'
+              type='button'
+              id='dropdownMenuButton1'
+              data-bs-toggle='dropdown'
+              aria-expanded='false'
+              aria-label='Your account menu'
+            >
+              <RiAccountPinBoxFill />
+            </button>
+            <ul className='dropdown-menu dropdown-menu-end' aria-labelledby='dropdownMenuButton1'>
+              <li><a className='dropdown-item' onClick={() => { accountNavigate(); sendAccount('Account'); }}>Account</a></li>
+              <li>
+                <a className='dropdown-item' onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, 'conversationscard'); sendMessages('Messages'); }}>Messages</a>
+                {Messagesnotice ? <div style={{ position: 'absolute', top: '20%', right: '15%' }}><Noticemodal /></div> : null}
+              </li>
+              <li><a className='dropdown-item' onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, 'yourproductscard'); sendYourproducts('Yourproducts'); }}>My Products</a></li>
+              <li><a className='dropdown-item' onClick={() => { loggedinOrOut(GET_CALLBACK_API_KEY, 'callbackcard'); sendCallbacks('Callbacks'); }}>Callbacks</a></li>
+              <li><a className='dropdown-item' onClick={() => { loggedinOrOut(GET_WISHLIST_API_KEY, 'wishlistcard'); sendWishlist('Wishlist'); }}>Wishlist</a></li>
+              <li><a className='dropdown-item' onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, 'yourproductscard'); sendMystore('Mystore'); }}>My Store</a></li>
+            </ul>
+          </div>
+
+          <a onClick={loginOrOut} className='cb-signin' role='button' tabIndex={0}>
+            {accessedToken ? 'Sign out' : 'Sign in'}
+          </a>
         </div>
       </div>
     </header>
-    <header className={`header-upper w-[100%] pt-2 pb-1 text-[12px] max-lg:hidden ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
-      <div className='flex justify-between items-center px-4'>
-        <div>
-          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={40} alt='logo'/></Link>
-        </div>
-        <div className='flex justify-center gap-[1.5rem]'>
-      <div>
-        <NavLink to='/'><span  className=' text-white'>Home</span></NavLink>
-      </div>
-      <div>
-        <NavLink to='/about'><span  className=' text-white'>About us</span></NavLink>
-      </div>
-      <div>
-        <NavLink to='/contact'><span  className=' text-white'>Contact</span></NavLink>
-      </div>
-      <div>
-        <NavLink to='/faqs'><span  className=' text-white'>FAQs</span></NavLink>
-      </div>
-    </div>
-   <div className='flex justify-center items-center gap-[1.5rem]'>
-   <div className='col-3'>
-       <a
-           className=' flex justify-center items-center'
-            onClick={() =>{ loggedinOrOut(GET_NOTIFICATIONS_API_KEY, "notificationscard")
-             sendNotifications('Notifications')
-            }}
-            >
-           <IoMdNotifications className='header-react-icons' />
-         </a>
-       </div>
-       <div className= 'dropdown mt-[-0.38rem]'>
-        <button
-          className=' btn btn-secondary dropdown-toggle  dropdown-toggle-no-caret border-none'
-          type='button'
-          id='dropdownMenuButton1'
-          data-bs-toggle='dropdown'
-          aria-expanded='false'
-        >
-          <div className='flex  flex-col gap-1 justify-center items-center'>
-            <RiAccountPinBoxFill className='mobile-header-react-icons' />
-          </div>
-          
-        </button>
-        <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
-          <li>
-            <a
-              className='dropdown-item text-[12px]'
-              
-              onClick={() => {
-                accountNavigate();
-                sendAccount('Account');
-              }}
-              >
-              Account
-            </a>
-          </li>
-          <li>
-            <a
-              className='dropdown-item text-[12px]'
-              
-              onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, "conversationscard") 
-              sendMessages('Messages')}}
-            >
-              Messages
-            </a>
-            {Messagesnotice ? <div style={{ position: 'absolute', top: '20%', right: '15%' }}>
-      <Noticemodal/></div> : null}
-          </li>
-          <li>
-            <a
-              className='dropdown-item text-[12px]'
-              
-              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
-              sendYourproducts('Yourproducts')}}
-            >
-              My Products
-            </a>
-          </li>
-          <li>
-            <a
-              className='dropdown-item text-[12px]'
-              
-              onClick={() => {  loggedinOrOut(GET_CALLBACK_API_KEY, "callbackcard") 
-              sendCallbacks('Callbacks')}}
-            >
-              Callbacks
-            </a>
-          </li>
-          <li>
-            <a
-              className='dropdown-item text-[12px]'
-              
-              onClick={() => {  loggedinOrOut(GET_WISHLIST_API_KEY, "wishlistcard") 
-            sendWishlist('Wishlist')}}
-            >
-            Wishlist
-            </a>
-          </li>
-          
-          <li>
-            <a
-              className='dropdown-item text-[12px]'
-              
-              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
-                sendMystore   ('Mystore')}}
-            >
-              My Store
-            </a>
-          </li>
-          
-        </ul>
-      </div>
-            
-      <div>
-      <a onClick={loginOrOut} className='dropdown-item py-2 p-3 rounded-[40px] bg-[#FEBD69] text-bold '>
-             {accessedToken ? 'Sign Out' : 'Sign In'}
-         </a>
-       </div>
-      </div>
-      </div>
-      </header>
-    
+
    <header className='header-mobile  hidden max-lg:block'>
     <Navbar openNav={openNav} closeNav={closeNav}/>
     </header>  

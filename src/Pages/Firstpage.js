@@ -193,14 +193,15 @@ const navigate = useNavigate();
     }
   };
     const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
-  const moveForward = async (e) => {
-    if (e) {
+  const moveForward = async (e, term) => {
+    if (e && e.preventDefault) {
       e.preventDefault(); // Prevents the default form submission
     }
-    const SEARCH_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
-    const SEARCH_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${searchValue}`;
+    const keyword = typeof term === 'string' && term ? term : searchValue;
+    const SEARCH_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${university.value}&search=${keyword}`;
+    const SEARCH_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${keyword}`;
     try {
-      if(!searchValue){
+      if(!keyword){
         navigate("#")
       }else{
         openLoading()
@@ -211,16 +212,16 @@ const navigate = useNavigate();
         if(response.data){
           closeLoading()
         }
-        await sendSearchKeyword(searchValue);
-        localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
+        await sendSearchKeyword(keyword);
+        localStorage.setItem('searchkeyword', JSON.stringify(keyword));
         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
-        navigate(`/search/${university.value}/${searchValue}`)
+        navigate(`/search/${university.value}/${keyword}`)
       };
       
     } catch (error) {
       closeLoading()
       console.error('Error moving forward:', error);
-      alert("No product found!")
+      alert("No product found. Try a different word, or switch to All Universities.")
     }
   };
 
@@ -444,7 +445,7 @@ let affiliatelink3Component = null;
 // Affiliate Links setup ends here
 
   return (
-    <div className='bg-[#222121]' >
+    <div className='cb-app'>
       <Helmet>
   {/* Other meta tags */}
   <meta property="og:url" content="https://campusify.net" />
@@ -467,56 +468,70 @@ let affiliatelink3Component = null;
     <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
     </Helmet>
 
-<div style={mainBG} className=''>
-  <Header className='mb-[2rem] ' openNav={openNav} closeNav={closeNav}/>
+<Header openNav={openNav} closeNav={closeNav}/>
 
-      <div className='flex  justify-between items-center  p-4 '>
-      <div className='w-[15%]   max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
-   
-</div>
+      <main>
+        <section className='cb-hero' aria-labelledby='cb-hero-title'>
+          <div className='cb-hero-copy'>
+            <h1 id='cb-hero-title' className='cb-hero-title'>
+              Buy and sell on <em>campus</em>, student to student.
+            </h1>
+            <p className='cb-hero-sub'>
+              Phones, laptops, clothes, rooms and more from students at your school. Find what you need, or list your own in minutes.
+            </p>
 
-      </div>
-      <div style={{zIndex: '3000'}} className='flex justify-between items-start mt-4 max-lg:items-center'>
-      <div className='w-[40%] max-lg:w-[90%] mt-[2rem]'>
-      <div className='mx-4 mt-[-2rem] flex flex-col gap-4 max-lg:gap-1 max-lg:mt-[10px] '>
-          <span style={{fontFamily:"Roobert"}} className='text-[48px] max-lg:text-[16px] text-bold text-white'>
-            Campus<span className='text-[#FEBD69]'> E-commerce</span> Platform.
-          </span>
-          <p className='text-xl max-lg:text-sm text-white'>
-            the most reliable platform for university, polytechnic, monotechnic, and all tertiary institutions campus trading
-          </p>
-        </div>
-        <div>
-        <div className='text-bold m-4 w-full'>
-  <div className='flex items-center justify-center w-full search-bar'>
-    <form onSubmit={moveForward} className='flex items-center w-[95%] max-lg:text-[20px]'>
-      <Select
-        className='search-input'
-        value={selectedOption}
-        options={filteredInputs}
-        onInputChange={handleSearchChange}
-        onChange={handleSearchChange}
-        placeholder="Search for Products or Services"
-        isClearable
-        openMenuOnClick={false}
-        openMenuOnFocus={false}
-      />
-    </form>
-    <button style={{zIndex:"1000"}} onClick={moveForward} type="submit" className='w-[15%] text-center px-[1rem] py-[1.4rem] bg-black' id='basic-addon2' disabled={!searchValue}>
-    {loading ? (<div><Buttonloader /></div>) : (<BsSearch className='header-react-icons-add' />)}
-    </button>
-  </div>
-</div>
-  </div>
-<button onClick={postProduct} className='flex w-full mx-4 py-2 rounded-sm items-center justify-center sell-something-button text-bold text-[#FEBD69]'><span>Sell Something</span><IoIosAdd className='header-react-icons-add'/> </button>
-      </div>
-      <div className='w-[40%] max-lg:hidden '><img src={randomModelImage} alt='random model' /></div>
-    </div>
-      </div>
-      <div style={mobileBG} className='hidden max-lg:block'>
+            <div className='cb-search' role='search'>
+              <BsSearch className='cb-search-icon' aria-hidden='true' />
+              <form onSubmit={moveForward}>
+                <Select
+                  classNamePrefix='cb-select'
+                  aria-label='Search for products or services'
+                  value={selectedOption}
+                  options={filteredInputs}
+                  onInputChange={handleSearchChange}
+                  onChange={handleSearchChange}
+                  placeholder='Search phones, laptops, rooms, tutorials...'
+                  isClearable
+                  openMenuOnClick={false}
+                  openMenuOnFocus={false}
+                />
+              </form>
+              <button onClick={moveForward} type='submit' className='cb-search-btn' disabled={!searchValue}>
+                {loading ? <Buttonloader /> : (<><BsSearch aria-hidden='true' /><span>Search</span></>)}
+              </button>
+            </div>
 
-      </div>
-    
+            <div className='cb-chips' aria-label='Popular searches'>
+              {['Phones', 'Laptops', 'Clothes', 'Apartments', 'Bags', 'Tutorials'].map((term) => (
+                <button key={term} type='button' className='cb-chip' onClick={() => moveForward(null, term)}>
+                  {term}
+                </button>
+              ))}
+            </div>
+
+            <div className='cb-hero-cta'>
+              <button onClick={postProduct} className='sell-something-button'>
+                <IoIosAdd aria-hidden='true' /><span>Sell something</span>
+              </button>
+            </div>
+
+            <div className='cb-trust'>
+              <span>Secure escrow payment</span>
+              <span>Campus logistics</span>
+              <span>Premium listings</span>
+            </div>
+          </div>
+
+          <div className='cb-hero-art'>
+            {randomModelImage && <img src={randomModelImage} alt='' />}
+            <div className='cb-hero-tag'>
+              <span className='dot'>&#8358;</span>
+              <span><strong>List in minutes</strong>Reach buyers at your school</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
       <div>
         <Home/>
       </div>
