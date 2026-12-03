@@ -1,0 +1,57 @@
+name: Apply Campusify redesign
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_branch:
+        description: Branch to apply the redesign on top of
+        required: false
+        default: main
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.base_branch }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Apply the redesign patch
+        run: |
+          if [ -f src/theme.css ]; then
+            echo "Redesign already applied."; exit 1
+          fi
+          git apply --check .github/redesign/campusify-redesign.patch
+          git apply .github/redesign/campusify-redesign.patch
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Build
+        env:
+          CI: "false"
+        run: npm run build
+
+      - name: Commit and open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="redesign/campusify-ui-${{ github.run_number }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add src public
+          git commit -m "Redesign: new theme, landing hero, header, home sections"
+          git push origin "$BRANCH"
+          gh pr create --base "${{ inputs.base_branch }}" --head "$BRANCH" \
+            --title "Campusify UI redesign" \
+            --body "Applies the new design layer. The build passed in CI."
