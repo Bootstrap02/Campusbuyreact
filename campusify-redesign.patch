@@ -1,0 +1,1645 @@
+diff --git a/public/index.html b/public/index.html
+index 1e6b9dd..64f7856 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -5,7 +5,7 @@
+     <link rel="icon"type="image/png" href="%PUBLIC_URL%/logo.png" />
+     <!-- Meta tags for SEO -->
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+-    <meta name="theme-color" content="#000000" />
++    <meta name="theme-color" content="#121113" />
+     <meta name="author" content="Louis Joseph" />
+     <meta name="keywords" content="buy, sell, order, students, campus, trade, vendors, market, e-commerce, shop, purchase, deals, seller, buyer, sales" />
+     <meta
+@@ -40,6 +40,7 @@
+             
+     <!-- google fonts set up -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
++    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6563409170411571"
+      crossorigin="anonymous"></script>
+     
+diff --git a/src/Components/Header.js b/src/Components/Header.js
+index eca375b..4eb7f86 100644
+--- a/src/Components/Header.js
++++ b/src/Components/Header.js
+@@ -269,17 +269,36 @@ const changeSchool = (selectedOption) => {
+ };
+ 
+ const customStyles = {
+-  placeholder: (provided) => ({
++  control: (provided, state) => ({
+     ...provided,
+-    color: '#FEBD69', // Soft initial color
+-    fontWeight: 'bold', // Start with normal weight
+-    fontSize: '16px', // Default size
++    minHeight: 40,
++    background: 'rgba(255,255,255,0.05)',
++    borderColor: state.isFocused ? '#FEBD69' : 'rgba(255,240,215,0.2)',
++    borderWidth: 1,
++    borderRadius: 999,
++    boxShadow: 'none',
++    cursor: 'pointer',
++    ':hover': { borderColor: '#FEBD69' },
+   }),
+-  control: (provided) => ({
++  placeholder: (provided) => ({ ...provided, color: '#FBF3E4', fontWeight: 500, fontSize: '14px' }),
++  singleValue: (provided) => ({ ...provided, color: '#FBF3E4', fontSize: '14px' }),
++  input: (provided) => ({ ...provided, color: '#FBF3E4' }),
++  indicatorSeparator: () => ({ display: 'none' }),
++  dropdownIndicator: (provided) => ({ ...provided, color: '#B9B0A3' }),
++  clearIndicator: (provided) => ({ ...provided, color: '#B9B0A3' }),
++  menu: (provided) => ({
+     ...provided,
+-    borderColor: 'black',
+-    borderWidth: 2,
+-    borderRadius: '0.375rem',
++    background: '#232026',
++    border: '1px solid rgba(255,240,215,0.2)',
++    borderRadius: 16,
++    overflow: 'hidden',
++    zIndex: 4000,
++  }),
++  option: (provided, state) => ({
++    ...provided,
++    cursor: 'pointer',
++    color: state.isFocused ? '#FEBD69' : '#FBF3E4',
++    background: state.isFocused ? 'rgba(254,189,105,0.14)' : 'transparent',
+   }),
+ };
+ 
+@@ -299,167 +318,86 @@ const customStyles = {
+   
+   return (
+     <>
+-    <header className='w-[100%] header-top-strip  max-lg:hidden'>
+-      <div className='container-xxl'>
+-        <div className='flex justify-between items-center py-2'>
+-          <div className='flex text-[10px] text-[#FEBD69] text-bold gap-[2rem] mx-[1.5rem] items-center '>
+-            <button onClick={postProduct} className ='flex gap-1 justify-center items-center bg-black p-1.5 rounded-md sell-something-button'>
+-            <span>Sell on Campus</span> <IoIosAdd className='header-react-icons-add' /></button>
+-            <div className=' text-center'>
+-            <NavLink to= "">
+-            <span>Logistics</span></NavLink>
+-          </div>
+-          <div className=' text-center'>
+-            <NavLink to='/'>
+-              <span>  Excro Payment</span></NavLink>
+-          </div>
+-          <div className=' text-center'>
+-            <NavLink to='/'>
+-             <span>  Premium Services</span></NavLink>
++    <header className='cb-header max-lg:hidden'>
++      <div className='cb-header-inner'>
++        <Link to='/' className='cb-brand' aria-label='Campusify home'>
++          <img src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' alt='' />
++          <span>Campusify</span>
++        </Link>
++
++        <nav className='cb-links' aria-label='Main'>
++          <NavLink to='/' end>Home</NavLink>
++          <NavLink to='/about'>About us</NavLink>
++          <NavLink to='/contact'>Contact</NavLink>
++          <NavLink to='/faqs'>FAQs</NavLink>
++        </nav>
++
++        <div className='cb-actions'>
++          <div className='cb-school'>
++            <Select
++              classNamePrefix='cb-school-select'
++              aria-label='Choose your school'
++              value={selectedOption ? selectedOption : university.value}
++              onChange={changeSchool}
++              options={universities.map((university) => ({
++                value: university.title,
++                label: university.title,
++              }))}
++              placeholder={selectedOption ? selectedOption : university.value}
++              isClearable
++              styles={customStyles}
++            />
+           </div>
+-          </div>
+-          <div className='col-md-3 search-for-schools '>
+-          <div className="search-container flex w-[100%]">
+-          <Select
+-  className='w-[100%] rounded-md border-2 border-black'
+-  value={selectedOption? selectedOption : university.value}
+-  onChange={changeSchool}
+-  options={universities.map((university) => ({
+-    value: university.title,
+-    label: university.title,
+-  }))}
+-  placeholder={selectedOption? selectedOption : university.value}
+-    isClearable 
+-    styles={customStyles}
+-/>
+ 
+-</div>
+-          </div>
+-        </div>
+-      </div>
+-    </header>
+-    <header className={`header-upper w-[100%] pt-2 pb-1 text-[12px] max-lg:hidden ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}>
+-      <div className='flex justify-between items-center px-4'>
+-        <div>
+-          <Link to='/'><img className='border border-[#FFD700] rounded-[50%]' src='https://res.cloudinary.com/dtthdh8tb/image/upload/v1728298440/logo_erit8k.png' width={40} alt='logo'/></Link>
+-        </div>
+-        <div className='flex justify-center gap-[1.5rem]'>
+-      <div>
+-        <NavLink to='/'><span  className=' text-white'>Home</span></NavLink>
+-      </div>
+-      <div>
+-        <NavLink to='/about'><span  className=' text-white'>About us</span></NavLink>
+-      </div>
+-      <div>
+-        <NavLink to='/contact'><span  className=' text-white'>Contact</span></NavLink>
+-      </div>
+-      <div>
+-        <NavLink to='/faqs'><span  className=' text-white'>FAQs</span></NavLink>
+-      </div>
+-    </div>
+-   <div className='flex justify-center items-center gap-[1.5rem]'>
+-   <div className='col-3'>
+-       <a
+-           className=' flex justify-center items-center'
+-            onClick={() =>{ loggedinOrOut(GET_NOTIFICATIONS_API_KEY, "notificationscard")
+-             sendNotifications('Notifications')
++          <button onClick={postProduct} className='sell-something-button' type='button'>
++            <IoIosAdd className='header-react-icons-add' aria-hidden='true' />
++            <span>Sell</span>
++          </button>
++
++          <a
++            className='cb-icon-btn'
++            role='button'
++            tabIndex={0}
++            aria-label='Notifications'
++            onClick={() => {
++              loggedinOrOut(GET_NOTIFICATIONS_API_KEY, 'notificationscard');
++              sendNotifications('Notifications');
+             }}
++          >
++            <IoMdNotifications />
++          </a>
++
++          <div className='dropdown'>
++            <button
++              className='cb-icon-btn dropdown-toggle dropdown-toggle-no-caret'
++              type='button'
++              id='dropdownMenuButton1'
++              data-bs-toggle='dropdown'
++              aria-expanded='false'
++              aria-label='Your account menu'
+             >
+-           <IoMdNotifications className='header-react-icons' />
+-         </a>
+-       </div>
+-       <div className= 'dropdown mt-[-0.38rem]'>
+-        <button
+-          className=' btn btn-secondary dropdown-toggle  dropdown-toggle-no-caret border-none'
+-          type='button'
+-          id='dropdownMenuButton1'
+-          data-bs-toggle='dropdown'
+-          aria-expanded='false'
+-        >
+-          <div className='flex  flex-col gap-1 justify-center items-center'>
+-            <RiAccountPinBoxFill className='mobile-header-react-icons' />
++              <RiAccountPinBoxFill />
++            </button>
++            <ul className='dropdown-menu dropdown-menu-end' aria-labelledby='dropdownMenuButton1'>
++              <li><a className='dropdown-item' onClick={() => { accountNavigate(); sendAccount('Account'); }}>Account</a></li>
++              <li>
++                <a className='dropdown-item' onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, 'conversationscard'); sendMessages('Messages'); }}>Messages</a>
++                {Messagesnotice ? <div style={{ position: 'absolute', top: '20%', right: '15%' }}><Noticemodal /></div> : null}
++              </li>
++              <li><a className='dropdown-item' onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, 'yourproductscard'); sendYourproducts('Yourproducts'); }}>My Products</a></li>
++              <li><a className='dropdown-item' onClick={() => { loggedinOrOut(GET_CALLBACK_API_KEY, 'callbackcard'); sendCallbacks('Callbacks'); }}>Callbacks</a></li>
++              <li><a className='dropdown-item' onClick={() => { loggedinOrOut(GET_WISHLIST_API_KEY, 'wishlistcard'); sendWishlist('Wishlist'); }}>Wishlist</a></li>
++              <li><a className='dropdown-item' onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, 'yourproductscard'); sendMystore('Mystore'); }}>My Store</a></li>
++            </ul>
+           </div>
+-          
+-        </button>
+-        <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
+-          <li>
+-            <a
+-              className='dropdown-item text-[12px]'
+-              
+-              onClick={() => {
+-                accountNavigate();
+-                sendAccount('Account');
+-              }}
+-              >
+-              Account
+-            </a>
+-          </li>
+-          <li>
+-            <a
+-              className='dropdown-item text-[12px]'
+-              
+-              onClick={() => { loggedinOrOut(GET_MESSAGES_API_KEY, "conversationscard") 
+-              sendMessages('Messages')}}
+-            >
+-              Messages
+-            </a>
+-            {Messagesnotice ? <div style={{ position: 'absolute', top: '20%', right: '15%' }}>
+-      <Noticemodal/></div> : null}
+-          </li>
+-          <li>
+-            <a
+-              className='dropdown-item text-[12px]'
+-              
+-              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+-              sendYourproducts('Yourproducts')}}
+-            >
+-              My Products
+-            </a>
+-          </li>
+-          <li>
+-            <a
+-              className='dropdown-item text-[12px]'
+-              
+-              onClick={() => {  loggedinOrOut(GET_CALLBACK_API_KEY, "callbackcard") 
+-              sendCallbacks('Callbacks')}}
+-            >
+-              Callbacks
+-            </a>
+-          </li>
+-          <li>
+-            <a
+-              className='dropdown-item text-[12px]'
+-              
+-              onClick={() => {  loggedinOrOut(GET_WISHLIST_API_KEY, "wishlistcard") 
+-            sendWishlist('Wishlist')}}
+-            >
+-            Wishlist
+-            </a>
+-          </li>
+-          
+-          <li>
+-            <a
+-              className='dropdown-item text-[12px]'
+-              
+-              onClick={() => { loggedinOrOut(GET_YOURPRODUCTS_API_KEY, "yourproductscard") 
+-                sendMystore   ('Mystore')}}
+-            >
+-              My Store
+-            </a>
+-          </li>
+-          
+-        </ul>
+-      </div>
+-            
+-      <div>
+-      <a onClick={loginOrOut} className='dropdown-item py-2 p-3 rounded-[40px] bg-[#FEBD69] text-bold '>
+-             {accessedToken ? 'Sign Out' : 'Sign In'}
+-         </a>
+-       </div>
+-      </div>
++
++          <a onClick={loginOrOut} className='cb-signin' role='button' tabIndex={0}>
++            {accessedToken ? 'Sign out' : 'Sign in'}
++          </a>
++        </div>
+       </div>
+-      </header>
+-    
++    </header>
++
+    <header className='header-mobile  hidden max-lg:block'>
+     <Navbar openNav={openNav} closeNav={closeNav}/>
+     </header>  
+diff --git a/src/Pages/Firstpage.js b/src/Pages/Firstpage.js
+index d624bb7..1ab4d77 100644
+--- a/src/Pages/Firstpage.js
++++ b/src/Pages/Firstpage.js
+@@ -193,14 +193,15 @@ const navigate = useNavigate();
+     }
+   };
+     const sendSearchKeyword = (searchKeyword) => dispatch({ type: 'SEND_SEARCH_KEYWORD', searchKeyword });
+-  const moveForward = async (e) => {
+-    if (e) {
++  const moveForward = async (e, term) => {
++    if (e && e.preventDefault) {
+       e.preventDefault(); // Prevents the default form submission
+     }
+-    const SEARCH_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${university.value}&search=${searchValue}`;
+-    const SEARCH_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${searchValue}`;
++    const keyword = typeof term === 'string' && term ? term : searchValue;
++    const SEARCH_API_KEY = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${university.value}&search=${keyword}`;
++    const SEARCH_API_KEYS = `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=${keyword}`;
+     try {
+-      if(!searchValue){
++      if(!keyword){
+         navigate("#")
+       }else{
+         openLoading()
+@@ -211,16 +212,16 @@ const navigate = useNavigate();
+         if(response.data){
+           closeLoading()
+         }
+-        await sendSearchKeyword(searchValue);
+-        localStorage.setItem('searchkeyword', JSON.stringify(searchValue));
++        await sendSearchKeyword(keyword);
++        localStorage.setItem('searchkeyword', JSON.stringify(keyword));
+         await localStorage.setItem('searchedproducts', JSON.stringify(response.data.data));
+-        navigate(`/search/${university.value}/${searchValue}`)
++        navigate(`/search/${university.value}/${keyword}`)
+       };
+       
+     } catch (error) {
+       closeLoading()
+       console.error('Error moving forward:', error);
+-      alert("No product found!")
++      alert("No product found. Try a different word, or switch to All Universities.")
+     }
+   };
+ 
+@@ -444,7 +445,7 @@ let affiliatelink3Component = null;
+ // Affiliate Links setup ends here
+ 
+   return (
+-    <div className='bg-[#222121]' >
++    <div className='cb-app'>
+       <Helmet>
+   {/* Other meta tags */}
+   <meta property="og:url" content="https://campusify.net" />
+@@ -467,56 +468,70 @@ let affiliatelink3Component = null;
+     <meta name="twitter:image" content="https://res.cloudinary.com/dneejvhch/image/upload/v1716367819/Campusbuy/IMG-20240227-WA0015_tp12f4.jpg" />
+     </Helmet>
+ 
+-<div style={mainBG} className=''>
+-  <Header className='mb-[2rem] ' openNav={openNav} closeNav={closeNav}/>
+-
+-      <div className='flex  justify-between items-center  p-4 '>
+-      <div className='w-[15%]   max-lg:w-[30%] mobile-all-round-tips rounded-lg bg-[rgba(255, 255, 255, 0.8)]'>
+-   
+-</div>
++<Header openNav={openNav} closeNav={closeNav}/>
++
++      <main>
++        <section className='cb-hero' aria-labelledby='cb-hero-title'>
++          <div className='cb-hero-copy'>
++            <h1 id='cb-hero-title' className='cb-hero-title'>
++              Buy and sell on <em>campus</em>, student to student.
++            </h1>
++            <p className='cb-hero-sub'>
++              Phones, laptops, clothes, rooms and more from students at your school. Find what you need, or list your own in minutes.
++            </p>
++
++            <div className='cb-search' role='search'>
++              <BsSearch className='cb-search-icon' aria-hidden='true' />
++              <form onSubmit={moveForward}>
++                <Select
++                  classNamePrefix='cb-select'
++                  aria-label='Search for products or services'
++                  value={selectedOption}
++                  options={filteredInputs}
++                  onInputChange={handleSearchChange}
++                  onChange={handleSearchChange}
++                  placeholder='Search phones, laptops, rooms, tutorials...'
++                  isClearable
++                  openMenuOnClick={false}
++                  openMenuOnFocus={false}
++                />
++              </form>
++              <button onClick={moveForward} type='submit' className='cb-search-btn' disabled={!searchValue}>
++                {loading ? <Buttonloader /> : (<><BsSearch aria-hidden='true' /><span>Search</span></>)}
++              </button>
++            </div>
++
++            <div className='cb-chips' aria-label='Popular searches'>
++              {['Phones', 'Laptops', 'Clothes', 'Apartments', 'Bags', 'Tutorials'].map((term) => (
++                <button key={term} type='button' className='cb-chip' onClick={() => moveForward(null, term)}>
++                  {term}
++                </button>
++              ))}
++            </div>
++
++            <div className='cb-hero-cta'>
++              <button onClick={postProduct} className='sell-something-button'>
++                <IoIosAdd aria-hidden='true' /><span>Sell something</span>
++              </button>
++            </div>
++
++            <div className='cb-trust'>
++              <span>Secure escrow payment</span>
++              <span>Campus logistics</span>
++              <span>Premium listings</span>
++            </div>
++          </div>
+ 
+-      </div>
+-      <div style={{zIndex: '3000'}} className='flex justify-between items-start mt-4 max-lg:items-center'>
+-      <div className='w-[40%] max-lg:w-[90%] mt-[2rem]'>
+-      <div className='mx-4 mt-[-2rem] flex flex-col gap-4 max-lg:gap-1 max-lg:mt-[10px] '>
+-          <span style={{fontFamily:"Roobert"}} className='text-[48px] max-lg:text-[16px] text-bold text-white'>
+-            Campus<span className='text-[#FEBD69]'> E-commerce</span> Platform.
+-          </span>
+-          <p className='text-xl max-lg:text-sm text-white'>
+-            the most reliable platform for university, polytechnic, monotechnic, and all tertiary institutions campus trading
+-          </p>
+-        </div>
+-        <div>
+-        <div className='text-bold m-4 w-full'>
+-  <div className='flex items-center justify-center w-full search-bar'>
+-    <form onSubmit={moveForward} className='flex items-center w-[95%] max-lg:text-[20px]'>
+-      <Select
+-        className='search-input'
+-        value={selectedOption}
+-        options={filteredInputs}
+-        onInputChange={handleSearchChange}
+-        onChange={handleSearchChange}
+-        placeholder="Search for Products or Services"
+-        isClearable
+-        openMenuOnClick={false}
+-        openMenuOnFocus={false}
+-      />
+-    </form>
+-    <button style={{zIndex:"1000"}} onClick={moveForward} type="submit" className='w-[15%] text-center px-[1rem] py-[1.4rem] bg-black' id='basic-addon2' disabled={!searchValue}>
+-    {loading ? (<div><Buttonloader /></div>) : (<BsSearch className='header-react-icons-add' />)}
+-    </button>
+-  </div>
+-</div>
+-  </div>
+-<button onClick={postProduct} className='flex w-full mx-4 py-2 rounded-sm items-center justify-center sell-something-button text-bold text-[#FEBD69]'><span>Sell Something</span><IoIosAdd className='header-react-icons-add'/> </button>
+-      </div>
+-      <div className='w-[40%] max-lg:hidden '><img src={randomModelImage} alt='random model' /></div>
+-    </div>
+-      </div>
+-      <div style={mobileBG} className='hidden max-lg:block'>
++          <div className='cb-hero-art'>
++            {randomModelImage && <img src={randomModelImage} alt='' />}
++            <div className='cb-hero-tag'>
++              <span className='dot'>&#8358;</span>
++              <span><strong>List in minutes</strong>Reach buyers at your school</span>
++            </div>
++          </div>
++        </section>
++      </main>
+ 
+-      </div>
+-    
+       <div>
+         <Home/>
+       </div>
+diff --git a/src/Pages/Home.js b/src/Pages/Home.js
+index d8ca9c7..1820d3d 100644
+--- a/src/Pages/Home.js
++++ b/src/Pages/Home.js
+@@ -1,52 +1,43 @@
+-import React, { useState, useEffect } from 'react';
+-import axios from 'axios';
++import React from 'react';
+ import Categories from '../Components/Categories.js';
+-import { Trendingproducts,  Latestproducts } from '../Components/Trendingproducts.js';
++import { Trendingproducts, Latestproducts } from '../Components/Trendingproducts.js';
++
++const SectionHead = ({ title, hint }) => (
++  <div className='cb-section-head'>
++    <h2>{title}</h2>
++    {hint ? <p>{hint}</p> : null}
++  </div>
++);
+ 
+ const Home = () => {
+-  let universities = JSON.parse(localStorage.getItem("universities"));
++  let universities = JSON.parse(localStorage.getItem('universities'));
+ 
+   if (!universities) {
+     universities = {
+-      label: "All Universities",
+-      value: "All Universities",
+-     };
+-    localStorage.setItem("universities", JSON.stringify(universities));
++      label: 'All Universities',
++      value: 'All Universities',
++    };
++    localStorage.setItem('universities', JSON.stringify(universities));
+   }
+ 
+-  
+-
+   return (
+-    <div className='container mb-[5rem]'>
+-     
+-      <div className='max-lg:hidden'>
+-  <h2 className='header text-xl my-4 text-white'><strong>Categories</strong></h2>
+-  <div style={{ height: '500px', overflowY: 'auto' }} className='container mb-4 '>
+-    <Categories className="" />
+-  </div>
+- 
+-      <br />
+-      <h2 className=' header text-xl my-4 text-white'><strong>Trending Products</strong></h2>
+-      <Trendingproducts className='mb-4'/>
+-      <br /> <br/>
+-      <h2 className=' header text-xl my-4 text-white'><strong>Latest Arrivals</strong></h2>
+-      <Latestproducts className='mb-4' />  
+-      </div>
+-      <div className='container hidden max-lg:block '>
+-      <h2 className=' header text-xl my-2 text-white'><strong>Categories</strong></h2>
+-      <div className='w-[100%] mb-4 '>
+-          <Categories className="" />
+-      </div>
+-      <br />
+-      <h2 className=' header text-xl my-4 text-white'><strong>Trending Products</strong></h2>
+-      <Trendingproducts className='mb-4'/>
+-      <br /> <br/>
+-      <h2 className=' header text-xl my-4 text-white'><strong>Latest Arrivals</strong></h2>
+-      <Latestproducts className='mb-4' />  
+-      </div>
+-      
++    <div className='mb-[5rem]'>
++      <section className='cb-section' aria-label='Browse by category'>
++        <SectionHead title='Browse by category' hint={`Showing listings from ${universities.value}`} />
++        <Categories className='' />
++      </section>
++
++      <section className='cb-section' aria-label='Trending products'>
++        <SectionHead title='Trending now' hint='Premium listings students are looking at' />
++        <Trendingproducts className='mb-4' />
++      </section>
++
++      <section className='cb-section' aria-label='Latest arrivals'>
++        <SectionHead title='Just listed' hint='The newest items on campus' />
++        <Latestproducts className='mb-4' />
++      </section>
+     </div>
+-  )
+-}
++  );
++};
+ 
+ export default Home;
+diff --git a/src/index.js b/src/index.js
+index 08b841e..5fd172c 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -5,6 +5,7 @@ import { Provider } from 'react-redux';
+ import App from './App';
+ import reportWebVitals from './reportWebVitals';
+ import './index.css';
++import './theme.css';
+ import rootReducer from './Reducers/rootReducer';
+ import { Messagemodals } from './Components/Productmodals';
+ import { Newconversationpage } from './Pages/Newconversationpage';
+diff --git a/src/theme.css b/src/theme.css
+new file mode 100644
+index 0000000..95ce5c6
+--- /dev/null
++++ b/src/theme.css
+@@ -0,0 +1,1053 @@
++/* ==========================================================================
++   Campusify design layer
++   Loaded last (see index.js) so it restyles every page that already uses the
++   existing class names. Colours keep the original amber + charcoal identity.
++   ========================================================================== */
++
++:root {
++  /* surfaces */
++  --ink-950: #121113;
++  --ink-900: #1a181c;
++  --ink-800: #232026;
++  --ink-700: #2e2a31;
++  --ink-600: #3d3842;
++  --line: rgba(255, 240, 215, 0.1);
++  --line-strong: rgba(255, 240, 215, 0.2);
++
++  /* text */
++  --cream: #fbf3e4;
++  --muted: #b9b0a3;
++  --faint: #8a8279;
++
++  /* brand */
++  --amber: #febd69; /* original brand amber */
++  --amber-deep: #f2a03a;
++  --amber-soft: rgba(254, 189, 105, 0.14);
++  --teal: #3fd1b5;
++  --teal-soft: rgba(63, 209, 181, 0.14);
++  --coral: #ff6452; /* from the original tailwind config */
++  --coral-soft: rgba(255, 100, 82, 0.14);
++
++  --radius-sm: 10px;
++  --radius-md: 16px;
++  --radius-lg: 24px;
++  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px rgba(0, 0, 0, 0.35);
++  --shadow-pop: 0 24px 60px rgba(0, 0, 0, 0.5);
++
++  --font-display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
++  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
++
++  /* keep legacy tokens working */
++  --color-Fancygreen: var(--teal);
++  --color-Fancyyellow: var(--amber);
++}
++
++/* ---------- base ---------- */
++html {
++  scroll-behavior: smooth;
++}
++
++body {
++  font-family: var(--font-body);
++  color: var(--cream);
++  background: var(--ink-950);
++  background-image: radial-gradient(1100px 520px at 12% -8%, rgba(254, 189, 105, 0.12), transparent 60%),
++    radial-gradient(900px 480px at 100% 0%, rgba(63, 209, 181, 0.08), transparent 60%);
++  background-attachment: fixed;
++  -webkit-font-smoothing: antialiased;
++  text-rendering: optimizeLegibility;
++}
++
++h1, h2, h3, h4, h5, h6,
++.header {
++  font-family: var(--font-display);
++  letter-spacing: -0.01em;
++}
++
++p {
++  line-height: 1.6;
++}
++
++::selection {
++  background: var(--amber);
++  color: #1a1206;
++}
++
++:focus-visible {
++  outline: 2px solid var(--amber);
++  outline-offset: 2px;
++  border-radius: 6px;
++}
++
++/* scrollbars */
++* {
++  scrollbar-width: thin;
++  scrollbar-color: var(--ink-600) transparent;
++}
++
++/* the old pages wrap everything in this near-black; let the page gradient show */
++.bg-\[\#222121\] {
++  background-color: transparent !important;
++}
++.product-card .bg-\[\#222121\],
++.mobile-product-card .bg-\[\#222121\] {
++  background-color: transparent !important;
++}
++
++/* ---------- buttons ---------- */
++.btn-amber,
++.sell-something-button {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  gap: 0.4rem;
++  font-family: var(--font-body);
++  font-weight: 700;
++  color: #1a1206 !important;
++  background: linear-gradient(180deg, #ffd08a 0%, var(--amber) 55%, var(--amber-deep) 100%) !important;
++  border: 0 !important;
++  border-radius: 999px !important;
++  padding: 0.65rem 1.25rem;
++  box-shadow: 0 6px 20px rgba(242, 160, 58, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
++  transition: transform 0.15s ease, box-shadow 0.15s ease;
++}
++.btn-amber:hover,
++.sell-something-button:hover {
++  transform: translateY(-1px);
++  box-shadow: 0 10px 26px rgba(242, 160, 58, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.5);
++}
++.btn-amber:active,
++.sell-something-button:active {
++  transform: translateY(0);
++}
++.sell-something-button span,
++.sell-something-button .header-react-icons-add {
++  color: #1a1206 !important;
++}
++
++.btn-ghost {
++  display: inline-flex;
++  align-items: center;
++  gap: 0.4rem;
++  color: var(--cream);
++  border: 1px solid var(--line-strong);
++  background: rgba(255, 255, 255, 0.04);
++  border-radius: 999px;
++  padding: 0.65rem 1.25rem;
++  font-weight: 600;
++  transition: background 0.15s ease, border-color 0.15s ease;
++}
++.btn-ghost:hover {
++  background: rgba(255, 255, 255, 0.09);
++  border-color: var(--amber);
++  opacity: 1;
++}
++
++/* bootstrap secondary buttons used for "Add to Wishlist" */
++.btn.btn-secondary {
++  background: var(--ink-700);
++  border: 1px solid var(--line);
++  color: var(--cream);
++  border-radius: 999px;
++  font-weight: 600;
++  align-items: center;
++  justify-content: center;
++  gap: 0.4rem;
++  transition: background 0.15s ease, border-color 0.15s ease;
++}
++.btn.btn-secondary:hover,
++.btn.btn-secondary:focus {
++  background: var(--ink-600);
++  border-color: var(--coral);
++  color: var(--cream);
++}
++.btn.btn-secondary p {
++  margin: 0;
++  line-height: 1;
++}
++.wishlist-react-icons {
++  color: var(--coral);
++  width: 14px;
++  height: 14px;
++}
++
++/* ---------- site header (desktop) ---------- */
++.cb-header {
++  position: sticky;
++  top: 0;
++  z-index: 3000;
++  background: rgba(18, 17, 19, 0.78);
++  backdrop-filter: saturate(160%) blur(14px);
++  -webkit-backdrop-filter: saturate(160%) blur(14px);
++  border-bottom: 1px solid var(--line);
++}
++.cb-header-inner {
++  max-width: 1320px;
++  margin: 0 auto;
++  display: flex;
++  align-items: center;
++  gap: 1.5rem;
++  padding: 0.7rem 1.5rem;
++}
++.cb-brand {
++  display: flex;
++  align-items: center;
++  gap: 0.6rem;
++  color: var(--cream);
++  font-family: var(--font-display);
++  font-weight: 700;
++  font-size: 1.3rem;
++  letter-spacing: -0.02em;
++}
++.cb-brand img {
++  width: 36px;
++  height: 36px;
++  border-radius: 50%;
++  border: 1.5px solid var(--amber);
++}
++.cb-links {
++  display: flex;
++  gap: 0.25rem;
++}
++.cb-links a {
++  color: var(--muted);
++  font-size: 0.95rem;
++  font-weight: 500;
++  padding: 0.45rem 0.8rem;
++  border-radius: 999px;
++  transition: color 0.15s ease, background 0.15s ease;
++}
++.cb-links a:hover {
++  opacity: 1;
++  color: var(--cream);
++  background: rgba(255, 255, 255, 0.06);
++}
++.cb-links a.active {
++  color: var(--cream);
++  background: var(--amber-soft);
++}
++.cb-school {
++  width: 260px;
++}
++.cb-actions {
++  margin-left: auto;
++  display: flex;
++  align-items: center;
++  gap: 0.6rem;
++}
++.cb-icon-btn {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  width: 40px;
++  height: 40px;
++  border-radius: 50%;
++  background: rgba(255, 255, 255, 0.05);
++  border: 1px solid var(--line);
++  cursor: pointer;
++  transition: background 0.15s ease, border-color 0.15s ease;
++}
++.cb-icon-btn:hover {
++  opacity: 1;
++  background: rgba(255, 255, 255, 0.1);
++  border-color: var(--line-strong);
++}
++.cb-icon-btn svg {
++  width: 20px;
++  height: 20px;
++  color: var(--cream);
++}
++.cb-header .dropdown .btn {
++  padding: 0;
++  background: none;
++  border: 0;
++}
++.cb-signin {
++  color: var(--cream);
++  font-weight: 600;
++  font-size: 0.92rem;
++  padding: 0.55rem 1.1rem;
++  border: 1px solid var(--line-strong);
++  border-radius: 999px;
++  cursor: pointer;
++}
++.cb-signin:hover {
++  opacity: 1;
++  border-color: var(--amber);
++  background: var(--amber-soft);
++}
++
++/* dropdown menus (account menu, category menu) */
++.dropdown-menu {
++  background: var(--ink-800) !important;
++  border: 1px solid var(--line-strong) !important;
++  border-radius: var(--radius-md) !important;
++  box-shadow: var(--shadow-pop);
++  padding: 0.4rem !important;
++  min-width: 190px;
++  width: auto !important;
++}
++.dropdown-menu .dropdown-item,
++.header-upper .dropdown-menu .dropdown-item,
++.header-top-strip .dropdown-menu .dropdown-item {
++  color: var(--cream) !important;
++  border-bottom: 0 !important;
++  border-radius: 10px;
++  padding: 0.6rem 0.8rem !important;
++  font-size: 0.92rem !important;
++  cursor: pointer;
++  display: block;
++}
++.dropdown-menu .dropdown-item:hover,
++.dropdown-menu .dropdown-item:focus {
++  background: var(--amber-soft) !important;
++  color: var(--amber) !important;
++  opacity: 1;
++}
++
++/* legacy two-tier headers used by inner pages (Subheaders.js) */
++.header-top-strip,
++.subheader-top-strip {
++  background: rgba(18, 17, 19, 0.92) !important;
++  backdrop-filter: blur(12px);
++  border-bottom: 1px solid var(--line) !important;
++}
++.header-upper,
++.subheader-upper {
++  background: rgba(26, 24, 28, 0.88) !important;
++  backdrop-filter: blur(14px);
++  border-bottom: 1px solid var(--line);
++}
++.header-upper .btn,
++.subheader-upper .btn {
++  background: transparent;
++  border: 0;
++}
++.header-upper a.dropdown-item.rounded-\[40px\],
++.header-upper .bg-\[\#FEBD69\] {
++  background: var(--amber) !important;
++  color: #1a1206 !important;
++  font-weight: 700;
++}
++.header-upper .text-white,
++.subheader-upper .text-white {
++  color: var(--muted) !important;
++  font-weight: 500;
++}
++.header-upper .text-white:hover,
++.subheader-upper .text-white:hover {
++  color: var(--cream) !important;
++}
++.header-react-icons,
++.navbar-react-icons,
++.mobile-header-react-icons {
++  color: var(--cream);
++}
++.header-react-icons-add {
++  color: var(--amber);
++}
++
++/* ---------- hero ---------- */
++.cb-hero {
++  position: relative;
++  max-width: 1320px;
++  margin: 0 auto;
++  padding: 3.5rem 1.5rem 2.5rem;
++  display: grid;
++  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
++  gap: 2rem;
++  align-items: center;
++}
++.cb-hero-title {
++  font-family: var(--font-display);
++  font-weight: 800;
++  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
++  line-height: 1.02;
++  letter-spacing: -0.035em;
++  color: var(--cream);
++  max-width: 14ch;
++}
++.cb-hero-title em {
++  font-style: normal;
++  color: var(--amber);
++}
++.cb-hero-sub {
++  margin-top: 1.1rem;
++  max-width: 46ch;
++  font-size: 1.1rem;
++  color: var(--muted);
++}
++.cb-search {
++  margin-top: 1.8rem;
++  display: flex;
++  align-items: center;
++  gap: 0.5rem;
++  max-width: 600px;
++  padding: 0.4rem 0.4rem 0.4rem 1.1rem;
++  background: var(--ink-800);
++  border: 1px solid var(--line-strong);
++  border-radius: 999px;
++  box-shadow: var(--shadow-card);
++  transition: border-color 0.15s ease, box-shadow 0.15s ease;
++}
++.cb-search:focus-within {
++  border-color: var(--amber);
++  box-shadow: 0 0 0 4px var(--amber-soft), var(--shadow-card);
++}
++.cb-search-icon {
++  color: var(--faint);
++  flex: none;
++}
++.cb-search form {
++  flex: 1;
++  min-width: 0;
++}
++.cb-search .cb-select__control {
++  background: transparent;
++  border: 0;
++  box-shadow: none;
++  min-height: 44px;
++  cursor: text;
++}
++.cb-search .cb-select__input-container,
++.cb-search .cb-select__single-value {
++  color: var(--cream) !important;
++}
++.cb-search .cb-select__placeholder {
++  color: var(--faint);
++}
++.cb-search .cb-select__indicator-separator,
++.cb-search .cb-select__dropdown-indicator {
++  display: none;
++}
++.cb-search .cb-select__menu {
++  background: var(--ink-800);
++  border: 1px solid var(--line-strong);
++  border-radius: var(--radius-md);
++  overflow: hidden;
++  margin-top: 0.8rem;
++  box-shadow: var(--shadow-pop);
++  z-index: 50;
++}
++.cb-search .cb-select__option {
++  color: var(--cream);
++  cursor: pointer;
++  padding: 0.65rem 1rem;
++}
++.cb-search .cb-select__option--is-focused {
++  background: var(--amber-soft);
++  color: var(--amber);
++}
++.cb-search-btn {
++  flex: none;
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  gap: 0.4rem;
++  height: 46px;
++  padding: 0 1.4rem;
++  border-radius: 999px;
++  border: 0;
++  font-weight: 700;
++  color: #1a1206;
++  background: linear-gradient(180deg, #ffd08a, var(--amber) 55%, var(--amber-deep));
++  cursor: pointer;
++}
++.cb-search-btn:disabled {
++  opacity: 0.55;
++  cursor: not-allowed;
++}
++.cb-chips {
++  margin-top: 1.1rem;
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.5rem;
++  align-items: center;
++}
++.cb-chip {
++  padding: 0.4rem 0.9rem;
++  font-size: 0.9rem;
++  color: var(--cream);
++  background: rgba(255, 255, 255, 0.05);
++  border: 1px solid var(--line);
++  border-radius: 999px;
++  cursor: pointer;
++  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
++}
++.cb-chip:hover {
++  border-color: var(--amber);
++  background: var(--amber-soft);
++  color: var(--amber);
++}
++.cb-hero-cta {
++  margin-top: 1.8rem;
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.75rem;
++}
++.cb-trust {
++  margin-top: 2rem;
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.6rem 1.6rem;
++  color: var(--muted);
++  font-size: 0.92rem;
++}
++.cb-trust span {
++  display: inline-flex;
++  align-items: center;
++  gap: 0.45rem;
++}
++.cb-trust span::before {
++  content: '';
++  width: 8px;
++  height: 8px;
++  border-radius: 50%;
++  background: var(--teal);
++  box-shadow: 0 0 0 4px var(--teal-soft);
++}
++
++.cb-hero-art {
++  position: relative;
++  display: flex;
++  justify-content: center;
++  align-items: flex-end;
++  min-height: 420px;
++}
++.cb-hero-art::before {
++  content: '';
++  position: absolute;
++  inset: 8% 6% 0 6%;
++  border-radius: 44% 56% 40% 60% / 52% 44% 56% 48%;
++  background: linear-gradient(160deg, var(--amber) 0%, var(--amber-deep) 55%, #c9731a 100%);
++  opacity: 0.95;
++}
++.cb-hero-art img {
++  position: relative;
++  max-height: 460px;
++  width: auto;
++  max-width: 100%;
++  object-fit: contain;
++  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.35));
++}
++.cb-hero-tag {
++  position: absolute;
++  left: -4%;
++  bottom: 14%;
++  display: flex;
++  align-items: center;
++  gap: 0.7rem;
++  padding: 0.7rem 1rem;
++  background: rgba(26, 24, 28, 0.9);
++  backdrop-filter: blur(10px);
++  border: 1px solid var(--line-strong);
++  border-radius: var(--radius-md);
++  box-shadow: var(--shadow-pop);
++  font-size: 0.88rem;
++  color: var(--muted);
++}
++.cb-hero-tag strong {
++  display: block;
++  color: var(--cream);
++  font-size: 0.95rem;
++}
++.cb-hero-tag .dot {
++  width: 38px;
++  height: 38px;
++  border-radius: 12px;
++  display: grid;
++  place-items: center;
++  background: var(--teal-soft);
++  color: var(--teal);
++  font-weight: 800;
++}
++@media (prefers-reduced-motion: no-preference) {
++  .cb-hero-copy > * {
++    animation: cb-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
++  }
++  .cb-hero-copy > *:nth-child(2) { animation-delay: 0.06s; }
++  .cb-hero-copy > *:nth-child(3) { animation-delay: 0.12s; }
++  .cb-hero-copy > *:nth-child(4) { animation-delay: 0.18s; }
++  .cb-hero-copy > *:nth-child(5) { animation-delay: 0.24s; }
++  @keyframes cb-rise {
++    from { opacity: 0; transform: translateY(14px); }
++    to { opacity: 1; transform: none; }
++  }
++}
++
++/* ---------- home sections ---------- */
++.cb-section {
++  max-width: 1320px;
++  margin: 0 auto;
++  padding: 2.5rem 1.5rem 0.5rem;
++}
++.cb-section-head {
++  display: flex;
++  align-items: baseline;
++  justify-content: space-between;
++  gap: 1rem;
++  margin-bottom: 1.1rem;
++}
++.cb-section-head h2 {
++  font-family: var(--font-display);
++  font-weight: 700;
++  font-size: clamp(1.4rem, 2.4vw, 2rem);
++  letter-spacing: -0.02em;
++  color: var(--cream);
++  margin: 0;
++}
++.cb-section-head p {
++  margin: 0;
++  color: var(--faint);
++  font-size: 0.95rem;
++}
++.cb-section .container {
++  max-width: 100%;
++  padding: 0;
++}
++
++/* ---------- product cards ---------- */
++.product-card,
++.mobile-product-card {
++  background: var(--ink-800) !important;
++  color: var(--cream);
++  border: 1px solid var(--line) !important;
++  border-radius: var(--radius-md);
++  overflow: hidden;
++  box-shadow: var(--shadow-card);
++  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
++}
++.product-card:hover,
++.mobile-product-card:hover {
++  transform: translateY(-4px);
++  border-color: rgba(254, 189, 105, 0.55) !important;
++  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
++}
++.product-card .card,
++.mobile-product-card .card {
++  background: transparent;
++  border: 0;
++  width: 100%;
++  color: var(--cream);
++  padding: 0.6rem !important;
++}
++.product-card .card-img-top,
++.mobile-product-card .card-img-top {
++  width: 100%;
++  height: auto;
++  aspect-ratio: 4 / 3;
++  object-fit: cover;
++  border-radius: 12px;
++  background: var(--ink-700);
++  cursor: pointer;
++}
++.product-card .card-title,
++.mobile-product-card .card-title {
++  font-family: var(--font-body);
++  font-size: 1rem;
++  font-weight: 600;
++  color: var(--cream);
++  margin: 0.5rem 0.25rem 0.25rem !important;
++  display: -webkit-box;
++  -webkit-line-clamp: 2;
++  -webkit-box-orient: vertical;
++  overflow: hidden;
++}
++.product-card .card-title strong,
++.mobile-product-card .card-title strong {
++  font-weight: 600;
++}
++.product-card .card-price-text,
++.mobile-product-card .card-price-text {
++  font-family: var(--font-display);
++  font-weight: 700;
++  color: var(--amber) !important;
++  margin: 0;
++  letter-spacing: -0.01em;
++}
++.product-card .naira,
++.mobile-product-card .naira,
++.product-card .mobile-naira,
++.mobile-product-card .mobile-naira {
++  color: var(--amber) !important;
++  width: 22px;
++  height: 22px;
++}
++.product-card .card-condition-text,
++.mobile-product-card .card-condition-text {
++  color: var(--teal) !important;
++  background: var(--teal-soft);
++  border-radius: 999px;
++  padding: 0.15rem 0.6rem;
++  font-size: 0.72rem;
++  font-weight: 600;
++  white-space: nowrap;
++}
++.product-card .card-brand,
++.mobile-product-card .card-brand,
++.product-card h6 {
++  color: var(--muted) !important;
++  font-size: 0.85rem;
++}
++.product-card .card-person {
++  background: var(--teal);
++  color: #05241e;
++}
++.card-body,
++.card .text-sm,
++.card .text-white {
++  color: var(--cream) !important;
++}
++.mobile-product-card .text-\[9px\],
++.mobile-product-card .text-\[10px\] {
++  font-size: 0.78rem !important;
++}
++.product-card .text-\[8px\],
++.product-card .text-\[10px\] {
++  font-size: 0.78rem !important;
++}
++.product-card .text-\[\#cfcfc7\],
++.mobile-product-card .text-\[\#cfcfc7\] {
++  color: var(--muted) !important;
++}
++
++/* carousel arrows (react-slick) */
++.slider-wrapper .slick-prev,
++.slider-wrapper .slick-next {
++  z-index: 5;
++  width: 40px;
++  height: 40px;
++  border-radius: 50%;
++  background: rgba(26, 24, 28, 0.9) !important;
++  border: 1px solid var(--line-strong);
++}
++.slider-wrapper .slick-prev:before,
++.slider-wrapper .slick-next:before {
++  color: var(--amber);
++  opacity: 1;
++}
++.slick-dots li button:before {
++  color: var(--amber) !important;
++}
++
++/* pagination buttons in category list */
++section + div button,
++.container > div > button {
++  font-family: var(--font-body);
++}
++.container button[style*='background-color: rgb(254, 189, 105)'] {
++  border: 0 !important;
++  color: #1a1206 !important;
++  border-radius: 10px !important;
++  padding: 0.45rem 0.85rem !important;
++}
++.container button[style*='color: rgb(100, 97, 97)'] {
++  color: var(--muted) !important;
++  padding: 0.45rem 0.6rem;
++}
++.categories-react-icons-arrow {
++  color: var(--muted);
++}
++.container input[type='number'] {
++  background: var(--ink-800);
++  border: 1px solid var(--line-strong);
++  color: var(--cream);
++  outline: none;
++}
++.container form .bg-white {
++  background: var(--amber) !important;
++  color: #1a1206;
++  font-weight: 700;
++}
++
++/* category dropdown trigger on the home page */
++.container .dropdown-toggle > div[style*='FFD700'],
++.dropdown-toggle > div.bg-gray-500 {
++  background: var(--ink-800) !important;
++  border: 1px solid var(--line-strong) !important;
++  color: var(--amber) !important;
++  border-radius: 999px !important;
++  box-shadow: none !important;
++  font-weight: 600;
++}
++.homepage-hot-categories {
++  border-bottom: 0 !important;
++  padding: 0 !important;
++}
++.homepage-hot-categories a {
++  display: block;
++  padding: 0.55rem 0.8rem;
++  border-radius: 10px;
++  color: var(--cream) !important;
++  cursor: pointer;
++}
++.homepage-hot-categories a:hover {
++  background: var(--amber-soft);
++  color: var(--amber) !important;
++  opacity: 1;
++}
++
++/* ---------- forms, modals, inputs ---------- */
++input,
++textarea,
++select {
++  font-family: var(--font-body);
++}
++.form-control,
++.form-select {
++  background: var(--ink-800);
++  border: 1px solid var(--line-strong);
++  color: var(--cream);
++  border-radius: 12px;
++}
++.form-control:focus,
++.form-select:focus {
++  background: var(--ink-800);
++  color: var(--cream);
++  border-color: var(--amber);
++  box-shadow: 0 0 0 4px var(--amber-soft);
++}
++.form-control::placeholder {
++  color: var(--faint);
++}
++.modal-content,
++.overlay-modal .modal-content {
++  background: var(--ink-800);
++  color: var(--cream);
++  border: 1px solid var(--line-strong);
++  border-radius: var(--radius-lg);
++  box-shadow: var(--shadow-pop);
++}
++.overlay-modal {
++  backdrop-filter: blur(6px);
++  background-color: rgba(8, 7, 9, 0.66);
++}
++.sell-product-modal,
++.loading-modal {
++  backdrop-filter: blur(6px);
++  background-color: rgba(8, 7, 9, 0.82) !important;
++}
++
++/* ---------- side nav / mobile ---------- */
++.upper-mobile-nav {
++  background: var(--ink-950) !important;
++  border-bottom: 1px solid var(--line);
++}
++.upper-mobile-nav .text-\[\#FEBD69\] {
++  color: var(--amber) !important;
++}
++.middle-mobile-nav {
++  background: rgba(26, 24, 28, 0.9);
++  backdrop-filter: blur(14px);
++  border-bottom: 1px solid var(--line);
++  padding: 0.35rem 0;
++}
++.mobile-footer {
++  background: rgba(26, 24, 28, 0.94) !important;
++  backdrop-filter: blur(14px);
++  border-top: 1px solid var(--line);
++  box-shadow: none !important;
++}
++.mobile-footer span {
++  font-size: 11px !important;
++  color: var(--muted) !important;
++}
++.mobile-footer a.active span,
++.mobile-footer a.active svg {
++  color: var(--amber) !important;
++}
++.mobile-sell-product-button {
++  background: var(--amber);
++  color: #1a1206;
++  border-radius: 999px;
++  box-shadow: 0 10px 30px rgba(242, 160, 58, 0.4);
++}
++
++/* ---------- footer ---------- */
++footer {
++  background: transparent !important;
++  color: var(--muted);
++}
++footer h4,
++footer h6 {
++  font-family: var(--font-display);
++  color: var(--cream);
++  letter-spacing: -0.01em;
++}
++footer h4.text-2xl {
++  font-size: 1.1rem !important;
++  margin-bottom: 0.5rem;
++}
++footer a.text-white,
++footer .text-white {
++  color: var(--muted) !important;
++}
++footer a.text-white:hover {
++  color: var(--amber) !important;
++  opacity: 1;
++}
++footer p {
++  font-size: 0.92rem;
++  margin-bottom: 0.2rem;
++}
++footer + footer,
++footer:not(:first-child) {
++  border-top: 0;
++}
++footer:nth-of-type(2) {
++  border-top: 1px solid var(--line);
++  margin-top: 3rem;
++}
++.footer-top-newsletter {
++  background: var(--ink-800) !important;
++  border: 1px solid var(--line-strong);
++  border-radius: 999px !important;
++  padding: 0.3rem;
++}
++.footer-top-newsletter .input {
++  background: transparent;
++  color: var(--cream);
++  padding: 0.5rem 0.9rem !important;
++  outline: none;
++}
++.footer-top-newsletter button {
++  background: var(--amber);
++  color: #1a1206 !important;
++  border: 0 !important;
++  border-radius: 999px !important;
++  padding: 0.5rem 1.1rem !important;
++  font-weight: 700;
++}
++.social-media-links .navbar-react-icons {
++  width: 36px;
++  height: 36px;
++  padding: 8px;
++  color: var(--cream);
++  background: rgba(255, 255, 255, 0.06);
++  border-radius: 50%;
++}
++.social-media-links .navbar-react-icons:hover {
++  background: var(--amber);
++  color: #1a1206;
++  opacity: 1;
++}
++/* mobile footer copy was 6-8px; make it readable */
++footer .text-\[6px\],
++footer .text-\[8px\] {
++  font-size: 0.8rem !important;
++}
++footer .text-\[10px\] {
++  font-size: 0.95rem !important;
++}
++
++/* ---------- responsive ---------- */
++@media (max-width: 1023px) {
++  .cb-hero {
++    grid-template-columns: 1fr;
++    padding: 1.5rem 1rem 1rem;
++    gap: 1.25rem;
++  }
++  .cb-hero-title {
++    font-size: clamp(2rem, 9vw, 2.8rem);
++    max-width: 16ch;
++  }
++  .cb-hero-sub {
++    font-size: 1rem;
++  }
++  .cb-hero-art {
++    min-height: 0;
++    order: -1;
++    max-height: 200px;
++    overflow: hidden;
++  }
++  .cb-hero-art img {
++    max-height: 200px;
++  }
++  .cb-hero-tag {
++    display: none;
++  }
++  .cb-search {
++    padding-left: 0.9rem;
++  }
++  .cb-search-btn span {
++    display: none;
++  }
++  .cb-search-btn {
++    padding: 0 1rem;
++  }
++  .cb-section {
++    padding: 1.75rem 1rem 0.25rem;
++  }
++  .cb-section-head p {
++    display: none;
++  }
++  .product-card,
++  .mobile-product-card {
++    border-radius: 14px;
++  }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  *,
++  *::before,
++  *::after {
++    animation-duration: 0.01ms !important;
++    animation-iteration-count: 1 !important;
++    transition-duration: 0.01ms !important;
++    scroll-behavior: auto !important;
++  }
++}
++
++/* ---------- sign in / sign up / long forms ---------- */
++.bg-\[\#0C0908\] {
++  background: rgba(26, 24, 28, 0.92) !important;
++  border: 1px solid var(--line-strong);
++  border-radius: var(--radius-lg);
++  box-shadow: var(--shadow-pop);
++  backdrop-filter: blur(14px);
++}
++input.signup-border,
++.signup-border.bg-\[\#F6BD63\],
++.bg-\[\#F6BD63\] {
++  background: var(--ink-700) !important;
++  color: var(--cream) !important;
++  border: 1px solid var(--line-strong) !important;
++  border-radius: 12px !important;
++  padding: 0.75rem 0.9rem !important;
++  outline: none;
++  transition: border-color 0.15s ease, box-shadow 0.15s ease;
++}
++.signup-border:focus,
++.bg-\[\#F6BD63\]:focus {
++  border-color: var(--amber) !important;
++  box-shadow: 0 0 0 4px var(--amber-soft);
++}
++.signup-border::placeholder,
++.bg-\[\#F6BD63\]::placeholder {
++  color: var(--faint);
++}
++label {
++  color: var(--muted);
++  font-size: 0.9rem;
++  font-weight: 500;
++}
++/* primary form buttons were black with gold outline */
++button.border-\[\#FFD700\],
++button[type='submit'].bg-black {
++  background: linear-gradient(180deg, #ffd08a, var(--amber) 55%, var(--amber-deep)) !important;
++  color: #1a1206 !important;
++  border: 0 !important;
++  border-radius: 999px !important;
++  font-weight: 700;
++  padding: 0.75rem 1.25rem !important;
++  box-shadow: 0 6px 20px rgba(242, 160, 58, 0.28);
++}
++button.border-\[\#FFD700\]:disabled {
++  opacity: 0.6;
++}
++.text-\[\#8B0000\] {
++  color: #ff8a7c !important;
++}
++.cb-app main {
++  display: block;
++}
