@@ -5,6 +5,7 @@ import { Provider } from 'react-redux';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import './index.css';
+import './theme.css';
 import rootReducer from './Reducers/rootReducer';
 import { Messagemodals } from './Components/Productmodals';
 import { Newconversationpage } from './Pages/Newconversationpage';
