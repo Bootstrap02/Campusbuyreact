@@ -1,48 +1,18 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
-    fontSize: {
-      xs: ['12px', '16px'],
-      sm: ['14px', '20px'],
-      base: ['16px', '19.5px'],
-      lg: ['18px', '21.94px'],
-      xl: ['20px', '24.38px'],
-      '2xl': ['24px', '29.26px'],
-      '3xl': ['28px', '50px'],
-      '4xl': ['48px', '58px'],
-      '8xl': ['96px', '106px']
-    },
     extend: {
-      fontFamily: {
-        rubik: ['Rubik:ital', 'sans-serif'],
-        montserrat: ['Montserrat', 'sans-serif'],
-      },
       colors: {
-        'primary': "#ECEEFF",
-        "coral-red": "#FF6452",
-        "slate-gray": "#6D6D6D",
-        "pale-blue": "#F5F6FF",
-        "white-400": "rgba(255, 255, 255, 0.80)"
+        ink: { 950: '#121113', 900: '#1a181c', 800: '#232026', 700: '#2e2a31', 500: '#6b6570', 300: '#b9b0a3', 100: '#ece6dc' },
+        brand: { DEFAULT: '#FEBD69', deep: '#F2A03A', soft: '#FFF3DF' },
+        cream: '#FBF7F0',
+        coral: '#FF6452',
+        teal: '#2FB89C',
       },
-      // boxShadow: {
-      //   '3xl': '0 10px 40px rgba(0, 0, 0.1, 0.1)'
-      // },
-       boxShadow: {
-  '3xl': '0 10px 40px rgba(0, 0, 0.1, 0.4)' // Increase the blur value to 0.4 for a blurrier effect
-},
-
-      // backgroundImage: {
-      //   'hero': "url('assets/images/collection-background.svg')",
-      //   'card': "url('assets/images/thumbnail-background.svg')",
-      // },
-      screens: {
-        "wide": "1440px"
-      }
+      fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+      boxShadow: { card: '0 1px 2px rgba(18,17,19,.06), 0 8px 24px -12px rgba(18,17,19,.18)' },
     },
   },
   plugins: [],
-}
+};
