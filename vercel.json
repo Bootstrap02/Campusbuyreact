@@ -1,1 +1,9 @@
-{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/product/:id", "destination": "/api/page?id=:id" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

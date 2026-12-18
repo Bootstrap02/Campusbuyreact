@@ -114,7 +114,7 @@ export default function ProductDetail() {
                 </form>
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   {phone && <a className="btn-outline" href={`tel:${phone}`}><Icon name="phone" className="h-4 w-4" />Call</a>}
-                  {phone && <a className="btn-outline" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${toInternationalPhone(phone)}?text=${encodeURIComponent(`Hi, I'm interested in "${productTitle(product)}" on Campusify.`)}`}>WhatsApp</a>}
+                  {phone && <a className="btn-outline" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${toInternationalPhone(phone)}?text=${encodeURIComponent(`Hi, I'm interested in "${productTitle(product)}" on Campusify.\n${window.location.href}`)}`}>WhatsApp</a>}
                   <Button variant="ghost" className="col-span-2" onClick={() => requireAuth() && setCallback(true)}>Request a callback</Button>
                 </div>
               </>
