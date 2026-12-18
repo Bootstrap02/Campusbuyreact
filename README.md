@@ -22,3 +22,13 @@ src/
   pages/       Home, Search, ProductDetail, Store, Messages, Wishlist, Account, Referrals, sell/, auth/, static/
   data/        universities, fallback categories, privacy policy text
 ```
+
+## Deploying on Vercel
+`vercel.json` tells Vercel this is a Vite project that outputs to `dist` (the old Create React App setup used `build`). Leave the project's Framework Preset on "Vite" (or "Other"); `vercel.json` takes priority over dashboard settings for the build command and output directory.
+
+Environment variables: `VITE_API_URL` (your API) and `SITE_URL` (e.g. `https://campusify.net`).
+
+## Link previews (WhatsApp / Facebook / X)
+Sharing a `/product/:id` link shows the product photo, title and price. `api/page.js` (a Vercel serverless function) loads the product from the API and writes the preview tags into the page; see the rewrite in `vercel.json`.
+- WhatsApp caches previews. To refresh one, add `?v=2` to the link.
+- If the API is asleep (free Render tier), the first share falls back to the Campusify card and picks up the product photo on a later share.
